@@ -1,0 +1,55 @@
+% ============================================================================
+% fig_sc1_43.tex — De Sphaera et Cylindro I, Prop. 43 (Heiberg I, p. 161)
+% Left: Great circle with vertical diameter BΓ, perpendicular chord AΔ cutting
+% off minor segment ABΔ & major segment AΓΔ, right triangle BAΓ (∠BAΓ = 90°);
+% Right: Circles H (radius BΓ), Z (radius AΓ, inside H), E (radius AB) with
+% exact Pythagorean area scaling: Area(H) = Area(Z) + Area(E).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Great circle ABΓΔ with right triangle BAΓ ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.55}
+    \draw[arch main] (0,0) circle (\r);
+
+    \coordinate (B) at ( 90:\r);
+    \coordinate (G) at (270:\r);
+    \coordinate (A) at (146:\r);
+    \coordinate (D) at ( 34:\r);
+
+    \draw[arch aux]    (B) -- (G);
+    \draw[arch main]   (A) -- (D);
+    \draw[arch accent] (B) -- (A) -- (G);
+
+    % Right-angle marker at A (∠BAΓ = 90°, Thales)
+    \draw[arch right angle]
+      ($(A)!0.18cm!(B)$) -- ($($(A)!0.18cm!(B)$) + ($(A)!0.18cm!(G)$) - (A)$) -- ($(A)!0.18cm!(G)$);
+
+    \foreach \pt in {A, B, G, D} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (B) {Β};
+    \node[arch lbl, below=2pt]       at (G) {Γ};
+    \node[arch lbl, above left=1pt]  at (A) {Α};
+    \node[arch lbl, above right=1pt] at (D) {Δ};
+  \end{scope}
+
+  % --- Middle: Concentric circles H (radius ∝ BΓ) & Z (radius ∝ AΓ) ---
+  % Exact ratios: BΓ = 2r, AΓ = 2r*cos(28°), AB = 2r*sin(28°); scale = 0.54
+  \begin{scope}[shift={(4.15, 0)}]
+    \pgfmathsetmacro{\rH}{1.65}
+    \pgfmathsetmacro{\rZ}{\rH * cos(28)}
+    \fill[arch fill accent] (0,0) circle (\rH);
+    \fill[white]            (0,0) circle (\rZ);
+    \fill[arch fill light]  (0,0) circle (\rZ);
+    \draw[arch accent]      (0,0) circle (\rH);
+    \draw[arch main]        (0,0) circle (\rZ);
+    \node[arch lbl accent, right=2pt] at (0:\rH) {Η};
+    \node[arch lbl]                   at (0, 0)  {Ζ};
+  \end{scope}
+
+  % --- Right: Circle E (radius ∝ AB = BΓ*sin(28°)) ---
+  \begin{scope}[shift={(7.30, 0)}]
+    \pgfmathsetmacro{\rE}{1.65 * sin(28)}
+    \fill[arch fill light] (0,0) circle (\rE);
+    \draw[arch main]       (0,0) circle (\rE);
+    \node[arch lbl]        at (0, 0) {Ε};
+  \end{scope}
+\end{tikzpicture}

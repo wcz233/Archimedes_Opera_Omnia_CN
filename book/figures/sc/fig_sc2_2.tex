@@ -1,0 +1,74 @@
+% ============================================================================
+% fig_sc2_2.tex — De Sphaera et Cylindro II, Prop. 2 (Heiberg I, pp. 175, 177)
+% Left: Great circle ABΓZ (diameter AΓ, center Θ), perpendicular chord BZ at E,
+%       equivalent cones BKZ (major segment BAZ) and BΔZ (minor segment BΓZ),
+%       radii ΘB, ΘZ, and chords AB, BΓ.
+% Right: Concentric auxiliary circles M (radius ∝ BΓ, surface of minor segment)
+%        and N (radius ∝ AB, surface of major segment; in Aliter, whole sphere).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Great circle ABΓZ with cones BKZ & BΔZ ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.32}
+    \pgfmathsetmacro{\xE}{0.38 * \r}
+    \pgfmathsetmacro{\yB}{sqrt(\r*\r - \xE*\xE)}
+    % Exact Archimedes ratios:
+    % ΔE / EΓ = (ΘA + AE) / AE = 2.38 / 1.38  => ΔE = 1.0693 * r => xD = 1.4493 * r
+    % KE / EA = (ΘΓ + ΓE) / ΓE = 1.62 / 0.62  => KE = 3.6058 * r => xK = -3.2258 * r
+    \pgfmathsetmacro{\xD}{1.4493 * \r}
+    \pgfmathsetmacro{\xK}{-3.2258 * \r}
+
+    \coordinate (T) at (0, 0);
+    \coordinate (A) at (-\r, 0);
+    \coordinate (G) at ( \r, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (B) at (\xE,  \yB);
+    \coordinate (Z) at (\xE, -\yB);
+    \coordinate (D) at (\xD, 0);
+    \coordinate (K) at (\xK, 0);
+
+    % Light shading of minor segment BΓZ
+    \fill[arch fill light] (B) arc (67.67:-67.67:\r) -- cycle;
+
+    % Circle and diameter/axis
+    \draw[arch main]   (T) circle (\r);
+    \draw[arch main]   (K) -- (D);
+    \draw[arch main]   (B) -- (Z);
+
+    % Radii ΘB, ΘZ and chords AB, BΓ
+    \draw[arch aux]    (T) -- (B);
+    \draw[arch aux]    (T) -- (Z);
+    \draw[arch thin]   (A) -- (B);
+    \draw[arch thin]   (B) -- (G);
+
+    % Cone generatrices KB, KZ and ΔB, ΔZ
+    \draw[arch main]   (K) -- (B);
+    \draw[arch main]   (K) -- (Z);
+    \draw[arch accent] (D) -- (B);
+    \draw[arch accent] (D) -- (Z);
+
+    \foreach \pt in {T, A, G, E, B, Z, D, K} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (K) {Κ};
+    \node[arch lbl, above left=1pt]  at (A) {Α};
+    \node[arch lbl, below=2pt]       at (T) {Θ};
+    \node[arch lbl, below left=1pt]  at (E) {Ε};
+    \node[arch lbl, below right=0.5pt] at (G) {Γ};
+    \node[arch lbl accent, right=2pt] at (D) {Δ};
+    \node[arch lbl, above right=1pt] at (B) {Β};
+    \node[arch lbl, below right=1pt] at (Z) {Ζ};
+  \end{scope}
+
+  % --- Right: Concentric auxiliary circles M (radius ∝ BΓ) and N (radius ∝ AB) ---
+  % BΓ = sqrt(2*r*0.62*r) = 1.1136*r, AB = sqrt(2*r*1.38*r) = 1.6613*r
+  \begin{scope}[shift={(3.95, 0)}]
+    \pgfmathsetmacro{\rM}{0.76}
+    \pgfmathsetmacro{\rN}{\rM * 1.6613 / 1.1136}
+    \fill[arch fill light]  (0,0) circle (\rN);
+    \fill[white]            (0,0) circle (\rM);
+    \fill[arch fill accent] (0,0) circle (\rM);
+    \draw[arch main]        (0,0) circle (\rN);
+    \draw[arch accent]      (0,0) circle (\rM);
+    \node[arch lbl accent]  at (0.48, 0) {Μ};
+    \node[arch lbl]         at (0.95, 0) {Ν};
+  \end{scope}
+\end{tikzpicture}

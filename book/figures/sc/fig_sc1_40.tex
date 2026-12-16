@@ -1,0 +1,77 @@
+% ============================================================================
+% fig_sc1_40.tex — De Sphaera et Cylindro I, Prop. 40 (Heiberg I, p. 149)
+% Concentric circles centered at E: inner circle ABΓΔ (vertical diameter ΔΓ,
+% chord BA intersecting ΔΓ at Ξ) & outer circle (vertical diameter ZΘ, chord ΛK
+% intersecting ZΘ at H); circumscribed 4-sided polygon Λ..Z-M-K with side ZM
+% tangent at midpoint O, radius EO ∥ MΘ (so MΘ = 2*EO = ΓΔ), parallel chords
+% KZ ∥ ΔA; auxiliary equivalent-area circle N on right.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Concentric circles & circumscribed polygon ΛKZ ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.90}
+    % Sector half-angle 72°, 4 equal tangent sides (half-angle 18°)
+    \pgfmathsetmacro{\R}{\r / cos(18)}
+
+    \coordinate (E)  at (0,0);
+    \coordinate (D)  at ( 90:\r);
+    \coordinate (G)  at (270:\r);
+    \coordinate (B)  at (162:\r);
+    \coordinate (A)  at ( 18:\r);
+    \coordinate (Xi) at (0, {\r*sin(18)});
+
+    \coordinate (Z)  at ( 90:\R);
+    \coordinate (Th) at (270:\R);
+    \coordinate (La) at (162:\R);
+    \coordinate (K)  at ( 18:\R);
+    \coordinate (H)  at (0, {\R*sin(18)});
+
+    \coordinate (M)  at ( 54:\R);
+    \coordinate (ML) at (126:\R);
+    \coordinate (O)  at ( 72:\r); % exact tangency midpoint of ZM
+
+    % Circles
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (0,0) circle (\r);
+
+    % Vertical diameters ZΘ (containing ΔΓ)
+    \draw[arch aux]  (Z) -- (Th);
+    % Parallel chords ΛK and BA
+    \draw[arch aux]  (La) -- (K);
+    \draw[arch main] (B)  -- (A);
+    % Sector radii EΛ, EK
+    \draw[arch aux]  (E) -- (La);
+    \draw[arch aux]  (E) -- (K);
+
+    % Circumscribed polygon Λ - ML - Z - M - K
+    \draw[arch accent] (La) -- (ML) -- (Z) -- (M) -- (K);
+
+    % Key comparison lines: EO ∥ MΘ, and KZ ∥ ΔA
+    \draw[arch main, line width=0.8pt]   (E) -- (O);
+    \draw[arch accent, line width=0.8pt] (M) -- (Th);
+    \draw[arch aux]                      (Z) -- (K);
+    \draw[arch aux]                      (D) -- (A);
+
+    \foreach \pt in {E, D, G, B, A, Xi, Z, Th, La, K, H, M, O} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Z)  {Ζ};
+    \node[arch lbl, below left=0.5pt] at (D)  {Δ};
+    \node[arch lbl, above=2pt]        at (O)  {Ο};
+    \node[arch lbl accent, above right=1pt] at (M) {Μ};
+    \node[arch lbl, right=2pt]        at (K)  {Κ};
+    \node[arch lbl, below left=0.5pt] at (A)  {Α};
+    \node[arch lbl, left=2pt]         at (La) {Λ};
+    \node[arch lbl, below right=0.5pt] at (B) {Β};
+    \node[arch lbl, above left=0.5pt] at (H)  {Η};
+    \node[arch lbl, below left=0.5pt] at (Xi) {Ξ};
+    \node[arch lbl, below left=1pt]   at (E)  {Ε};
+    \node[arch lbl, above left=0.5pt] at (G)  {Γ};
+    \node[arch lbl, below=2pt]        at (Th) {Θ};
+  \end{scope}
+
+  % --- Right: Equivalent-area circle N ---
+  \begin{scope}[shift={(4.15, -0.35)}]
+    \fill[arch fill accent] (0,0) circle (1.05);
+    \draw[arch accent]      (0,0) circle (1.05);
+    \node[arch lbl accent]  at (0,0) {Ν};
+  \end{scope}
+\end{tikzpicture}

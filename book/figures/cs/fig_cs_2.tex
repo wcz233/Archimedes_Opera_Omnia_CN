@@ -1,0 +1,86 @@
+% ============================================================================
+% fig_cs_2.tex — De Conoidibus et Sphaeroidibus, Prop. 2 (Heiberg I, pp. 267 & 269)
+% Top: Six stepped areas A*x_k + x_k^2 (bases A, square excesses B, Γ, Δ, E, Z, H)
+% Bottom: Six uniform maximum-size areas partitioned into strips Θ, I, K, Λ
+%         with Θ = I = A/2, K = B/3, Λ = 2B/3 (Moerbeke proportion).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Top Panel: Stepped areas AB, AΓ, AΔ, AE, AZ, AH ---
+  \def\hA{0.72}
+  % Widths w_k proportional to 6,5,4,3,2,1 (total = 21 * 0.25 = 5.25)
+  \def\u{0.26}
+  \pgfmathsetmacro{\xzero}{0}
+  \pgfmathsetmacro{\xone}{6*\u}
+  \pgfmathsetmacro{\xtwo}{11*\u}
+  \pgfmathsetmacro{\xthree}{15*\u}
+  \pgfmathsetmacro{\xfour}{18*\u}
+  \pgfmathsetmacro{\xfive}{20*\u}
+  \pgfmathsetmacro{\xsix}{21*\u}
+
+  % Base rectangles A and upper squares B..H
+  \foreach \xa/\xb/\side/\lbl in {
+    \xzero/\xone/{6*\u}/Β,
+    \xone/\xtwo/{5*\u}/Γ,
+    \xtwo/\xthree/{4*\u}/Δ,
+    \xthree/\xfour/{3*\u}/Ε,
+    \xfour/\xfive/{2*\u}/Ζ,
+    \xfive/\xsix/{1*\u}/Η
+  } {
+    \fill[arch fill light] (\xa, 0) rectangle (\xb, \hA);
+    \fill[arch fill accent] (\xa, \hA) rectangle (\xb, {\hA + \side});
+    \draw[arch main] (\xa, 0) rectangle (\xb, \hA);
+    \draw[arch main] (\xa, \hA) rectangle (\xb, {\hA + \side});
+  }
+  % Labels inside base A strips (last one placed slightly right so it fits cleanly)
+  \node[arch lbl] at ({(\xzero+\xone)/2}, \hA*0.5) {Α};
+  \node[arch lbl] at ({(\xone+\xtwo)/2}, \hA*0.5) {Α};
+  \node[arch lbl] at ({(\xtwo+\xthree)/2}, \hA*0.5) {Α};
+  \node[arch lbl] at ({(\xthree+\xfour)/2}, \hA*0.5) {Α};
+  \node[arch lbl] at ({(\xfour+\xfive)/2}, \hA*0.5) {Α};
+  \node[arch lbl, right=1.5pt] at (\xsix, \hA*0.5) {Α};
+
+  % Labels for squares B, Γ, Δ, E, Z, H
+  \node[arch lbl accent] at ({\xzero + 3*\u}, {\hA + 3*\u}) {Β};
+  \node[arch lbl accent] at ({\xone + 2.5*\u}, {\hA + 2.5*\u}) {Γ};
+  \node[arch lbl accent] at ({\xtwo + 2.0*\u}, {\hA + 2.0*\u}) {Δ};
+  \node[arch lbl accent] at ({\xthree + 1.5*\u}, {\hA + 1.5*\u}) {Ε};
+  \node[arch lbl accent] at ({\xfour + 1.0*\u}, {\hA + 1.0*\u}) {Ζ};
+  \node[arch lbl accent, right=1.5pt] at (\xsix, {\hA + 0.5*\u}) {Η};
+
+  % --- Bottom Panel: 6 uniform columns with strips Θ, I, K, Λ ---
+  \begin{scope}[shift={(-0.15, -2.95)}]
+    \def\cw{0.96}
+    \def\yTh{0.36}  % Θ = A/2
+    \def\yI{0.72}   % Θ+I = A
+    \def\yK{1.24}   % K = B/3 (B = 1.56 => K = 0.52)
+    \def\yL{2.28}   % K+Λ = B => total = 2.28
+
+    \fill[arch fill light]  (0, 0) rectangle (6*\cw, \yTh);
+    \fill[arch fill accent] (0, \yTh) rectangle (6*\cw, \yK);
+    \fill[arch fill light]  (0, \yK) rectangle (6*\cw, \yL);
+
+    \draw[arch main] (0, 0) rectangle (6*\cw, \yL);
+    \foreach \y in {\yTh, \yI, \yK} {
+      \draw[arch main] (0, \y) -- (6*\cw, \y);
+    }
+    \foreach \k in {1,2,3,4,5} {
+      \draw[arch aux] (\k*\cw, 0) -- (\k*\cw, \yL);
+    }
+    % Labels inside each column
+    \foreach \k in {0,1,2,3,4,5} {
+      \node[arch lbl]        at ({(\k+0.5)*\cw}, {\yTh*0.5})       {Θ};
+      \node[arch lbl accent] at ({(\k+0.5)*\cw}, {(\yTh+\yI)*0.5}) {Ι};
+      \node[arch lbl accent] at ({(\k+0.5)*\cw}, {(\yI+\yK)*0.5})  {Κ};
+      \node[arch lbl]        at ({(\k+0.5)*\cw}, {(\yK+\yL)*0.5})  {Λ};
+    }
+    % Side markers matching Heiberg p. 269
+    \node[arch lbl, left=3pt]  at (0,      {\yTh*0.5})       {Θ};
+    \node[arch lbl, left=3pt]  at (0,      {(\yTh+\yI)*0.5}) {Ι};
+    \node[arch lbl, left=3pt]  at (0,      {(\yI+\yK)*0.5})  {Κ};
+    \node[arch lbl, left=3pt]  at (0,      {(\yK+\yL)*0.5})  {Λ};
+    \node[arch lbl, right=3pt] at (6*\cw,  {\yTh*0.5})       {Θ};
+    \node[arch lbl, right=3pt] at (6*\cw,  {(\yTh+\yI)*0.5}) {Ι};
+    \node[arch lbl, right=3pt] at (6*\cw,  {(\yI+\yK)*0.5})  {Κ};
+    \node[arch lbl, right=3pt] at (6*\cw,  {(\yK+\yL)*0.5})  {Λ};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+% ============================================================================
+% fig_sc1_11.tex — De Sphaera et Cylindro I, Prop. 11 (Heiberg I, p. 43)
+% Exact Heiberg layout & Greek lettering:
+% Right cylinder with bottom base circle AEB (bisections Θ, K) and top base
+% circle ΓZΔ (bisections Λ, M), vertical generators AΓ, BΔ, excess area H.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{1.20}
+  \coordinate (Obot) at (0, 0);
+  \coordinate (Otop) at (0, 3.5);
+
+  % Bottom circle points: E top (90), A at 215, B at 325, Θ at 152.5, K at 27.5
+  \coordinate (E)  at ($(Obot)+(90:\R)$);
+  \coordinate (A)  at ($(Obot)+(215:\R)$);
+  \coordinate (B)  at ($(Obot)+(325:\R)$);
+  \coordinate (Th) at ($(Obot)+(152.5:\R)$);
+  \coordinate (K)  at ($(Obot)+(27.5:\R)$);
+
+  % Top circle points (exact vertical translates of bottom points!)
+  \coordinate (Z)  at ($(Otop)+(90:\R)$);
+  \coordinate (G)  at ($(Otop)+(215:\R)$);
+  \coordinate (D)  at ($(Otop)+(325:\R)$);
+  \coordinate (L)  at ($(Otop)+(152.5:\R)$);
+  \coordinate (M)  at ($(Otop)+(27.5:\R)$);
+
+  % Cylinder outer vertical sides (at x = +-R)
+  \draw[arch thin] (-\R, 0) -- (-\R, 3.5);
+  \draw[arch thin] ( \R, 0) -- ( \R, 3.5);
+
+  % Top and bottom base circles
+  \draw[arch main] (Obot) circle (\R);
+  \draw[arch main] (Otop) circle (\R);
+
+  % Vertical generators AΓ, BΔ and bisected generators ΘΛ, KM
+  \draw[arch main] (A)  -- (G);
+  \draw[arch main] (B)  -- (D);
+  \draw[arch aux]  (Th) -- (L);
+  \draw[arch aux]  (K)  -- (M);
+
+  % Chords in bottom base: AB, AE, EB, AΘ, ΘE, EK, KB
+  \draw[arch main]   (A) -- (B);
+  \draw[arch accent] (A) -- (E) -- (B);
+  \draw[arch aux]    (A) -- (Th) -- (E) -- (K) -- (B);
+
+  % Chords in top base: ΓΔ, ΓZ, ZΔ, ΓΛ, ΛZ, ZM, MΔ
+  \draw[arch main]   (G) -- (D);
+  \draw[arch accent] (G) -- (Z) -- (D);
+  \draw[arch aux]    (G) -- (L) -- (Z) -- (M) -- (D);
+
+  % Excess area H (vertical rectangle on right, matching Heiberg p. 43)
+  \fill[arch fill light] (1.85, 0.25) rectangle (2.55, 3.15);
+  \draw[arch main] (1.85, 0.25) rectangle (2.55, 3.15);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (2.20, 1.70) {Η};
+
+  \foreach \pt in {A, B, E, Th, K, G, D, Z, L, M} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below right=1pt]  at (B)  {Β};
+  \node[arch lbl accent, above=2pt] at (E)  {Ε};
+  \node[arch lbl, left=2pt]         at (Th) {Θ};
+  \node[arch lbl, right=2pt]        at (K)  {Κ};
+
+  \node[arch lbl, below left=1pt]   at (G)  {Γ};
+  \node[arch lbl, below right=1pt]  at (D)  {Δ};
+  \node[arch lbl accent, above=2pt] at (Z)  {Ζ};
+  \node[arch lbl, left=2pt]         at (L)  {Λ};
+  \node[arch lbl, right=2pt]        at (M)  {Μ};
+\end{tikzpicture}

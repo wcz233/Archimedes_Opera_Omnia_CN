@@ -1,0 +1,95 @@
+% ============================================================================
+% fig_mt_13.tex — Ad Eratosthenem Methodus, Prop. 13 (Heiberg II, p. 493)
+% Mid-height square section MN (corners M, H, N), inscribed circle ΞΟΠΡ
+% (center Θ), triangular prism section ΘΜΗ (1/4 of square), symmetric chords
+% KΛ and TΥ equidistant from ΠΞ, cutting semicircle ΟΠΡ at K, T, diameter ΟΡ
+% at Σ, Ζ, and prism sides ΘΗ, ΘΜ at Χ, Φ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.12]
+  \def\R{2.3}
+  \def\yval{1.28}
+  % x_K = sqrt(2.3^2 - 1.28^2) = sqrt(5.29 - 1.6384) = sqrt(3.6516) = 1.9109
+  \def\xK{1.9109}
+
+  \coordinate (M)  at (-\R, -\R); % Μ
+  \coordinate (H)  at (-\R,  \R); % Η
+  \coordinate (N)  at ( \R,  \R); % Ν
+  \coordinate (BR) at ( \R, -\R);
+
+  \coordinate (Th) at ( 0.0,  0.0); % Θ
+  \coordinate (Xi) at (-\R,   0.0); % Ξ
+  \coordinate (O)  at ( 0.0, -\R);  % Ο
+  \coordinate (Pi) at ( \R,   0.0); % Π
+  \coordinate (R)  at ( 0.0,  \R);  % Ρ
+
+  % Upper horizontal chord Λ-Χ-Σ-Κ at y = +yval
+  \coordinate (La) at (-\R,    \yval); % Λ
+  \coordinate (Ch) at (-\yval, \yval); % Χ (on ΘΗ: y = -x)
+  \coordinate (Si) at ( 0.0,   \yval); % Σ
+  \coordinate (K)  at ( \xK,   \yval); % Κ
+
+  % Lower horizontal chord Υ-Φ-Ζ-Τ at y = -yval
+  \coordinate (Up) at (-\R,    -\yval); % Υ
+  \coordinate (Ph) at (-\yval, -\yval); % Φ (on ΘΜ: y = x)
+  \coordinate (Z)  at ( 0.0,   -\yval); % Ζ
+  \coordinate (T)  at ( \xK,   -\yval); % Τ
+
+  % Fill semicircle ΟΠΡ (light slate) and prism triangle ΘΜΗ (light crimson)
+  \fill[arch fill light]  (O) arc[start angle=-90, end angle=90, radius=\R] -- cycle;
+  \fill[arch fill accent] (Th) -- (M) -- (H) -- cycle;
+
+  % Square MN and inscribed circle ΞΟΠΡ
+  \draw[arch main] (M) rectangle (N);
+  \draw[arch main, line width=0.95pt] (Th) circle[radius=\R];
+
+  % Diameters ΟΡ and lever ΞΘΠ
+  \draw[arch aux] (O) -- (R);
+  \draw[arch main, line width=0.9pt] (Xi) -- (Pi);
+
+  % Prism diagonals ΘΗ and ΘΜ
+  \draw[arch main] (Th) -- (H);
+  \draw[arch main] (Th) -- (M);
+
+  % Fulcrum indicator at Θ
+  \draw[arch fulcrum] ($(Th)+(-0.13,-0.17)$) -- (Th) -- ($(Th)+(0.13,-0.17)$) -- cycle;
+
+  % Full horizontal chords KΛ and TΥ
+  \draw[arch aux] (La) -- (K);
+  \draw[arch aux] (Up) -- (T);
+
+  % Highlighted balancing pairs: (ΣΚ, ΖΤ) in semicircle vs (ΧΛ, ΦΥ) in prism
+  \draw[arch accent, line width=1.25pt] (Si) -- (K);
+  \draw[arch accent, line width=1.25pt] (Z)  -- (T);
+  \draw[arch accent, line width=1.25pt] (La) -- (Ch);
+  \draw[arch accent, line width=1.25pt] (Up) -- (Ph);
+
+  % Points
+  \foreach \pt in {M, H, N, Th, Xi, O, Pi, R, La, Ch, Si, K, Up, Ph, Z, T} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (Th) {};
+
+  % Labels (exact Unicode Greek capitals matching Heiberg II, p. 493)
+  \node[arch lbl, below left=1pt]          at (M)  {Μ};
+  \node[arch lbl, above left=1pt]          at (H)  {Η};
+  \node[arch lbl, above right=1pt]         at (N)  {Ν};
+  \node[arch lbl accent, above right=1pt]  at (Th) {Θ};
+  \node[arch lbl, left=2pt]                at (Xi) {Ξ};
+  \node[arch lbl, below=2pt]               at (O)  {Ο};
+  \node[arch lbl, right=2pt]               at (Pi) {Π};
+  \node[arch lbl, above=2pt]               at (R)  {Ρ};
+
+  \node[arch lbl, left=2pt]                at (La) {Λ};
+  \node[arch lbl, below left=0pt]          at (Ch) {Χ};
+  \node[arch lbl, below left=0pt]          at (Si) {Σ};
+  \node[arch lbl accent, above right=0pt]  at (K)  {Κ};
+
+  \node[arch lbl, left=2pt]                at (Up) {Υ};
+  \node[arch lbl, above left=0pt]          at (Ph) {Φ};
+  \node[arch lbl, above left=0pt]          at (Z)  {Ζ};
+  \node[arch lbl accent, below right=0pt]  at (T)  {Τ};
+
+  % Subtle explanatory legend below
+  \node[font=\scriptsize, text=archMuted] at (0.0, -2.95)
+    {半圆柱截面 \glet{ΣΚ}、\glet{ΖΤ} 与三角棱柱 \glet{ΘΜΗ} 截面 \glet{ΧΛ}、\glet{ΦΥ} 绕支点 \glet{Θ} 平衡};
+\end{tikzpicture}

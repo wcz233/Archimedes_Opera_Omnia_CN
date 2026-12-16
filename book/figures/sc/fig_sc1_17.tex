@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_sc1_17.tex — De Sphaera et Cylindro I, Prop. 17 (Heiberg I, p. 77)
+% Two isosceles cones: ABΓ (base BΓ, altitude AH) and ΔEZ (base EZ, center Θ,
+% altitude ΔΘ, perpendicular ΘK from center Θ to lateral edge ΔE).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left cone ABΓ (base BΓ vertical on left, apex A to right, matching Heiberg p. 77) ---
+  \coordinate (B) at (0, 2.35);
+  \coordinate (H) at (0, 1.15);
+  \coordinate (G) at (0, -0.05);
+  \coordinate (A) at (1.35, 1.15);
+
+  \fill[arch fill light] (B) -- (A) -- (G) -- cycle;
+  \draw[arch main] (B) -- (A) -- (G) -- cycle;
+  \draw[arch accent] (H) -- (A);
+  % Right angle at H
+  \draw[arch right angle] ($(H)+(0,0.16)$) -- ($(H)+(0.16,0.16)$) -- ($(H)+(0.16,0)$);
+
+  \foreach \pt in {A, B, G, H} \node[arch pt] at (\pt) {};
+  \node[arch lbl, right=2pt]       at (A) {Α};
+  \node[arch lbl, above=2pt]       at (B) {Β};
+  \node[arch lbl, below=2pt]       at (G) {Γ};
+  \node[arch lbl, left=2pt]        at (H) {Η};
+
+  % --- Right cone ΔEZ (base EZ vertical, center Θ, apex Δ, perp ΘK to ΔE) ---
+  \begin{scope}[shift={(3.2, -0.25)}]
+    \coordinate (Z)  at (0, 2.40);
+    \coordinate (Th) at (0, 1.20);
+    \coordinate (E)  at (0, 0.00);
+    \coordinate (D)  at (2.05, 1.20);
+    % Foot K of perpendicular from Θ to ΔE
+    \coordinate (K)  at ($(E)!(Th)!(D)$);
+
+    \fill[arch fill light] (Z) -- (D) -- (E) -- cycle;
+    \draw[arch main] (Z) -- (D) -- (E) -- cycle;
+    \draw[arch aux]  (Th) -- (D);
+    \draw[arch accent] (Th) -- (K);
+
+    % Right angles at Θ and K
+    \draw[arch right angle] ($(Th)+(0,0.16)$) -- ($(Th)+(0.16,0.16)$) -- ($(Th)+(0.16,0)$);
+    \draw[arch right angle] ($(K)!0.16cm!(Th)$) -- ($($(K)!0.16cm!(Th)$) + ($(K)!0.16cm!(D)$) - (K)$) -- ($(K)!0.16cm!(D)$);
+
+    \foreach \pt in {Z, Th, E, D, K} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Z)  {Ζ};
+    \node[arch lbl, left=2pt]         at (Th) {Θ};
+    \node[arch lbl, below=2pt]        at (E)  {Ε};
+    \node[arch lbl, right=2pt]        at (D)  {Δ};
+    \node[arch lbl accent, below right=1pt] at (K) {Κ};
+  \end{scope}
+\end{tikzpicture}

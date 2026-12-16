@@ -1,0 +1,67 @@
+% ============================================================================
+% fig_fb1_6.tex — De Corporibus Fluitantibus I, Prop. 6
+% Heiberg II, p. 333 / Codex C Arch05v (55v2), Fig. 1.6.1
+% Joined solids Δ (emergent) and Α (submerged) touching at fluid arc ΑΒΓΔ,
+% with weight bar ΒΓ = Β + Γ on the right
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  % Fluid surface arc ΑΒΓΔ (centered below so it gently arches upward)
+  \def\Rf{5.2}
+  \coordinate (C) at (0, -\Rf);
+  \coordinate (P0) at (0, 0); % touching point on fluid surface
+
+  % Subtle water tint below arc
+  \fill[arch fill light]
+    (-2.35, -0.56) arc (116.9:63.1:\Rf) -- (2.35, -2.05) -- (-2.35, -2.05) -- cycle;
+
+  % Upper solid Δ (wholly above fluid surface, tapering down to P0)
+  \fill[arch fill accent]
+    (0,0) -- (-0.62, 0.72) -- (-0.62, 1.92) -- (0.62, 1.92) -- (0.62, 0.72) -- cycle;
+  \draw[arch main]
+    (0,0) -- (-0.62, 0.72) -- (-0.62, 1.92) -- (0.62, 1.92) -- (0.62, 0.72) -- cycle;
+
+  % Lower solid Α (wholly submerged below fluid surface, tapering up to P0)
+  \fill[archSlate!20]
+    (0,0) -- (-0.62, -0.72) -- (-0.62, -1.92) -- (0.62, -1.92) -- (0.62, -0.72) -- cycle;
+  \draw[arch main]
+    (0,0) -- (-0.62, -0.72) -- (-0.62, -1.92) -- (0.62, -1.92) -- (0.62, -0.72) -- cycle;
+
+  % Fluid surface arc ΑΒΓΔ
+  \draw[arch accent] (-2.35, -0.56) arc (116.9:63.1:\Rf);
+
+  % Key points along fluid arc ΑΒΓΔ
+  \coordinate (fA) at (-2.15, -0.46);
+  \coordinate (fB) at (-0.68, -0.045);
+  \coordinate (fG) at ( 0.68, -0.045);
+  \coordinate (fD) at ( 2.15, -0.46);
+
+  \foreach \pt in {P0} {
+    \node[arch pt accent] at (\pt) {};
+  }
+
+  % Labels on solids and fluid arc
+  \node[arch lbl accent, font=\normalsize\bfseries\greekfont] at (0, 1.25)  {Δ};
+  \node[arch lbl,        font=\normalsize\bfseries\greekfont] at (0, -1.25) {Α};
+  \node[arch lbl, below left=2pt]  at (fA) {Α};
+  \node[arch lbl, above left=1pt]  at (fB) {Β};
+  \node[arch lbl, above right=1pt] at (fG) {Γ};
+  \node[arch lbl, below right=2pt] at (fD) {Δ};
+
+  % Force indicators (subtle editorial clarity, matching proof logic)
+  \draw[arch dash, ->, >=Stealth] (-0.98, 1.35) -- (-0.98, 0.65);
+  \node[font=\scriptsize, text=archMuted, left=2pt] at (-0.98, 1.00) {下压};
+  \draw[arch dash, ->, >=Stealth] (-0.98, -1.35) -- (-0.98, -0.65);
+  \node[font=\scriptsize, text=archMuted, left=2pt] at (-0.98, -1.00) {上浮};
+
+  % --- Right-hand weight bar ΒΓ (exact Heiberg II, p. 333 layout) ---
+  \begin{scope}[xshift=3.55cm]
+    \fill[archSlate!14]  (-0.38,  0.15) rectangle (0.38,  1.65);
+    \fill[arch fill accent] (-0.38, -1.65) rectangle (0.38,  0.15);
+    \draw[arch main] (-0.38, -1.65) rectangle (0.38, 1.65);
+    \draw[arch main] (-0.38,  0.15) -- (0.38, 0.15);
+    \node[arch lbl,        font=\normalsize\bfseries\greekfont] at (0,  0.90) {Β};
+    \node[arch lbl accent, font=\normalsize\bfseries\greekfont] at (0, -0.75) {Γ};
+    \node[font=\scriptsize, text=archMuted, right=4pt] at (0.38,  0.90) {\glet{Α} 之重};
+    \node[font=\scriptsize, text=archMuted, right=4pt] at (0.38, -0.75) {\glet{Δ} 之重（浮力）};
+  \end{scope}
+\end{tikzpicture}

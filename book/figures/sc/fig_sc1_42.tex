@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_sc1_42.tex — De Sphaera et Cylindro I, Prop. 42 (Heiberg I, p. 157)
+% Left: Great circle ABΓ (center Δ, minor segment ABΓ cut by chord AΓ),
+% extended radii ΔA, ΔΓ, similar inscribed & circumscribed 4-sided polylines;
+% Right: Target circle Z of exact radius AB (chord from vertex B to base rim A).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Great circle ABΓ with inscribed & circumscribed polylines ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.65}
+    % Minor segment ABΓ: A at 154°, Γ at 26° (half-angle 64°, 4 equal sides -> α = 16°)
+    \pgfmathsetmacro{\R}{\r / cos(16)}
+
+    \coordinate (D)  at (0,0);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (A)  at (154:\r);
+    \coordinate (G)  at ( 26:\r);
+    \coordinate (Bot) at (270:\r);
+
+    \coordinate (P1) at (122:\r);
+    \coordinate (P2) at ( 58:\r);
+
+    \coordinate (Q0) at (154:\R);
+    \coordinate (Q1) at (122:\R);
+    \coordinate (Q2) at ( 90:\R);
+    \coordinate (Q3) at ( 58:\R);
+    \coordinate (Q4) at ( 26:\R);
+
+    \draw[arch main] (0,0) circle (\r);
+    \draw[arch aux]  (Q2) -- (Bot);
+    \draw[arch aux]  (D)  -- (Q0);
+    \draw[arch aux]  (D)  -- (Q4);
+    \draw[arch main] (A)  -- (G);
+
+    % Inscribed & circumscribed 4-sided polylines
+    \draw[arch main]   (A)  -- (P1) -- (B)  -- (P2) -- (G);
+    \draw[arch accent] (Q0) -- (Q1) -- (Q2) -- (Q3) -- (Q4);
+
+    % Faint dashed chord AB (radius of circle Z)
+    \draw[arch dash] (A) -- (B);
+
+    \foreach \pt in {D, B, A, G} \node[arch pt] at (\pt) {};
+    \node[arch lbl, below right=1pt]   at (B) {Β};
+    \node[arch lbl, below left=1pt]    at (A) {Α};
+    \node[arch lbl, below right=1pt]   at (G) {Γ};
+    \node[arch lbl, below left=1pt]    at (D) {Δ};
+  \end{scope}
+
+  % --- Right: Circle Z of exact radius AB = 2 * r * sin(32°) ---
+  \begin{scope}[shift={(4.45, 0)}]
+    \pgfmathsetmacro{\rZ}{2*1.65*sin(32)} % ≈ 1.7487
+    \fill[arch fill accent] (0,0) circle (\rZ);
+    \draw[arch accent]      (0,0) circle (\rZ);
+    \node[arch lbl accent]  at (0,0) {Ζ};
+  \end{scope}
+\end{tikzpicture}

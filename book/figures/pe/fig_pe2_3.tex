@@ -1,0 +1,102 @@
+% ============================================================================
+% fig_pe2_3.tex — De Planorum Aequilibriis II, Prop. 3 (Heiberg II, p. 172)
+% Two similar parabolic segments ABΓ (diameter BΔ) and ΞOΠ (diameter OP)
+% with regularly inscribed polygons of equal side-count. Archaic Greek letters
+% Ϙ (koppa) and Ϡ (sampi) on OP reproduce Heiberg II, pp. 172–173.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Larger parabolic segment ABΓ (A left, Γ right, matching Heiberg p. 172) ---
+  \def\a{3.0}
+  \def\sx{-0.55}
+  \def\h{3.55}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (\sx, \h);
+
+  \coordinate (H)  at ({-0.25*\a + 0.9375*\sx}, {0.9375*\h});
+  \coordinate (Th) at ({ 0.25*\a + 0.9375*\sx}, {0.9375*\h});
+  \coordinate (N)  at ({           0.9375*\sx}, {0.9375*\h});
+
+  \coordinate (Z)  at ({-0.50*\a + 0.7500*\sx}, {0.7500*\h});
+  \coordinate (I)  at ({ 0.50*\a + 0.7500*\sx}, {0.7500*\h});
+  \coordinate (M)  at ({           0.7500*\sx}, {0.7500*\h});
+
+  \coordinate (E)  at ({-0.75*\a + 0.4375*\sx}, {0.4375*\h});
+  \coordinate (K)  at ({ 0.75*\a + 0.4375*\sx}, {0.4375*\h});
+  \coordinate (L)  at ({           0.4375*\sx}, {0.4375*\h});
+
+  \fill[arch fill light] (A) -- plot[domain=-1:1, samples=60] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch accent] (B) -- (D);
+  \draw[arch main] (A) -- (E) -- (Z) -- (H) -- (B) -- (Th) -- (I) -- (K) -- (G);
+  \draw[arch aux] (A) -- (B) -- (G);
+  \draw[arch aux] (H) -- (Th) (Z) -- (I) (E) -- (K);
+
+  \foreach \pt in {A, B, G, D, E, Z, H, Th, I, K} \node[arch pt] at (\pt) {};
+  \foreach \pt in {N, M, L} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, left=2pt]         at (E)  {Ε};
+  \node[arch lbl, above left=1.5pt] at (Z)  {Ζ};
+  \node[arch lbl, above left=1.5pt] at (H)  {Η};
+  \node[arch lbl, above right=1.5pt] at (Th) {Θ};
+  \node[arch lbl, above right=1.5pt] at (I) {Ι};
+  \node[arch lbl, right=2pt]        at (K)  {Κ};
+  \node[arch lbl accent, below left=0.5pt] at (N) {Ν};
+  \node[arch lbl accent, below left=1pt]   at (M) {Μ};
+  \node[arch lbl accent, below left=1pt]   at (L) {Λ};
+
+  % --- Right: Smaller similar parabolic segment ΞOΠ (scale factor 0.78) ---
+  \begin{scope}[xshift=6.4cm, yshift=0.25cm]
+    \def\as{2.34}
+    \def\sxs{-0.43}
+    \def\hs{2.77}
+
+    \coordinate (Xi) at (-\as, 0);
+    \coordinate (R)  at (0, 0);
+    \coordinate (Pi) at (\as, 0);
+    \coordinate (O)  at (\sxs, \hs);
+
+    \coordinate (Ch) at ({-0.25*\as + 0.9375*\sxs}, {0.9375*\hs});
+    \coordinate (Ps) at ({ 0.25*\as + 0.9375*\sxs}, {0.9375*\hs});
+    \coordinate (Kp) at ({            0.9375*\sxs}, {0.9375*\hs}); % Ϙ
+
+    \coordinate (Up) at ({-0.50*\as + 0.7500*\sxs}, {0.7500*\hs});
+    \coordinate (Ph) at ({ 0.50*\as + 0.7500*\sxs}, {0.7500*\hs});
+    \coordinate (Sm) at ({            0.7500*\sxs}, {0.7500*\hs}); % Ϡ
+
+    \coordinate (Sg) at ({-0.75*\as + 0.4375*\sxs}, {0.4375*\hs});
+    \coordinate (Ta) at ({ 0.75*\as + 0.4375*\sxs}, {0.4375*\hs});
+    \coordinate (Om) at ({            0.4375*\sxs}, {0.4375*\hs}); % Ω
+
+    \fill[arch fill light] (Xi) -- plot[domain=-1:1, samples=60] ({\x*\as + (1 - \x*\x)*\sxs}, {(1 - \x*\x)*\hs}) -- (Pi) -- cycle;
+    \draw[arch main, domain=-1:1, samples=60] plot ({\x*\as + (1 - \x*\x)*\sxs}, {(1 - \x*\x)*\hs});
+    \draw[arch main] (Xi) -- (Pi);
+    \draw[arch accent] (O) -- (R);
+    \draw[arch main] (Xi) -- (Sg) -- (Up) -- (Ch) -- (O) -- (Ps) -- (Ph) -- (Ta) -- (Pi);
+    \draw[arch aux] (Ch) -- (Ps) (Up) -- (Ph) (Sg) -- (Ta);
+
+    \foreach \pt in {Xi, O, Pi, R, Sg, Up, Ch, Ps, Ph, Ta} \node[arch pt] at (\pt) {};
+    \foreach \pt in {Kp, Sm, Om} \node[arch pt accent] at (\pt) {};
+
+    \node[arch lbl, below left=1pt]    at (Xi) {Ξ};
+    \node[arch lbl, below=2pt]         at (R)  {Ρ};
+    \node[arch lbl, below right=1pt]   at (Pi) {Π};
+    \node[arch lbl, above=2pt]         at (O)  {Ο};
+    \node[arch lbl, left=2pt]          at (Sg) {Σ};
+    \node[arch lbl, above left=1.5pt]  at (Up) {Υ};
+    \node[arch lbl, above left=1.5pt]  at (Ch) {Χ};
+    \node[arch lbl, above right=1.5pt] at (Ps) {Ψ};
+    \node[arch lbl, above right=1.5pt] at (Ph) {Φ};
+    \node[arch lbl, right=2pt]         at (Ta) {Τ};
+    \node[arch lbl accent, below left=0.5pt] at (Kp) {Ϙ};
+    \node[arch lbl accent, below left=0.5pt] at (Sm) {Ϡ};
+    \node[arch lbl accent, below left=0.5pt] at (Om) {Ω};
+  \end{scope}
+\end{tikzpicture}

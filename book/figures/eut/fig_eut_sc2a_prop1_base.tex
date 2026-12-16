@@ -1,0 +1,48 @@
+% ============================================================================
+% fig_eut_sc2a_prop1_base.tex — Eutocius in SC II Prop. 1 (Heiberg III, p. 51)
+% Constructing a cylinder equal to 3/2 of a given cone or cylinder on the same
+% base circle Α (height ΑΓ, midpoint Ε, extended height ΑΔ = 3/2 ΑΓ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\rx{1.15}
+  \def\ry{0.30}
+  \def\h{2.30}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (E) at (0, \h/2);
+  \coordinate (G) at (0, \h);
+  \coordinate (D) at (0, 1.5*\h);
+
+  % Light fills for base and cylinder body
+  \fill[arch fill light] (-\rx, 0) -- (-\rx, \h) arc [start angle=180, end angle=360, x radius=\rx, y radius=\ry] -- (\rx, 0) arc [start angle=0, end angle=-180, x radius=\rx, y radius=\ry] -- cycle;
+
+  % Bottom ellipse (base circle A)
+  \draw[arch main] (0,0) ellipse [x radius=\rx, y radius=\ry];
+  \draw[arch thin] (-\rx,0) -- (\rx,0);
+
+  % Middle section ellipse at E (for cylinder = 3/2 of cone)
+  \draw[arch aux] (-\rx, \h/2) arc [start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[arch dash] (\rx, \h/2) arc [start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Top ellipse at Γ
+  \draw[arch main] (0,\h) ellipse [x radius=\rx, y radius=\ry];
+  \draw[arch thin] (-\rx,\h) -- (\rx,\h);
+
+  % Cylinder vertical sides
+  \draw[arch main] (-\rx, 0) -- (-\rx, \h);
+  \draw[arch main] ( \rx, 0) -- ( \rx, \h);
+
+  % Inscribed cone generatrices
+  \draw[arch accent] (G) -- (-\rx, 0);
+  \draw[arch accent] (G) -- ( \rx, 0);
+
+  % Axis A-E-Γ-Δ with top bar at Δ (matching Heiberg III, p. 51)
+  \draw[arch main] (A) -- (D);
+  \draw[arch main] (-0.18, 1.5*\h) -- (0.18, 1.5*\h);
+
+  \foreach \pt in {A, E, G, D} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=4.5pt]      at (A) {Α};
+  \node[arch lbl, right=2.5pt]      at (E) {Ε};
+  \node[arch lbl, above right=2pt]  at (G) {Γ};
+  \node[arch lbl, right=3pt]        at (D) {Δ};
+\end{tikzpicture}

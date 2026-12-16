@@ -1,0 +1,135 @@
+% ============================================================================
+% fig_cs_29.tex — 《论劈锥曲面与球体》命题 29（Heiberg I, pp. 412–413）
+% 正截较小球体弓形体（V / V_cone = ΔΗ : ΔΖ）；右侧 4 并列矩形 ΞΝ 与阴影曲尺形
+% ============================================================================
+\begin{tikzpicture}[scale=0.90, >=Stealth]
+  % ---- 左侧：椭圆 ΑΒΓ（垂直半轴 a=1.75，水平半轴 b=1.15），较小弓形体高 ΒΔ=1.32 ----
+  \def\a{1.75}
+  \def\b{1.15}
+  \def\yD{0.43}   % Δ 在中心 Θ 之上 0.43，故 ΒΔ = 1.32，ΘΔ = 0.43，ΖΔ = 2.18
+  \def\xD{1.1148} % Δ 处弦半宽 b*sqrt(1-(0.43/1.75)^2)
+
+  % 较小弓形体内接圆柱栈轻阴影（3 层，n=4 等分，层高 0.33）
+  \fill[arch fill light]
+    (-1.0365, 0.43) rectangle (1.0365, 0.76)
+    (-0.8998, 0.76) rectangle (0.8998, 1.09)
+    (-0.6725, 1.09) rectangle (0.6725, 1.42);
+
+  % 外包圆柱矩形（高 ΒΔ，底宽 ΑΓ）
+  \draw[arch main] (-\xD, \yD) -- (-\xD, \a) -- (\xD, \a) -- (\xD, \yD);
+
+  % 4 层横线与内接/外切垂直壁
+  \draw[arch aux] (-\xD, 0.76) -- (\xD, 0.76);
+  \draw[arch aux] (-\xD, 1.09) -- (\xD, 1.09);
+  \draw[arch aux] (-\xD, 1.42) -- (\xD, 1.42);
+  \draw[arch accent, line width=0.6pt] (-1.0365, 0.43) -- (-1.0365, 1.09);
+  \draw[arch accent, line width=0.6pt] ( 1.0365, 0.43) -- ( 1.0365, 1.09);
+  \draw[arch accent, line width=0.6pt] (-0.8998, 0.76) -- (-0.8998, 1.42);
+  \draw[arch accent, line width=0.6pt] ( 0.8998, 0.76) -- ( 0.8998, 1.42);
+  \draw[arch accent, line width=0.6pt] (-0.6725, 1.09) -- (-0.6725, \a);
+  \draw[arch accent, line width=0.6pt] ( 0.6725, 1.09) -- ( 0.6725, \a);
+
+  % 椭圆 ΑΒΓ、主轴 ΒΖ 及延长段 ΖΗ = ΒΘ
+  \draw[arch main, line width=0.95pt] (0, 0) ellipse [x radius=\b, y radius=\a];
+  \draw[arch main] (0, -2*\a) -- (0, \a);
+  \draw[arch main] (-\xD, \yD) -- (\xD, \yD);
+  \draw[arch aux]  (-\xD, \yD) -- (0, \a) -- (\xD, \yD);
+
+  % 刻度：Θ, Ρ (ΒΡ = ΒΔ/3 -> y = 1.31), Η
+  \draw[arch main] (-0.08, 0) -- (0.08, 0);
+  \draw[arch main] (-0.07, 1.31) -- (0.07, 1.31);
+  \draw[arch main] (-0.09, -2*\a) -- (0.09, -2*\a);
+
+  % 关键点
+  \node[arch pt] at (0, \a) {};
+  \node[arch pt] at (0, -\a) {};
+  \node[arch pt] at (0, 0) {};
+  \node[arch pt] at (0, \yD) {};
+  \node[arch pt] at (-\xD, \yD) {};
+  \node[arch pt] at (\xD, \yD) {};
+  \node[arch pt accent] at (-1.0365, 0.76) {};
+
+  % 左侧主图标签
+  \node[arch lbl, above=2pt] at (0, \a) {Β};
+  \node[arch lbl, left=3pt] at (-\xD, \yD) {Α};
+  \node[arch lbl, right=3pt] at (\xD, \yD) {Γ};
+  \node[arch lbl, below left=1pt] at (0, \yD) {Δ};
+  \node[arch lbl, right=3pt] at (0, 0) {Θ};
+  \node[arch lbl, below right=1pt] at (0, -\a) {Ζ};
+  \node[arch lbl, below=2pt] at (0, -2*\a) {Η};
+
+  % Κ 位于左侧椭圆与 Ε 层交点，引至圆柱壁外防压线
+  \draw[arch thin] (-1.0365, 0.76) -- (-\xD - 0.14, 0.76);
+  \node[arch lbl accent, left=4pt] at (-\xD, 0.76) {Κ};
+
+  % 轴上分点 Ρ, Χ, Ε（白底避让圆锥斜线）
+  \node[arch lbl, fill=white, inner sep=0.7pt, anchor=west] at (0.08, 1.30) {Ρ};
+  \node[arch lbl, fill=white, inner sep=0.7pt, anchor=north west] at (0.04, 1.07) {Χ};
+  \node[arch lbl, fill=white, inner sep=0.7pt, anchor=north west] at (0.04, 0.74) {Ε};
+
+  % ---- 右上侧：4 个并列矩形（编号 4, 3, 2, 1），严格等比例：宽=ΒΔ=1.32，高=ΖΔ=2.18 ----
+  % 下部正方形 ΞΟ 高=1.32，上部贴附带 ΝΟ 高=0.86 = 2*ΘΔ
+  \def\rx{2.35}
+  \def\rw{1.32}
+  \def\ybot{-0.85}
+  \def\ymid{0.47}  % ybot + 1.32
+  \def\ytop{1.33}  % ymid + 0.86
+
+  % 矩形 4（最左，最后一块：无曲尺形扣除，全块为贴附超正方形面积）
+  \fill[arch fill light] (\rx, \ybot) rectangle (\rx + \rw, \ytop);
+  \draw[arch main] (\rx, \ybot) rectangle (\rx + \rw, \ytop);
+  \draw[arch thin] (\rx, \ybot) -- (\rx + \rw, \ymid);
+
+  % 矩形 3（剩余右上条宽 3/4 * rw = 0.99，阴影曲尺形宽 1/4 * rw = 0.33）
+  \pgfmathsetmacro{\xthree}{\rx + \rw}
+  \fill[arch fill accent] (\xthree, \ybot) rectangle (\xthree + \rw, \ytop);
+  \fill[white] (\xthree + 0.25*\rw, \ymid - 0.75*\rw) rectangle (\xthree + \rw, \ytop);
+  \draw[arch main] (\xthree, \ybot) rectangle (\xthree + \rw, \ytop);
+  \draw[arch aux]  (\xthree + 0.25*\rw, \ymid - 0.75*\rw) -- (\xthree + 0.25*\rw, \ytop);
+  \draw[arch aux]  (\xthree + 0.25*\rw, \ymid - 0.75*\rw) -- (\xthree + \rw, \ymid - 0.75*\rw);
+  \draw[arch thin] (\xthree, \ybot) -- (\xthree + \rw, \ymid);
+
+  % 矩形 2（剩余右上条宽 2/4 * rw = 0.66，阴影曲尺形宽 ΒΧ = 0.66）
+  \pgfmathsetmacro{\xtwo}{\rx + 2*\rw}
+  \fill[arch fill accent] (\xtwo, \ybot) rectangle (\xtwo + \rw, \ytop);
+  \fill[white] (\xtwo + 0.50*\rw, \ymid - 0.50*\rw) rectangle (\xtwo + \rw, \ytop);
+  \draw[arch main] (\xtwo, \ybot) rectangle (\xtwo + \rw, \ytop);
+  \draw[arch aux]  (\xtwo + 0.50*\rw, \ymid - 0.50*\rw) -- (\xtwo + 0.50*\rw, \ytop);
+  \draw[arch aux]  (\xtwo + 0.50*\rw, \ymid - 0.50*\rw) -- (\xtwo + \rw, \ymid - 0.50*\rw);
+  \draw[arch thin] (\xtwo, \ybot) -- (\xtwo + \rw, \ymid);
+
+  % 矩形 1（最右，第一块：剩余右上条宽 ΔΕ = 0.33，阴影曲尺形宽 ΒΕ = 0.99）
+  \pgfmathsetmacro{\xone}{\rx + 3*\rw}
+  \fill[arch fill accent] (\xone, \ybot) rectangle (\xone + \rw, \ytop);
+  \fill[white] (\xone + 0.75*\rw, \ymid - 0.25*\rw) rectangle (\xone + \rw, \ytop);
+  \draw[arch main] (\xone, \ybot) rectangle (\xone + \rw, \ytop);
+  \draw[arch aux]  (\xone + 0.75*\rw, \ymid - 0.25*\rw) -- (\xone + 0.75*\rw, \ytop);
+  \draw[arch aux]  (\xone + 0.75*\rw, \ymid - 0.25*\rw) -- (\xone + \rw, \ymid - 0.25*\rw);
+  \draw[arch thin] (\xone, \ybot) -- (\xone + \rw, \ymid);
+
+  % 横贯水平分割线 Ο–Ο（高度 ΞΟ = ΒΔ）
+  \draw[arch main] (\rx, \ymid) -- (\rx + 4*\rw, \ymid);
+
+  % 顶点标签 Ν（顶）、Ο（中）、Ξ（底）
+  \foreach \m in {0, 1, 2, 3, 4} {
+    \pgfmathsetmacro{\xm}{\rx + \m*\rw}
+    \node[arch lbl, above=2pt] at (\xm, \ytop) {Ν};
+    \node[arch lbl, below=2pt] at (\xm, \ybot) {Ξ};
+  }
+  \node[arch lbl, above right=0.5pt] at (\rx, \ymid) {Ο};
+  \node[arch lbl, above right=0.5pt] at (\xthree, \ymid) {Ο};
+  \node[arch lbl, above right=0.5pt] at (\xtwo, \ymid) {Ο};
+  \node[arch lbl, above right=0.5pt] at (\xone, \ymid) {Ο};
+  \node[arch lbl, right=2pt] at (\rx + 4*\rw, \ymid) {Ο};
+
+  % 矩形序号 4, 3, 2, 1（依 Heiberg I, p. 412 原图自左向右）
+  \node[font=\footnotesize, text=archMuted, above=3pt] at (\rx + 0.5*\rw, \ytop) {4};
+  \node[font=\footnotesize, text=archMuted, above=3pt] at (\xthree + 0.5*\rw, \ytop) {3};
+  \node[font=\footnotesize, text=archMuted, above=3pt] at (\xtwo + 0.5*\rw, \ytop) {2};
+  \node[font=\footnotesize, text=archMuted, above=3pt] at (\xone + 0.5*\rw, \ytop) {1};
+
+  % ---- 右下侧：独立比较圆锥 Ψ ----
+  \fill[arch fill light] (3.85, -3.45) -- (6.15, -3.45) -- (5.00, -1.65) -- cycle;
+  \draw[arch main]       (3.85, -3.45) -- (6.15, -3.45) -- (5.00, -1.65) -- cycle;
+  \node[arch lbl accent] at (5.00, -2.85) {Ψ};
+\end{tikzpicture}

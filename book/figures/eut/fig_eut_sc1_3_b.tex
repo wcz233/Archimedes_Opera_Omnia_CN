@@ -1,0 +1,49 @@
+% ============================================================================
+% fig_eut_sc1_3_b.tex — Eutocius in De Sphaera et Cylindro I, Prop. 3 (Heiberg III, p. 21)
+% Equal circumscribed sides OΞΠ and ΠΔΘ around circle center H, similar to inscribed ΓN, NK.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{2.15}
+  \def\halfang{22.5} % ∠ΞHN = ∠ΠHΔ = 22.5 deg (so inscribed octagon side ΓN = NK)
+  \pgfmathsetmacro{\Rext}{\R/cos(\halfang)}
+
+  \coordinate (H)  at (0.0, 0.0);
+  % Points on circle (left side, matching Heiberg III, p. 21)
+  \coordinate (G)  at (225:\R);       % Γ
+  \coordinate (Xi) at (202.5:\R);     % Ξ (tangency point)
+  \coordinate (N)  at (180:\R);       % Ν
+  \coordinate (D)  at (157.5:\R);     % Δ (tangency point)
+  \coordinate (K)  at (135:\R);       % Κ
+
+  % Outer circumscribed polygon vertices O, Π, Θ
+  \coordinate (O)  at (225:\Rext);    % Ο
+  \coordinate (Pi) at (180:\Rext);    % Π
+  \coordinate (Th) at (135:\Rext);    % Θ
+
+  % Circle and orthogonal diameters
+  \draw[arch main] (H) circle (\R);
+  \draw[arch aux]  (-\R, 0) -- (\R, 0);
+  \draw[arch aux]  (0, -\R) -- (0, \R);
+
+  % Radii extended to O, Π, Θ and radii to tangency points Ξ, Δ
+  \draw[arch aux] (H) -- (O);
+  \draw[arch aux] (H) -- (Pi);
+  \draw[arch aux] (H) -- (Th);
+  \draw[arch aux] (H) -- (Xi);
+  \draw[arch aux] (H) -- (D);
+
+  % Inscribed sides ΓN, NK and circumscribed tangent sides OΞΠ, ΠΔΘ
+  \draw[arch main]   (G) -- (N) -- (K);
+  \draw[arch accent] (O) -- (Pi) -- (Th);
+
+  \foreach \pt in {H, G, Xi, N, D, K, O, Pi, Th} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above right=1.5pt] at (H)  {Η};
+  \node[arch lbl, below right=1pt]   at (G)  {Γ};
+  \node[arch lbl, left=3pt, yshift=-3pt] at (Xi) {Ξ};
+  \node[arch lbl, right=3pt, yshift=3.5pt] at (N)  {Ν};
+  \node[arch lbl, above left=2pt]    at (D)  {Δ};
+  \node[arch lbl, above right=1pt]   at (K)  {Κ};
+  \node[arch lbl accent, below left=1pt] at (O)  {Ο};
+  \node[arch lbl accent, left=2pt]   at (Pi) {Π};
+  \node[arch lbl accent, above left=1pt] at (Th) {Θ};
+\end{tikzpicture}

@@ -1,0 +1,62 @@
+% ============================================================================
+% fig_sc1_22.tex — De Sphaera et Cylindro I, Prop. 22 (Heiberg I, p. 91)
+% Circle ABΓΔ, vertical diameter BΔ, circular segment ABΓ with chord AΓ,
+% inscribed equal-sided even polygon AEZBHΘΓ, parallel chords ZH, EΘ, AΓ,
+% parallel diagonals BZ, HE, ΘA, chord ΔZ, intersections K, Λ, M, N, Ξ on BΔ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.15]
+  \def\R{2.20}
+  % Vertical diameter B(90) to Δ(-90). Segment ABΓ covers ±114° from B (6 equal arcs of 38°):
+  % B(90), Z(128), E(166), A(204), Γ(-24), Θ(14), H(52)
+  \coordinate (B)  at ( 90:\R);
+  \coordinate (D)  at (-90:\R);
+  \coordinate (Z)  at (128:\R);
+  \coordinate (E)  at (166:\R);
+  \coordinate (A)  at (204:\R);
+  \coordinate (H)  at ( 52:\R);
+  \coordinate (Th) at ( 14:\R);
+  \coordinate (G)  at (-24:\R);
+
+  % Circle & inscribed polygon in segment ABΓ
+  \draw[arch main] (0,0) circle (\R);
+  \draw[arch main] (A) -- (E) -- (Z) -- (B) -- (H) -- (Th) -- (G) -- cycle;
+
+  % Vertical diameter BΔ
+  \draw[arch main, name path=diam] (B) -- (D);
+
+  % Parallel chords ZH, EΘ, AΓ
+  \draw[arch accent, name path=c1] (Z) -- (H);
+  \draw[arch accent, name path=c2] (E) -- (Th);
+  \draw[arch accent, name path=c3] (A) -- (G);
+
+  % Parallel zigzag diagonals HE, AΘ (parallel to BZ)
+  \draw[arch aux, name path=d1] (H) -- (E);
+  \draw[arch aux, name path=d2] (Th) -- (A);
+
+  % Chord ΔZ (from diameter endpoint Δ to polygon vertex Z)
+  \draw[arch dash] (D) -- (Z);
+
+  % Exact intersection points K, Λ, M, N, Ξ along BΔ
+  \path[name intersections={of=diam and c1, by=K}];
+  \path[name intersections={of=diam and d1, by=La}];
+  \path[name intersections={of=diam and c2, by=M}];
+  \path[name intersections={of=diam and d2, by=N}];
+  \path[name intersections={of=diam and c3, by=Xi}];
+
+  \foreach \pt in {A, E, Z, B, H, Th, G, D} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, above left=1pt]   at (Z)  {Ζ};
+  \node[arch lbl, left=2pt]         at (E)  {Ε};
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, above right=1pt]  at (H)  {Η};
+  \node[arch lbl, right=2pt]        at (Th) {Θ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+
+  \foreach \pt in {K, La, M, N, Xi} \node[arch pt, inner sep=0.85pt] at (\pt) {};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt] at (K)  {Κ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt] at (La) {Λ};
+  \node[arch lbl, font=\scriptsize\greekfont, above right=0.5pt] at (M)  {Μ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt] at (N)  {Ν};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt] at (Xi) {Ξ};
+\end{tikzpicture}

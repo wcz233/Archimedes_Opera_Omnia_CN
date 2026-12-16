@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_eut_sc2a_heron.tex — Heron's Method (Heiberg III, p. 58)
+% Rectangle ΑΒΓΔ (BA = 2.40, BΓ = 1.20), diagonals ΑΓ & ΒΔ meeting at Ε,
+% perpendiculars ΕΘ to ΓΔ and ΕΙ to ΑΔ, extended sides ΔΓΖ and ΔΑΗ,
+% pivoting ruler ΖΒΗ with exact equality ΕΖ = ΕΗ.
+% Progression: ΒΑ : ΑΗ = ΑΗ : ΓΖ = ΓΖ : ΓΒ = 2 : 2^(2/3) : 2^(1/3) : 1.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{2.40}
+  \def\b{1.20}
+  \def\yGZ{1.5119} % 1.2 * 2^(1/3)
+  \def\xAH{1.9049} % 1.2 * 2^(2/3)
+
+  \coordinate (G) at (0, 0);
+  \coordinate (D) at (\a, 0);
+  \coordinate (A) at (\a, \b);
+  \coordinate (B) at (0, \b);
+  \coordinate (E) at (\a/2, \b/2);
+  \coordinate (T) at (\a/2, 0);
+  \coordinate (I) at (\a, \b/2);
+  \coordinate (Z) at (-\yGZ, 0);
+  \coordinate (H) at (\a, \b+\xAH);
+
+  % Light fill of rectangle ΑΒΓΔ
+  \fill[arch fill light] (G) rectangle (A);
+
+  % Rectangle and extended sides ΔΓΖ, ΔΑΗ
+  \draw[arch main] (Z) -- (D) -- (H);
+  \draw[arch main] (B) -- (G);
+  \draw[arch main] (B) -- (A);
+
+  % Diagonals ΑΓ, ΒΔ and perpendiculars ΕΘ, ΕΙ
+  \draw[arch aux]  (A) -- (G);
+  \draw[arch aux]  (B) -- (D);
+  \draw[arch thin] (E) -- (T);
+  \draw[arch thin] (E) -- (I);
+
+  % Pivoting ruler ΖΒΗ and equal rays ΕΖ = ΕΗ
+  \draw[arch accent] (Z) -- (H);
+  \draw[arch main]   (E) -- (Z);
+  \draw[arch main]   (E) -- (H);
+
+  % Right-angle mark at Θ
+  \draw[arch right angle] (\a/2+0.16, 0) -- (\a/2+0.16, 0.16) -- (\a/2, 0.16);
+
+  \foreach \pt in {A, B, G, D, E, T, I, Z, H} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, right=2pt]        at (A) {Α};
+  \node[arch lbl, below=2pt]        at (G) {Γ};
+  \node[arch lbl, below right=1pt]  at (D) {Δ};
+  \node[arch lbl, above=2.5pt]      at (E) {Ε};
+  \node[arch lbl, below=2pt]        at (T) {Θ};
+  \node[arch lbl, right=2pt]        at (I) {Ι};
+  \node[arch lbl accent, left=2pt]  at (Z) {Ζ};
+  \node[arch lbl accent, right=2pt] at (H) {Η};
+\end{tikzpicture}

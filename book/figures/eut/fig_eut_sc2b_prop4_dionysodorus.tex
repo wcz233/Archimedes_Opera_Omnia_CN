@@ -1,0 +1,80 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_dionysodorus.tex — Dionysodorus's Conic Solution to SC II.4
+% (Heiberg III, p. 155).
+% Circle on diameter ΑΒ (R=1.35), ΑΖ = R = 1.35, ΑΗ = p = 0.8963,
+% ΑΘ = sqrt(ΖΑ·ΑΗ) = 1.100.
+% Parabola y^2 = p·(x+1.35) (ΖΘΛΚ) & Hyperbola (2.70-x)·y = 2.70·p (ΗΛ)
+% intersect at EXACT point Λ = (1.05, 1.4667), giving cut Μ = (1.05, 0),
+% circle point Π = (1.05, 1.3162), equivalent cone apex Ο = (4.821, 0).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{1.35}
+  \def\D{2.70}
+  \def\p{0.8963}
+  \pgfmathsetmacro{\yTh}{sqrt(\R * \p)}                    % 1.1000
+  \pgfmathsetmacro{\yK}{sqrt(3 * \R * \p)}                 % 1.9053
+  \def\xM{1.05}
+  \pgfmathsetmacro{\yL}{(\D * \p) / (\D - \xM)}            % 1.4667
+  \pgfmathsetmacro{\yPi}{sqrt(\R*\R - (\R-\xM)*(\R-\xM))}  % 1.3162
+  \pgfmathsetmacro{\xO}{\xM + (\D-\xM)*(\xM+\R)/\xM}       % 4.8214
+
+  \coordinate (Z)  at (-\R, 0);
+  \coordinate (A)  at (0, 0);
+  \coordinate (M)  at (\xM, 0);
+  \coordinate (B)  at (\D, 0);
+  \coordinate (O)  at (\xO, 0);
+  \coordinate (H)  at (0, \p);
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (Pi) at (\xM, \yPi);
+  \coordinate (L)  at (\xM, \yL);
+  \coordinate (N)  at (\D, \p);
+  \coordinate (Xi) at (\D, \yL);
+  \coordinate (K)  at (\D, \yK);
+
+  % Circle on diameter ΑΒ
+  \draw[arch main] (\R, 0) circle (\R);
+  % Horizontal axis ΖΑΜΒΟ
+  \draw[arch main] (Z) -- (O);
+  \draw[arch main] (\xO, -0.09) -- (\xO, 0.09);
+
+  % Verticals & horizontals
+  \draw[arch aux] (A) -- (Th);
+  \draw[arch aux] (M) -- (L);
+  \draw[arch main] (B) -- (K);
+  \draw[arch aux] (H) -- (N);
+  \draw[arch aux] (L) -- (Xi);
+
+  % Parabola ΖΘΛΚ: y = sqrt(p * (x + R)), x in [-R, D]
+  \draw[arch main, line width=0.95pt, samples=80, domain=-\R:\D]
+    plot (\x, {sqrt(\p * (\x + \R))});
+
+  % Hyperbola ΗΛ: y = (D * p) / (D - x), x in [-0.45, 1.50]
+  \draw[arch accent, line width=0.95pt, samples=70, domain=-0.45:1.50]
+    plot (\x, {(\D * \p) / (\D - \x)});
+
+  % Given ratio line Γ-Δ-Ε below right (ΓΕ:ΕΔ = ΖΑ:ΑΗ = 1.506:1)
+  \coordinate (rG) at (2.25, -1.65);
+  \coordinate (rD) at (3.16, -1.65);
+  \coordinate (rE) at (4.95, -1.65);
+  \draw[arch main] (rG) -- (rE);
+  \foreach \pt in {rG, rD, rE} \draw[arch main] ($(\pt)+(0,-0.08)$) -- ($(\pt)+(0,0.08)$);
+  \node[arch lbl, above=2pt] at (rG) {Γ};
+  \node[arch lbl, above=2pt] at (rD) {Δ};
+  \node[arch lbl, above=2pt] at (rE) {Ε};
+
+  \foreach \pt in {Z, A, M, B, O, H, Th, Pi, N, Xi, K} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (L) {};
+
+  \node[arch lbl, below=2.5pt]       at (Z)  {Ζ};
+  \node[arch lbl, below left=1.5pt]  at (A)  {Α};
+  \node[arch lbl, below=2.5pt]       at (M)  {Μ};
+  \node[arch lbl, below right=1.5pt] at (B)  {Β};
+  \node[arch lbl, above=2.5pt]       at (O)  {Ο};
+  \node[arch lbl, below left=1.5pt]  at (H)  {Η};
+  \node[arch lbl, above left=1pt]    at (Th) {Θ};
+  \node[arch lbl, below right=0.5pt] at (Pi) {Π};
+  \node[arch lbl accent, above left=1pt] at (L) {Λ};
+  \node[arch lbl, right=2pt]         at (N)  {Ν};
+  \node[arch lbl, right=2pt]         at (Xi) {Ξ};
+  \node[arch lbl, above right=1.5pt] at (K)  {Κ};
+\end{tikzpicture}

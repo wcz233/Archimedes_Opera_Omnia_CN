@@ -1,0 +1,75 @@
+% ============================================================================
+% fig_la_12.tex — Liber Assumptorum, Prop. 12 (Heiberg II, p. 521)
+% Circle on diameter AB, tangents CD, CE from external point C,
+% chords EA, DB meeting at F => line CFG is perpendicular to AB.
+% Also includes Borelli's dashed auxiliary lines CH (= CE) and HE (Heiberg p.521 fn.2).
+% Exact geometry: R=1.8, D at 142 deg, E at 46 deg => x_F = x_C automatically!
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.8}
+  \def\angD{142}
+  \def\angE{46}
+  \pgfmathsetmacro{\mu}{(\angD + \angE)/2}     % 94 deg
+  \pgfmathsetmacro{\del}{(\angD - \angE)/2}    % 48 deg
+  \pgfmathsetmacro{\OC}{\R/cos(\del)}
+  \pgfmathsetmacro{\xC}{\OC*cos(\mu)}
+  \pgfmathsetmacro{\yC}{\OC*sin(\mu)}
+  \pgfmathsetmacro{\xD}{\R*cos(\angD)}
+  \pgfmathsetmacro{\yD}{\R*sin(\angD)}
+  \pgfmathsetmacro{\xE}{\R*cos(\angE)}
+  \pgfmathsetmacro{\yE}{\R*sin(\angE)}
+  % Exact y_F on line AE at x = xC
+  \pgfmathsetmacro{\yF}{\yE*(\xC + \R)/(\xE + \R)}
+  % Borelli's auxiliary point H on DC produced with CH = CD = CE
+  \pgfmathsetmacro{\xH}{2*\xC - \xD}
+  \pgfmathsetmacro{\yH}{2*\yC - \yD}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (C) at (\xC, \yC);
+  \coordinate (F) at (\xC, \yF);
+  \coordinate (G) at (\xC, 0);
+  \coordinate (H) at (\xH, \yH);
+
+  % Circle (full circle per Heiberg II, p. 521) and diameter AB
+  \draw[arch main] (O) circle (\R);
+  \draw[arch main] (A) -- (B);
+
+  % Tangents CD and CE
+  \draw[arch main] (C) -- (D);
+  \draw[arch main] (C) -- (E);
+
+  % Chords AE, BD, DA, EB
+  \draw[arch aux] (A) -- (E);
+  \draw[arch aux] (B) -- (D);
+  \draw[arch aux] (D) -- (A);
+  \draw[arch aux] (E) -- (B);
+
+  % Perpendicular line CFG highlighted in accent
+  \draw[arch accent] (C) -- (G);
+
+  % Borelli's dashed auxiliary construction (Heiberg II, p. 521 fn. 2)
+  \draw[arch dash] (C) -- (H) -- (E);
+
+  % Right-angle mark at G
+  \draw[arch right angle] ($(G)+(0,0.16)$) -- ($(G)+(0.16,0.16)$) -- ($(G)+(0.16,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (G) {};
+
+  % Exact Heiberg II, p. 521 Latin labels
+  \node[font=\small, text=archInk, below left=1pt]    at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below right=1pt]   at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, left=2.5pt]        at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above left=1pt]    at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above right=1pt]   at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, above right=1.5pt] at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archCrimson, below=2pt]     at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, above right=1pt]   at (H) {$\mathrm{H}$};
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+% ============================================================================
+% fig_sc1_23.tex — De Sphaera et Cylindro I, Prop. 23 (Heiberg I, p. 93)
+% Great circle ABΓΔ with inscribed regular 4n-gon (12-gon), horizontal axis AΓ,
+% vertical diameter BΔ, parallel vertical chords ZN, HM, BΔ, etc.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\R{2.10}
+  \coordinate (A) at (180:\R);
+  \coordinate (Z) at (150:\R);
+  \coordinate (H) at (120:\R);
+  \coordinate (B) at ( 90:\R);
+  \coordinate (U1) at ( 60:\R);
+  \coordinate (U2) at ( 30:\R);
+  \coordinate (G) at (  0:\R);
+  \coordinate (L2) at (-30:\R);
+  \coordinate (L1) at (-60:\R);
+  \coordinate (D) at (-90:\R);
+  \coordinate (M) at (-120:\R);
+  \coordinate (N) at (-150:\R);
+
+  \fill[arch fill light] (A) -- (Z) -- (H) -- (B) -- (U1) -- (U2) -- (G) -- (L2) -- (L1) -- (D) -- (M) -- (N) -- cycle;
+  \draw[arch main] (0,0) circle (\R);
+  \draw[arch main] (A) -- (Z) -- (H) -- (B) -- (U1) -- (U2) -- (G) -- (L2) -- (L1) -- (D) -- (M) -- (N) -- cycle;
+
+  % Axis AΓ and vertical chords ZN, HM, BΔ, U1L1, U2L2
+  \draw[arch aux]    (A) -- (G);
+  \draw[arch accent] (B) -- (D);
+  \draw[arch main]   (Z) -- (N);
+  \draw[arch main]   (H) -- (M);
+  \draw[arch main]   (U1) -- (L1);
+  \draw[arch main]   (U2) -- (L2);
+
+  \foreach \pt in {A, Z, H, B, G, D, M, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]  at (Z) {Ζ};
+  \node[arch lbl, above left=1pt]  at (H) {Η};
+  \node[arch lbl, above=2pt]       at (B) {Β};
+  \node[arch lbl, right=2pt]       at (G) {Γ};
+  \node[arch lbl, below=2pt]       at (D) {Δ};
+  \node[arch lbl, below left=1pt]  at (M) {Μ};
+  \node[arch lbl, below left=1pt]  at (N) {Ν};
+\end{tikzpicture}

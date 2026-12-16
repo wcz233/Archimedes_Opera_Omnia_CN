@@ -1,0 +1,118 @@
+% ============================================================================
+% fig_ar_2_parallax.tex — Arenarius Ch. I (I.17-22, Heiberg II, p. 229)
+% Exact reproduction of Heiberg Vol. II, p. 229 diagram:
+% - Earth circle ΔΕΖ (center Θ, diameter ΕΘΥ), Eye at Δ (Sun above horizon)
+% - Sun circle ΣΗ (center Κ, radius ΚΡ = ΚΤ = ΚΝ = ΚΧ)
+% - Universe great circle ΑΒΓ (center Θ, radius ΘΚ passing through Κ)
+% - Tangents from eye Δ: ΔΛ (tangent at Ν), ΔΞ (tangent at Τ)
+% - Tangents from Earth center Θ: ΘΜ (tangent at Ρ, cuts ΑΒΓ at Α),
+%   ΘΟ (tangent at Χ, cuts ΑΒΓ at Β)
+% - Chord ΑΒ intersecting ΘΚ perpendicularly at Φ (with ΦΑ = ΚΡ)
+% Exact Euclidean coordinates computed from D=6.4, rE=0.90, rS=2.95, phi0=32 deg.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  % --- Exact Euclidean Coordinates ---
+  \coordinate (Theta) at (0.000, 0.000);       % Θ (Earth center)
+  \coordinate (K)     at (5.428, 3.391);       % Κ (Sun center)
+  \coordinate (Delta) at (-0.218, 0.873);      % Δ (Eye on Earth surface, angle 104 deg)
+  \coordinate (E)     at (-0.763, -0.477);     % Ε (Earth diam opposite Υ, 212 deg)
+  \coordinate (Y)     at (0.763, 0.477);       % Υ (Earth diam toward Κ, 32 deg)
+  \coordinate (Z)     at (0.579, -0.689);      % Ζ (label point on Earth circle)
+
+  % Sun circle ΣΗ points along line ΘΚ
+  \coordinate (Sigma) at (2.926, 1.828);       % Σ (Sun near point on ΘΚ, 212 deg from Κ)
+  \coordinate (H)     at (7.929, 4.955);       % Η (Sun far point on ΘΚ, 32 deg from Κ)
+
+  % Exact tangency points on Sun circle
+  \coordinate (P)     at (2.887, 4.891);       % Ρ (ΘΜ tangent point)
+  \coordinate (N)     at (3.086, 5.185);       % Ν (ΔΛ tangent point)
+  \coordinate (X)     at (5.662, 0.451);       % Χ (ΘΟ tangent point)
+  \coordinate (T)     at (5.198, 0.450);       % Τ (ΔΞ tangent point)
+
+  % Universe circle ΑΒΓ points (center Θ, radius 6.4)
+  \coordinate (A)     at (3.253, 5.511);       % Α (ΘΜ cuts ΑΒΓ at 59.45 deg)
+  \coordinate (B)     at (6.380, 0.508);       % Β (ΘΟ cuts ΑΒΓ at 4.55 deg)
+  \coordinate (Gamma) at (6.365, -0.669);      % Γ (lower end of arc ΑΒΓ at -6 deg)
+  \coordinate (Phi)   at (4.817, 3.010);       % Φ (intersection of chord ΑΒ and ΘΚ)
+
+  % Ray endpoints (extended slightly beyond Α, Β as in Heiberg p. 229)
+  \coordinate (M)     at (3.720, 6.303);       % Μ (end of ray ΘΜ)
+  \coordinate (L)     at (4.150, 6.572);       % Λ (end of ray ΔΛ)
+  \coordinate (O)     at (8.520, 0.678);       % Ο (end of ray ΘΟ)
+  \coordinate (Xi)    at (8.650, 0.180);       % Ξ (end of ray ΔΞ)
+
+  % --- Circles ---
+  % Earth circle ΔΕΖ (center Θ, radius 0.90)
+  \draw[arch main, arch fill light] (Theta) circle (0.90);
+
+  % Sun circle ΣΗ (center Κ, radius 2.95)
+  \draw[arch main] (K) circle (2.95);
+
+  % Universe great circle arc ΑΒΓ (center Θ, radius 6.40, from -9 deg to 70 deg)
+  \draw[arch accent, line width=0.90pt] (Theta) ++(-9:6.40) arc (-9:70:6.40);
+
+  % --- Line of Centers Ε-Θ-Υ-Σ-Φ-Κ-Η ---
+  \draw[arch main] (E) -- (H);
+
+  % --- Auxiliary line ΔΚ (eye to Sun center) ---
+  \draw[arch aux] (Delta) -- (K);
+
+  % --- Tangents from Earth Center Θ: ΘΜ (via Ρ, Α) and ΘΟ (via Χ, Β) ---
+  \draw[arch main] (Theta) -- (M);
+  \draw[arch main] (Theta) -- (O);
+
+  % --- Tangents from Eye Δ: ΔΛ (via Ν) and ΔΞ (via Τ) ---
+  \draw[arch aux, line width=0.70pt] (Delta) -- (L);
+  \draw[arch aux, line width=0.70pt] (Delta) -- (Xi);
+
+  % --- Chord ΑΒ (passing through Φ perpendicular to ΘΚ) ---
+  \draw[arch accent, line width=0.90pt] (A) -- (B);
+
+  % --- Sun radii to the four tangent points ---
+  \draw[arch thin] (K) -- (P);
+  \draw[arch thin] (K) -- (N);
+  \draw[arch thin] (K) -- (T);
+  \draw[arch thin] (K) -- (X);
+
+  % --- Right-angle markers at Φ (ΑΒ ⟂ ΘΚ) and Ρ (ΚΡ ⟂ ΘΜ) ---
+  \draw[arch right angle]
+    ($(Phi)!0.20cm!(Theta)$) --
+    ($(Phi)!0.20cm!(Theta) + ($(Phi)!0.20cm!(A)$) - (Phi)$) --
+    ($(Phi)!0.20cm!(A)$);
+  \draw[arch right angle]
+    ($(P)!0.20cm!(Theta)$) --
+    ($(P)!0.20cm!(Theta) + ($(P)!0.20cm!(K)$) - (P)$) --
+    ($(P)!0.20cm!(K)$);
+
+  % --- Points ---
+  \foreach \pt in {Theta, K, Delta, E, Y, Sigma, H, P, N, X, T, A, B, Phi} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % --- Labels (100% genuine Unicode Greek Capitals matching Heiberg II, p. 229) ---
+  \node[arch lbl, below=2pt]               at (Theta) {Θ};
+  \node[arch lbl, above left=1pt]          at (Delta) {Δ};
+  \node[arch lbl, left=2pt]                at (E)     {Ε};
+  \node[arch lbl, below right=2pt]         at (Y)     {Υ};
+  \node[arch lbl, below right=1pt]         at (Z)     {Ζ};
+
+  \node[arch lbl, below=2pt]               at (Sigma) {Σ};
+  \node[arch lbl, above right=1pt]         at (H)     {Η};
+  \node[arch lbl, right=3pt]               at (K)     {Κ};
+  \node[arch lbl, below left=1pt]          at (Phi)   {Φ};
+
+  \node[arch lbl accent, above left=2.5pt] at (A)     {Α};
+  \node[arch lbl, left=3pt]                at (N)     {Ν};
+  \node[arch lbl, left=3pt]                at (P)     {Ρ};
+
+  \node[arch lbl, above left=0pt]          at (M)     {Μ};
+  \node[arch lbl, above right=0pt]         at (L)     {Λ};
+
+  \node[arch lbl, above left=1pt]          at (T)     {Τ};
+  \node[arch lbl, below=2.5pt]             at (X)     {Χ};
+  \node[arch lbl accent, below right=1pt]  at (B)     {Β};
+  \node[arch lbl accent, right=2pt]        at (Gamma) {Γ};
+
+  \node[arch lbl, above=1pt]               at (O)     {Ο};
+  \node[arch lbl, right=1pt]               at (Xi)    {Ξ};
+\end{tikzpicture}

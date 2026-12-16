@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_eut_pe1_1b.tex — Eutocius Comm. in PE I, Prop. 1 (Heiberg III, p. 267)
+% Demonstration of Postulate 5 ("similarly situated centers of gravity"):
+% unequal similar triangles ΑΒΓ (center Η) and ΔΕΖ (center Θ), with scaled
+% inner triangle ΜΚΛ congruent to ΑΒΓ and homothetic to ΔΕΖ about Θ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left smaller triangle ΑΒΓ with centroid Η ---
+  \coordinate (B) at (0.0, 0.45);
+  \coordinate (G) at (3.2, 0.45);
+  \coordinate (A) at (1.5, 3.55);
+  \coordinate (H) at (1.567, 1.483); % exact centroid (A+B+G)/3
+
+  \fill[arch fill light] (B) -- (A) -- (G) -- cycle;
+  \draw[arch main] (B) -- (A) -- (G) -- cycle;
+  \draw[arch aux]  (H) -- (A) (H) -- (B) (H) -- (G);
+
+  \foreach \pt in {A, B, G} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (H) {};
+
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, below left=1.5pt] at (B) {Β};
+  \node[arch lbl, below right=1.5pt] at (G) {Γ};
+  \node[arch lbl accent, above right=1.5pt] at (H) {Η};
+
+  % --- Right larger similar triangle ΔΕΖ (scale factor 1.5) with centroid Θ ---
+  % Center Θ positioned so inner triangle ΜΚΛ (scale 1/1.5 = 2/3 about Θ)
+  % is strictly congruent to ΑΒΓ!
+  \coordinate (Th) at (7.35, 1.55);
+  \coordinate (D)  at ($(Th) + 1.5*(-0.067, 2.067)$);
+  \coordinate (E)  at ($(Th) + 1.5*(-1.567, -1.033)$);
+  \coordinate (Z)  at ($(Th) + 1.5*( 1.633, -1.033)$);
+
+  % Inner triangle ΜΚΛ: ΕΘ : ΘΚ = ΖΘ : ΘΛ = ΔΘ : ΘΜ = ΕΖ : ΒΓ = 3 : 2
+  \coordinate (M) at ($(Th)!0.6667!(D)$);
+  \coordinate (K) at ($(Th)!0.6667!(E)$);
+  \coordinate (L) at ($(Th)!0.6667!(Z)$);
+
+  \fill[arch fill light] (E) -- (D) -- (Z) -- cycle;
+  \fill[arch fill accent] (K) -- (M) -- (L) -- cycle;
+
+  \draw[arch main] (E) -- (D) -- (Z) -- cycle;
+  \draw[arch main] (K) -- (M) -- (L) -- cycle;
+  \draw[arch aux]  (Th) -- (D) (Th) -- (E) (Th) -- (Z);
+
+  \foreach \pt in {D, E, Z, M, K, L} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (Th) {};
+
+  \node[arch lbl, above=2pt]        at (D)  {Δ};
+  \node[arch lbl, below left=1.5pt] at (E)  {Ε};
+  \node[arch lbl, below right=1.5pt] at (Z) {Ζ};
+  \node[arch lbl accent, above right=1.5pt] at (Th) {Θ};
+  \node[arch lbl, right=2.5pt]      at (M)  {Μ};
+  \node[arch lbl, above left=1.5pt] at (K)  {Κ};
+  \node[arch lbl, above right=1.5pt] at (L) {Λ};
+\end{tikzpicture}

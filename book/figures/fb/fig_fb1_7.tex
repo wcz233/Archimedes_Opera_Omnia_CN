@@ -1,0 +1,27 @@
+% ============================================================================
+% fig_fb1_7.tex — De Corporibus Fluitantibus I, Prop. 7
+% Heiberg II, p. 335 / Codex C Arch06r (87v1), Fig. 1.7.1
+% Heavier solid Α (weight ΒΓ), segmented weight line Β + Γ, lighter solid Δ
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  % Left: heavier solid Α (weight = ΒΓ, equal-volume fluid weight = Β)
+  \fill[arch fill accent] (-2.6, -1.45) rectangle (-1.2, 1.45);
+  \draw[arch main] (-2.6, -1.45) rectangle (-1.2, 1.45);
+  \node[arch lbl accent, font=\large\bfseries\greekfont] at (-1.9, 0) {Α};
+  \node[font=\scriptsize, text=archMuted, below=4pt] at (-1.9, -1.45) {重于流体（重 \glet{ΒΓ}）};
+
+  % Middle: divided weight segment Β + Γ (matching Heiberg II, p. 335 ticks)
+  \draw[arch main] (0, -1.45) -- (0, 1.45);
+  \draw[arch main] (-0.22,  1.45) -- (0.22,  1.45);
+  \draw[arch main] (-0.22,  0.20) -- (0.22,  0.20);
+  \draw[arch main] (-0.22, -1.45) -- (0.22, -1.45);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont, right=5pt] at (0,  0.82) {Β};
+  \node[arch lbl accent, font=\normalsize\bfseries\greekfont, right=5pt] at (0, -0.62) {Γ};
+  \node[font=\scriptsize, text=archMuted, below=4pt] at (0, -1.45) {重量标尺};
+
+  % Right: auxiliary lighter solid Δ (weight = Β, equal-volume fluid weight = ΒΓ)
+  \fill[arch fill light] (1.6, -1.45) rectangle (2.55, 1.45);
+  \draw[arch main] (1.6, -1.45) rectangle (2.55, 1.45);
+  \node[arch lbl, font=\large\bfseries\greekfont] at (2.075, 0) {Δ};
+  \node[font=\scriptsize, text=archMuted, below=4pt] at (2.075, -1.45) {轻于流体（重 \glet{Β}）};
+\end{tikzpicture}

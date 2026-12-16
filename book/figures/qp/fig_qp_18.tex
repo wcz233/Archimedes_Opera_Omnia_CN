@@ -1,0 +1,28 @@
+% ============================================================================
+% fig_qp_18.tex — Quadratura Parabolae, Prop. 18 (Heiberg II, p. 302)
+% Oblique parabolic segment ABΓ: base AΓ, midpoint Δ, oblique diameter ΔB ∥ axis,
+% tangent at vertex B parallel to base AΓ (hence B achieves maximum altitude to AΓ).
+% Exact sheared parabola: P(u) = (x0 + a*u + s*(1-u^2), h*(1-u^2)), u in [-1,1].
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{1.75}
+  \def\h{1.75}
+  \def\s{0.68} % shear along oblique axis direction
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (  0, 0);
+  \coordinate (G) at ( \a, 0);
+  \coordinate (B) at ( \s, \h);
+
+  \fill[arch fill light] (-\a, 0) -- plot[domain=-1:1, samples=60] ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)}) -- (\a, 0) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)});
+  \draw[arch main]   (A) -- (G);
+  \draw[arch main]   (D) -- (B);
+  \draw[arch accent] (\s - 1.55, \h) -- (\s + 1.35, \h);
+
+  \foreach \pt in {A, D, G, B} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (A) {Α};
+  \node[arch lbl, below=2pt]       at (D) {Δ};
+  \node[arch lbl, below right=1pt] at (G) {Γ};
+  \node[arch lbl accent, above=2pt] at (B) {Β};
+\end{tikzpicture}

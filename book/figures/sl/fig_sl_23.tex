@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_sl_23.tex — 《论螺线》命题 23（Heiberg II, p. 84）
+% 不满一周且不含起点之任意螺线扇形 ΕΔΓΒΑ 的外切与内接等角相似扇形逼近图
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{1.90} % 基准第一周满转半径（取弧段 Ε..Α 在顺时针 220°..320°，即极角 140°..40°）
+  \def\angE{140} % 顺时针 t = 220°
+  \def\angA{40}  % 顺时针 t = 320°
+  \pgfmathsetmacro{\rA}{\a * 320 / 360} % ≈ 1.689（圆 ΘΑΖ 半径）
+  \coordinate (Th) at (0, 0);
+  \coordinate (A)  at ({\rA*cos(\angA)}, {\rA*sin(\angA)});
+  \coordinate (Z)  at ({\rA*cos(\angE)}, {\rA*sin(\angE)});
+
+  % 第一圆（浅参考）与半径 ΘΑ 之圆 ΘΑΖ
+  \draw[arch thin] (Th) circle (\a);
+  \draw[arch main, line width=0.88pt] (Th) circle (\rA);
+
+  % 顺时针螺线（细绘前段 0..220° 与末段 320..360°，高亮目标弧段 ΕΔΓΒΑ 220..320°）
+  \draw[arch aux, line width=0.7pt, domain=0:220, samples=100, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch accent, line width=1.12pt, domain=220:320, samples=80, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch aux, line width=0.7pt, domain=320:360, samples=40, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch aux] (Th) -- (\a, 0);
+
+  % 将扇形 ΑΘΖ（100°）四等分（每步 25°）：极角 140, 115, 90, 65, 40
+  \foreach \ang in {140, 115, 90, 65, 40} {
+    \draw[arch main] (Th) -- ({\rA*cos(\ang)}, {\rA*sin(\ang)});
+  }
+
+  % 四等分外切与内接圆弧
+  \foreach \k in {0, 1, 2, 3} {
+    \pgfmathsetmacro{\aL}{140 - \k*25}
+    \pgfmathsetmacro{\aR}{140 - (\k+1)*25}
+    \pgfmathsetmacro{\rIn}{\a * (220 + \k*25) / 360}
+    \pgfmathsetmacro{\rOut}{\a * (220 + (\k+1)*25) / 360}
+    \draw[arch main,   line width=0.65pt] ({\rIn*cos(\aL)},  {\rIn*sin(\aL)})  arc (\aL:\aR:\rIn);
+    \draw[arch accent, line width=0.8pt]  ({\rOut*cos(\aL)}, {\rOut*sin(\aL)}) arc (\aL:\aR:\rOut);
+  }
+
+  % 高亮最大外切扇形 ΘΑΚ（极角 40..65，半径 rA）
+  \fill[arch fill accent] (Th) -- (A) arc (40:65:\rA) -- cycle;
+
+  \coordinate (K) at ({\rA*cos(65)}, {\rA*sin(65)});
+  \coordinate (E) at ({(\a*220/360)*cos(140)}, {(\a*220/360)*sin(140)});
+  \coordinate (D) at ({(\a*245/360)*cos(115)}, {(\a*245/360)*sin(115)});
+  \coordinate (G) at ({(\a*270/360)*cos(90)},  {(\a*270/360)*sin(90)});
+  \coordinate (B) at ({(\a*295/360)*cos(65)},  {(\a*295/360)*sin(65)});
+
+  \foreach \p in {Th, A, Z, K, E, D, G, B} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, above right=1pt] at (A) {Α};
+  \node[arch lbl, below right=1pt] at (B) {Β};
+  \node[arch lbl, below left=1pt] at (G) {Γ};
+  \node[arch lbl, below left=1pt] at (D) {Δ};
+  \node[arch lbl, below left=1pt] at (E) {Ε};
+  \node[arch lbl, above left=1pt] at (Z) {Ζ};
+  \node[arch lbl, below=2pt] at (Th) {Θ};
+  \node[arch lbl accent, above=2pt] at (K) {Κ};
+\end{tikzpicture}

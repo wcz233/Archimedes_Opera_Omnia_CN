@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_pe1_13_alt.tex — De Planorum Aequilibriis I, Prop. 13 Alternative Proof
+% (Heiberg II, p. 156): Similarity decomposition into parallelogram AEΔZ (center M)
+% and two congruent half-scale triangles EBΔ (center K), ZΔΓ (center Λ);
+% MN is strictly parallel to AΘ so MN extended cannot pass through Θ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (B) at (-3.1, 0);
+  \coordinate (D) at ( 0.0, 0);
+  \coordinate (G) at ( 3.1, 0);
+  \coordinate (A) at ( 0.0, 4.6);
+
+  % Midpoints E of AB, Z of AΓ, center M of parallelogram AEΔZ
+  \coordinate (E) at ($(A)!0.5!(B)$);
+  \coordinate (Z) at ($(A)!0.5!(G)$);
+  \coordinate (M) at ($(A)!0.5!(D)$);
+
+  % Assumed centroid Θ off AΔ (to the right of AΔ, matching Heiberg II, p. 156)
+  \coordinate (Th) at (0.68, 3.08);
+
+  % EK ∥ AΘ meets BΘ at midpoint K; ZΛ ∥ AΘ meets ΓΘ at midpoint Λ; N = KΛ ∩ ΔΘ
+  \coordinate (K) at ($(B)!0.5!(Th)$);
+  \coordinate (L) at ($(G)!0.5!(Th)$);
+  \coordinate (N) at ($(D)!0.5!(Th)$);
+
+  % Subtle shading of parallelogram AEΔZ
+  \fill[arch fill light] (A) -- (E) -- (D) -- (Z) -- cycle;
+
+  % Main triangle, median, mid-segments
+  \draw[arch main] (A) -- (B) -- (G) -- cycle;
+  \draw[arch main] (A) -- (D);
+  \draw[arch main] (E) -- (Z);
+  \draw[arch main] (E) -- (D) -- (Z);
+
+  % Rays from assumed centroid Θ
+  \draw[arch aux] (A) -- (Th) -- (B);
+  \draw[arch aux] (G) -- (Th) -- (D);
+
+  % Parallels EK, ZΛ to AΘ, segment KΛ, ΔK, ΔΛ
+  \draw[arch aux] (E) -- (K) -- (D) -- (L) -- (Z);
+  \draw[arch aux] (K) -- (L);
+
+  % Highlight MN (strictly parallel to AΘ!)
+  \draw[arch accent] (M) -- (N);
+  \draw[arch accent, dashed] (A) -- (Th);
+
+  \foreach \pt in {A, B, G, D, E, Z, K, L} \node[arch pt] at (\pt) {};
+  \foreach \pt in {M, N, Th} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, above=2pt]              at (A)  {Α};
+  \node[arch lbl, below left=1pt]         at (B)  {Β};
+  \node[arch lbl, below=2pt]              at (D)  {Δ};
+  \node[arch lbl, below right=1pt]        at (G)  {Γ};
+  \node[arch lbl, left=2.5pt]             at (E)  {Ε};
+  \node[arch lbl, right=2.5pt]            at (Z)  {Ζ};
+  \node[arch lbl, below left=1pt]         at (K)  {Κ};
+  \node[arch lbl, below=2pt]              at (L)  {Λ};
+  \node[arch lbl accent, below left=1pt]  at (M)  {Μ};
+  \node[arch lbl accent, below right=1pt] at (N)  {Ν};
+  \node[arch lbl accent, right=2.5pt]      at (Th) {Θ};
+\end{tikzpicture}

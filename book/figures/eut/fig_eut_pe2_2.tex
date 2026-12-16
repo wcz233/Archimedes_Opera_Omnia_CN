@@ -1,0 +1,119 @@
+% ============================================================================
+% fig_eut_pe2_2.tex — Eutocius Comm. in PE II, Prop. 2 (Heiberg III, p. 280)
+% Exact parabola ΑΒΓ with "properly inscribed" 8-chord polygon ΑΠΕΤΒΧΖϛΓ,
+% parallel chords Τ,ΑΧ, ΕΛΖ, Π,Β,Γ,Δ,Ε,ϛϛ cutting diameter ΒΔ in exact
+% consecutive odd ratio 1 : 3 : 5 : 7 (Β,Α : ,ΑΛ : Λ,Δ : ,ΔΔ), and all 34
+% Greek point labels faithfully matching Heiberg III, p. 280.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\a{5.35}
+  \def\h{6.75}
+
+  % Base points on ΑΓ (x = t * a, y = 0)
+  \coordinate (A)   at ({-\a}, 0);
+  \coordinate (Sg)  at ({-0.75*\a}, 0);
+  \coordinate (Th)  at ({-0.50*\a}, 0);
+  \coordinate (Ph)  at ({-0.25*\a}, 0);
+  \coordinate (D)   at (0, 0);
+  \coordinate (Om)  at ({ 0.25*\a}, 0);
+  \coordinate (K)   at ({ 0.50*\a}, 0);
+  \coordinate (Sp)  at ({ 0.75*\a}, 0);
+  \coordinate (G)   at ({\a}, 0);
+
+  % Parabola vertices: y(t) = h * (1 - t^2)
+  \coordinate (B)   at (0, {\h});
+  \coordinate (T)   at ({-0.25*\a}, {15/16*\h});
+  \coordinate (X)   at ({ 0.25*\a}, {15/16*\h});
+  \coordinate (E)   at ({-0.50*\a}, {12/16*\h});
+  \coordinate (Z)   at ({ 0.50*\a}, {12/16*\h});
+  \coordinate (Pi)  at ({-0.75*\a}, { 7/16*\h});
+  \coordinate (St)  at ({ 0.75*\a}, { 7/16*\h});
+
+  % Diameter intersections along ΒΔ (1 : 3 : 5 : 7 from Β to Δ)
+  \coordinate (pA)  at (0, {15/16*\h}); % ,Α
+  \coordinate (L)   at (0, {12/16*\h}); % Λ
+  \coordinate (pD)  at (0, { 7/16*\h}); % ,Δ
+
+  % Midpoints of ΑΒ, ΒΓ, ΑΕ, ΕΒ, ΒΖ, ΖΓ
+  \coordinate (H)   at ($(A)!0.5!(B)$); % (-0.50a, 8/16 h)
+  \coordinate (M)   at ($(A)!0.5!(E)$); % (-0.75a, 6/16 h)
+  \coordinate (N)   at ($(E)!0.5!(B)$); % (-0.25a, 14/16 h)
+  \coordinate (Xi)  at ($(B)!0.5!(Z)$); % ( 0.25a, 14/16 h)
+  \coordinate (O)   at ($(Z)!0.5!(G)$); % ( 0.75a, 6/16 h)
+
+  % Remaining exact intersections
+  \coordinate (R)   at ({-0.75*\a}, { 4/16*\h}); % ΠΣ ∩ ΑΒ
+  \coordinate (Kp)  at ({ 0.75*\a}, { 4/16*\h}); % ϛϡ ∩ ΒΓ (ϙ)
+  \coordinate (Up)  at ({-0.25*\a}, {12/16*\h}); % ΤΦ ∩ ΕΖ ∩ ΑΒ (,Ζ / Υ)
+  \coordinate (Ps)  at ({ 0.25*\a}, {12/16*\h}); % ΧΩ ∩ ΕΖ ∩ ΒΓ (Ψ)
+  \coordinate (pB)  at ({-0.50*\a}, { 7/16*\h}); % ΕΘ ∩ Πϛ (,Β)
+  \coordinate (pG)  at ({-0.25*\a}, { 7/16*\h}); % ΤΦ ∩ Πϛ (,Γ)
+  \coordinate (pE)  at ({ 0.25*\a}, { 7/16*\h}); % ΧΩ ∩ Πϛ (,Ε)
+  \coordinate (pSt) at ({ 0.50*\a}, { 7/16*\h}); % ΖΚ ∩ Πϛ (,ϛ)
+
+  % Light fill & exact parabola curve
+  \fill[arch fill light]
+    (A) -- plot[domain=-1:1, samples=80] ({\x*\a}, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=80]
+    plot ({\x*\a}, {(1 - \x*\x)*\h});
+
+  % Base, main triangle, second-level chords, and 8-chord inscribed polygon
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (A) -- (B) -- (G);
+  \draw[arch aux]  (A) -- (E) -- (B) -- (Z) -- (G);
+  \draw[arch accent] (A) -- (Pi) -- (E) -- (T) -- (B) -- (X) -- (Z) -- (St) -- (G);
+
+  % Parallel horizontal chords (1:3:5:7 cuts on ΒΔ)
+  \draw[arch aux] (T) -- (X);
+  \draw[arch aux] (E) -- (Z);
+  \draw[arch aux] (Pi) -- (St);
+
+  % Main diameter ΒΔ and six parallel sub-diameters
+  \draw[arch main] (B) -- (D);
+  \draw[arch aux]  (Pi) -- (Sg) (E) -- (Th) (T) -- (Ph) (X) -- (Om) (Z) -- (K) (St) -- (Sp);
+
+  % Dots at key points
+  \foreach \pt in {A, Sg, Th, Ph, D, Om, K, Sp, G, B, T, X, E, Z, Pi, St, pA, L, pD, H, M, N, Xi, O, R, Kp, Up, Ps, pB, pG, pE, pSt}
+    \node[arch pt] at (\pt) {};
+
+  % Outer parabola & base labels
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, above left=1pt]   at (T)  {Τ};
+  \node[arch lbl, above right=1pt]  at (X)  {Χ};
+  \node[arch lbl, above left=2pt]   at (E)  {Ε};
+  \node[arch lbl, above right=2pt]  at (Z)  {Ζ};
+  \node[arch lbl, left=2.5pt]       at (Pi) {Π};
+  \node[arch lbl, right=2.5pt]      at (St) {ϛ};
+
+  \node[arch lbl, below=2pt] at (A)  {Α};
+  \node[arch lbl, below=2pt] at (Sg) {Σ};
+  \node[arch lbl, below=2pt] at (Th) {Θ};
+  \node[arch lbl, below=2pt] at (Ph) {Φ};
+  \node[arch lbl, below=2pt] at (D)  {Δ};
+  \node[arch lbl, below=2pt] at (Om) {Ω};
+  \node[arch lbl, below=2pt] at (K)  {Κ};
+  \node[arch lbl, below=2pt] at (Sp) {ϡ};
+  \node[arch lbl, below=2pt] at (G)  {Γ};
+
+  % Interior diameter & chord labels matching Heiberg III, p. 280
+  \node[arch lbl, font=\scriptsize\greekfont, below left=0.5pt]  at (pA)  {,Α};
+  \node[arch lbl, font=\scriptsize\greekfont, below left=1pt]    at (L)   {Λ};
+  \node[arch lbl, font=\scriptsize\greekfont, above right=0.8pt] at (pD)  {,Δ};
+
+  \node[arch lbl, font=\scriptsize\greekfont, left=1.2pt]        at (N)   {Ν};
+  \node[arch lbl, font=\scriptsize\greekfont, right=1.2pt]       at (Xi)  {Ξ};
+  \node[arch lbl, font=\scriptsize\greekfont, above left=0.5pt]  at (Up)  {,Ζ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt] at (Up)  {Υ};
+  \node[arch lbl, font=\scriptsize\greekfont, below left=0.5pt]  at (Ps)  {Ψ};
+
+  \node[arch lbl, font=\scriptsize\greekfont, above left=0.8pt]  at (H)   {Η};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.8pt] at (pB)  {,Β};
+  \node[arch lbl, font=\scriptsize\greekfont, above right=0.8pt] at (pG)  {,Γ};
+  \node[arch lbl, font=\scriptsize\greekfont, above right=0.8pt] at (pE)  {,Ε};
+  \node[arch lbl, font=\scriptsize\greekfont, below left=0.8pt]  at (pSt) {,ϛ};
+
+  \node[arch lbl, font=\scriptsize\greekfont, right=1.8pt]       at (M)   {Μ};
+  \node[arch lbl, font=\scriptsize\greekfont, right=1.8pt]       at (R)   {Ρ};
+  \node[arch lbl, font=\scriptsize\greekfont, left=1.8pt]        at (O)   {Ο};
+  \node[arch lbl, font=\scriptsize\greekfont, left=1.8pt]        at (Kp)  {ϙ};
+\end{tikzpicture}

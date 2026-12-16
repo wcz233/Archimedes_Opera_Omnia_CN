@@ -1,0 +1,72 @@
+% ============================================================================
+% fig_sl_19.tex — 《论螺线》命题 19（Heiberg II, p. 71）
+% 第二周终点切线之极切距等于第二圆周长的两倍（归谬分支 ΖΑ > 2·C_2：引射线 ΑΡΧΣ 导出矛盾）
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\a{0.62} % 第一圆半径 = 0.62，第二圆半径 = 2a = 1.24
+  \coordinate (A)  at (0, 0);
+  \coordinate (Th) at (0, \a);
+  \coordinate (T)  at (0, 2*\a);
+  \coordinate (Z)  at (-4.60, 0);
+  \coordinate (L)  at (-3.45, 0);
+
+  % 第一圆 ΘΚΗ 与第二圆 ΤΜΝ
+  \draw[arch aux,  line width=0.75pt] (A) circle (\a);
+  \draw[arch main, line width=0.88pt] (A) circle (2*\a);
+
+  % 第一、二周顺时针螺线（始线 ΑΘΤ 向上）并略延入第三周至 Χ
+  \draw[arch main,   line width=0.85pt, domain=0:360, samples=140, smooth]
+    plot ({(\a*\x/360)*cos(90-\x)}, {(\a*\x/360)*sin(90-\x)});
+  \draw[arch accent, line width=1.05pt, domain=360:768, samples=180, smooth]
+    plot ({(\a*\x/360)*cos(90-\x)}, {(\a*\x/360)*sin(90-\x)});
+
+  % 始线 ΑΘΤ 与水平垂线 ΑΛΖ
+  \draw[arch main] (A) -- (T);
+  \draw[arch main] (A) -- (Z);
+
+  % 切线 ΖΝΤΣ（斜率 m = 2a / 4.60 = 0.2696）
+  \pgfmathsetmacro{\m}{2*\a / 4.60}
+  \pgfmathsetmacro{\xN}{-4*\a*\m / (1 + \m*\m)}
+  \pgfmathsetmacro{\yN}{2*\a + \m*\xN}
+  \coordinate (N) at (\xN, \yN);
+
+  % 射线 ΑΡΧΣ（极角 42°，即进入第三周 t = 720 + 48 = 768°）
+  \def\angS{42}
+  \pgfmathsetmacro{\xS}{2*\a / (tan(\angS) - \m)}
+  \pgfmathsetmacro{\yS}{\xS * tan(\angS)}
+  \coordinate (S) at (\xS, \yS);
+  \coordinate (P) at ({2*\a*cos(\angS)}, {2*\a*sin(\angS)});
+  \pgfmathsetmacro{\rX}{\a * 768 / 360}
+  \coordinate (X) at ({\rX*cos(\angS)}, {\rX*sin(\angS)});
+
+  \draw[arch accent, line width=0.95pt] (Z) -- (S);
+  \draw[arch main] (A) -- (S);
+  \draw[arch aux]  (T) -- (P);
+
+  % 标识点（对齐海伯格原图 p. 71）
+  \coordinate (B) at ({(\a*110/360)*cos(90-110)}, {(\a*110/360)*sin(90-110)});
+  \coordinate (G) at ({(\a*280/360)*cos(90-280)}, {(\a*280/360)*sin(90-280)});
+  \coordinate (H) at (-\a, 0);
+  \coordinate (M) at (-2*\a, 0);
+  \coordinate (K) at ({(\a*500/360)*cos(90-500)}, {(\a*500/360)*sin(90-500)});
+  \coordinate (E) at (0, -2*\a);
+
+  \foreach \p in {A, Th, T, Z, L, N, P} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {X, S} { \node[arch pt accent] at (\p) {}; }
+
+  \node[arch lbl, below=2pt] at (A) {Α};
+  \node[arch lbl, right=2pt] at (B) {Β};
+  \node[arch lbl, above left=0pt] at (G) {Γ};
+  \node[arch lbl, below=2pt] at (E) {Ε};
+  \node[arch lbl, below=2pt] at (Z) {Ζ};
+  \node[arch lbl, above left=0pt] at (H) {Η};
+  \node[arch lbl, left=2pt] at (Th) {Θ};
+  \node[arch lbl, below right=1pt] at (K) {Κ};
+  \node[arch lbl, below=2pt] at (L) {Λ};
+  \node[arch lbl, above left=1pt] at (M) {Μ};
+  \node[arch lbl, above left=1pt] at (N) {Ν};
+  \node[arch lbl, below=3pt] at (P) {Ρ};
+  \node[arch lbl accent, right=2pt] at (S) {Σ};
+  \node[arch lbl, above=2pt] at (T) {Τ};
+  \node[arch lbl accent, right=2pt] at (X) {Χ};
+\end{tikzpicture}

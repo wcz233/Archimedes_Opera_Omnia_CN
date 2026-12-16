@@ -1,0 +1,70 @@
+% ============================================================================
+% fig_la_2.tex — Liber Assumptorum, Prop. 2 (Heiberg II, p. 512)
+% Semicircle CBA on diameter AC, tangents DC (at C) and DB (at general B,
+% theta = 76 deg), perpendicular BE to AC, AD meeting BE at F (BF = FE),
+% AB produced meeting CD produced at G (CD = DG).
+% Drawn in the general true configuration (BD tilted, DBEC not a rectangle)
+% to highlight both the true theorem and the Arabic/Latin proof slip.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.6}
+  \pgfmathsetmacro{\th}{76}
+  \pgfmathsetmacro{\Bx}{\R*cos(\th)}
+  \pgfmathsetmacro{\By}{\R*sin(\th)}
+  \pgfmathsetmacro{\Dy}{\R*tan((180-\th)/2)*0} % unused placeholder
+  % Tangent at B=(R cos th, R sin th): x cos th + y sin th = R
+  % Intersects x = R at y_D = R*(1 - cos th)/sin th = R*tan(th/2)
+  \pgfmathsetmacro{\yD}{\R*tan(\th/2)}
+  \pgfmathsetmacro{\yG}{2*\yD}
+  \pgfmathsetmacro{\yF}{\By/2}
+
+  \coordinate (A) at (-\R, 0);
+  \coordinate (C) at (\R, 0);
+  \coordinate (B) at (\Bx, \By);
+  \coordinate (E) at (\Bx, 0);
+  \coordinate (D) at (\R, \yD);
+  \coordinate (G) at (\R, \yG);
+  \coordinate (F) at (\Bx, \yF);
+
+  % Subtle fill of semicircle
+  \fill[arch fill light] (A) -- (C) arc (0:180:\R) -- cycle;
+
+  % Semicircle and diameter AC
+  \draw[arch main] (C) arc (0:180:\R);
+  \draw[arch main] (A) -- (C);
+
+  % Tangents CG (vertical at C) and BD (at B)
+  \draw[arch main] (C) -- (G);
+  \draw[arch main] (B) -- (D);
+
+  % Secant AB produced to G, chord CB
+  \draw[arch aux] (A) -- (G);
+  \draw[arch aux] (C) -- (B);
+
+  % Perpendicular BE and segment AD meeting at F
+  \draw[arch accent] (B) -- (E);
+  \draw[arch aux] (A) -- (D);
+
+  % Right-angle marks at E and C
+  \draw[arch right angle] ($(E)+(0,0.18)$) -- ($(E)+(0.18,0.18)$) -- ($(E)+(0.18,0)$);
+  \draw[arch right angle] ($(C)+(0,0.18)$) -- ($(C)+(-0.18,0.18)$) -- ($(C)+(-0.18,0)$);
+
+  % Equal-segment tick marks on BF = FE
+  \draw[arch accent, line width=0.7pt] ($(B)!0.5!(F)+(-0.08,0)$) -- ($(B)!0.5!(F)+(0.08,0)$);
+  \draw[arch accent, line width=0.7pt] ($(F)!0.5!(E)+(-0.08,0)$) -- ($(F)!0.5!(E)+(0.08,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, G} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (F) {};
+
+  % Exact Heiberg II, p. 512 Latin labels
+  \node[font=\small, text=archInk, below left=1pt]     at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, above left=1.5pt]   at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, below right=1pt]    at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, right=2pt]          at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below=2pt]          at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archCrimson, below right=1pt] at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, above right=1pt]    at (G) {$\mathrm{G}$};
+\end{tikzpicture}

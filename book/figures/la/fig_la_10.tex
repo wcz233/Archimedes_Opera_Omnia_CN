@@ -1,0 +1,75 @@
+% ============================================================================
+% fig_la_10.tex — Liber Assumptorum, Prop. 10 (Heiberg II, p. 519)
+% Tangents DA, DC and secant DB, chord CE || DB, AE cutting DB at F,
+% AC cutting DB at H, perpendicular FG to CE bisects CE at G (CG = GE).
+% Exact analytical geometry: circle center (0,0), R=2.0, A at 80 deg,
+% C at -45 deg => F=(0, y_D), G=(0, y_C) automatically exact midpoint of CE!
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{2.0}
+  \def\angA{80}
+  \def\angC{-45}
+  \pgfmathsetmacro{\mu}{(\angA + \angC)/2}         % 17.5 deg
+  \pgfmathsetmacro{\del}{(\angA - \angC)/2}        % 62.5 deg
+  \pgfmathsetmacro{\OD}{\R/cos(\del)}
+  \pgfmathsetmacro{\xD}{\OD*cos(\mu)}
+  \pgfmathsetmacro{\yD}{\OD*sin(\mu)}
+  \pgfmathsetmacro{\xB}{-sqrt(\R*\R - \yD*\yD)}
+  \pgfmathsetmacro{\xA}{\R*cos(\angA)}
+  \pgfmathsetmacro{\yA}{\R*sin(\angA)}
+  \pgfmathsetmacro{\xC}{\R*cos(\angC)}
+  \pgfmathsetmacro{\yC}{\R*sin(\angC)}
+  % H = AC intersect y = yD
+  \pgfmathsetmacro{\sH}{(\yA - \yD)/(\yA - \yC)}
+  \pgfmathsetmacro{\xH}{\xA + \sH*(\xC - \xA)}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (A) at (\xA, \yA);
+  \coordinate (C) at (\xC, \yC);
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (B) at (\xB, \yD);
+  \coordinate (E) at (-\xC, \yC);
+  \coordinate (F) at (0, \yD);
+  \coordinate (G) at (0, \yC);
+  \coordinate (H) at (\xH, \yD);
+
+  % Circle
+  \draw[arch main] (O) circle (\R);
+
+  % Tangents DA, DC and secant DB
+  \draw[arch main] (D) -- (A);
+  \draw[arch main] (D) -- (C);
+  \draw[arch main] (D) -- (B);
+
+  % Parallel chord CE (bisected at G)
+  \draw[arch accent] (E) -- (C);
+
+  % Chords AE, AC, auxiliary FC, perpendicular FG
+  \draw[arch aux] (E) -- (A);
+  \draw[arch aux] (A) -- (C);
+  \draw[arch aux] (F) -- (C);
+  \draw[arch accent] (F) -- (G);
+
+  % Right-angle mark at G
+  \draw[arch right angle] ($(G)+(0,0.17)$) -- ($(G)+(0.17,0.17)$) -- ($(G)+(0.17,0)$);
+
+  % Equal ticks on EG = GC
+  \draw[arch accent, line width=0.7pt] ($(E)!0.5!(G)+(0,-0.08)$) -- ($(E)!0.5!(G)+(0,0.08)$);
+  \draw[arch accent, line width=0.7pt] ($(G)!0.5!(C)+(0,-0.08)$) -- ($(G)!0.5!(C)+(0,0.08)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (G) {};
+
+  % Exact Heiberg II, p. 519 Latin labels
+  \node[font=\small, text=archInk, above=2pt]           at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, left=2pt]            at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, below right=1.5pt]   at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, right=2pt]           at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below left=1.5pt]    at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, above left=1pt]      at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archCrimson, below=2.5pt]     at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, above right=1pt]     at (H) {$\mathrm{H}$};
+\end{tikzpicture}

@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_pe2_6.tex — De Planorum Aequilibriis II, Prop. 6 (Heiberg II, p. 184)
+% Approximating segment centroid Θ by regularly inscribed polygon centroid E
+% within any prescribed length Z; assumed ΘE >= Z pushes residual center H
+% beyond vertex B, contradicting Postulate 7.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\a{2.6}
+  \def\h{3.5}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (0, \h);
+  \coordinate (H) at (0, \h + 0.72);
+
+  % Inscribed pentagon AKBΛΓ
+  \coordinate (K) at (-0.5*\a, 0.75*\h);
+  \coordinate (L) at ( 0.5*\a, 0.75*\h);
+
+  % Centroid Θ of whole segment (at 3/5 down from B -> y = 0.4*h = 1.40)
+  % and polygon centroid E slightly below Θ (y = 1.08)
+  \coordinate (Th) at (0, 1.48);
+  \coordinate (E)  at (0, 1.08);
+
+  \fill[arch fill light] (A) -- plot[domain=-1:1, samples=60] (\x*\a, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot (\x*\a, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (D) -- (B);
+  \draw[arch accent] (B) -- (H);
+  \draw[arch main] (A) -- (K) -- (B) -- (L) -- (G);
+  \draw[arch aux]  (A) -- (B) -- (G);
+
+  % Auxiliary reference triangle X (top left) and length Z (top right), matching Heiberg p. 184
+  \fill[arch fill accent] (-2.75, 4.15) -- (-0.75, 4.15) -- (-0.75, 5.25) -- cycle;
+  \draw[arch main] (-2.75, 4.15) -- (-0.75, 4.15) -- (-0.75, 5.25) -- cycle;
+  \node[arch lbl] at (-1.30, 4.52) {Χ};
+
+  \draw[arch main] (1.95, 3.85) -- (1.95, 5.25);
+  \draw[arch aux]  (1.85, 3.85) -- (2.05, 3.85);
+  \draw[arch aux]  (1.85, 5.25) -- (2.05, 5.25);
+  \node[arch lbl, right=3pt] at (1.95, 4.55) {Ζ};
+
+  \foreach \pt in {A, B, G, D, K, L} \node[arch pt] at (\pt) {};
+  \foreach \pt in {H, Th, E} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+  \node[arch lbl, above right=1.5pt] at (B) {Β};
+  \node[arch lbl accent, above=2pt] at (H)  {Η};
+  \node[arch lbl, above left=1.5pt] at (K)  {Κ};
+  \node[arch lbl, above right=1.5pt] at (L) {Λ};
+  \node[arch lbl accent, left=3pt]  at (Th) {Θ};
+  \node[arch lbl accent, right=3pt] at (E)  {Ε};
+\end{tikzpicture}

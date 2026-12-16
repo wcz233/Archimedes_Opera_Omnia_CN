@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_eut_sc2a_sporus.tex — Sporus's Method (Heiberg III, p. 76)
+% Semicircle ΔΑΕ (diameter ΔΕ, center Β, radius ΒΑ), ΒΑ : ΒΓ = 2 : 1,
+% ray ΕΓΖ, transversal ΔΗΘΚ with exact equality ΗΘ = ΘΚ, perpendiculars
+% ΗΛ and ΚΝΜ to ΔΕ, and standalone mean proportional Ξ below.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{2.30}
+  \pgfmathsetmacro{\xM}{0.227024 * \R}
+  \pgfmathsetmacro{\yK}{sqrt(\R*\R - \xM*\xM)}
+  \pgfmathsetmacro{\yT}{\R / (2^(1/3))}
+  \pgfmathsetmacro{\yH}{0.5*(\R + \xM)}
+  \pgfmathsetmacro{\yN}{0.5*(\R - \xM)}
+  \pgfmathsetmacro{\lenXi}{\R / (2^(2/3))}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (D) at (-\R, 0);
+  \coordinate (E) at ( \R, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (G) at (0, \R/2);
+  \coordinate (Z) at (-0.6*\R, 0.8*\R);
+  \coordinate (T) at (0, \yT);
+  \coordinate (H) at (-\xM, \yH);
+  \coordinate (K) at ( \xM, \yK);
+  \coordinate (L) at (-\xM, 0);
+  \coordinate (M) at ( \xM, 0);
+  \coordinate (N) at ( \xM, \yN);
+
+  % Light fill of semicircle
+  \fill[arch fill light] (E) arc (0:180:\R) -- cycle;
+
+  % Semicircle, diameter ΔΕ, vertical radius ΒΑ
+  \draw[arch main] (E) arc (0:180:\R);
+  \draw[arch main] (D) -- (E);
+  \draw[arch main] (B) -- (A);
+
+  % Ray ΕΓΖ and transversal ΔΗΘΚ
+  \draw[arch main]   (E) -- (Z);
+  \draw[arch accent] (D) -- (K);
+
+  % Perpendiculars ΗΛ and ΚΝΜ
+  \draw[arch aux] (H) -- (L);
+  \draw[arch aux] (K) -- (M);
+
+  % Standalone mean proportional segment Ξ below ΔΕ
+  \draw[arch accent] (-\lenXi/2, -1.00) -- (\lenXi/2, -1.00);
+  \draw[arch accent] (-\lenXi/2, -0.92) -- (-\lenXi/2, -1.08);
+  \draw[arch accent] ( \lenXi/2, -0.92) -- ( \lenXi/2, -1.08);
+  \node[arch lbl accent, above=1.5pt] at (0, -1.00) {Ξ};
+
+  \foreach \pt in {B, D, E, A, G, Z, L, M, N} \node[arch pt] at (\pt) {};
+  \foreach \pt in {H, T, K} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, left=2pt]           at (D) {Δ};
+  \node[arch lbl, right=2pt]          at (E) {Ε};
+  \node[arch lbl, below=2pt]          at (B) {Β};
+  \node[arch lbl, above=2pt]          at (A) {Α};
+  \node[arch lbl, below left=1pt]     at (G) {Γ};
+  \node[arch lbl, above left=1pt]     at (Z) {Ζ};
+  \node[arch lbl, below=2pt]          at (L) {Λ};
+  \node[arch lbl, below=2pt]          at (M) {Μ};
+  \node[arch lbl, right=2pt]          at (N) {Ν};
+  \node[arch lbl accent, above=2pt]   at (H) {Η};
+  \node[arch lbl accent, above left=1pt] at (T) {Θ};
+  \node[arch lbl accent, above right=1pt] at (K) {Κ};
+\end{tikzpicture}

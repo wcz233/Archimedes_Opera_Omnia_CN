@@ -1,0 +1,46 @@
+% ============================================================================
+% fig_sc1_28.tex — De Sphaera et Cylindro I, Prop. 28 (Heiberg I, p. 109)
+% Concentric circles ABΓΔ (inner sphere great circle) and EZHΘ (outer sphere),
+% circumscribed regular octagon tangent to ABΓΔ, vertical tangency chord KΔ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\r{1.75}
+  \pgfmathsetmacro{\R}{\r / cos(22.5)} % exact circumradius of regular octagon
+
+  % Outer sphere circle EZHΘ and circumscribed regular octagon
+  \draw[arch main] (0,0) circle (\R);
+  \fill[arch fill light] (0,0) circle (\r);
+  \draw[arch main] (0,0) circle (\r);
+
+  % Octagon vertices at 0, 45, 90, 135, 180, 225, 270, 315 deg
+  \draw[arch main]
+    (0:\R) -- (45:\R) -- (90:\R) -- (135:\R) -- (180:\R) -- (225:\R) -- (270:\R) -- (315:\R) -- cycle;
+
+  % Diameters EH (horizontal) and ZΘ (vertical)
+  \coordinate (E)  at (180:\R);
+  \coordinate (H)  at (  0:\R);
+  \coordinate (Z)  at ( 90:\R);
+  \coordinate (Th) at (270:\R);
+  \coordinate (A)  at (180:\r);
+  \coordinate (G)  at (  0:\r);
+  \coordinate (B)  at ( 90:\r);
+
+  % Tangency points K (112.5°) and Δ (-112.5° = 247.5°) on inner circle
+  \coordinate (K)  at (112.5:\r);
+  \coordinate (D)  at (247.5:\r);
+
+  \draw[arch aux]    (E) -- (H);
+  \draw[arch aux]    (Z) -- (Th);
+  \draw[arch accent] (K) -- (D);
+
+  \foreach \pt in {E, H, Z, Th, A, G, B, K, D} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]        at (E)  {Ε};
+  \node[arch lbl, right=2pt]       at (H)  {Η};
+  \node[arch lbl, above=2pt]       at (Z)  {Ζ};
+  \node[arch lbl, below=2pt]       at (Th) {Θ};
+  \node[arch lbl, below right=0pt] at (A)  {Α};
+  \node[arch lbl, below left=0pt]  at (G)  {Γ};
+  \node[arch lbl, below right=0pt] at (B)  {Β};
+  \node[arch lbl accent, below right=0pt] at (K) {Κ};
+  \node[arch lbl accent, above right=0pt] at (D) {Δ};
+\end{tikzpicture}

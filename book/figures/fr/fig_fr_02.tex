@@ -1,0 +1,65 @@
+\begin{tikzpicture}[scale=1.05]
+  % 原正四面体四顶点（正交三维投影）
+  \coordinate (T0) at (0.000, 2.928);
+  \coordinate (T1) at (-2.236, -0.853);
+  \coordinate (T2) at (0.707, -1.539);
+  \coordinate (T3) at (1.530, -0.536);
+
+  % 截角四面体 12 顶点（棱三等分点）
+  \coordinate (P01) at (-0.745, 1.668);
+  \coordinate (P02) at (0.236, 1.439);
+  \coordinate (P03) at (0.510, 1.773);
+  \coordinate (P10) at (-1.491, 0.407);
+  \coordinate (P12) at (-1.255, -1.082);
+  \coordinate (P13) at (-0.981, -0.747);
+  \coordinate (P20) at (0.471, -0.050);
+  \coordinate (P21) at (-0.274, -1.310);
+  \coordinate (P23) at (0.981, -1.205);
+  \coordinate (P30) at (1.020, 0.618);
+  \coordinate (P31) at (0.274, -0.642);
+  \coordinate (P32) at (1.255, -0.870);
+
+  % 两个可见正六边形面浅底色 + 两个可见截角正三角形面淡红高亮
+  \fill[arch fill light] (P01) -- (P10) -- (P12) -- (P21) -- (P20) -- (P02) -- cycle;
+  \fill[archSlate!15]    (P02) -- (P20) -- (P23) -- (P32) -- (P30) -- (P03) -- cycle;
+  \fill[arch fill accent] (P01) -- (P02) -- (P03) -- cycle;
+  \fill[arch fill accent] (P20) -- (P21) -- (P23) -- cycle;
+
+  % 被截去的原四面体四个顶角（极细虚线示意三等分截角）
+  \draw[arch thin, dotted] (P01) -- (T0) -- (P02) (T0) -- (P03);
+  \draw[arch thin, dotted] (P10) -- (T1) -- (P12) (T1) -- (P13);
+  \draw[arch thin, dotted] (P20) -- (T2) -- (P21) (T2) -- (P23);
+  \draw[arch thin, dotted] (P30) -- (T3) -- (P32) (T3) -- (P31);
+
+  % 背面不可见棱（5 条虚线）
+  \draw[arch dash] (P13) -- (P31);
+  \draw[arch dash] (P12) -- (P13);
+  \draw[arch dash] (P10) -- (P13);
+  \draw[arch dash] (P30) -- (P31);
+  \draw[arch dash] (P31) -- (P32);
+
+  % 正面可见棱（13 条实线）
+  \draw[arch main] (P01) -- (P10);
+  \draw[arch main] (P02) -- (P20);
+  \draw[arch main] (P03) -- (P30);
+  \draw[arch main] (P12) -- (P21);
+  \draw[arch main] (P23) -- (P32);
+  \draw[arch main] (P10) -- (P12);
+  \draw[arch main] (P30) -- (P32);
+  % 截出的可见正三角形面边界用强调红线标示
+  \draw[arch accent] (P01) -- (P02) -- (P03) -- cycle;
+  \draw[arch accent] (P20) -- (P21) -- (P23) -- cycle;
+
+  % 12 个顶点圆点
+  \foreach \p in {P01,P02,P03,P10,P12,P20,P21,P23,P30,P32}{
+    \node[arch pt] at (\p) {};
+  }
+  \node[arch pt, fill=archMuted] at (P13) {};
+  \node[arch pt, fill=archMuted] at (P31) {};
+
+  % 简洁中文说明标注（无重叠）
+  \node[font=\footnotesize, text=archMuted, above=2pt] at (T0) {截去原四面体顶角};
+  \node[font=\footnotesize, text=archCrimson, right=6pt] at (0.55, 1.78) {截出正三角形（共 4 面）};
+  \node[font=\footnotesize, text=archSlate, left=6pt] at (-1.52, 0.35) {余留正六边形（共 4 面）};
+  \node[font=\footnotesize, text=archMuted, below=4pt] at (0.0, -1.75) {每棱三等分截角：$F = 8,\; V = 12,\; E = 18$（每顶点 $3.6.6$）};
+\end{tikzpicture}

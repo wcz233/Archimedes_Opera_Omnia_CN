@@ -1,0 +1,33 @@
+% ============================================================================
+% fig_fb1_1.tex — De Corporibus Fluitantibus I, Prop. 1
+% Heiberg II, p. 318 / Codex C Arch03v (88r1), Fig. 1.1.1
+% Circle ΔΑΒΓ with center Κ and radii ΚΑ, ΚΒ
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{1.95}
+  \coordinate (K) at (0,0);
+  \coordinate (A) at (142:\R);
+  \coordinate (B) at (38:\R);
+  \coordinate (D) at (218:\R);
+  \coordinate (G) at (322:\R);
+
+  % Circle section ΔΑΒΓ
+  \fill[arch fill light] (K) circle (\R);
+  \draw[arch main] (K) circle (\R);
+
+  % Radii ΚΑ and ΚΒ (supposed unequal in reductio)
+  \draw[arch accent] (K) -- (A);
+  \draw[arch accent] (K) -- (B);
+
+  % Points
+  \foreach \pt in {K, A, B, D, G} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Unicode Greek labels matching Codex C & Heiberg II, p. 318
+  \node[arch lbl, below=3pt]       at (K) {Κ};
+  \node[arch lbl, above left=2pt]  at (A) {Α};
+  \node[arch lbl, above right=2pt] at (B) {Β};
+  \node[arch lbl, below left=2pt]  at (D) {Δ};
+  \node[arch lbl, below right=2pt] at (G) {Γ};
+\end{tikzpicture}

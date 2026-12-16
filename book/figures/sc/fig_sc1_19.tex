@@ -1,0 +1,78 @@
+% ============================================================================
+% fig_sc1_19.tex — De Sphaera et Cylindro I, Prop. 19 (Heiberg I, p. 81)
+% Isosceles cone ABΓ cut by ΔE || AΓ, base center Z, inner rhombus BΔZE,
+% perpendicular ZH to AB; auxiliary cones MNΞ, OΠP, KΘΛ (all of altitude ZH).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left panel: Cone ABΓ with inner rhombus BΔZE ---
+  \begin{scope}[shift={(0, 0)}]
+    \coordinate (B) at (1.50, 2.55);
+    \coordinate (A) at (0.00, 0.00);
+    \coordinate (Z) at (1.50, 0.00);
+    \coordinate (G) at (3.00, 0.00);
+    \coordinate (D) at ($(B)!0.52!(A)$);
+    \coordinate (E) at ($(B)!0.52!(G)$);
+    \coordinate (H) at ($(A)!(Z)!(B)$);
+
+    % Shade frustum remainder (cone ABΓ minus rhombus BΔZE)
+    \fill[arch fill accent] (A) -- (D) -- (Z) -- cycle;
+    \fill[arch fill accent] (G) -- (E) -- (Z) -- cycle;
+    \fill[arch fill light]  (B) -- (D) -- (Z) -- (E) -- cycle;
+
+    \draw[arch main]   (B) -- (A) -- (G) -- cycle;
+    \draw[arch main]   (D) -- (E);
+    \draw[arch main]   (D) -- (Z) -- (E);
+    \draw[arch aux]    (B) -- (Z);
+    \draw[arch accent] (Z) -- (H);
+
+    \draw[arch right angle] ($(H)!0.15cm!(Z)$) -- ($($(H)!0.15cm!(Z)$) + ($(H)!0.15cm!(A)$) - (H)$) -- ($(H)!0.15cm!(A)$);
+
+    \foreach \pt in {A, B, G, D, E, Z, H} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (B) {Β};
+    \node[arch lbl, below left=1pt]   at (A) {Α};
+    \node[arch lbl, below right=1pt]  at (G) {Γ};
+    \node[arch lbl, left=2pt]         at (D) {Δ};
+    \node[arch lbl, right=2pt]        at (E) {Ε};
+    \node[arch lbl, below=2pt]        at (Z) {Ζ};
+    \node[arch lbl accent, left=2pt]  at (H) {Η};
+    \node[font=\scriptsize, text=archMuted] at (1.50, -0.65) {(a) 圆锥 \glet{ΑΒΓ} 减去菱形 \glet{ΒΔΖΕ}};
+  \end{scope}
+
+  % --- Right panel: Three equal-altitude cones MNΞ, OΠP, ΘKΛ ---
+  \begin{scope}[shift={(4.4, 0.05)}]
+    % Cone MNΞ (top — largest base = full surface of ABΓ)
+    \coordinate (M)  at (0.00, 1.95);
+    \coordinate (N)  at (3.60, 1.95);
+    \coordinate (Xi) at (1.80, 2.75);
+    \fill[arch fill light] (M) -- (Xi) -- (N) -- cycle;
+    \draw[arch main] (M) -- (Xi) -- (N) -- cycle;
+    \draw[arch dash] (Xi) -- (1.80, 1.95);
+    \node[arch lbl, left=2pt]  at (M)  {Μ};
+    \node[arch lbl, right=2pt] at (N)  {Ν};
+    \node[arch lbl, above=1pt] at (Xi) {Ξ};
+
+    % Cone OΠP (middle — base = surface of ΔBE)
+    \coordinate (O)  at (0.45, 0.90);
+    \coordinate (P)  at (2.25, 0.90);
+    \coordinate (Pi) at (1.35, 1.70);
+    \fill[arch fill light] (O) -- (Pi) -- (P) -- cycle;
+    \draw[arch main] (O) -- (Pi) -- (P) -- cycle;
+    \draw[arch dash] (Pi) -- (1.35, 0.90);
+    \node[arch lbl, left=2pt]  at (O)  {Ο};
+    \node[arch lbl, right=2pt] at (P)  {Ρ};
+    \node[arch lbl, above=1pt] at (Pi) {Π};
+
+    % Cone KΘΛ (bottom — base = frustum surface between ΔE, AΓ)
+    \coordinate (Th) at (0.35, -0.15);
+    \coordinate (La) at (3.25, -0.15);
+    \coordinate (K)  at (1.80, 0.65);
+    \fill[arch fill accent] (Th) -- (K) -- (La) -- cycle;
+    \draw[arch main] (Th) -- (K) -- (La) -- cycle;
+    \draw[arch dash] (K) -- (1.80, -0.15);
+    \node[arch lbl, left=2pt]  at (Th) {Θ};
+    \node[arch lbl, right=2pt] at (La) {Λ};
+    \node[arch lbl, above=1pt] at (K)  {Κ};
+
+    \node[font=\scriptsize, text=archMuted] at (1.80, -0.70) {(b) 等高圆锥 \glet{ΜΝΞ}、\glet{ΟΠΡ} 与 \glet{ΚΘΛ}};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,113 @@
+% ============================================================================
+% fig_mt_9.tex — Ad Eratosthenem Methodus, Prop. 9 (Heiberg II, p. 479)
+% Centre of gravity of any spherical segment BAΔ (shown > hemisphere):
+% Great circle ABΓΔ, diameter AΓ, cutting chord BΔ at H, extension ΓΞ = r,
+% lever ΘAΓ (ΘA = AΓ, fulcrum A), auxiliary cone AEZ (HE = HZ = AH),
+% inscribed cone ABΔ, slice KΛ cutting circle at K, Λ, cone AEZ at Ρ, Ο,
+% axis at Π; exact centroids Χ (segment) & Φ (cone AEZ, AΦ = 3/4 AH);
+% cylinder MN = M + N suspended at Θ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Exact circle: r = 1.65, center (1.65, 0), A(0,0), Γ(3.30,0), Θ(-3.30,0), Ξ(4.95,0)
+  \coordinate (A)   at (0, 0);
+  \coordinate (G)   at (3.30, 0);
+  \coordinate (Tht) at (-3.30, 0);
+  \coordinate (Xi)  at (4.95, 0);
+
+  % Cutting plane at H(2.30, 0): HΓ = 1.00, y_Δ = sqrt(2.30*1.00) = 1.5166
+  \coordinate (H)   at (2.30, 0);
+  \coordinate (D)   at (2.30, 1.5166);
+  \coordinate (B)   at (2.30, -1.5166);
+
+  % Auxiliary cone AEZ (HZ = HE = AH = 2.30)
+  \coordinate (Z)   at (2.30, 2.30);
+  \coordinate (E)   at (2.30, -2.30);
+
+  % Vertical slice KΛ at x = 0.65:
+  % circle y = +/- sqrt(0.65*2.65) = +/- 1.3124; cone AEZ y = +/- 0.65
+  \coordinate (Pi)  at (0.65, 0);
+  \coordinate (L)   at (0.65, 1.3124);
+  \coordinate (K)   at (0.65, -1.3124);
+  \coordinate (O)   at (0.65, 0.65);
+  \coordinate (Rho) at (0.65, -0.65);
+
+  % Exact centroids on AH:
+  % Segment centroid Χ: AΧ = 2.30 * (2.30 + 4*1.00) / (4.60 + 6*1.00) = 1.3670
+  % Cone AEZ centroid Φ: AΦ = (3/4)*2.30 = 1.7250
+  \coordinate (Chi) at (1.3670, 0);
+  \coordinate (Phi) at (1.7250, 0);
+
+  % Suspended cylinder MN = N (left) + M (right) at Θ(-3.30, 0)
+  \coordinate (Cnl) at (-4.18, -1.38);
+  \coordinate (Cnr) at (-3.70, 1.38);
+  \coordinate (Cmr) at (-3.14, 1.38);
+
+  % Subtle fill of spherical segment BAΔ
+  \begin{scope}
+    \clip (-0.1, -1.8) rectangle (2.30, 1.8);
+    \fill[arch fill light] (1.65, 0) circle (1.65);
+  \end{scope}
+
+  % Suspended cylinder MN = N + M at Θ
+  \draw[arch fill light] (-4.18, -1.38) rectangle (-3.14, 1.38);
+  \draw[arch main] (-4.18, -1.38) rectangle (-3.14, 1.38);
+  \draw[arch main] (-3.70, -1.38) -- (-3.70, 1.38);
+
+  % Great circle ABΓΔ and cutting line EZ (containing BΔ)
+  \draw[arch main, line width=0.95pt] (1.65, 0) circle (1.65);
+  \draw[arch main] (E) -- (Z);
+
+  % Auxiliary cone AEZ and inscribed cone ABΔ
+  \draw[arch main] (A) -- (Z);
+  \draw[arch main] (A) -- (E);
+  \draw[arch aux]  (A) -- (D);
+  \draw[arch aux]  (A) -- (B);
+
+  % Chords AΛ, AK (matching Heiberg II, p. 479)
+  \draw[arch thin] (A) -- (L);
+  \draw[arch thin] (A) -- (K);
+
+  % Lever ΘAΓΞ
+  \draw[arch main, line width=0.9pt] (Tht) -- (Xi);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch main] ($(Xi)+(0,-0.12)$) -- ($(Xi)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Vertical slice KΛ (highlighted)
+  \draw[arch accent, line width=1.15pt] (L) -- (K);
+
+  % Points
+  \foreach \pt in {A, G, Tht, Xi, H, D, B, Z, E, Pi, L, K, O, Rho, Chi, Phi} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (Chi) {};
+  \node[arch pt accent] at (Phi) {};
+
+  % Exact Unicode Greek labels matching Heiberg II, p. 479
+  \node[arch lbl accent, above left=2pt]  at (A)   {Α};
+  \node[arch lbl, below right=1.5pt]      at (G)   {Γ};
+  \node[arch lbl, above left=1.5pt]       at (Tht) {Θ};
+  \node[arch lbl, right=2pt]              at (Xi)  {Ξ};
+  \node[arch lbl, above right=1.5pt]      at (H)   {Η};
+  \node[arch lbl, above right=1.5pt]      at (D)   {Δ};
+  \node[arch lbl, below right=1.5pt]      at (B)   {Β};
+  \node[arch lbl, above=2pt]              at (Z)   {Ζ};
+  \node[arch lbl, below=2pt]              at (E)   {Ε};
+  \node[arch lbl, below right=1pt]        at (Pi)  {Π};
+  \node[arch lbl accent, above=2pt]       at (L)   {Λ};
+  \node[arch lbl accent, below=2pt]       at (K)   {Κ};
+  \node[arch lbl, right=2pt]              at (O)   {Ο};
+  \node[arch lbl, right=2pt]              at (Rho) {Ρ};
+  \node[arch lbl accent, above=3pt]       at (Chi) {Χ};
+  \node[arch lbl accent, below=3pt]       at (Phi) {Φ};
+
+  % Cylinder compartment labels Ν and Μ
+  \node[arch lbl, above=2pt] at (-3.94, 1.38) {Ν};
+  \node[arch lbl, above=2pt] at (-3.42, 1.38) {Μ};
+
+  % Subtle annotations
+  \node[font=\scriptsize, text=archMuted] at (-1.62, 0.42) {天平横梁 \glet{ΘΑΓ}};
+  \node[font=\scriptsize, text=archMuted] at (4.12, -0.38) {\glet{ΓΞ} $= r$};
+  \node[font=\scriptsize, text=archCrimson] at (-1.62, -0.45) {球冠重心 \glet{Χ}；锥重心 \glet{Φ}};
+\end{tikzpicture}

@@ -1,0 +1,74 @@
+% ============================================================================
+% fig_sc1_26.tex — De Sphaera et Cylindro I, Prop. 26 (Heiberg I, p. 103)
+% Great circle ABΓΔ (vertical AΓ, horizontal ΔB, center X), 12-gon vertices
+% clockwise A, Z, H, B, Θ, I, Γ, K, Λ, Δ, M, N with radial spokes from X
+% defining the inner cones/rhombi, and equivalent right cone P.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Great circle ABΓΔ with radial conical decomposition from center X ---
+  \begin{scope}[shift={(0,0)}]
+    \def\R{2.10}
+    \coordinate (X)  at (0,0);
+    \coordinate (A)  at ( 90:\R);
+    \coordinate (Z)  at ( 60:\R);
+    \coordinate (H)  at ( 30:\R);
+    \coordinate (B)  at (  0:\R);
+    \coordinate (Th) at (-30:\R);
+    \coordinate (I)  at (-60:\R);
+    \coordinate (G)  at (-90:\R);
+    \coordinate (K)  at (-120:\R);
+    \coordinate (La) at (-150:\R);
+    \coordinate (D)  at (180:\R);
+    \coordinate (M)  at (150:\R);
+    \coordinate (N)  at (120:\R);
+
+    % Highlight top rhombus XNAZ and frustum-cone slice
+    \fill[arch fill accent] (A) -- (Z) -- (X) -- (N) -- cycle;
+    \fill[arch fill light]  (Z) -- (H) -- (X) -- cycle;
+    \fill[arch fill light]  (N) -- (M) -- (X) -- cycle;
+
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (A) -- (Z) -- (H) -- (B) -- (Th) -- (I) -- (G) -- (K) -- (La) -- (D) -- (M) -- (N) -- cycle;
+
+    % Horizontal chords ZN, HM, ΔB, ΛΘ, KI
+    \draw[arch aux] (Z) -- (N);
+    \draw[arch aux] (H) -- (M);
+    \draw[arch aux] (D) -- (B);
+    \draw[arch aux] (La) -- (Th);
+    \draw[arch aux] (K) -- (I);
+
+    % Radial lines through center X (vertical axis AΓ + diagonals)
+    \draw[arch main] (A) -- (G);
+    \draw[arch main] (N) -- (I);
+    \draw[arch main] (Z) -- (K);
+    \draw[arch main] (M) -- (Th);
+    \draw[arch main] (H) -- (La);
+
+    \foreach \pt in {X, A, Z, H, B, Th, I, G, K, La, D, M, N} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (A)  {Α};
+    \node[arch lbl, above right=1pt]  at (Z)  {Ζ};
+    \node[arch lbl, above right=1pt]  at (H)  {Η};
+    \node[arch lbl, right=2pt]        at (B)  {Β};
+    \node[arch lbl, below right=1pt]  at (Th) {Θ};
+    \node[arch lbl, below right=1pt]  at (I)  {Ι};
+    \node[arch lbl, below=2pt]        at (G)  {Γ};
+    \node[arch lbl, below left=1pt]   at (K)  {Κ};
+    \node[arch lbl, below left=1pt]   at (La) {Λ};
+    \node[arch lbl, left=2pt]         at (D)  {Δ};
+    \node[arch lbl, above left=1pt]   at (M)  {Μ};
+    \node[arch lbl, above left=1pt]   at (N)  {Ν};
+    \node[arch lbl accent, above right=0pt] at (X) {Χ};
+  \end{scope}
+
+  % --- Right: Equivalent right cone P ---
+  \begin{scope}[shift={(3.5, -0.65)}]
+    \coordinate (P1) at (0, 0);
+    \coordinate (P2) at (3.4, 0);
+    \coordinate (P3) at (1.7, 1.55);
+    \fill[arch fill accent] (P1) -- (P3) -- (P2) -- cycle;
+    \draw[arch main] (P1) -- (P3) -- (P2) -- cycle;
+    \draw[arch dash] (P3) -- (1.7, 0);
+    \node[arch lbl accent] at (1.7, 0.55) {Ρ};
+    \node[font=\scriptsize, text=archMuted, align=center] at (1.7, -0.55) {等积圆锥 \glet{Ρ}\\（底 $=$ 内接体表面积，高 $=$ 边心距）};
+  \end{scope}
+\end{tikzpicture}

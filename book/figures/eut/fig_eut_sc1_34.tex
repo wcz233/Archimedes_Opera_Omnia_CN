@@ -1,0 +1,83 @@
+% ============================================================================
+% fig_eut_sc1_34.tex — Eutocius in De Sphaera et Cylindro I, Prop. 34 (Heiberg III, p. 41)
+% Arithmetic interpolation H, Θ between AB and ΓK vs. geometric continued proportion AB, H, Λ, M:
+% AB = 4, H = 3, Θ = 2, ΓK = 1 -> Λ = 9/4 = 2.25 (> Θ), M = 27/16 = 1.6875 (> ΓK).
+% Column order left-to-right faithfully matches Heiberg III, p. 41: AB, H, Θ, ΓK, Λ, M.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Exact mathematical heights (units = cm):
+  % AB = 4.20, ΓK = BΔ = 1.20 -> AΔ = 3.00 trisected into AE = EZ = ZΔ = 1.00
+  % H = EB = 3.20, Θ = ZB = 2.20
+  % Λ = H^2 / AB = 10.24 / 4.20 = 2.438 (> Θ = 2.20)
+  % M = Λ^2 / H = H^3 / AB^2 = 32.768 / 17.64 = 1.858 (> ΓK = 1.20)
+  \def\yA{4.20}
+  \def\yE{3.20}
+  \def\yZ{2.20}
+  \def\yD{1.20}
+  \pgfmathsetmacro{\yLa}{(\yE*\yE)/\yA}
+  \pgfmathsetmacro{\yM}{(\yE*\yE*\yE)/(\yA*\yA)}
+
+  \coordinate (B)  at (0.0, 0.0);
+  \coordinate (D)  at (0.0, \yD);
+  \coordinate (Z)  at (0.0, \yZ);
+  \coordinate (E)  at (0.0, \yE);
+  \coordinate (A)  at (0.0, \yA);
+
+  % Subtle horizontal reference lines showing H = EB, Θ = ZB, ΓK = ΔB
+  \draw[arch dash] (0.0, \yE) -- (1.05, \yE);
+  \draw[arch dash] (0.0, \yZ) -- (2.10, \yZ);
+  \draw[arch dash] (0.0, \yD) -- (3.15, \yD);
+
+  % Column 1: AB with equal trisection points E, Z, Δ
+  \draw[arch main] (B) -- (A);
+  \foreach \pt in {A, E, Z, D, B} {
+    \draw[arch aux] ($(\pt)+(-0.10,0)$) -- ($(\pt)+(0.10,0)$);
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch lbl, left=4pt] at (A) {Α};
+  \node[arch lbl, left=4pt] at (E) {Ε};
+  \node[arch lbl, left=4pt] at (Z) {Ζ};
+  \node[arch lbl, left=4pt] at (D) {Δ};
+  \node[arch lbl, left=4pt] at (B) {Β};
+
+  % Column 2: H (= EB)
+  \draw[arch main] (1.05, 0) -- (1.05, \yE);
+  \foreach \y in {0, \yE} {
+    \draw[arch aux] (0.95, \y) -- (1.15, \y);
+    \node[arch pt] at (1.05, \y) {};
+  }
+  \node[arch lbl, right=3pt] at (1.05, {0.5*\yE}) {Η};
+
+  % Column 3: Θ (= ZB)
+  \draw[arch main] (2.10, 0) -- (2.10, \yZ);
+  \foreach \y in {0, \yZ} {
+    \draw[arch aux] (2.00, \y) -- (2.20, \y);
+    \node[arch pt] at (2.10, \y) {};
+  }
+  \node[arch lbl, right=3pt] at (2.10, {0.34*\yZ}) {Θ};
+
+  % Column 4: ΓK (= BΔ)
+  \draw[arch main] (3.15, 0) -- (3.15, \yD);
+  \foreach \y in {0, \yD} {
+    \draw[arch aux] (3.05, \y) -- (3.25, \y);
+    \node[arch pt] at (3.15, \y) {};
+  }
+  \node[arch lbl, above=2pt] at (3.15, \yD) {Γ};
+  \node[arch lbl, below=2pt] at (3.15, 0)   {Κ};
+
+  % Column 5: Λ (third geometric proportional, Λ > Θ)
+  \draw[arch accent] (4.35, 0) -- (4.35, \yLa);
+  \foreach \y in {0, \yLa} {
+    \draw[arch aux] (4.25, \y) -- (4.45, \y);
+    \node[arch pt accent] at (4.35, \y) {};
+  }
+  \node[arch lbl accent, right=3pt] at (4.35, {0.5*\yLa}) {Λ};
+
+  % Column 6: M (fourth geometric proportional, M > ΓK)
+  \draw[arch accent] (5.45, 0) -- (5.45, \yM);
+  \foreach \y in {0, \yM} {
+    \draw[arch aux] (5.35, \y) -- (5.55, \y);
+    \node[arch pt accent] at (5.45, \y) {};
+  }
+  \node[arch lbl accent, right=3pt] at (5.45, {0.5*\yM}) {Μ};
+\end{tikzpicture}

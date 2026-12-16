@@ -1,0 +1,51 @@
+% ============================================================================
+% fig_eut_sc2a_nicomedes_neusis.tex — Nicomedes' Conchoid Neusis Lemma
+% (Heiberg III, p. 105)
+% Given angle Α (between ruler ΑΒ and ray ΑΗ) and external point Γ:
+% perpendicular ΓΘΔ (ΔΘ = given interval), first conchoid ΕΔΖ intersecting
+% ray ΑΗ at Η, ray ΓΚΗ cutting off exact segment ΚΗ = ΔΘ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\b{1.05}
+  \def\d{1.45}
+
+  \coordinate (G)  at (0, -\b);
+  \coordinate (Th) at (0, 0);
+  \coordinate (D)  at (0, \d);
+  \coordinate (A)  at (-1.05, 0);
+
+  % Exact point Η on conchoid at φ = 50°
+  \pgfmathsetmacro{\xK}{\b/tan(50)}
+  \pgfmathsetmacro{\xH}{\xK + \d*cos(50)}
+  \pgfmathsetmacro{\yH}{\d*sin(50)}
+  \coordinate (K) at (\xK, 0);
+  \coordinate (H) at (\xH, \yH);
+
+  % Ruler ΑΒ and perpendicular ΓΘΔ
+  \draw[arch main] (-2.95, 0) -- (3.05, 0);
+  \draw[arch main] (G) -- (D);
+
+  % Exact First Conchoid ΕΔΖ
+  \draw[arch accent, line width=1.05pt, samples=70, domain=28:152]
+    plot ({\b*cos(\x)/sin(\x) + \d*cos(\x)}, {\d*sin(\x)});
+
+  % Given angle side ΑΗ and neusis ray ΓΚΗ
+  \draw[arch main]   (A) -- (H);
+  \draw[arch main]   (G) -- (K);
+  \draw[arch accent, line width=1.05pt] (K) -- (H);
+
+  \draw[arch right angle] (0.16, 0) -- (0.16, 0.16) -- (0, 0.16);
+
+  \foreach \pt in {G, Th, D, A, K} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (H) {};
+
+  \node[arch lbl, below=2pt]        at (A)  {Α};
+  \node[arch lbl, below=2pt]        at (2.95, 0) {Β};
+  \node[arch lbl, below=2pt]        at (G)  {Γ};
+  \node[arch lbl, below left=0.5pt] at (Th) {Θ};
+  \node[arch lbl, above=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=0.5pt] at (K) {Κ};
+  \node[arch lbl accent, above=2.5pt] at (H) {Η};
+  \node[arch lbl accent, above=2pt] at ({\b*cos(150)/sin(150)+\d*cos(150)}, {\d*sin(150)}) {Ε};
+  \node[arch lbl accent, above=2pt] at ({\b*cos(30)/sin(30)+\d*cos(30)}, {\d*sin(30)}) {Ζ};
+\end{tikzpicture}

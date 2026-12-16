@@ -1,0 +1,65 @@
+% ============================================================================
+% fig_sc1_1.tex — De Sphaera et Cylindro I, Prop. 1 (Heiberg I, p. 11)
+% Exact Heiberg topology & Greek lettering: Circle circumscribed by pentagon
+% Α-Γ-Ε-Η-Κ with tangency points Β, Δ, Ζ, Θ, Λ (counterclockwise from top).
+% ============================================================================
+\begin{tikzpicture}[scale=1.1]
+  \def\R{1.85}
+  \coordinate (O) at (0,0);
+
+  % Five tangency points on circle (angles chosen to mirror Heiberg I, p. 11)
+  \def\aL{66}   % Λ
+  \def\aB{132}  % Β
+  \def\aD{200}  % Δ
+  \def\aZ{280}  % Ζ
+  \def\aT{350}  % Θ
+
+  \coordinate (L) at (\aL:\R);
+  \coordinate (B) at (\aB:\R);
+  \coordinate (D) at (\aD:\R);
+  \coordinate (Z) at (\aZ:\R);
+  \coordinate (T) at (\aT:\R);
+
+  % Compute exact intersection of adjacent tangents:
+  % For tangents at angles a1, a2, intersection is at angle (a1+a2)/2, radius R / cos((a2-a1)/2)
+  \pgfmathsetmacro{\rA}{\R/cos((\aB-\aL)/2)}
+  \coordinate (A) at ({(\aL+\aB)/2}:\rA);
+
+  \pgfmathsetmacro{\rG}{\R/cos((\aD-\aB)/2)}
+  \coordinate (G) at ({(\aB+\aD)/2}:\rG);
+
+  \pgfmathsetmacro{\rE}{\R/cos((\aZ-\aD)/2)}
+  \coordinate (E) at ({(\aD+\aZ)/2}:\rE);
+
+  \pgfmathsetmacro{\rH}{\R/cos((\aT-\aZ)/2)}
+  \coordinate (H) at ({(\aZ+\aT)/2}:\rH);
+
+  \pgfmathsetmacro{\rK}{\R/cos((\aL+360-\aT)/2)}
+  \coordinate (K) at ({(\aT+\aL+360)/2}:\rK);
+
+  % Circle
+  \draw[arch main] (O) circle (\R);
+
+  % Circumscribed polygon Α-Γ-Ε-Η-Κ
+  \draw[arch main] (A) -- (G) -- (E) -- (H) -- (K) -- cycle;
+
+  % Highlight one corner pair ΒΑΛ vs arc ΒΛ
+  \draw[arch accent, line width=1.15pt] (B) -- (A) -- (L);
+
+  % Points
+  \foreach \pt in {A, B, G, D, E, Z, H, T, K, L} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Labels (exact Greek capitals matching Heiberg I, p. 11)
+  \node[arch lbl accent, above=2pt]   at (A) {Α};
+  \node[arch lbl, above left=1pt]     at (B) {Β};
+  \node[arch lbl, left=2pt]           at (G) {Γ};
+  \node[arch lbl, left=2pt]           at (D) {Δ};
+  \node[arch lbl, below left=1pt]     at (E) {Ε};
+  \node[arch lbl, below=2pt]          at (Z) {Ζ};
+  \node[arch lbl, below right=1pt]    at (H) {Η};
+  \node[arch lbl, right=2pt]          at (T) {Θ};
+  \node[arch lbl, above right=1pt]    at (K) {Κ};
+  \node[arch lbl, above right=1pt]    at (L) {Λ};
+\end{tikzpicture}

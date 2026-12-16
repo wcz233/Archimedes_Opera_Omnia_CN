@@ -1,0 +1,64 @@
+% ============================================================================
+% fig_pe2_5a.tex — De Planorum Aequilibriis II, Prop. 5 Part 1 (Heiberg II, p. 178)
+% Inscribed triangle ABΓ (centroid E at 2/3 of BΔ from B) vs remaining
+% sub-segments AKB (centroid Θ on KZ) and BΛΓ (centroid I on ΛH), whose combined
+% centroid X lies higher along BΔ than E.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\a{3.2}
+  \def\sx{-0.90}
+  \def\h{3.75}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (\sx, \h);
+
+  % Midpoints Z of AB, H of BΓ, N of ZH (= midpoint of BΔ)
+  \coordinate (Z) at ($(A)!0.5!(B)$);
+  \coordinate (H) at ($(G)!0.5!(B)$);
+  \coordinate (N) at ($(B)!0.5!(D)$);
+
+  % Triangle ABΓ centroid E (BE = 2 EΔ => 2/3 from B to Δ)
+  \coordinate (E) at ($(B)!0.6667!(D)$);
+
+  % Sub-segment vertices K (t=-1/2) and Λ (t=+1/2); exact KZ = ΛH = 1/4 BΔ!
+  \coordinate (K) at ({-0.5*\a + 0.75*\sx}, {0.75*\h});
+  \coordinate (L) at ({ 0.5*\a + 0.75*\sx}, {0.75*\h});
+
+  % Sub-segment centroids Θ on KZ, I on ΛH (exact 3/5 from K to Z -> 0.40 from B along BΔ!)
+  \coordinate (Th) at ($(K)!0.60!(Z)$);
+  \coordinate (I)  at ($(L)!0.60!(H)$);
+  \coordinate (X)  at ($(Th)!0.5!(I)$); % lies exactly on BΔ at 2/5 from B!
+
+  \fill[arch fill light] (A) -- plot[domain=-1:1, samples=60] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (B) -- (D);
+  \draw[arch main] (A) -- (B) -- (G);
+  \draw[arch aux]  (A) -- (K) -- (B) -- (L) -- (G);
+
+  % Sub-segment diameters KZ, ΛH and parallels ZH, ΘI
+  \draw[arch aux]    (K) -- (Z);
+  \draw[arch aux]    (L) -- (H);
+  \draw[arch aux]    (Z) -- (H);
+  \draw[arch accent] (Th) -- (I);
+
+  \foreach \pt in {A, B, G, D, Z, H, N, K, L} \node[arch pt] at (\pt) {};
+  \foreach \pt in {Th, I, X, E} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, above left=1.5pt] at (K)  {Κ};
+  \node[arch lbl, above right=1.5pt] at (L) {Λ};
+  \node[arch lbl, below left=1pt]   at (Z)  {Ζ};
+  \node[arch lbl, below right=1pt]  at (H)  {Η};
+  \node[arch lbl, below left=1pt]   at (N)  {Ν};
+
+  \node[arch lbl accent, left=2.5pt]       at (Th) {Θ};
+  \node[arch lbl accent, above right=1pt]  at (I)  {Ι};
+  \node[arch lbl accent, above right=1pt]  at (X)  {Χ};
+  \node[arch lbl accent, right=3pt]        at (E)  {Ε};
+\end{tikzpicture}

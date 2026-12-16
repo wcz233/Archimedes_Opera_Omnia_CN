@@ -1,0 +1,62 @@
+% ============================================================================
+% fig_sl_25.tex — 《论螺线》命题 25（Heiberg II, p. 95）
+% 第二周整螺线区域对第二圆之比 = 7 : 12（外切/内接八等分扇形群与比较圆 Ϙ）
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  \def\a{0.88} % 第一周半径 ΘΕ = 0.88，第二圆半径 ΘΑ = 2a = 1.76
+  \coordinate (Th) at (0, 0);
+  \coordinate (E)  at (\a, 0);
+  \coordinate (A)  at (2*\a, 0);
+  \coordinate (Z)  at (0, 2*\a);
+  \coordinate (H)  at (-2*\a, 0);
+  \coordinate (I)  at (0, -2*\a);
+  \coordinate (K)  at ({2*\a*cos(45)}, {2*\a*sin(45)});
+
+  % 第二圆 ΑΖΗΙ 与八等分射线
+  \draw[arch main, line width=0.88pt] (Th) circle (2*\a);
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+    \draw[arch aux] (Th) -- ({2*\a*cos(\ang)}, {2*\a*sin(\ang)});
+  }
+
+  % 第一周螺线（细）与第二周顺时针螺线 Ε–Δ–Λ–Γ–Β–Α（高亮）
+  \draw[arch aux, line width=0.72pt, domain=0:360, samples=120, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch accent, line width=1.08pt, domain=360:720, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 八个外切扇形圆弧（顺时针 k=1..8，半径 r = a*(1 + k/8)）
+  \foreach \k in {1, 2, 3, 4, 5, 6, 7, 8} {
+    \pgfmathsetmacro{\aStart}{-(\k-1)*45}
+    \pgfmathsetmacro{\aEnd}{-\k*45}
+    \pgfmathsetmacro{\rOut}{\a * (1 + \k/8)}
+    \draw[arch accent, line width=0.78pt] ({\rOut*cos(\aStart)}, {\rOut*sin(\aStart)}) arc (\aStart:\aEnd:\rOut);
+  }
+
+  % 标点（严格对齐海伯格 p. 95：最大外切扇形 ΘΑΚ、最小外切扇形 ΘΟΔ）
+  \coordinate (D) at ({(\a*9/8)*cos(-45)},  {(\a*9/8)*sin(-45)});
+  \coordinate (O) at (\a*9/8, 0);
+  \coordinate (L) at (0, {-\a*10/8});
+  \coordinate (G) at ({-\a*12/8}, 0);
+  \coordinate (B) at (0, {\a*14/8});
+
+  \foreach \p in {Th, E, A, Z, H, I, K, O, D} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, right=2pt] at (A) {Α};
+  \node[arch lbl, below right=1pt] at (B) {Β};
+  \node[arch lbl, above right=1pt] at (G) {Γ};
+  \node[arch lbl, below=2pt] at (D) {Δ};
+  \node[arch lbl, below left=1pt] at (E) {Ε};
+  \node[arch lbl, above=2pt] at (Z) {Ζ};
+  \node[arch lbl, left=2pt] at (H) {Η};
+  \node[arch lbl, above right=1pt] at (Th) {Θ};
+  \node[arch lbl, below=2pt] at (I) {Ι};
+  \node[arch lbl, above right=1pt] at (K) {Κ};
+  \node[arch lbl, left=2pt] at (L) {Λ};
+  \node[arch lbl, above=2pt] at (O) {Ο};
+
+  % 右侧并排比较圆 Ϙ（面积 = 第二圆之 7/12，半径 = 2a * sqrt(7/12) ≈ 1.344）
+  \begin{scope}[shift={(3.55, 0)}]
+    \draw[arch main, line width=0.9pt] (0, 0) circle (1.344);
+    \node[arch lbl accent] at (0, 0) {Ϙ};
+  \end{scope}
+\end{tikzpicture}

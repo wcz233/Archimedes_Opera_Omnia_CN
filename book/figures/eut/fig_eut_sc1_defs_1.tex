@@ -1,0 +1,67 @@
+% ============================================================================
+% fig_eut_sc1_defs_1.tex — Eutocius in De Sphaera et Cylindro I, Defs. (Heiberg III, p. 5)
+% Upper undulating curve EKNZΛMHΘ (chords KZ, ΛM on opposite sides) vs.
+% lower arch ABΓΔ concave in the same direction (chord BΓ on the inside).
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % --- Upper non-convex undulating curve E-K-N-Z-Λ-M-H-Θ ---
+  % Left arch centered at (-2.0, 1.5), radius 0.9: from 235 deg (E) through 160 (K), 90 (N), 20 (Z) to 0
+  % Middle trough centered at (0.0, 1.5), radius 1.1: from 180 through Λ, M to 0
+  % Right arch centered at (2.0, 1.5), radius 0.9: from 180 through 90 (H) to -55 (Θ)
+  \def\Ra{0.92}
+  \def\Rm{1.08}
+  \coordinate (CL) at (-2.0, 1.65);
+  \coordinate (CM) at (0.0,  1.65);
+  \coordinate (CR) at (2.0,  1.65);
+
+  % Draw smooth undulating wave via three tangent circular arcs (radii 0.92, 1.08, 0.92)
+  % Left arch center (-2.0, 1.65), right edge (-1.08, 1.65)
+  % Middle trough center (0.0, 1.65), left edge (-1.08, 1.65), right edge (1.08, 1.65)
+  % Right arch center (2.0, 1.65), left edge (1.08, 1.65)
+  \draw[arch main]
+    ($(CL)+(235:\Ra)$) arc[start angle=235, end angle=0, radius=\Ra]
+    arc[start angle=180, end angle=360, radius=\Rm]
+    arc[start angle=180, end angle=-55, radius=\Ra];
+
+  % Key points on upper undulating curve
+  \coordinate (E)  at ($(CL)+(235:\Ra)$);
+  \coordinate (K)  at ($(CL)+(155:\Ra)$);
+  \coordinate (N)  at ($(CL)+(95:\Ra)$);
+  \coordinate (Z)  at ($(CL)+(25:\Ra)$);
+  \coordinate (La) at ($(CM)+(215:\Rm)$);
+  \coordinate (M)  at ($(CM)+(325:\Rm)$);
+  \coordinate (H)  at ($(CR)+(85:\Ra)$);
+  \coordinate (Th) at ($(CR)+(-55:\Ra)$);
+
+  % Chords KZ (below arch N) and ΛM (above trough) on opposite sides of curve
+  \draw[arch accent] (K) -- (Z);
+  \draw[arch accent] (La) -- (M);
+
+  \foreach \pt in {E, K, N, Z, La, M, H, Th} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (E)  {Ε};
+  \node[arch lbl, left=2pt]        at (K)  {Κ};
+  \node[arch lbl, above=2pt]       at (N)  {Ν};
+  \node[arch lbl, above right=1pt] at (Z)  {Ζ};
+  \node[arch lbl, below left=1pt]  at (La) {Λ};
+  \node[arch lbl, below right=1pt] at (M)  {Μ};
+  \node[arch lbl, above=2pt]       at (H)  {Η};
+  \node[arch lbl, below right=1pt] at (Th) {Θ};
+
+  % --- Lower curve ABΓΔ concave in the same direction ---
+  \coordinate (CB) at (0.0, -0.75);
+  \def\Rb{0.98}
+  \draw[arch main] ($(CB)+(228:\Rb)$) arc[start angle=228, end angle=-48, radius=\Rb];
+
+  \coordinate (A) at ($(CB)+(228:\Rb)$);
+  \coordinate (B) at ($(CB)+(172:\Rb)$);
+  \coordinate (G) at ($(CB)+(58:\Rb)$);
+  \coordinate (D) at ($(CB)+(-48:\Rb)$);
+
+  \draw[arch accent] (B) -- (G);
+
+  \foreach \pt in {A, B, G, D} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (A) {Α};
+  \node[arch lbl, left=2pt]        at (B) {Β};
+  \node[arch lbl, above right=1pt] at (G) {Γ};
+  \node[arch lbl, below right=1pt] at (D) {Δ};
+\end{tikzpicture}

@@ -1,0 +1,76 @@
+% ============================================================================
+% fig_qp_1_3.tex — Quadratura Parabolae, Props. 1–3 (Heiberg II, pp. 266–267)
+% Three-panel exact parabolic diagrams:
+%   (a) Prop. 1: Chord AΓ parallel to tangent at B bisected by diameter BΔ
+%   (b) Prop. 2: Tangent ΓE at Γ meets diameter BΔ produced at E with BE = BΔ
+%   (c) Prop. 3: Ordinates AΔ, EZ parallel to tangent at B: BΔ : BZ = AΔ^2 : EZ^2
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  % Parabola model: y = h * (1 - (x/a)^2), a = 1.30, h = 1.50
+  % --- Panel (a): Prop. 1 ---
+  \begin{scope}[shift={(-4.35, 0)}]
+    \draw[arch main, domain=-1.30:1.30, samples=60] plot (\x, {1.50*(1 - (\x/1.30)^2)});
+    \draw[arch accent] (-1.35, 1.50) -- (1.35, 1.50);
+    \draw[arch main]   (-1.30, 0.00) -- (1.30, 0.00);
+    \draw[arch main]   ( 0.00, 0.00) -- (0.00, 1.50);
+
+    \coordinate (B1) at ( 0.00, 1.50);
+    \coordinate (D1) at ( 0.00, 0.00);
+    \coordinate (G1) at (-1.30, 0.00);
+    \coordinate (A1) at ( 1.30, 0.00);
+
+    \foreach \pt in {B1, D1, G1, A1} \node[arch pt] at (\pt) {};
+    \node[arch lbl accent, above=2pt] at (B1) {Β};
+    \node[arch lbl, below=2pt]        at (D1) {Δ};
+    \node[arch lbl, below left=1pt]   at (G1) {Γ};
+    \node[arch lbl, below right=1pt]  at (A1) {Α};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0, -0.68) {（命题一）};
+  \end{scope}
+
+  % --- Panel (b): Prop. 2 (exact subtangent BE = BΔ = 1.50) ---
+  \begin{scope}[shift={(0.00, 0)}]
+    \draw[arch main, domain=-1.30:1.30, samples=60] plot (\x, {1.50*(1 - (\x/1.30)^2)});
+    \draw[arch main]   (-1.30, 0.00) -- (1.30, 0.00);
+    \draw[arch main]   ( 0.00, 0.00) -- (0.00, 3.00);
+    \draw[arch accent] ( 0.00, 3.00) -- (1.30, 0.00);
+
+    \coordinate (B2) at ( 0.00, 1.50);
+    \coordinate (D2) at ( 0.00, 0.00);
+    \coordinate (A2) at (-1.30, 0.00);
+    \coordinate (G2) at ( 1.30, 0.00);
+    \coordinate (E2) at ( 0.00, 3.00);
+
+    \foreach \pt in {B2, D2, A2, G2, E2} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above right=1pt]  at (B2) {Β};
+    \node[arch lbl, below=2pt]        at (D2) {Δ};
+    \node[arch lbl, below left=1pt]   at (A2) {Α};
+    \node[arch lbl, below right=1pt]  at (G2) {Γ};
+    \node[arch lbl accent, left=2pt]  at (E2) {Ε};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0, -0.68) {（命题二）};
+  \end{scope}
+
+  % --- Panel (c): Prop. 3 (xE = -0.78 => yE = 1.50*(1 - 0.36) = 0.96) ---
+  \begin{scope}[shift={(4.35, 0)}]
+    \draw[arch main, domain=-1.30:1.30, samples=60] plot (\x, {1.50*(1 - (\x/1.30)^2)});
+    \draw[arch thin]   (-1.35, 1.50) -- (1.35, 1.50);
+    \draw[arch main]   (-1.30, 0.00) -- (1.30, 0.00);
+    \draw[arch main]   ( 0.00, 0.00) -- (0.00, 1.50);
+    \draw[arch accent] (-0.78, 0.96) -- (0.00, 0.96);
+
+    \coordinate (B3) at ( 0.00, 1.50);
+    \coordinate (D3) at ( 0.00, 0.00);
+    \coordinate (A3) at (-1.30, 0.00);
+    \coordinate (G3) at ( 1.30, 0.00);
+    \coordinate (E3) at (-0.78, 0.96);
+    \coordinate (Z3) at ( 0.00, 0.96);
+
+    \foreach \pt in {B3, D3, A3, G3, E3, Z3} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (B3) {Β};
+    \node[arch lbl, below=2pt]        at (D3) {Δ};
+    \node[arch lbl, below left=1pt]   at (A3) {Α};
+    \node[arch lbl, below right=1pt]  at (G3) {Γ};
+    \node[arch lbl accent, left=2pt]  at (E3) {Ε};
+    \node[arch lbl accent, right=2pt] at (Z3) {Ζ};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0, -0.68) {（命题三）};
+  \end{scope}
+\end{tikzpicture}

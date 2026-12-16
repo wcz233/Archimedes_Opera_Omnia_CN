@@ -1,0 +1,100 @@
+% ============================================================================
+% fig_st_areas.tex — Stomachion 12x12 Integer Lattice & Rational Area Map
+% Visualizes all 14 pieces on the exact 12x12 integer grid (total area = 144),
+% exact rational fractions of the square (1/48 .. 1/6), congruent pairs,
+% and the 2-piece = 1-piece congruence BKH + KHT = BHT ≅ GNC.
+% ============================================================================
+\begin{tikzpicture}[scale=0.56]
+  % Exact 12x12 integer coordinates
+  \coordinate (B) at (0, 0);
+  \coordinate (H) at (3, 0);
+  \coordinate (E) at (6, 0);
+  \coordinate (G) at (12, 0);
+  \coordinate (A) at (0, 12);
+  \coordinate (Z) at (6, 12);
+  \coordinate (D) at (12, 12);
+  \coordinate (F) at (6, 6);
+  \coordinate (T) at (3, 6);
+  \coordinate (K) at (2, 4);
+  \coordinate (L) at (4, 8);
+  \coordinate (M) at (2, 10);
+  \coordinate (N) at (12, 6);
+  \coordinate (C) at (9, 6);
+  \coordinate (O) at (12, 8);
+  \coordinate (Q) at (8, 4);
+
+  % Semantic pastel fills highlighting exact congruences from ST.Pref
+  % Congruent pair 1 (1/12 = 12/144): ALZ ≅ EGQ
+  \fill[archSlate!15]   (A) -- (L) -- (Z) -- cycle;
+  \fill[archSlate!15]   (E) -- (G) -- (Q) -- cycle;
+  % Congruent pair 2 (1/24 = 6/144): ZLF ≅ EFQ
+  \fill[archCrimson!12] (Z) -- (L) -- (F) -- cycle;
+  \fill[archCrimson!12] (E) -- (F) -- (Q) -- cycle;
+  % 2-to-1 congruence (1/16 = 9/144): BKH + KHT = BHT ≅ GNC
+  \fill[archAmber!16]   (B) -- (K) -- (H) -- cycle;
+  \fill[archAmber!24]   (K) -- (H) -- (T) -- cycle;
+  \fill[archAmber!16]   (G) -- (N) -- (C) -- cycle;
+  % Unique pentagon (7/48 = 21/144): LFEHT
+  \fill[archSage!14]    (L) -- (F) -- (E) -- (H) -- (T) -- cycle;
+
+  % Subtle 12x12 integer lattice grid
+  \draw[step=1, line width=0.25pt, color=archRule!60] (0,0) grid (12,12);
+
+  % Grid axis ticks (0, 2, 4, 6, 8, 10, 12)
+  \foreach \x in {0, 2, 4, 6, 8, 10, 12} {
+    \node[font=\tiny, text=archMuted, below=2pt] at (\x, 0) {\x};
+    \node[font=\tiny, text=archMuted, left=2pt]  at (0, \x) {\x};
+  }
+
+  % Exact 14-piece boundary cuts
+  \draw[arch main, line width=0.95pt] (A) -- (B) -- (G) -- (D) -- cycle;
+  \draw[arch main] (E) -- (Z);
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (B) -- (Z);
+  \draw[arch main] (Z) -- (G);
+  \draw[arch main] (H) -- (T);
+  \draw[arch main] (H) -- (K);
+  \draw[arch main] (B) -- (M);
+  \draw[arch main] (E) -- (C);
+  \draw[arch main] (C) -- (O);
+  \draw[arch main] (C) -- (N);
+
+  % Exact rational area fractions placed cleanly inside each of the 14 pieces
+  % Left half (7 pieces):
+  \node[font=\tiny, text=archInk]          at (0.80, 8.60) {$\frac{1}{12}$};  % ABM (12)
+  \node[font=\tiny, text=archInk]          at (2.15, 7.15) {$\frac{1}{12}$};  % BML (12)
+  \node[font=\scriptsize, text=archSlate]  at (3.40, 10.65){$\frac{1}{12}$};  % ALZ (12)
+  \node[font=\tiny, text=archCrimson]      at (5.20, 8.65) {$\frac{1}{24}$};  % ZLF (6)
+  \node[font=\tiny, text=archAmber!85!black] at (1.60, 1.35){$\frac{1}{24}$}; % BKH (6)
+  \node[font=\tiny, text=archAmber!85!black] at (2.63, 3.65){$\frac{1}{48}$}; % KHT (3)
+  \node[font=\scriptsize, text=archSage!90!black] at (4.60, 3.50){$\frac{7}{48}$}; % LFEHT (21)
+  % Right half (7 pieces):
+  \node[font=\scriptsize, text=archAmber!85!black] at (10.90, 4.15){$\frac{1}{16}$}; % GNC (9)
+  \node[font=\tiny, text=archInk]          at (11.15, 6.62){$\frac{1}{48}$};  % ONC (3)
+  \node[font=\scriptsize, text=archInk]    at (9.80, 9.70) {$\frac{1}{6}$};   % DOCZ (24)
+  \node[font=\tiny, text=archCrimson]      at (6.75, 3.40) {$\frac{1}{24}$};  % EFQ (6)
+  \node[font=\tiny, text=archInk]          at (9.65, 3.30) {$\frac{1}{24}$};  % GCQ (6)
+  \node[font=\scriptsize, text=archSlate]  at (8.60, 1.35) {$\frac{1}{12}$};  % EGQ (12)
+  \node[font=\scriptsize, text=archInk]    at (7.30, 7.20) {$\frac{1}{12}$};  % FQCZ (12)
+
+  % Compact legend to the right of the grid
+  \node[anchor=north west, align=left, font=\scriptsize, text=archInk] at (12.8, 11.9) {%
+    \textbf{整数格点与面积分解}\\[4pt]
+    正方形边长 $12$，总面积 $= 144$\\[6pt]
+    \tikz[baseline=-0.5ex]\draw[fill=archSlate!15, draw=archSlate] (0,0) rectangle (0.28,0.22);%
+    \;全等对一：$\triangle ALZ \cong \triangle EGQ$（各 $\tfrac{1}{12}$）\\[3pt]
+    \tikz[baseline=-0.5ex]\draw[fill=archCrimson!12, draw=archCrimson] (0,0) rectangle (0.28,0.22);%
+    \;全等对二：$\triangle ZLF \cong \triangle EFQ$（各 $\tfrac{1}{24}$）\\[3pt]
+    \tikz[baseline=-0.5ex]\draw[fill=archAmber!18, draw=archAmber] (0,0) rectangle (0.28,0.22);%
+    \;二合一全等：$\triangle BKH + \triangle KHT$\\
+    \hspace*{1.35em}$= \triangle BHT \cong \triangle GNC$（各 $\tfrac{1}{16}$）\\[3pt]
+    \tikz[baseline=-0.5ex]\draw[fill=archSage!14, draw=archSage] (0,0) rectangle (0.28,0.22);%
+    \;唯一五边形：$LFEHT$（$\tfrac{7}{48} = \tfrac{21}{144}$）\\[6pt]
+    \textbf{14 块面积频数统计（和 $= 1$）：}\\
+    $\tfrac{1}{48}\!\times\!2 + \tfrac{1}{24}\!\times\!4 + \tfrac{1}{16}\!\times\!1 + \tfrac{1}{12}\!\times\!5$\\
+    $+ \tfrac{7}{48}\!\times\!1 + \tfrac{1}{6}\!\times\!1 = \tfrac{6+24+9+60+21+24}{144} = 1$\\[6pt]
+    \textbf{组合拼法总数（Cutler 2003）：}\\
+    $536$ 种几何本质不同拼法\\
+    $32 \times 536 = 17{,}152$ 种带标号放置%
+  };
+\end{tikzpicture}

@@ -1,0 +1,49 @@
+% ============================================================================
+% fig_qp_8.tex — Quadratura Parabolae, Prop. 8 (Heiberg II, p. 278)
+% Horizontal balance beam A—B—E—H—Γ (AB = BΓ), right triangle ΓΔE suspended at E, Γ,
+% centroid Θ on vertical line ΘH (EH = 1/3 EΓ), counterweight Z at A, comparison area K.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.55}
+  \def\xE{0.72}
+  \def\H{2.25}
+  \pgfmathsetmacro{\xH}{\xE + (\L - \xE)/3}
+  \pgfmathsetmacro{\yK}{-2*\H/3}
+
+  \coordinate (A) at (-\L, 0);
+  \coordinate (B) at (  0, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (G) at ( \L, 0);
+  \coordinate (D) at (\xE, -\H);
+  \coordinate (T) at (\xH, -\H/3);
+  \coordinate (Hb) at (\xH, \yK);
+
+  \draw[arch fulcrum] (B) ++(0, 0.22) -- (B);
+  \draw[arch main] (A) -- (G);
+
+  \fill[arch fill light] (E) -- (G) -- (D) -- cycle;
+  \draw[arch main]   (E) -- (G) -- (D) -- cycle;
+  \draw[arch accent] (H) -- (Hb);
+  \draw[arch thin]   (T) ++(-0.08, 0) -- ++(0.16, 0);
+
+  % Hanging counterweight Z at A
+  \draw[arch main] (A) -- (-\L, -0.82);
+  \fill[arch fill accent] (-\L-0.46, -0.82) rectangle (-\L+0.46, -2.18);
+  \draw[arch accent] (-\L-0.46, -0.82) rectangle (-\L+0.46, -2.18);
+  \node[arch lbl accent] at (-\L, -1.50) {Ζ};
+
+  % Comparison area K below right
+  \fill[arch fill light] (1.35, -1.65) rectangle (2.45, -2.25);
+  \draw[arch main]       (1.35, -1.65) rectangle (2.45, -2.25);
+  \node[arch lbl] at (1.90, -1.95) {Κ};
+
+  \foreach \pt in {A, B, E, H, G, D, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl accent, above=2pt] at (H) {Η};
+  \node[arch lbl, above=2pt]        at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl accent, right=2pt] at (T) {Θ};
+\end{tikzpicture}

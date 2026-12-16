@@ -1,0 +1,330 @@
+% ============================================================================
+% archimedes_semantics.sty
+% Structured classical mathematical translation macros, canonical IDs,
+% Heiberg/Palimpsest locators, 6-part proof markers, annotation layers,
+% and dormant Phase 3 Lean 4 formalization hooks.
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros/archimedes_semantics}[2026/12/14 Archimedes Structured Semantics & Lean Hooks]
+
+\RequirePackage{xparse}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{environ}
+
+% ============================================================================
+% 1. Phase 3 Lean 4 Formalization Switch (Dormant in Phases 1-2)
+% ============================================================================
+\newif\ifshowformal
+\showformalfalse % Set \showformaltrue in Phase 3 to reveal Lean anchors & comments
+
+\newcommand{\leanref}[1]{%
+  \ifshowformal
+    \textsuperscript{\texttt{\scriptsize\color{archSage}[Lean: #1]}}%
+  \fi
+}
+
+\NewEnviron{formalcomment}{%
+  \ifshowformal
+    \begin{tcolorbox}[
+      breakable, enhanced,
+      colback=archSageBg, colframe=archSage,
+      boxrule=0.4pt, leftrule=2.5pt, arc=1.5pt,
+      left=8pt, right=8pt, top=5pt, bottom=5pt,
+      title={\small\sffamily\bfseries 形式化核验注记（Lean 4）},
+      coltitle=archSage, colbacktitle=archSageBg,
+      attach boxed title to top left={yshift=-2mm, xshift=4mm},
+      boxed title style={colframe=archSage, boxrule=0.4pt, arc=1pt}
+    ]
+    \small\BODY
+    \end{tcolorbox}
+  \fi
+}
+
+% ============================================================================
+% 2. Polytonic Greek, Geometric Lettering & Ancient Greek Numerals
+% ============================================================================
+% Inline polytonic Greek text
+\newcommand{\grc}[1]{\texorpdfstring{{\greekfont #1}}{#1}}
+
+% Standardized upright Greek geometric letter sequence (100% matched with TikZ)
+\newcommand{\glet}[1]{\texorpdfstring{\ensuremath{\text{\normalfont\greekfont #1}}}{#1}}
+
+% Circular arc overline for classical Greek geometric arcs (e.g. \arc{ΒΛ})
+\newcommand{\arc}[1]{\ensuremath{\overset{\raisebox{-0.35ex}{$\scriptstyle\frown$}}{\glet{#1}}}}
+
+% Angle notation preserving classical Greek letter order
+\newcommand{\anglegrc}[1]{\ensuremath{\angle\glet{#1}}}
+
+% Ancient Greek alphabetic numeral with overline (e.g. \gnum{ρνγ} = 153)
+\newcommand{\gnum}[1]{\ensuremath{\overline{\text{\normalfont\greekfont #1}}}}
+
+% Ancient Greek half-fraction sign (Heiberg's ∠')
+\newcommand{\halfgrc}{\ensuremath{\angle\mkern-1.5mu'}}
+
+% Geometric square symbol compatible with unicode-math
+\providecommand{\square}{\mdlgwhtsquare}
+
+% Ancient Greek myriad notation (e.g. \myriad{λδ}{,θυν} = 34 * 10000 + 9450)
+\newcommand{\myriad}[2]{\ensuremath{\overset{\text{\scriptsize\greekfont #1}}{\text{\normalfont\greekfont Μ}}\,\overline{\text{\normalfont\greekfont #2}}}}
+
+% Editorial brackets matching critical philology conventions
+% <...> = editorial supplement for lacuna; [...] = suspected interpolation
+\newcommand{\edadd}[1]{$\langle$#1$\rangle$}
+\newcommand{\eddel}[1]{[#1]}
+
+% ============================================================================
+% 3. Canonical IDs, Edition Page/Line Anchors & Cross-References
+% ============================================================================
+% Global canonical ID anchor + badge (also target for \archref)
+\newcommand{\archid}[1]{%
+  \phantomsection%
+  \hypertarget{arch:#1}{}%
+  \label{arch:#1}%
+  \texttt{\scriptsize\colorbox{archInk!8}{\color{archInk}#1}}%
+}
+
+% Clickable cross-reference to any canonical ID
+\NewDocumentCommand{\archref}{o m}{%
+  \IfNoValueTF{#1}{%
+    \hyperlink{arch:#2}{\texttt{\footnotesize #2}}%
+  }{%
+    \hyperlink{arch:#2}{#1}%
+  }%
+}
+
+% Heiberg 2nd edition (1910-1915) Vol, page.line locator
+\newcommand{\heibergref}[1]{%
+  {\scriptsize\color{archMuted}\textsc{Heiberg}\;#1}%
+}
+
+% Archimedes Palimpsest (Codex C) folio locator
+\newcommand{\palimpsestref}[1]{%
+  {\scriptsize\sffamily\color{archAmber}Codex C:\;#1}%
+}
+
+% Clickable link to Eutocius ancient commentary
+\newcommand{\eutociusref}[2]{%
+  \hyperlink{arch:#1}{%
+    \tcbox[
+      on line,
+      boxsep=1pt, left=3pt, right=3pt, top=1pt, bottom=1pt,
+      colback=archSageBg, colframe=archSage!60, boxrule=0.4pt, arc=1.5pt
+    ]{\scriptsize\sffamily\color{archSage}欧托基乌斯古注 → #2}%
+  }%
+}
+
+% ============================================================================
+% 4. Structural Environments (Preface, Definition, Postulate, Lemma, Prop)
+% ============================================================================
+
+% --- Epistolic Preface (To Dositheus, To Eratosthenes, etc.) ---
+\NewDocumentEnvironment{archpreface}{m m o}{%
+  % #1 = Title, #2 = Heiberg ref, #3 = optional Palimpsest ref
+  \begin{tcolorbox}[
+    breakable, enhanced,
+    colback=archParchment,
+    colframe=archRule,
+    borderline west={3pt}{0pt}{archInk},
+    boxrule=0.4pt, arc=1.5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    before skip=10pt, after skip=10pt
+  ]
+  \noindent{\large\bfseries\color{archInk}#1}\hfill
+  \heibergref{#2}%
+  \IfValueT{#3}{\;\textbar\;\palimpsestref{#3}}%
+  \par\vspace{4pt}{\color{archRule}\hrule height 0.4pt}\vspace{6pt}%
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Definition Block (archdef) ---
+\NewDocumentEnvironment{archdef}{m m o m}{%
+  % #1 = Canonical ID, #2 = Heiberg ref, #3 = optional Palimpsest ref, #4 = Label/Title
+  \begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=archRule,
+    borderline west={2.5pt}{0pt}{archSlate},
+    boxrule=0.4pt, arc=1.5pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=6pt, after skip=6pt,
+    title={{\bfseries\color{archSlate}#4}\;\archid{#1}\\*[-1pt]{\heibergref{#2}\IfValueT{#3}{\;\textbar\;\palimpsestref{#3}}}},
+    attach title to upper={\par\vspace{3pt}}
+  ]
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Postulate / Assumption Block (archpostulate) ---
+\NewDocumentEnvironment{archpostulate}{m m o m}{%
+  % #1 = Canonical ID, #2 = Heiberg ref, #3 = optional Palimpsest ref, #4 = Label/Title
+  \begin{tcolorbox}[
+    enhanced,
+    colback=archCrimsonBg,
+    colframe=archCrimson!45,
+    borderline west={3pt}{0pt}{archCrimson},
+    boxrule=0.4pt, arc=1.5pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=6pt, after skip=6pt,
+    title={{\bfseries\color{archCrimson}#4}\;\archid{#1}\\*[-1pt]{\heibergref{#2}\IfValueT{#3}{\;\textbar\;\palimpsestref{#3}}}},
+    attach title to upper={\par\vspace{3pt}}
+  ]
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Preliminary Lemma / Unnumbered Corollary Block (archlemma) ---
+\NewDocumentEnvironment{archlemma}{m m o m}{%
+  % #1 = Canonical ID, #2 = Heiberg ref, #3 = optional Palimpsest ref, #4 = Label/Title
+  \begin{tcolorbox}[
+    enhanced,
+    colback=archParchment,
+    colframe=archRule,
+    borderline west={2.5pt}{0pt}{archInk!75},
+    boxrule=0.4pt, arc=1.5pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=6pt, after skip=6pt,
+    title={{\bfseries\color{archInk}#4}\;\archid{#1}\\*[-1pt]{\heibergref{#2}\IfValueT{#3}{\;\textbar\;\palimpsestref{#3}}}},
+    attach title to upper={\par\vspace{3pt}}
+  ]
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Master Proposition Environment (archprop) ---
+\NewDocumentEnvironment{archprop}{m m o m}{%
+  % #1 = Canonical ID, #2 = Heiberg ref, #3 = optional Palimpsest ref, #4 = Title
+  \par\vspace{12pt}%
+  \noindent\begin{tcolorbox}[
+    enhanced,
+    colback=archInk!4,
+    colframe=archInk!25,
+    borderline west={3.5pt}{0pt}{archCrimson},
+    boxrule=0.4pt, arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=0pt, after skip=6pt
+  ]
+  \noindent{\large\bfseries\color{archInk}#4}\quad\archid{#1}\par\vspace{1pt}%
+  \noindent\heibergref{#2}%
+  \IfValueT{#3}{\;\textbar\;\palimpsestref{#3}}%
+  \end{tcolorbox}%
+  \phantomsection%
+  \addcontentsline{toc}{subsection}{#4\texorpdfstring{\;\texttt{\scriptsize [#1]}}{ [#1]}}%
+  \markright{#4}%
+  \nopagebreak[4]%
+}{%
+  \par\vspace{6pt}\noindent{\color{archRule}\rule{\linewidth}{0.4pt}}\par\vspace{6pt}%
+}
+
+% ============================================================================
+% 5. Six-Part Classical Proof Semantic Markers (Protasis ... Symperasma)
+% ============================================================================
+\newcommand{\proofpart}[2]{%
+  \par\vspace{4pt}\noindent{\bfseries\color{archCrimson}【#1】}%
+  {\scriptsize\itshape\color{archMuted}\,#2}\quad\ignorespaces
+}
+\newcommand{\protasis}{\proofpart{命题陈述}{Protasis}}
+\newcommand{\ekthesis}{\proofpart{设例}{Ekthesis}}
+\newcommand{\diorismos}{\proofpart{界定}{Diorismos}}
+\newcommand{\kataskeue}{\proofpart{辅助作图}{Kataskeue}}
+\newcommand{\apodeixis}{\proofpart{证明}{Apodeixis}}
+\newcommand{\symperasma}{\proofpart{结语}{Symperasma}}
+\newcommand{\methodremark}{\proofpart{方法论按语}{Methodological Scholium}}
+
+% Exhaustion double-reductio & upper/lower bound branch markers
+\newcommand{\branchgt}[1]{%
+  \par\vspace{4pt}\noindent{\sffamily\bfseries\small\color{archCrimson}〔归谬分支（大于）：#1〕}\quad\ignorespaces
+}
+\newcommand{\branchlt}[1]{%
+  \par\vspace{4pt}\noindent{\sffamily\bfseries\small\color{archCrimson}〔归谬分支（小于）：#1〕}\quad\ignorespaces
+}
+\newcommand{\branchub}[1]{%
+  \par\vspace{4pt}\noindent{\sffamily\bfseries\small\color{archCrimson}〔上界分支：#1〕}\quad\ignorespaces
+}
+\newcommand{\branchlb}[1]{%
+  \par\vspace{4pt}\noindent{\sffamily\bfseries\small\color{archCrimson}〔下界分支：#1〕}\quad\ignorespaces
+}
+
+% ============================================================================
+% 6. Three Specialized Annotation Layers + Eutocius Commentary Box
+% ============================================================================
+
+% (A) Archimedes Palimpsest Codex C Apparatus (CC BY 3.0 Netz-Wilson 2011)
+\NewDocumentCommand{\palimpsestnote}{o +m}{%
+  \begin{tcolorbox}[
+    breakable, enhanced,
+    colback=archAmberBg,
+    colframe=archAmber!55,
+    borderline west={2.5pt}{0pt}{archAmber},
+    boxrule=0.4pt, arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=5pt, after skip=5pt,
+    coltitle=archAmber,
+    title={{\small\sffamily\bfseries\color{archAmber}羊皮纸重抄本（Codex C）校勘}\IfValueT{#1}{\;\palimpsestref{#1}}{\scriptsize\color{archMuted}\;（据 Netz--Wilson 2011 多光谱释读，CC BY 3.0）}},
+    attach title to upper={\par\vspace{2pt}}
+  ]
+  \small #2
+  \end{tcolorbox}
+}
+
+% (B) Modern Mathematical Formulation Layer (Phase 3 Lean Spec)
+\NewDocumentEnvironment{modernnote}{o}{%
+  \begin{tcolorbox}[
+    breakable, enhanced,
+    colback=archSlateBg,
+    colframe=archSlate!50,
+    borderline west={2.5pt}{0pt}{archSlate},
+    boxrule=0.4pt, arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=5pt, after skip=5pt,
+    coltitle=archSlate,
+    title={{\small\sffamily\bfseries\color{archSlate}现代数学旁注}\IfValueT{#1}{\;{\small\color{archSlate}（#1）}}},
+    attach title to upper={\par\vspace{2pt}}
+  ]
+  \small
+}{%
+  \end{tcolorbox}
+}
+
+% (C) Deferred Errata / Implicit Assumption Audit Hook for Phase 3 Lean
+\newcommand{\erratanote}[1]{%
+  \begin{tcolorbox}[
+    breakable, enhanced,
+    colback=archWarnBg,
+    colframe=archWarn!55,
+    borderline west={2.5pt}{0pt}{archWarn},
+    boxrule=0.4pt, arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=5pt, after skip=5pt,
+    coltitle=archWarn,
+    title={{\small\sffamily\bfseries\color{archWarn}待核勘误与隐含前提钩子（留待第三阶段 Lean 核验）}},
+    attach title to upper={\par\vspace{2pt}}
+  ]
+  \small #1
+  \end{tcolorbox}
+}
+
+% (D) Eutocius Ancient Commentary Environment (Bidirectionally Linked)
+\NewDocumentEnvironment{eutociusbox}{m m m m}{%
+  % #1 = Eutocius Canonical ID (e.g. Eut.DC.1)
+  % #2 = Heiberg Vol III ref
+  % #3 = Target Archimedes Canonical ID (e.g. DC.1)
+  % #4 = Commentary Title
+  \begin{tcolorbox}[
+    breakable, enhanced,
+    colback=archSageBg,
+    colframe=archSage!55,
+    borderline west={3pt}{0pt}{archSage},
+    boxrule=0.4pt, arc=1.5pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=8pt, after skip=8pt,
+    coltitle=archSage,
+    title={{\bfseries\color{archSage}#4}\;\archid{#1}\quad\hyperlink{arch:#3}{\scriptsize\sffamily\color{archSlate}[← 返回正文 #3]}\\*[-1pt]\heibergref{#2}},
+    attach title to upper={\par\vspace{4pt}{\color{archSage!35}\hrule height 0.4pt}\vspace{5pt}}
+  ]
+}{%
+  \end{tcolorbox}%
+}
+
+\endinput

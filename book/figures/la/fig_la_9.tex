@@ -1,0 +1,58 @@
+% ============================================================================
+% fig_la_9.tex — Liber Assumptorum, Prop. 9 (Heiberg II, p. 519)
+% Perpendicular chords AB, CD (not intersecting at center), diameter EF || AB
+% bisecting CD at G (correcting the chipped woodcut label 'C' in Heiberg p.519),
+% proving arc AD + arc CB = arc AC + arc DB = semicircle.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{2.2}
+  \def\yAB{1.15}
+  \def\xCD{-0.95}
+  \pgfmathsetmacro{\xAB}{sqrt(\R*\R - \yAB*\yAB)}
+  \pgfmathsetmacro{\yCD}{sqrt(\R*\R - \xCD*\xCD)}
+  \pgfmathsetmacro{\angA}{atan2(\yAB, -\xAB)}
+  \pgfmathsetmacro{\angB}{atan2(\yAB,  \xAB)}
+  \pgfmathsetmacro{\angD}{atan2(\yCD,  \xCD)}
+  \pgfmathsetmacro{\angC}{atan2(-\yCD, \xCD)}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (E) at (-\R, 0);
+  \coordinate (F) at (\R, 0);
+  \coordinate (A) at (-\xAB, \yAB);
+  \coordinate (B) at (\xAB, \yAB);
+  \coordinate (D) at (\xCD, \yCD);
+  \coordinate (C) at (\xCD, -\yCD);
+  \coordinate (H) at (\xCD, \yAB);
+  \coordinate (G) at (\xCD, 0);
+
+  % Base circle
+  \draw[arch main] (O) circle (\R);
+
+  % Highlight arcs AD and CB (whose sum equals a semicircle)
+  \draw[arch accent, line width=1.2pt] (\angD:\R) arc (\angD:\angA:\R);
+  \draw[arch accent, line width=1.2pt] (\angC:\R) arc (\angC:\angB:\R);
+
+  % Chords AB, CD and auxiliary parallel diameter EF
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (C) -- (D);
+  \draw[arch aux]  (E) -- (F);
+
+  % Right-angle marks at H and G
+  \draw[arch right angle] ($(H)+(0,-0.17)$) -- ($(H)+(0.17,-0.17)$) -- ($(H)+(0.17,0)$);
+  \draw[arch right angle] ($(G)+(0,0.17)$) -- ($(G)+(0.17,0.17)$) -- ($(G)+(0.17,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 519 Latin labels (with G restored per text)
+  \node[font=\small, text=archInk, left=2pt]            at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, right=2pt]           at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, below left=1pt]      at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above left=1pt]      at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, left=2pt]            at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, right=2pt]           at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, below right=1.5pt]   at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, below right=1.5pt]   at (H) {$\mathrm{H}$};
+\end{tikzpicture}

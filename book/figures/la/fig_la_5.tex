@@ -1,0 +1,111 @@
+% ============================================================================
+% fig_la_5.tex — Liber Assumptorum, Prop. 5 (Heiberg II, p. 515)
+% ARCHIMEDES' TWIN CIRCLES IN THE ARBELOS
+% Exact analytical coordinates:
+%   A=(0,0), C=(4.0,0), B=(6.4,0), R=3.2, r1=2.0, r2=1.2
+%   Common twin circle radius rho = r1*r2/(r1+r2) = 0.75 (diameter HE = 1.50)
+%   Left twin circle center O1 = (3.25, 2*sqrt(1.5)), right O2 = (4.75, 2*sqrt(0.9))
+%   Exact collinearities verified: A-H-F-D, B-E-F, C-G-H, A-G-E-I, B-I-D.
+% ============================================================================
+\begin{tikzpicture}[scale=1.22]
+  \def\rOne{2.0}
+  \def\rTwo{1.2}
+  \pgfmathsetmacro{\R}{\rOne + \rTwo}              % 3.2
+  \pgfmathsetmacro{\xC}{2*\rOne}                   % 4.0
+  \pgfmathsetmacro{\xB}{2*\R}                      % 6.4
+  \pgfmathsetmacro{\rho}{\rOne*\rTwo/\R}           % 0.75
+
+  % Left twin circle O1 = (x1, y1)
+  \pgfmathsetmacro{\xOne}{\xC - \rho}              % 3.25
+  \pgfmathsetmacro{\yOne}{2*sqrt(\rOne*\rho)}      % 2.44949
+
+  % Right twin circle O2 = (x2, y2)
+  \pgfmathsetmacro{\xTwo}{\xC + \rho}              % 4.75
+  \pgfmathsetmacro{\yTwo}{2*sqrt(\rTwo*\rho)}      % 1.89737
+
+  % Exact tangency & construction points
+  \coordinate (A)  at (0, 0);
+  \coordinate (C)  at (\xC, 0);
+  \coordinate (B)  at (\xB, 0);
+  \coordinate (O1) at (\xOne, \yOne);
+  \coordinate (O2) at (\xTwo, \yTwo);
+
+  \coordinate (E)  at (\xC, \yOne);
+  \coordinate (H)  at (\xC - 2*\rho, \yOne);
+
+  % F: tangency of O1 with large semicircle (center R,0)
+  \pgfmathsetmacro{\xF}{\R + \R/(\R-\rho)*(\xOne - \R)}
+  \pgfmathsetmacro{\yF}{\R/(\R-\rho)*\yOne}
+  \coordinate (F) at (\xF, \yF);
+
+  % D: intersection of AF with x = xC
+  \pgfmathsetmacro{\yD}{\xC*\yOne/(\xC - 2*\rho)}
+  \coordinate (D) at (\xC, \yD);
+
+  % G: tangency of O1 with semicircle AC (center r1,0)
+  \pgfmathsetmacro{\xG}{\rOne + \rOne/(\rOne+\rho)*(\xOne - \rOne)}
+  \pgfmathsetmacro{\yG}{\rOne/(\rOne+\rho)*\yOne}
+  \coordinate (G) at (\xG, \yG);
+
+  % I: intersection of AE produced with large semicircle AB
+  \pgfmathsetmacro{\mAE}{\yOne/\xC}
+  \pgfmathsetmacro{\xI}{2*\R/(1 + \mAE*\mAE)}
+  \pgfmathsetmacro{\yI}{\mAE*\xI}
+  \coordinate (I) at (\xI, \yI);
+
+  % L, M, N on right twin circle O2
+  \coordinate (L) at (\xC, \yTwo);
+  \pgfmathsetmacro{\xM}{\xC + \rTwo + \rTwo/(\rTwo+\rho)*(\xTwo - \xC - \rTwo)}
+  \pgfmathsetmacro{\yM}{\rTwo/(\rTwo+\rho)*\yTwo}
+  \coordinate (M) at (\xM, \yM);
+  \pgfmathsetmacro{\xN}{\R + \R/(\R-\rho)*(\xTwo - \R)}
+  \pgfmathsetmacro{\yN}{\R/(\R-\rho)*\yTwo}
+  \coordinate (N) at (\xN, \yN);
+
+  % Shade the two equal Archimedes twin circles
+  \fill[arch fill accent, fill opacity=0.65] (O1) circle (\rho);
+  \fill[arch fill accent, fill opacity=0.65] (O2) circle (\rho);
+
+  % Three semicircles and base diameter AB
+  \draw[arch main] (A) arc (180:0:\R);
+  \draw[arch main] (A) arc (180:0:\rOne);
+  \draw[arch main] (C) arc (180:0:\rTwo);
+  \draw[arch main] (A) -- (B);
+
+  % Perpendicular CD (extended slightly past D as in Heiberg II, p. 515)
+  \draw[arch main] (C) -- ($(D)+(0,0.32)$);
+
+  % Twin circles
+  \draw[arch accent] (O1) circle (\rho);
+  \draw[arch accent] (O2) circle (\rho);
+
+  % Proof auxiliary lines (all exact collinearities!)
+  \draw[arch aux] (A) -- (D);    % passes through H and F
+  \draw[arch aux] (B) -- (F);    % passes through E
+  \draw[arch aux] (C) -- (H);    % passes through G
+  \draw[arch aux] (A) -- (I);    % passes through G and E
+  \draw[arch aux] (B) -- (D);    % passes through I
+  \draw[arch accent, line width=0.75pt] (H) -- (E); % horizontal diameter HE
+
+  % Right-angle mark at C
+  \draw[arch right angle] ($(C)+(0,0.16)$) -- ($(C)+(-0.16,0.16)$) -- ($(C)+(-0.16,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H, I, L, M, N} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 515 Latin labels
+  \node[font=\small, text=archInk, below left=1pt]          at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below=2pt]               at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, below right=1pt]         at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, above right=1pt]         at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above left=0.5pt]        at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, left=2.5pt]              at (H) {$\mathrm{H}$};
+  \node[font=\small, text=archInk, below left=1.5pt]        at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archCrimson, right=4.5pt, yshift=0.5pt] at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, above right=1pt]         at (I) {$\mathrm{I}$};
+  \node[font=\small, text=archInk, right=3pt, yshift=-1.5pt] at (L) {$\mathrm{L}$};
+  \node[font=\small, text=archInk, below=2.5pt]             at (M) {$\mathrm{M}$};
+  \node[font=\small, text=archInk, above right=1pt]         at (N) {$\mathrm{N}$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% ============================================================================
+% fig_pe1_14.tex — De Planorum Aequilibriis I, Prop. 14 (Heiberg II, p. 158)
+% Center of gravity Θ of triangle ABΓ is the intersection of medians AΔ, BE.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (B) at (-2.3, 0);
+  \coordinate (G) at ( 2.5, 0);
+  \coordinate (A) at (-0.3, 3.8);
+  \coordinate (D) at ($(B)!0.5!(G)$);
+  \coordinate (E) at ($(A)!0.5!(G)$);
+  \coordinate (T) at ($(A)!0.6667!(D)$);
+
+  \fill[arch fill light] (A) -- (B) -- (G) -- cycle;
+  \draw[arch main] (A) -- (B) -- (G) -- cycle;
+  \draw[arch main] (A) -- (D);
+  \draw[arch main] (B) -- (E);
+
+  \foreach \pt in {A, B, G, D, E} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (T) {};
+
+  \node[arch lbl, above=2pt]            at (A) {Α};
+  \node[arch lbl, below left=1pt]       at (B) {Β};
+  \node[arch lbl, below=2pt]            at (D) {Δ};
+  \node[arch lbl, below right=1pt]      at (G) {Γ};
+  \node[arch lbl, above right=1.5pt]    at (E) {Ε};
+  \node[arch lbl accent, above left=2pt] at (T) {Θ};
+\end{tikzpicture}

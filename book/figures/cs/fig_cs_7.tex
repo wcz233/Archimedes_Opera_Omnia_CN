@@ -1,0 +1,69 @@
+% ============================================================================
+% fig_cs_7.tex — De Conoidibus et Sphaeroidibus, Prop. 7 (Heiberg I, p. 287)
+% Circular cone (vertex Γ, circular section on diameter AZ) containing given
+% ellipse (minor axis AB, center Δ, axis ΓΔ ⊥ AB). Elevated points Θ (on ellipse)
+% and M (on semicircle on AZ) shown in classical Greek 3D-in-2D projection.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (G)  at (0, 2.40);
+  \coordinate (D)  at (0, 0.90);
+  \coordinate (A)  at (-1.15, 0.90);
+  \coordinate (B)  at ( 1.15, 0.90);
+
+  % Oblique circular-section diameter A—E—Z (Z on ΓB extended at t=2.05)
+  \coordinate (Z)  at (2.3575, -0.675);
+  % E = intersection of AZ with vertical ΓΔ (x=0):
+  % y(E) = 0.90 + (1.15 / 3.5075) * (-1.575) = 0.3836
+  \coordinate (E)  at (0, 0.3836);
+  % ΠEΡ ∥ AB at y = 0.3836: t = (2.40 - 0.3836)/1.50 = 1.3443 => x = ±1.5459
+  \coordinate (Pi) at (-1.5459, 0.3836);
+  \coordinate (Rh) at ( 1.5459, 0.3836);
+
+  % Point K on AB at x = 0.45 => ray ΓK meets AZ at Λ:
+  % ΓK: x = 0.45*s, y = 2.40 - 1.50*s; AZ: y = 0.90 - 0.44904*(x + 1.15)
+  % => 2.40 - 1.50*s = 0.3836 - 0.20207*s => 1.29793*s = 2.0164 => s = 1.55355
+  \coordinate (K)  at (0.45, 0.90);
+  \coordinate (L)  at (0.6991, 0.0697);
+  % ΞΛO ∥ AB at y = 0.0697: t = 1.55355 => x = ±1.7866
+  \coordinate (Xi) at (-1.7866, 0.0697);
+  \coordinate (Om) at ( 1.7866, 0.0697);
+
+  % Elevated (μετέωρον) perpendiculars KΘ and ΛM along u = (0.90, 0.43):
+  % Length |KΘ| = 1.05, |ΛM| = s * 1.05 = 1.6312 so Γ, Θ, M are strictly collinear!
+  \coordinate (Th) at ({0.45 + 1.05*0.90}, {0.90 + 1.05*0.43});
+  \coordinate (M)  at ({0.6991 + 1.6312*0.90}, {0.0697 + 1.6312*0.43});
+
+  % Outer rays ΓΞ, ΓZ and vertical ΓE
+  \draw[arch main] (G) -- (Xi);
+  \draw[arch main] (G) -- (Z);
+  \draw[arch main] (G) -- (E);
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (A) -- (Z);
+
+  % Parallel chords ΠEΡ, ΞΛO and ray ΓKΛ
+  \draw[arch aux]  (Pi) -- (Rh);
+  \draw[arch aux]  (Xi) -- (Om);
+  \draw[arch aux]  (G)  -- (L);
+
+  % Elevated perpendiculars KΘ, ΛM and collinear cone generator ΓΘM
+  \draw[arch accent] (K) -- (Th);
+  \draw[arch accent] (L) -- (M);
+  \draw[arch dash]   (G) -- (M);
+
+  \foreach \pt in {G, D, A, B, Z, E, Pi, Rh, K, L, Xi, Om, Th, M} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]        at (G)  {Γ};
+  \node[arch lbl, above left=0.5pt] at (D)  {Δ};
+  \node[arch lbl, left=2pt]         at (A)  {Α};
+  \node[arch lbl, right=3pt] at (B) {Β};
+  \node[arch lbl, below right=1pt]  at (Z)  {Ζ};
+  \node[arch lbl, below left=1pt]   at (E)  {Ε};
+  \node[arch lbl, left=2pt]         at (Pi) {Π};
+  \node[arch lbl, right=2pt]        at (Rh) {Ρ};
+  \node[arch lbl, below left=0.5pt] at (K)  {Κ};
+  \node[arch lbl, below=2pt]        at (L)  {Λ};
+  \node[arch lbl, left=2pt]         at (Xi) {Ξ};
+  \node[arch lbl, right=2pt]        at (Om) {Ο};
+  \node[arch lbl accent, right=2pt] at (Th) {Θ};
+  \node[arch lbl accent, right=2pt] at (M)  {Μ};
+\end{tikzpicture}

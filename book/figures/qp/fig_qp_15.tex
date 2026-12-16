@@ -1,0 +1,102 @@
+% ============================================================================
+% fig_qp_15.tex — Quadratura Parabolae, Prop. 15 (Heiberg II, p. 293)
+% Oblique parabolic segment BΘΓ (∠ΓBΔ obtuse) suspended from horizontal lever A—K—Γ
+% (AK = KΓ, K on ΔB produced upward), 5 equal strips along oblique chord BΓ,
+% and five counterweights P, X, Ψ, Ω, Δ_ϛ suspended from A.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\L{3.50}
+  \def\yB{-1.15}
+  \def\H{4.00} % vertical length BΔ
+
+  \coordinate (A) at (-\L, 0);
+  \coordinate (K) at (0, 0);
+  \coordinate (G) at (\L, 0);
+  \coordinate (B) at (0, \yB);
+  \coordinate (D) at (0, \yB - \H);
+
+  % Chord BΓ: y_chord(u) = yB * (1 - u), where u = x / L in [0,1]
+  % Tangent ΓΔ: y_tan(u) = (yB - H) * (1 - u)
+  % Parabola: y_parab(u) = y_chord(u) - H * u * (1 - u)
+  \coordinate (E)  at (\L*0.2, \yB*0.8);
+  \coordinate (Z)  at (\L*0.4, \yB*0.6);
+  \coordinate (H)  at (\L*0.6, \yB*0.4);
+  \coordinate (I)  at (\L*0.8, \yB*0.2);
+
+  \coordinate (Sg) at (\L*0.2, {(\yB-\H)*0.8});
+  \coordinate (Ta) at (\L*0.4, {(\yB-\H)*0.6});
+  \coordinate (Up) at (\L*0.6, {(\yB-\H)*0.4});
+  \coordinate (Xi) at (\L*0.8, {(\yB-\H)*0.2});
+
+  \coordinate (Ph) at (\L*0.2, {\yB*0.8 - \H*0.16});
+  \coordinate (Th) at (\L*0.4, {\yB*0.6 - \H*0.24});
+  \coordinate (Pi) at (\L*0.6, {\yB*0.4 - \H*0.24});
+  \coordinate (Om) at (\L*0.8, {\yB*0.2 - \H*0.16});
+
+  % Extended ray intersections: ΓΦ->B-vert (-0.20*H below B), ΓΘ->Λ (-0.32*H below E),
+  % ΓΠ->M (-0.36*H below Z), ΓO->N (-0.32*H below H)
+  \coordinate (Bp) at (0, {\yB - \H*0.20});
+  \coordinate (Lm) at (\L*0.2, {\yB*0.8 - \H*0.32});
+  \coordinate (Mu) at (\L*0.4, {\yB*0.6 - \H*0.36});
+  \coordinate (Nu) at (\L*0.6, {\yB*0.4 - \H*0.32});
+
+  \draw[arch fulcrum] (K) ++(0, 0.24) -- (K);
+  \draw[arch main] (A) -- (G);
+
+  % Light fill inside oblique parabolic segment BΘΓ
+  \fill[arch fill accent] (B) -- plot[domain=0:\L, samples=60] (\x, {\yB*(1-\x/\L) - \H*(\x/\L)*(1-\x/\L)}) -- (G) -- cycle;
+
+  % Suspension vertical KB, triangle BΔΓ, and strip verticals
+  \draw[arch aux]  (K) -- (B);
+  \draw[arch main] (B) -- (D) -- (G) -- cycle;
+  \draw[arch aux]  (E) -- (Sg);
+  \draw[arch aux]  (Z) -- (Ta);
+  \draw[arch aux]  (H) -- (Up);
+  \draw[arch aux]  (I) -- (Xi);
+
+  % Rays from Γ through Φ, Θ, Π, O
+  \draw[arch thin] (G) -- (Bp);
+  \draw[arch thin] (G) -- (Lm);
+  \draw[arch thin] (G) -- (Mu);
+  \draw[arch thin] (G) -- (Nu);
+
+  % Parabola curve BΘΓ
+  \draw[arch accent, domain=0:\L, samples=60] plot (\x, {\yB*(1-\x/\L) - \H*(\x/\L)*(1-\x/\L)});
+
+  % Five counterweights P, X, Ψ, Ω, Δ_ϛ suspended from A
+  \draw[arch main] (A) -- (-\L, -1.25);
+  \foreach \ytop/\ybot/\lbl in {-1.25/-1.85/Ρ, -1.85/-2.45/Χ, -2.45/-3.05/Ψ, -3.05/-3.65/Ω} {
+    \fill[arch fill light] (-\L-0.58, \ytop) rectangle (-\L+0.58, \ybot);
+    \draw[arch main]       (-\L-0.58, \ytop) rectangle (-\L+0.58, \ybot);
+    \node[arch lbl] at (-\L, {(\ytop+\ybot)/2}) {\lbl};
+  }
+  \fill[arch fill light] (-\L-0.58, -3.65) rectangle (-\L+0.58, -4.28);
+  \draw[arch main]       (-\L-0.58, -3.65) rectangle (-\L+0.58, -4.28);
+  \node[arch lbl] at (-\L, -3.965) {Δ\textsubscript{ϛ}};
+
+  \foreach \pt in {A, K, G, B, D, E, Z, H, I, Sg, Ta, Up, Xi, Ph, Th, Pi, Om, Lm, Mu, Nu} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]        at (A)  {Α};
+  \node[arch lbl, above left=1pt]   at (K)  {Κ};
+  \node[arch lbl, above right=1pt]  at (G)  {Γ};
+  \node[arch lbl, left=2pt]         at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+
+  \node[arch lbl, above left=0.5pt] at (E)  {Ε};
+  \node[arch lbl, above left=0.5pt] at (Z)  {Ζ};
+  \node[arch lbl, above left=0.5pt] at (H)  {Η};
+  \node[arch lbl, below left=1pt, xshift=-1pt] at (I)  {Ι};
+
+  \node[arch lbl, below right=1pt]  at (Sg) {Σ};
+  \node[arch lbl, below right=1pt]  at (Ta) {Τ};
+  \node[arch lbl, below right=1pt]  at (Up) {Υ};
+  \node[arch lbl, below right=1pt]  at (Xi) {Ξ};
+
+  \node[arch lbl accent, below left=0.5pt] at (Ph) {Φ};
+  \node[arch lbl, left=2pt]         at (Lm) {Λ};
+  \node[arch lbl accent, above left=1.2pt, xshift=-1pt] at (Th) {Θ};
+  \node[arch lbl, below left=0.5pt] at (Mu) {Μ};
+  \node[arch lbl accent, above left=1.2pt, xshift=-1pt] at (Pi) {Π};
+  \node[arch lbl, below left=0.5pt] at (Nu) {Ν};
+  \node[arch lbl accent, above left=0.5pt] at (Om) {Ο};
+\end{tikzpicture}

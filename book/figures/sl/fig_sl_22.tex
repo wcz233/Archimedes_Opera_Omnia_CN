@@ -1,0 +1,60 @@
+% ============================================================================
+% fig_sl_22.tex — 《论螺线》命题 22（Heiberg II, p. 83）
+% 第二周螺线外切与内接等角相似扇形逼近图（差量恰等于 ΘΚΑ 与 ΘΕΡ 两扇形之差）
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\a{0.92} % 第一周半径 ΘΕ = 0.92，第二圆半径 ΘΑ = 2a = 1.84
+  \coordinate (Th) at (0, 0);
+  \coordinate (E)  at (\a, 0);
+  \coordinate (A)  at (2*\a, 0);
+  \coordinate (H)  at (-2*\a, 0);
+  \coordinate (Z)  at (0, 2*\a);
+  \coordinate (I)  at (0, -2*\a);
+
+  % 第二圆 ΑΖΗΙ 与八条 45° 射线
+  \draw[arch main, line width=0.88pt] (Th) circle (2*\a);
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+    \draw[arch aux] (Th) -- ({2*\a*cos(\ang)}, {2*\a*sin(\ang)});
+  }
+
+  % 第一周螺线（细）与第二周顺时针螺线 Ε–Δ–Γ–Β–Α（高亮）
+  \draw[arch aux, line width=0.75pt, domain=0:360, samples=120, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch accent, line width=1.08pt, domain=360:720, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 8 等分（每步 45°）外切与内接圆弧（k = 0..7，顺时针从 0° 到 360°）
+  \foreach \k in {0, 1, 2, 3, 4, 5, 6, 7} {
+    \pgfmathsetmacro{\angStart}{-\k*45}
+    \pgfmathsetmacro{\angEnd}{-(\k+1)*45}
+    \pgfmathsetmacro{\rIn}{\a * (1 + \k/8)}
+    \pgfmathsetmacro{\rOut}{\a * (1 + (\k+1)/8)}
+    \draw[arch main, line width=0.6pt]  ({\rIn*cos(\angStart)},  {\rIn*sin(\angStart)})  arc (\angStart:\angEnd:\rIn);
+    \draw[arch accent, line width=0.75pt] ({\rOut*cos(\angStart)}, {\rOut*sin(\angStart)}) arc (\angStart:\angEnd:\rOut);
+  }
+
+  % 高亮最大外切扇形 ΘΚΑ（ang 0..45, 半径 2a）与最小内接扇形 ΘΕΡ（ang 0..-45, 半径 a）
+  \fill[arch fill accent] (Th) -- (A) arc (0:45:2*\a) -- cycle;
+  \fill[arch fill light]  (Th) -- (E) arc (0:-45:\a) -- cycle;
+
+  % 标点（严格对齐海伯格 p. 83）
+  \coordinate (K) at ({2*\a*cos(45)}, {2*\a*sin(45)});
+  \coordinate (P) at ({\a*cos(-45)},  {\a*sin(-45)});
+  \coordinate (B) at (0, {1.75*\a});
+  \coordinate (G) at ({-1.50*\a}, 0);
+  \coordinate (D) at (0, {-1.25*\a});
+
+  \foreach \p in {Th, E, A, H, Z, I, K, P} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, right=2pt] at (A) {Α};
+  \node[arch lbl, below right=1pt] at (B) {Β};
+  \node[arch lbl, above left=1pt] at (G) {Γ};
+  \node[arch lbl, below left=1pt] at (D) {Δ};
+  \node[arch lbl, above right=1pt] at (E) {Ε};
+  \node[arch lbl, above=2pt] at (Z) {Ζ};
+  \node[arch lbl, left=2pt] at (H) {Η};
+  \node[arch lbl, above right=1pt] at (Th) {Θ};
+  \node[arch lbl, below=2pt] at (I) {Ι};
+  \node[arch lbl accent, above right=1pt] at (K) {Κ};
+  \node[arch lbl, below left=1pt] at (P) {Ρ};
+\end{tikzpicture}

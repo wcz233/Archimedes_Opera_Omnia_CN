@@ -1,0 +1,687 @@
+% ============================================================================
+% 05_de_planorum_aequilibriis_1.tex
+% 第五编（上）：《论平面图形的平衡 · 卷一》（De planorum aequilibriis I / Περὶ ἐπιπέδων ἰσορροπιῶν αʹ）
+% 进展：全卷完稿（七条公设、命题 1–15 暨命题 5 推论一/二、命题 10 与命题 13 另证、欧托基乌斯双向锚点）
+% 法理主底本：Heiberg Vol. II (1913), pp. 124–162（经抄本 A 与莫尔贝克 1269 年拉丁译本 B 传世；Codex C 卷一佚失）
+% 文风标准：现代学术书面语 + GB/T 15834-2011 + grc-to-zh-agent-qa-manual
+% ============================================================================
+
+\treatiseheader
+  {论平面图形的平衡 · 卷一}
+  {Ἀρχιμήδους Ἐπιπέδων Ἰσορροπιῶν ἢ Κέντρα Βαρῶν Ἐπιπέδων αʹ}
+  {Archimedis De Planorum Aequilibriis sive Centra Gravitatis Planorum I}
+  {\textbf{本卷范围：}静力学公理化七条公设（\texttt{PE1.Post1}--\texttt{PE1.Post7}）及全部命题一至命题十五（含命题五推论一、二，以及命题十与命题十三的另证），系统建立杠杆平衡定律（可公度与不可公度两种情形）并严格求得平行四边形、三角形与梯形的重心。\quad
+   \textbf{法理主底本：}Heiberg Vol.\,II (1913), pp.\,124--162（全卷完整保留叙拉古多利安方言原貌，据抄本 A 与莫尔贝克 1269 年拉丁直译本 B 校勘；羊皮纸重抄本 Codex~C 本卷已佚）。\quad
+   \textbf{古注联动：}内置欧托基乌斯《〈论平面图形的平衡〉注》卷一全部双向超链接。}
+
+% ----------------------------------------------------------------------------
+% 公设（Αἰτήματα，七条）
+% ----------------------------------------------------------------------------
+\section{公设（\grc{Αἰτήματα}）}
+
+\begin{archpostulate}{PE1.Post1}{II, 124.3--6}{公设一（等重等臂平衡与不等臂倾沉）}
+\leanref{Archimedes.PE1.post1}
+我们请求承认（\grc{αἰτούμεθα}）：相等的重量悬挂在相等的臂长（\grc{μάκεα}，原文直译“长度”——译者注）上时彼此平衡（\grc{ἰσορροπεῖν}）；而相等的重量悬挂在不等的臂长上时不能平衡，而是向悬挂在较长臂长上的那个重量一侧倾沉（\grc{ῥέπειν}）。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post2}{II, 124.7--9}{公设二（平衡增重倾沉律）}
+\leanref{Archimedes.PE1.post2}
+如果两个重量悬挂在某些臂长上彼此平衡，向其中一个重量增添某量，则它们不再平衡，而是向增添了重量的那个重量一侧倾沉。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post3}{II, 124.10--12}{公设三（平衡减重倾沉律）}
+\leanref{Archimedes.PE1.post3}
+同理，如果从其中一个重量减去某量，则它们不再平衡，而是向没有减去重量的那个重量一侧倾沉。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post4}{II, 124.13--15}{公设四（全等平面图形重心重合律）}
+\leanref{Archimedes.PE1.post4}
+当相等且相似（全等）的平面图形彼此叠合（\grc{ἐφαρμοζομένων ἐπ’ ἄλλαλα}）时，它们的重心也彼此叠合。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post5}{II, 124.16--20}{公设五（相似图形重心相似位置律）}
+\leanref{Archimedes.PE1.post5}
+对于不等而相似的图形，它们的重心必处于相似的位置（\grc{ὁμοίως κείμενα}）。我们称某些点相对于相似图形处于相似位置，是指从这些点引向各等角顶点的直线段与各对应边（\grc{ὁμόλογοι πλευραί}）所夹的角彼此相等。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post6}{II, 124.21--22}{公设六（等量代换平衡不变律）}
+\leanref{Archimedes.PE1.post6}
+如果某些量悬挂在某些臂长上彼此平衡，那么与它们相等的量悬挂在相同的臂长上时也必彼此平衡。
+\end{archpostulate}
+
+\begin{archpostulate}{PE1.Post7}{II, 126.1--3}{公设七（凸平面图形重心内置律）}
+\leanref{Archimedes.PE1.post7}
+任何周界向同一侧凹（\grc{ἐπὶ τὰ αὐτὰ κοίλα}，即现代所谓凸区域，参见《论球与圆柱》卷一定义二——译者注）的图形，其重心必位于该图形的内部。
+\end{archpostulate}
+
+\medskip
+\noindent 以上述各项为前提（\grc{Τούτων δὲ ὑποκειμένων}，\heibergref{II, 126.4}）：
+
+\begin{modernnote}[静力学公理体系的创立与历史校勘]
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{公设编号与标题}：抄本 A 与莫尔贝克译本 B 均在卷首冠以作者名“阿基米德的（\grc{Ἀρχιμήδους}）”并作双标题《论平面图形的平衡或平面图形的重心 · 卷一》；七条公设原文未标序号，序号 $\alpha'\text{--}\zeta'$ 是海伯格为检索方便所加。格米诺斯（\grc{Γεμῖνος} / Geminus，见欧托基乌斯古注引述）曾评价阿基米德称“公理（\grc{ἀξιώματα}）”为“公设（\grc{αἰτήματα}）”。
+    \item \textbf{物理模型抽象}：阿基米德将均质薄板平面区域抽象为二维有重“量（\grc{μέγεθος}）”，其重量（\grc{βάρος}）严格正比于面积；无重刚性杠杆上的悬挂距离以“臂长（\grc{μᾶκος}）”表述。公设一至三刻画了力矩序关系的对称性与单调性；公设四与五刻画了重心在欧氏刚体变换与位似（相似）变换下的协变性；公设七即凸集重心的内置性（支撑超平面同侧原理的雏形）。
+  \end{enumerate}
+\end{modernnote}
+
+% ----------------------------------------------------------------------------
+% 第一部分：杠杆平衡基本定理（命题 1–8）
+% ----------------------------------------------------------------------------
+\section{杠杆平衡基本定理（命题一至命题八）}
+
+% --- 命题一 (PE1.1) ---
+\begin{archprop}{PE1.1}{II, 126.5--10}{命题一（等臂平衡必等重）}
+\leanref{Archimedes.PE1.prop1}
+\eutociusref{Eut.PE1.1}{注卷一命题一与重心论}
+
+\protasis
+从相等的臂长悬挂而彼此平衡的重量，必彼此相等。
+
+\apodeixis
+因为如果它们不相等，那么从较大的重量中减去两者之差（\grc{ὑπεροχά}）后，其余下的两重量将不再平衡，因为这是从原本平衡的两个重量之一中减去了某量（由 \archref[公设三]{PE1.Post3}；但减去差量后余下的两个重量相等且臂长相等，依 \archref[公设一]{PE1.Post1} 又理应平衡，构成矛盾——译者注）。
+
+\symperasma
+因此，从相等的臂长悬挂而彼此平衡的重量，必彼此相等。
+
+\begin{modernnote}[单调性的逆推与编号体例说明]
+  \begin{itemize}[leftmargin=1.8em]
+    \item \textbf{数学形式}：若 $w_1, w_2 > 0$ 在等臂长 $l_1 = l_2$ 处平衡，则 $w_1 = w_2$。证明直接以归谬法结合 \archref[公设一]{PE1.Post1} 与 \archref[公设三]{PE1.Post3} 完成。
+    \item \textbf{抄本编号说明}：托雷利（Torelli）及海伯格将本条与下一条编为命题一、命题二，而抄本 A、B 及欧托基乌斯古注都未对这两条编号，直接从下文命题三起编为“命题一（\grc{αʹ}）”；欧托基乌斯在“注卷一命题一”中也主要阐释七条公设与重心概念。
+  \end{itemize}
+\end{modernnote}
+
+\begin{formalcomment}
+  Lean 4 形式化中，需在公理层明确“平衡关系 $\mathrm{Balances}(w_1, l_1, w_2, l_2)$”与“倾向关系 $\mathrm{InclinesLeft} / \mathrm{InclinesRight}$”互斥，从而由 $w_1 > w_2$ 构造 $w_1' = w_1 - (w_1 - w_2) = w_2$ 导出 $\mathrm{Balances}(w_2, l, w_2, l) \land \neg \mathrm{Balances}(w_2, l, w_2, l)$ 的矛盾。
+\end{formalcomment}
+\end{archprop}
+
+% --- 命题二 (PE1.2) ---
+\begin{archprop}{PE1.2}{II, 126.11--17}{命题二（等臂不等重向重者倾沉）}
+\leanref{Archimedes.PE1.prop2}
+
+\protasis
+从相等的臂长悬挂的不等重量不能平衡，而是向较大的重量一侧倾沉。
+
+\apodeixis
+因为从较大的重量中减去两者之差后，它们必彼此平衡——相等的重量从相等的臂长悬挂时彼此平衡（\archref[公设一]{PE1.Post1}——译者注）。因此，当把减去的那部分重量重新增添回去时，它们必向较大者一侧倾沉，因为这是在两者原本平衡的情形下向其中一方增添了重量（\archref[公设二]{PE1.Post2}——译者注）。
+
+\begin{modernnote}[等臂情形的严格序保性]
+  对于 $w_1 > w_2 > 0$ 与等臂长 $l_1 = l_2 = l$，先减 $\delta = w_1 - w_2$ 得平衡态 $(w_2, l) \sim (w_2, l)$，再加回 $\delta$，由 \archref[公设二]{PE1.Post2} 推出向 $w_1$ 侧倾沉。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题三 (PE1.3) ---
+\begin{archprop}{PE1.3}{II, 126.18--128.10}{命题三（不等重必以不等臂平衡，重者臂短；及其逆命题）}
+\leanref{Archimedes.PE1.prop3}
+
+\protasis
+不等的重量必从不等的臂长悬挂才能彼此平衡，并且较大的重量悬挂于较短的臂长上。
+
+\ekthesis
+设 \glet{Α}、\glet{Β} 是两个不等的重量，且设 \glet{Α} 较大，它们分别悬挂于臂长 \glet{ΑΓ}、\glet{ΓΒ} 上而彼此平衡。
+
+\diorismos
+需要证明：\glet{ΑΓ} 小于 \glet{ΓΒ}。
+
+\archfigure{figures/pe/fig_pe1_3}
+  {《论平面图形的平衡》卷一命题三原图重建（据 Heiberg II, p.\,129）：不等重物 \glet{Α}、\glet{Β}（\glet{Α} 较大）分别悬于支点 \glet{Γ} 两侧的臂长 \glet{ΑΓ}、\glet{ΓΒ} 上平衡，必有 $\glet{ΑΓ} < \glet{ΓΒ}$。}
+  {fig:pe1-3}
+
+\apodeixis
+假定 \glet{ΑΓ} 不小于 \glet{ΓΒ}。那么，从 \glet{Α} 中减去 \glet{Α} 超出 \glet{Β} 的差量后，因为这是在平衡状态下从两重量之一中减去了某量，所以它们必向 \glet{Β} 一侧倾沉（\archref[公设三]{PE1.Post3}——译者注）。然而它们并不会向 \glet{Β} 一侧倾沉：因为，如果 \glet{ΓΑ} 等于 \glet{ΓΒ}，则余下的两个相等重量必彼此平衡\eddel{，因为相等的重量悬挂在相等的臂长上}；如果 \glet{ΓΑ} 大于 \glet{ΓΒ}，则它们反而向 \glet{Α} 一侧倾沉——因为相等的重量从不等的臂长悬挂时不能平衡，而是向悬挂在较长臂长上的一侧倾沉（\archref[公设一]{PE1.Post1}——译者注）。
+
+\symperasma
+由此可见，\glet{ΑΓ} 小于 \glet{ΓΒ}。
+
+此外显然（\grc{φανερὸν δέ}）：从不等的臂长悬挂而彼此平衡的重量必不相等，且悬挂于较短臂长上的那个重量较大。
+
+\begin{modernnote}[定性反序律与逆命题推论]
+  本命题建立力臂与重量的定性逆序关系：若 $(w_{\glet{Α}}, \glet{ΑΓ}) \sim (w_{\glet{Β}}, \glet{ΓΒ})$，则
+  \[
+    w_{\glet{Α}} > w_{\glet{Β}} \iff \glet{ΑΓ} < \glet{ΓΒ}.
+  \]
+  末段顺势指出逆命题（由 \archref[公设一]{PE1.Post1} 及本命题正向立即得证）。海伯格指出 \heibergref{II, 128.3} 方括号内的解释语是后世抄手旁注羼入的。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题四 (PE1.4) ---
+\begin{archprop}{PE1.4}{II, 128.11--130.3}{命题四（两等重物的合成重心为两重心连线中点）}
+\leanref{Archimedes.PE1.prop4}
+\eutociusref{Eut.PE1.4}{注卷一命题四}
+
+\protasis
+如果两个相等的量没有同一个重心，那么由这两个量合成的量的重心，必是连接两量重心的直线段的中点。
+
+\ekthesis
+设量 \glet{Α} 的重心是点 \glet{Α}，量 \glet{Β} 的重心是点 \glet{Β}；连接直线段 \glet{ΑΒ}，并在点 \glet{Γ} 处将其二等分。
+
+\diorismos
+我说：由这两个量合成的量的重心就是点 \glet{Γ}。
+
+\archfigure{figures/pe/fig_pe1_4}
+  {《论平面图形的平衡》卷一命题四原图重建（据 Heiberg II, p.\,131）：两等量 \glet{Α}、\glet{Β} 的重心连线 \glet{ΑΒ} 中点为 \glet{Γ}，反证假设重心在偏离中点的 \glet{Δ} 处导出矛盾。}
+  {fig:pe1-4}
+
+\apodeixis
+否则，如果可能，设\eddel{由 \glet{Α}、\glet{Β} 两量合成的量的}重心为点 \glet{Δ}\eddel{，因为它位于直线段 \glet{ΑΒ} 上，这一点此前已经证明}。既然点 \glet{Δ} 是由 \glet{Α}、\glet{Β} 两量合成的量的重心，那么支承住点 \glet{Δ} 时该合成量必保持平衡；于是量 \glet{Α} 与量 \glet{Β} 将分别悬挂于臂长 \glet{ΑΔ}、\glet{ΔΒ} 上而彼此平衡。这是不可能的\eddel{，因为相等的重量从不等的臂长悬挂时不能平衡}。
+
+\symperasma
+因此显然可知，点 \glet{Γ} 是由 \glet{Α}、\glet{Β} 两量合成的量的重心。
+
+\erratanote{
+  \textbf{隐含前提与古代羼文考辨（Heiberg II, 128.22--23）：}反证假定合成重心 \glet{Δ} 必落在线段 \glet{ΑΒ} 上，抄本正文载有旁注羼入语 \eddel{\grc{ὅτι γὰρ ἔστιν ἐπὶ τῆς ΑΒ, προδέδεικται}}（“因为它位于 \glet{ΑΒ} 上，这一点此前已经证明”）。海伯格判定这句话及同段另外两处解释语都是后世羼文，但该隐含引理（两量合成重心必在连接其重心的线段上）本身确实在本卷现存公设中未明文列出——古代学者有时将其归入阿基米德已佚的《论杠杆》（\grc{Περὶ ζυγῶν}），欧托基乌斯则在 \archref[古注]{Eut.PE1.4} 中援引“悬梁水平”的重心定义加以补充说明。第三阶段 Lean 4 形式化时须将“二体重心共线内分公理”列为显式前置假设。
+}
+
+\begin{modernnote}[二等质点质心中点律]
+  对等权两点 $w_{\glet{Α}} = w_{\glet{Β}}$，合成质心满足
+  \[
+    G(\glet{Α} \cup \glet{Β}) = \frac{1}{2}(\glet{Α} + \glet{Β}) = \glet{Γ}.
+  \]
+  注意阿基米德在本命题及以下各命题中常以同一希腊字母兼指图形（或量）及其重心点，上下文依句法与冠词严格辨析，中译文酌情显化“量 \glet{Α}”与“点 \glet{Α}”以避免歧义。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题五 (PE1.5) ---
+\begin{archprop}{PE1.5}{II, 130.4--132.12}{命题五（三等距等重共线量的重心，附奇偶数对称列双推论）}
+\leanref{Archimedes.PE1.prop5}
+
+\protasis
+如果三个量的重心位于同一条直线上，这三个量具有相等的重量，且各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，就是与中间那个量的重心相重合的点。
+
+\ekthesis
+设三个量 \glet{Α}、\glet{Β}、\glet{Γ} 的重心分别为位于同一直线上的点 \glet{Α}、\glet{Β}、\glet{Γ}；又设量 \glet{Α}、\glet{Β}、\glet{Γ} 彼此相等，且直线段 \glet{ΑΓ} 与 \glet{ΓΒ} 相等。
+
+\diorismos
+我说：由所有这些量合成的量的重心是点 \glet{Γ}。
+
+\archfigure{figures/pe/fig_pe1_5}
+  {《论平面图形的平衡》卷一命题五原图重建（据 Heiberg II, p.\,131）：三等量 \glet{Α}、\glet{Γ}、\glet{Β} 等距共线（$\glet{ΑΓ}=\glet{ΓΒ}$），其整体重心即中间量的重心 \glet{Γ}。}
+  {fig:pe1-5}
+
+\apodeixis
+因为量 \glet{Α} 与量 \glet{Β} 具有相等的重量，而 \glet{ΑΓ} 与 \glet{ΓΒ} 相等，所以（由 \glet{Α}、\glet{Β} 合成的量的——译者注）重心必是点 \glet{Γ}（由 \archref[命题四]{PE1.4}——译者注）。又因为量 \glet{Γ} 本身的重心也是点 \glet{Γ}，
+
+\symperasma
+所以显然可知，由全部三个量合成的量的重心，就是与中间那个量的重心相重合的点。
+
+\begin{archlemma}{PE1.5.Cor1}{II, 130.22--132.3}{推论一（\grc{Πόρισμα αʹ}：奇数个对称共线量的重心）}
+\leanref{Archimedes.PE1.prop5_cor1}
+由此显然可见：无论有多少个量，只要其数目为奇数（\grc{περισσῶν}），它们的重心都位于同一条直线上，凡是与中间那个量距离相等的量都具有相等的重量，并且相邻各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，就是与它们中间那个量的重心相重合的点。
+\end{archlemma}
+
+\begin{archlemma}{PE1.5.Cor2}{II, 132.4--12}{推论二（\grc{Πόρισμα βʹ}：偶数个对称共线量的重心）}
+\leanref{Archimedes.PE1.prop5_cor2}
+即使这些量的数目是偶数（\grc{ἄρτια}），只要它们的重心都位于同一条直线上，居于中间的两个量\edadd{以及与它们距离相等的各量}具有相等的重量，且相邻各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，必是连接这些量（特别是居间两量——译者注）重心的直线段的中点，如图所示。
+\end{archlemma}
+
+\archfigure{figures/pe/fig_pe1_5_cor2}
+  {《论平面图形的平衡》卷一命题五推论二原图重建（据 Heiberg II, p.\,133）：偶数（六）个等距对称排列的共线等重物，整体重心位于总连线（也就是居中两量重心连线）的中点。}
+  {fig:pe1-5-cor2}
+
+\begin{modernnote}[离散对称质点系的叠加原理]
+  推论一（$2m+1$ 项）与推论二（$2m$ 项）由 \archref[命题四]{PE1.4} 及“同重心叠加不变性”经配对归纳即得：若 $x_k$ 等距对称分布于中心 $c$ 两侧且 $w(c - d) = w(c + d)$，则合成质心恒为 $c$。注意在推论二中，抄本 A、B 漏抄了“\grc{καὶ τὰ ἴσα ἀπέχοντα ἀπ’ αὐτῶν}（以及与它们距离相等的各量）”，海伯格在 \heibergref{II, 132.7--8} 依推论一文例补足，这里用尖括号标示。下文 \archref[命题六]{PE1.6} 将用推论二把连续重物分解为偶数个等距元块，从而推导出杠杆定律！
+\end{modernnote}
+\end{archprop}
+
+% --- 命题六 (PE1.6) ---
+\begin{archprop}{PE1.6}{II, 132.13--136.16}{命题六（杠杆平衡定律：可公度情形）}
+\leanref{Archimedes.PE1.prop6}
+
+\protasis
+可公度的量（\grc{σύμμετρα μεγέθεα}），当其悬挂臂长与各自重量成反比例（\grc{ἀντιπεπονθότως τὸν αὐτὸν λόγον ἐχόντων}）时，必彼此平衡。
+
+\ekthesis
+设 \glet{Α}、\glet{Β} 是两个可公度的量，它们的重心分别为点 \glet{Α}、\glet{Β}；又设有一臂长 \glet{ΕΔ}（其上取一点 \glet{Γ}——译者注），使得量 \glet{Α} 对量 \glet{Β} 之比，等于臂长 \glet{ΔΓ} 对臂长 \glet{ΓΕ} 之比。
+
+\diorismos
+需要证明：由 \glet{Α}、\glet{Β} 两量合成的量的重心是点 \glet{Γ}。
+
+\archfigure{figures/pe/fig_pe1_6}
+  {《论平面图形的平衡》卷一命题六原图重建（据 Heiberg II, p.\,135）：以可公度比 $\glet{Α}:\glet{Β}=\glet{ΔΓ}:\glet{ΓΕ}=3:2$ 为例，作 $\glet{ΛΕ}=\glet{ΕΗ}=\glet{ΔΓ}$ 与 $\glet{ΗΔ}=\glet{ΔΚ}=\glet{ΓΕ}$，以公度单位 \glet{Ν}（长）与 \glet{Ζ}（重）将 \glet{Α}、\glet{Β} 均匀分置为 \glet{ΛΚ} 上偶数个等距等重元块，总中点恰为 \glet{Γ}。}
+  {fig:pe1-6}
+
+\kataskeue
+因为 \glet{Α} 对 \glet{Β} 之比等于 \glet{ΔΓ} 对 \glet{ΓΕ} 之比，且量 \glet{Α} 与量 \glet{Β} 可公度，所以 \glet{ΓΔ} 与 \glet{ΓΕ} 也可公度（《几何原本》X.11——译者注），即这两条直线段彼此可公度；因而 \glet{ΕΓ} 与 \glet{ΓΔ} 必有一个公度（\grc{κοινὸν μέτρον}）。设这一公度为 \glet{Ν}。在直线 \glet{ΕΔ} 及其延长线上截取 \glet{ΔΗ} 与 \glet{ΔΚ} 各自等于 \glet{ΕΓ}，又截取 \glet{ΕΛ} 等于 \glet{ΔΓ}。
+
+\apodeixis
+因为 \glet{ΔΗ} 等于 \glet{ΓΕ}，所以 \glet{ΔΓ} 也等于 \glet{ΕΗ}（两等量同加或同减公共部分 \glet{ΓΗ}，如本图中 $\glet{ΕΗ}=\glet{ΕΓ}+\glet{ΓΗ}=\glet{ΗΔ}+\glet{ΓΗ}=\glet{ΔΓ}$——译者注）；从而 \glet{ΛΕ} 等于 \glet{ΕΗ}。因此，\glet{ΛΗ} 是 \glet{ΔΓ} 的二倍，而 \glet{ΗΚ} 是 \glet{ΓΕ} 的二倍；于是公度 \glet{Ν} 既能整量 \glet{ΛΗ}，也能整量 \glet{ΗΚ}，因为它本就能整量它们各自的一半（《几何原本》X.12——译者注）。
+
+又因为 \glet{Α} 对 \glet{Β} 之比等于 \glet{ΔΓ} 对 \glet{ΓΕ} 之比，而 \glet{ΔΓ} 对 \glet{ΓΕ} 之比等于 \glet{ΛΗ} 对 \glet{ΗΚ} 之比（因后二者分别是前二者的二倍），所以 \glet{Α} 对 \glet{Β} 之比等于 \glet{ΛΗ} 对 \glet{ΗΚ} 之比。现在取一个量 \glet{Ζ}，使得 \glet{ΛΗ} 是 \glet{Ν} 的多少倍，\glet{Α} 也恰好是 \glet{Ζ} 的同样多少倍；于是 \glet{ΛΗ} 对 \glet{Ν} 之比等于 \glet{Α} 对 \glet{Ζ} 之比。又因为 \glet{ΚΗ} 对 \glet{ΛΗ} 之比等于 \glet{Β} 对 \glet{Α} 之比，所以取首末比（\grc{δι’ ἴσου}，《几何原本》V.22——译者注），\glet{ΚΗ} 对 \glet{Ν} 之比等于 \glet{Β} 对 \glet{Ζ} 之比；因而 \glet{ΚΗ} 是 \glet{Ν} 的多少倍，\glet{Β} 也是 \glet{Ζ} 的同样多少倍。此前已设 \glet{Α} 也是 \glet{Ζ} 的整数倍，因此 \glet{Ζ} 是量 \glet{Α} 与量 \glet{Β} 的公度。
+
+于是，将线段 \glet{ΛΗ} 划分为若干等于 \glet{Ν} 的小段，并将量 \glet{Α} 划分为若干等于 \glet{Ζ} 的小量，则 \glet{ΛΗ} 上等于 \glet{Ν} 的小段数目，与 \glet{Α} 中等于 \glet{Ζ} 的小量数目必彼此相等。由此，如果在 \glet{ΛΗ} 的每一小段上放置一个等于 \glet{Ζ} 的量，使其重心位于该小段的中点，那么所有这些小量合起来等于量 \glet{Α}，并且由它们全体合成的量的重心必是点 \glet{Ε}——因为这些小量总数是偶数\edadd{，且位于点 \glet{Ε} 两侧的数目彼此相等}，由于 \glet{ΛΕ} 等于 \glet{ΗΕ}（由 \archref[命题五推论二]{PE1.5.Cor2}——译者注）。
+
+同理可证：如果在 \glet{ΚΗ} 的每一小段上也放置一个等于 \glet{Ζ} 的量，使其重心位于该小段的中点，那么所有这些小量合起来等于量 \glet{Β}，并且由它们全体合成的量的重心必是点 \glet{Δ}。这样一来，便等价于量 \glet{Α} 置于点 \glet{Ε} 处，而量 \glet{Β} 置于点 \glet{Δ} 处。
+
+然而现在我们得到的，是一系列彼此相等、\eddel{合成后}总数为偶数、重心位于同一条直线上且相邻重心彼此等距（间距均为 \glet{Ν}——译者注）的量；由此显然可知，由所有这些量合成的整体重心，必是连接居间两个量重心的直线段的中点（即整条线段 \glet{ΛΚ} 的中点，由 \archref[命题五推论二]{PE1.5.Cor2}——译者注）。
+
+\symperasma
+又因为 \glet{ΛΕ} 等于 \glet{ΓΔ}，而 \glet{ΕΓ} 等于 \glet{ΔΚ}，所以整体 \glet{ΛΓ} 等于 \glet{ΓΚ}；从而由所有这些量合成的整体重心正是点 \glet{Γ}。因此，当量 \glet{Α} 置于点 \glet{Ε}、量 \glet{Β} 置于点 \glet{Δ} 时，它们必在点 \glet{Γ} 处彼此平衡。
+
+\erratanote{
+  \textbf{马赫（Ernst Mach）质疑与静力学公理化分析：}本命题核心一步是将置于点 \glet{Ε} 的集中重量 \glet{Α} 替换为等距分布于线段 \glet{ΛΗ}（中点为 \glet{Ε}）上的 $2p$ 个元块 \glet{Ζ}，并将置于点 \glet{Δ} 的 \glet{Β} 替换为分布于 \glet{ΗΚ}（中点为 \glet{Δ}）上的 $2q$ 个元块 \glet{Ζ}。马赫在《力学史评》中质疑这一步骤暗含了“重物可在不改变总重与重心的前提下作水平展开（即已隐含杠杆力矩效应）”。瓦伊拉蒂（Vailati）、斯坦（Stein）与戴克斯特豪斯（Dijksterhuis）则指出，阿基米德的逻辑实质是援引了一条\textbf{子系统重心替换原则}（\archref[公设六]{PE1.Post6} 的广义版本：凡是具有相同总重量与相同重心的两个平面物体，在任何复合系统的平衡判定中都可以彼此代换）。在第三阶段 Lean 4 形式化时，应将这一“结合律/子系统代换公理”显式列出。
+}
+
+\begin{modernnote}[可公度杠杆定律的对称化证明艺术]
+  设 $\glet{Α} : \glet{Β} = \glet{ΔΓ} : \glet{ΓΕ} = p : q$（$p, q \in \mathbb{N}^+$），取公度长 $\glet{Ν}$ 使 $\glet{ΔΓ} = p\,\glet{Ν}$、$\glet{ΓΕ} = q\,\glet{Ν}$。阿基米德先将两臂各\textbf{翻倍}为 $\glet{ΛΗ} = 2p\,\glet{Ν}$（以 $\glet{Ε}$ 为中点）和 $\glet{ΗΚ} = 2q\,\glet{Ν}$（以 $\glet{Δ}$ 为中点），巧妙保证每一段所含小段数均为\textbf{偶数}（从而统一适用 \archref[命题五推论二]{PE1.5.Cor2} 而无须区分 $p,q$ 奇偶性！），且拼合后的总线段 $\glet{ΛΚ}$ 长为 $2(p+q)\glet{Ν}$，其精确中点距 $\glet{Λ}$ 为
+  \[
+    \glet{ΛΓ} = \glet{ΛΕ} + \glet{ΕΓ} = p\,\glet{Ν} + q\,\glet{Ν} = (p+q)\,\glet{Ν} = \glet{ΓΚ},
+  \]
+  一举将非对称杠杆平衡化归为\textbf{均匀等重直杆的几何中点对称}！
+\end{modernnote}
+
+\begin{formalcomment}
+  Lean 4 形式化 \texttt{Archimedes.PE1.prop6} 时，需显式声明“子系统等重同心代换公理”（\texttt{PE1.Post6} 的复合推广），并对任意正整数 $p, q$ 构造 $2p$ 与 $2q$ 个均分元块，调用 \texttt{PE1.prop5\_cor2} 验证总质心为 $\glet{Γ}$。
+\end{formalcomment}
+\end{archprop}
+
+% --- 命题七 (PE1.7) ---
+\begin{archprop}{PE1.7}{II, 136.17--138.8}{命题七（杠杆平衡定律：不可公度情形）}
+\leanref{Archimedes.PE1.prop7}
+\eutociusref{Eut.PE1.7}{注卷一命题七}
+
+\protasis
+而且，即使两个量彼此不可公度（\grc{ἀσύμμετρα}），只要它们的悬挂臂长与各自的量成反比例，它们同样必彼此平衡。
+
+\ekthesis
+设 \glet{ΑΒ}、\glet{Γ} 是两个不可公度的量，\glet{ΔΕ}、\glet{ΕΖ} 是两条臂长，且量 \glet{ΑΒ} 对量 \glet{Γ} 之比等于臂长 \glet{ΕΔ} 对臂长 \glet{ΕΖ} 之比。
+
+\diorismos
+我说：由 \glet{ΑΒ} 与 \glet{Γ} 两量合成的量的重心是点 \glet{Ε}（即 \glet{ΑΒ} 置于 \glet{Ζ}、\glet{Γ} 置于 \glet{Δ} 时在 \glet{Ε} 处平衡——译者注）。
+
+\archfigure{figures/pe/fig_pe1_7}
+  {《论平面图形的平衡》卷一命题七原图重建（据 Heiberg II, p.\,139）：不可公度两量 \glet{ΑΒ} 与 \glet{Γ} 悬于臂长 \glet{ΕΖ}、\glet{ΔΕ}（满足 $\glet{ΑΒ}:\glet{Γ}=\glet{ΕΔ}:\glet{ΕΖ}$）；反证自 \glet{ΑΒ} 减去小量 \glet{Β} 使余量 \glet{Α} 与 \glet{Γ} 可公度。}
+  {fig:pe1-7}
+
+\apodeixis
+因为如果置于点 \glet{Ζ} 的量 \glet{ΑΒ} 与置于点 \glet{Δ} 的量 \glet{Γ} 不彼此平衡，那么，\glet{ΑΒ} 要么大于对 \glet{Γ} 而言足以\eddel{与 \glet{Γ}}平衡的重量，要么并非如此（即 \glet{Γ} 大于使其与 \glet{ΑΒ} 平衡所需的重量——译者注）。
+
+\branchgt{\glet{ΑΒ} 过重而向 \glet{Ζ} 侧倾沉}
+先设 \glet{ΑΒ} 大于使其平衡所需的重量，并从 \glet{ΑΒ} 中减去一个小于该超额差量（即 \glet{ΑΒ} 超过使其与 \glet{Γ} 平衡所需重量的差额）的量（图中记作 \glet{Β}——译者注），使得\eddel{所}余下的量 \glet{Α} 与量 \glet{Γ} 彼此可公度（依《几何原本》X.1 可任意逼近地选取可公度余量，见 \archref[欧托基乌斯古注]{Eut.PE1.7}——译者注）。
+
+既然量 \glet{Α} 与量 \glet{Γ} 彼此可公度，并且 \glet{Α} 对 \glet{Γ} 之比小于 \glet{ΔΕ} 对 \glet{ΕΖ} 之比（因为 $\glet{Α} < \glet{ΑΒ}$ 且 $\glet{ΑΒ}:\glet{Γ}=\glet{ΔΕ}:\glet{ΕΖ}$——译者注），那么当 \glet{Α} 置于点 \glet{Ζ}、\glet{Γ} 置于点 \glet{Δ} 时，量 \glet{Α} 与量 \glet{Γ} 在臂长 \glet{ΔΕ}、\glet{ΕΖ} 上不能平衡（且必向 \glet{Δ} 即 \glet{Γ} 侧倾沉，这与只从 \glet{ΑΒ} 减去了小于超额差量的量、从而 \glet{Α} 仍应向 \glet{Ζ} 侧倾沉相矛盾——译者注）。
+
+\branchlt{\glet{Γ} 过重而向 \glet{Δ} 侧倾沉}
+出于同样的理由，\glet{Γ} 也不可能大于使其与 \glet{ΑΒ} 平衡所需的重量。
+
+\erratanote{
+  \textbf{传世文本的压缩省略（Heiberg II, 139 n.\,1）：}现存希腊文在 \heibergref{II, 138.5--7} 仅写“因为 \glet{Α} 对 \glet{Γ} 之比小于 \glet{ΔΕ} 对 \glet{ΕΖ} 之比，所以 \glet{Α}、\glet{Γ} 在臂长 \glet{ΔΕ}、\glet{ΕΖ} 上不能平衡（\grc{οὐκ ἰσορροπησοῦντι}）”，未明言关键矛盾链：（1）由 \archref[命题六]{PE1.6} 与 \archref[公设三]{PE1.Post3}，由于 $\glet{Α}:\glet{Γ} < \glet{ΔΕ}:\glet{ΕΖ}$，必存在与 \glet{Γ} 平衡的重量 $\glet{Α}^* > \glet{Α}$，因此 $(\glet{Α}, \glet{Ζ})$ 与 $(\glet{Γ}, \glet{Δ})$ 必向 \glet{Δ}（即 \glet{Γ}）侧倾沉；（2）但减去的量 \glet{Β} 严格小于使 \glet{ΑΒ} 恰与 \glet{Γ} 平衡的超额差量，因此余量 \glet{Α} 仍应超过平衡所需而向 \glet{Ζ} 侧倾沉——双向倾沉互斥，导出矛盾！此外，阿基米德在取“与 \glet{Γ} 可公度且位于某开区间内的余量 \glet{Α}”时，隐含使用了有理数在实数中的稠密性（阿基米德性质）；其具体构造见 \archref[欧托基乌斯古注]{Eut.PE1.7}。
+}
+
+\begin{modernnote}[有理稠密性与实数连续性推广]
+  本命题将可公度情形的杠杆定律 $\glet{Α}:\glet{Β} = \glet{ΔΓ}:\glet{ΓΕ}$（$\mathbb{Q}^+$）借助实数稠密性与序单调性推广至全部正实数（$\mathbb{R}^+$）：
+  \[
+    \forall w_1, w_2, l_1, l_2 > 0,\quad \frac{w_1}{w_2} = \frac{l_2}{l_1} \implies \mathrm{Balances}(w_1, l_1, w_2, l_2).
+  \]
+  在现代实分析视角下，这正是凭借单调性将 $\mathbb{Q}^+$ 上的等式唯一连续延拓至 $\mathbb{R}^+$ 的古典原型。
+\end{modernnote}
+
+\begin{formalcomment}
+  Lean 4 形式化 \texttt{Archimedes.PE1.prop7} 时，须补足传世希腊文省略的倾沉方向矛盾步，并调用实数有理稠密性引理（\texttt{exists\_rat\_btwn}）选取与 $\glet{Γ}$ 可公度且仍保持严格超重的余量 $\glet{Α}$。
+\end{formalcomment}
+\end{archprop}
+
+% --- 命题八 (PE1.8) ---
+\begin{archprop}{PE1.8}{II, 138.9--140.15}{命题八（减去部分后余量重心的外分杠杆律）}
+\leanref{Archimedes.PE1.prop8}
+
+\protasis
+如果从一个量中减去另一个不与整体同重心的量，那么余下量的重心如下确定：连接整体重心与被减去部分重心的直线段，向整体重心所在一侧延长，并在延长线上从整体重心起截取一段直线，使其对两重心之间的直线段之比，等于被减去部分的重量对余下部分重量之比，则所截取线段的端点即为余下量的重心。
+
+\ekthesis
+设某量 \glet{ΑΒ} 的重心是点 \glet{Γ}；从 \glet{ΑΒ} 中减去量 \glet{ΑΔ}，设 \glet{ΑΔ} 的重心是点 \glet{Ε}；连接 \glet{ΕΓ} 并延长，截取 \glet{ΓΖ}，使其对 \glet{ΓΕ} 之比等于量 \glet{ΑΔ} 对余量 \glet{ΔΗ} 之比。
+
+\diorismos
+需要证明：量 \glet{ΔΗ} 的重心是点 \glet{Ζ}。
+
+\archfigure{figures/pe/fig_pe1_8}
+  {《论平面图形的平衡》卷一命题八原图重建（据 Heiberg II, p.\,140）：整体 \glet{ΑΒ}（重心 \glet{Γ}）减去 \glet{ΑΔ}（重心 \glet{Ε}），余量 \glet{ΔΗ} 重心必在 \glet{ΕΓ} 延长线上满足 $\glet{ΓΖ}:\glet{ΓΕ}=\glet{ΑΔ}:\glet{ΔΗ}$ 的点 \glet{Ζ} 处。}
+  {fig:pe1-8}
+
+\apodeixis
+否则，如果可能，设量 \glet{ΔΗ} 的重心是点 \glet{Θ}。既然量 \glet{ΑΔ} 的重心是点 \glet{Ε}，而量 \glet{ΔΗ} 的重心是点 \glet{Θ}，那么由 \glet{ΑΔ} 与 \glet{ΔΗ} 两量合成的量的重心，必位于直线段 \glet{ΕΘ} 上，且将其截分为与两量成反比例的两段（由 \archref[命题六]{PE1.6}、\archref[命题七]{PE1.7}——译者注）。从而，点 \glet{Γ} 将不会处于上述按比例截分的分点位置上（因为已知 $\glet{ΓΖ}:\glet{ΓΕ} = \glet{ΑΔ}:\glet{ΔΗ}$，所以当 \glet{Θ} 异于 \glet{Ζ} 时，无论 \glet{Θ} 在直线 \glet{ΕΓ} 上还是在其外，\glet{Γ} 都不能按同一比例内分 \glet{ΕΘ}——译者注）。
+
+\symperasma
+因此，点 \glet{Γ} 不是由 \glet{ΑΔ}、\glet{ΔΗ} 合成的量——也就是量 \glet{ΑΒ}——的重心。但点 \glet{Γ} 确是它的重心，因为这是已知前提；由此可见，点 \glet{Θ} 不是量 \glet{ΔΗ} 的重心（因此点 \glet{Ζ} 必是量 \glet{ΔΗ} 的重心——译者注）。
+
+\erratanote{
+  \textbf{海伯格校勘注记（Heiberg II, 141 n.\,1）：}（1）在 \heibergref{II, 140.10--11}“\grc{ὥστε οὐκ ἐσσεῖται}（从而点 \glet{Γ} 将不会……）”之前，海伯格怀疑传世文本存在一行脱文，拟补为 \grc{⟨τὸ δὲ Γ ἐπὶ τᾶς ΕΖ ἐστι τμαθείσας, ὥστε τὰ τμάματα ἀντιπεπονθέμεν τοῖς μεγέθεσιν⟩}（“而点 \glet{Γ} 位于直线段 \glet{ΕΖ} 上，且按两量反比截分 \glet{ΕΖ}”）；（2）篇末省略了显式结语“因此点 \glet{Ζ} 是 \glet{ΔΗ} 的重心”。此外，阿基米德在《论浮体》卷二命题二中也引用了本命题，并称其出自《力学原本》（\grc{Στοιχεῖα τῶν μηχανικῶν}）。
+}
+
+\begin{modernnote}[差集质心公式（矢量外分）]
+  记整体 $W = A + R$（$A = \glet{ΑΔ}$，$R = \glet{ΔΗ}$），质心分别为 $G_W = \glet{Γ}$、$G_A = \glet{Ε}$、$G_R = \glet{Ζ}$。由 $W \cdot G_W = A \cdot G_A + R \cdot G_R$ 得
+  \[
+    R\,(G_R - G_W) = A\,(G_W - G_A) \implies \frac{\glet{ΓΖ}}{\glet{ΓΕ}} = \frac{A}{R},
+  \]
+  且 $\glet{Ζ}$ 在射线 $\overrightarrow{\glet{ΕΓ}}$ 越过 $\glet{Γ}$ 的延长线上。该命题在 \archref[命题十三]{PE1.13}、\archref[命题十五]{PE1.15} 及卷二 \archref[命题四]{PE2.4}、\archref[命题六]{PE2.6}、\archref[命题十]{PE2.10} 中反复充当核心推导引擎。
+\end{modernnote}
+\end{archprop}
+
+% ----------------------------------------------------------------------------
+% 第二部分：直线平面图形的重心（命题 9–15）
+% ----------------------------------------------------------------------------
+\section{直线平面图形的重心（命题九至命题十五）}
+
+% --- 命题九 (PE1.9) ---
+\begin{archprop}{PE1.9}{II, 140.16--142.20}{命题九（平行四边形重心位于对边中点连线上）}
+\leanref{Archimedes.PE1.prop9}
+
+\protasis
+任何平行四边形的重心，都位于连接该平行四边形一对对边中点的直线段上。
+
+\ekthesis
+设 \glet{ΑΒΓΔ} 是一个平行四边形，而 \glet{ΕΖ} 是连接对边 \glet{ΑΒ} 与 \glet{ΓΔ} 中点的直线段。
+
+\diorismos
+我说：平行四边形 \glet{ΑΒΓΔ} 的重心必位于直线段 \glet{ΕΖ} 上。
+
+\archfigure{figures/pe/fig_pe1_9}
+  {《论平面图形的平衡》卷一命题九原图重建（据 Heiberg II, p.\,143）：平行四边形 \glet{ΑΒΓΔ} 被平行于中位线 \glet{ΕΖ} 的直线等分为偶数条全等窄条，使条宽 $\glet{ΕΚ} < \glet{ΙΘ}$，从而反证假设重心 \glet{Θ} 落在居间两窄条之外而导出矛盾。}
+  {fig:pe1-9}
+
+\apodeixis
+否则，如果可能，设其重心是点 \glet{Θ}，并过 \glet{Θ} 作 \glet{ΘΙ} 平行于 \glet{ΑΒ}（交 \glet{ΕΖ} 于 \glet{Ι}——译者注）。将线段 \glet{ΕΒ} 不断地二等分，最终必有一次余下的小段小于 \glet{ΙΘ}（设这一小段为 \glet{ΕΚ}——译者注）；于是将 \glet{ΑΕ} 与 \glet{ΕΒ} 各自划分为若干等于 \glet{ΕΚ} 的小段，并从各分点作平行于 \glet{ΕΖ} 的直线；这样，整个平行四边形就被划分为若干与平行四边形 \glet{ΚΖ} 相等且相似（全等）的小平行四边形。
+
+当这些与 \glet{ΚΖ} 全等的小平行四边形彼此叠合时，它们的重心也必彼此叠合（由 \archref[公设四]{PE1.Post4}——译者注）。由此，我们得到若干个等于 \glet{ΚΖ} 的平行四边形量，其数目为偶数，它们的重心都位于同一条直线上，居于中间的两个量彼此相等，位于中间两量两侧的所有量彼此相等，并且相邻各重心之间的直线段彼此相等。因此，由所有这些小平行四边形合成的整体的重心，必位于连接居间两个平行四边形重心的直线段上（由 \archref[命题五推论二]{PE1.5.Cor2}——译者注）。
+
+然而事实并非如此，因为点 \glet{Θ} 位于居间两个平行四边形的外部（因为 $\glet{ΕΚ} < \glet{ΙΘ}$，且由 \archref[公设七]{PE1.Post7}，居间两个平行四边形的重心各自位于其内部，所以连接这两个重心的线段完全落在居间两个平行四边形之内——译者注）。
+
+\symperasma
+由此显然可知，平行四边形 \glet{ΑΒΓΔ} 的重心位于直线段 \glet{ΕΖ} 上。
+
+\begin{modernnote}[倍半穷竭法在静力学中的首次登场]
+  本命题虽结论初等，却展示了阿基米德以欧多克索斯—欧几里得倍半原理（《几何原本》X.1：对任意 $\varepsilon = \glet{ΙΘ} > 0$，存在 $k$ 使 $\glet{ΕΒ}/2^k < \varepsilon$）配对 \archref[公设四]{PE1.Post4}、\archref[公设七]{PE1.Post7} 与 \archref[命题五推论二]{PE1.5.Cor2} 的严谨功力：他不采用物理直觉式的“对称轴必过重心”，而是将平行四边形切为 $2^{k+1}$ 条全等窄带，把整体重心夹逼在中位线 \glet{ΕΖ} 两侧宽度小于 $2\glet{ΕΚ} < 2\glet{ΙΘ}$ 的居中双窄带内，从而把任意偏离 \glet{ΕΖ} 的假设点 \glet{Θ} 排除在外！
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十 (PE1.10) ---
+\begin{archprop}{PE1.10}{II, 142.21--144.4}{命题十（平行四边形的重心为其对角线交点）}
+\leanref{Archimedes.PE1.prop10}
+
+\protasis
+任何平行四边形的重心，就是它的两条对角线（\grc{διάμετροι}）相交的点。
+
+\ekthesis
+设 \glet{ΑΒΓΔ} 是一个平行四边形，在其中 \glet{ΕΖ} 平分对边 \glet{ΑΒ} 与 \glet{ΓΔ}，\glet{ΚΛ} 平分对边 \glet{ΑΓ} 与 \glet{ΒΔ}（二者相交于点 \glet{Θ}——译者注）。
+
+\archfigure{figures/pe/fig_pe1_10}
+  {《论平面图形的平衡》卷一命题十原图重建（据 Heiberg II, p.\,144）：两对边中点连线 \glet{ΕΖ}、\glet{ΚΛ} 交于点 \glet{Θ}，该点也就是两对角线的交点。}
+  {fig:pe1-10}
+
+\apodeixis
+平行四边形 \glet{ΑΒΓΔ} 的重心必位于 \glet{ΕΖ} 上，因为这一点已经证明（\archref[命题九]{PE1.9}——译者注）；出于同样的理由，它也位于 \glet{ΚΛ} 上；因此，两线交点 \glet{Θ} 就是它的重心。而在点 \glet{Θ} 处，该平行四边形的两条对角线正好相交。
+
+\symperasma
+因此，所要证明的命题得证。
+
+\begin{modernnote}[双中位线交汇与对角线交点]
+  两组对边中点连线 \glet{ΕΖ} 与 \glet{ΚΛ} 各自必含重心（\archref[命题九]{PE1.9}），而二者唯一交点 \glet{Θ} 恰为平行四边形两条对角线的公共中点与交点。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十另证 (PE1.10alt) ---
+\begin{archprop}{PE1.10alt}{II, 144.5--146.2}{命题十另证（\grc{Ἄλλως}：对角线剖分全等三角形叠合法）}
+\leanref{Archimedes.PE1.prop10_alt}
+
+\noindent 同一命题也可以用另一种方法证明。
+
+\ekthesis
+设 \glet{ΑΒΓΔ} 是一个平行四边形，并设 \glet{ΔΒ} 是它的一条对角线。
+
+\archfigure{figures/pe/fig_pe1_10_alt}
+  {《论平面图形的平衡》卷一命题十另证原图重建（据 Heiberg II, p.\,145）：对角线 \glet{ΔΒ} 将平行四边形 \glet{ΑΒΓΔ} 分为全等三角形 \glet{ΑΒΔ}、\glet{ΒΔΓ}，重心 \glet{Ε}、\glet{Ζ} 关于 \glet{ΔΒ} 中点 \glet{Θ} 中心对称。}
+  {fig:pe1-10-alt}
+
+\apodeixis
+于是三角形 \glet{ΑΒΔ} 与三角形 \glet{ΒΔΓ} 彼此相等且相似（全等，《几何原本》I.34——译者注）；从而当两三角形彼此叠合时，它们的重心也必彼此叠合（\archref[公设四]{PE1.Post4}——译者注）。
+
+设三角形 \glet{ΑΒΔ} 的重心是点 \glet{Ε}；在点 \glet{Θ} 处平分对角线 \glet{ΔΒ}，连接 \glet{ΕΘ} 并加以延长，截取 \glet{ΖΘ} 等于 \glet{ΘΕ}。当把三角形 \glet{ΑΒΔ} 叠合到三角形 \glet{ΒΔΓ} 上，使边 \glet{ΑΒ} 落在边 \glet{ΔΓ} 上、边 \glet{ΑΔ} 落在边 \glet{ΒΓ} 上（即将三角形 \glet{ΑΒΔ} 绕中点 \glet{Θ} 旋转半周——译者注）时，直线段 \glet{ΘΕ} 也必叠合到直线段 \glet{ΖΘ} 上，从而点 \glet{Ε} 必落在点 \glet{Ζ} 上。但同时点 \glet{Ε} 也必落在三角形 \glet{ΒΔΓ} 的重心上（因此点 \glet{Ζ} 就是三角形 \glet{ΒΔΓ} 的重心——译者注）。
+
+\symperasma
+既然三角形 \glet{ΑΒΔ} 的重心是点 \glet{Ε}，而三角形 \glet{ΔΒΓ} 的重心是点 \glet{Ζ}，那么显然可知，由这两个等积三角形合成的量（即平行四边形 \glet{ΑΒΓΔ}——译者注）的重心，就是直线段 \glet{ΕΖ} 的中点（\archref[命题四]{PE1.4}——译者注），而这正是点 \glet{Θ}（即对角线交点——译者注）。
+
+\begin{modernnote}[中心对称群不变性的精妙直接证明]
+  本另证无须借助 \archref[命题九]{PE1.9} 的无穷倍半细分，仅以绕对角线中点 \glet{Θ} 的 $180^\circ$ 旋转（直接叠合 $\triangle\glet{ΑΒΔ} \cong \triangle\glet{ΓΔΒ}$）配以 \archref[公设四]{PE1.Post4} 与 \archref[命题四]{PE1.4} 便一步证毕！海伯格在 \heibergref{II, 145 n.\,2} 指出，\heibergref{II, 144.19}“\grc{ΒΔΓ τριγώνου}”之后抄本可能脱漏了结语一句“\grc{⟨τὸ Ζ ἄρα κέντρον τοῦ βάρεός ἐστι τοῦ ΒΔΓ τριγώνου⟩}（因此 \glet{Ζ} 是三角形 \glet{ΒΔΓ} 的重心）”。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十一 (PE1.11) ---
+\begin{archprop}{PE1.11}{II, 146.3--148.4}{命题十一（相似三角形中与重心处于相似位置的点必为重心）}
+\leanref{Archimedes.PE1.prop11}
+
+\protasis
+如果两个三角形彼此相似，且在它们内部各有一点相对于两个三角形处于相似位置，若其中一点是其所在三角形的重心，那么另一点也必是其所在三角形的重心。\eddel{我们称某些点相对于相似图形处于相似位置，是指从这些点引向各等角顶点的直线段与各对应边所夹的角彼此相等。}
+
+\ekthesis
+设 \glet{ΑΒΓ}、\glet{ΔΕΖ} 是两个三角形，满足 \glet{ΑΓ} 对 \glet{ΔΖ} 之比等于 \glet{ΑΒ} 对 \glet{ΔΕ} 之比，也等于 \glet{ΒΓ} 对 \glet{ΕΖ} 之比；又设在上述三角形内部，点 \glet{Θ} 与点 \glet{Ν}\eddel{相对于三角形 \glet{ΑΒΓ}、\glet{ΔΕΖ}}处于相似位置，且设点 \glet{Θ} 是三角形 \glet{ΑΒΓ} 的重心。
+
+\diorismos
+我说：点 \glet{Ν} 也必是三角形 \glet{ΔΕΖ} 的重心。
+
+\archfigure{figures/pe/fig_pe1_11}
+  {《论平面图形的平衡》卷一命题十一原图重建（据 Heiberg II, p.\,147）：相似三角形 \glet{ΑΒΓ}、\glet{ΔΕΖ} 中，\glet{Θ} 与 \glet{Ν} 处于相似位置；反证假设异于 \glet{Ν} 的点 \glet{Η} 为 \glet{ΔΕΖ} 重心，则导出 $\anglegrc{ΕΔΝ}=\anglegrc{ΕΔΗ}$ 的矛盾。}
+  {fig:pe1-11}
+
+\apodeixis
+否则，如果可能，设点 \glet{Η} 是三角形 \glet{ΔΕΖ} 的重心，并连接 \glet{ΘΑ}、\glet{ΘΒ}、\glet{ΘΓ}、\glet{ΔΝ}、\glet{ΕΝ}、\glet{ΖΝ}、\glet{ΔΗ}、\glet{ΕΗ}、\glet{ΖΗ}。
+
+既然三角形 \glet{ΑΒΓ} 与三角形 \glet{ΔΕΖ} 相似，且点 \glet{Θ}、\glet{Η} 是它们的重心，而相似图形的重心必处于相似位置（\archref[公设五]{PE1.Post5}——译者注）\eddel{，因此它们与各对应边分别夹相等的角}，那么角 \anglegrc{ΗΔΕ} 必等于角 \anglegrc{ΘΑΒ}。但角 \anglegrc{ΘΑΒ} 又等于角 \anglegrc{ΕΔΝ}\eddel{，因为点 \glet{Θ}、\glet{Ν} 处于相似位置}；因此，角 \anglegrc{ΕΔΝ} 等于角 \anglegrc{ΕΔΗ}，即较大的角等于较小的角，这是不可能的。
+
+\symperasma
+由此可见，点 \glet{Ν} 不可能不是三角形 \glet{ΔΕΖ} 的重心；因此它必是该三角形的重心。
+
+\erratanote{
+  \textbf{完整情况枚举说明：}归谬步骤假定 $\glet{Η} \neq \glet{Ν}$ 时射线 $\overrightarrow{\glet{ΔΗ}}$ 与 $\overrightarrow{\glet{ΔΝ}}$ 必不重合，从而 $\anglegrc{ΕΔΝ} \neq \anglegrc{ΕΔΗ}$。严密而言，若点 \glet{Η} 恰好落在射线 $\overrightarrow{\glet{ΔΝ}}$ 上（此时 $\anglegrc{ΕΔΗ} = \anglegrc{ΕΔΝ}$），只需改视顶点 \glet{Ε} 或 \glet{Ζ}（因 \glet{Δ}、\glet{Ε}、\glet{Ζ} 不共线，异点 \glet{Η}、\glet{Ν} 必不能同时在两条不同顶点的射线上），即得 $\anglegrc{ΔΕΗ} \neq \anglegrc{ΔΕΝ}$ 的同样矛盾。Lean 4 形式化时须涵盖共射线退化情形。
+}
+
+\begin{modernnote}[公设五的逆推与相似定位唯一性]
+  \archref[公设五]{PE1.Post5} 保证重心在相似变换 $\phi: \triangle\glet{ΑΒΓ} \to \triangle\glet{ΔΕΖ}$ 下映为相似位置点；本命题实质证明了“与给定内点 \glet{Θ} 处于相似位置的内点 \glet{Ν} 唯一”，因此如果 $\glet{Θ} = G(\triangle\glet{ΑΒΓ})$，必有 $\glet{Ν} = \phi(\glet{Θ}) = G(\triangle\glet{ΔΕΖ})$。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十二 (PE1.12) ---
+\begin{archprop}{PE1.12}{II, 148.5--150.18}{命题十二（相似三角形重心在中线上的传递性）}
+\leanref{Archimedes.PE1.prop12}
+
+\protasis
+如果两个三角形彼此相似，且其中一个三角形的重心位于从某角顶点引向底边中点的直线段（中线）上，那么另一个三角形的重心也必位于同样作出的对应中线上。
+
+\ekthesis
+设 \glet{ΑΒΓ}、\glet{ΔΕΖ} 是两个三角形，满足 \glet{ΑΓ} 对 \glet{ΔΖ} 之比等于 \glet{ΑΒ} 对 \glet{ΔΕ} 之比，也等于 \glet{ΒΓ} 对 \glet{ΖΕ} 之比；在点 \glet{Η} 处平分 \glet{ΑΓ}，连接 \glet{ΒΗ}，并设三角形 \glet{ΑΒΓ} 的重心是位于 \glet{ΒΗ} 上的点 \glet{Θ}。
+
+\diorismos
+我说：三角形 \glet{ΕΔΖ} 的重心也必位于同样作出的对应直线段（中线）上。
+
+\archfigure{figures/pe/fig_pe1_12}
+  {《论平面图形的平衡》卷一命题十二原图重建（据 Heiberg II, p.\,148）：相似三角形 \glet{ΑΒΓ}、\glet{ΔΕΖ} 各作对应中线 \glet{ΒΗ}、\glet{ΕΜ}；按 $\glet{ΒΗ}:\glet{ΒΘ}=\glet{ΜΕ}:\glet{ΕΝ}$ 取点 \glet{Ν}，证得 \glet{Θ}、\glet{Ν} 处于相似位置。}
+  {fig:pe1-12}
+
+\kataskeue
+在点 \glet{Μ} 处平分 \glet{ΔΖ}，连接 \glet{ΕΜ}；在 \glet{ΕΜ} 上取点 \glet{Ν}，使 \glet{ΒΗ} 对 \glet{ΒΘ} 之比等于 \glet{ΜΕ} 对 \glet{ΕΝ} 之比，并连接 \glet{ΑΘ}、\glet{ΘΓ}、\glet{ΔΝ}、\glet{ΝΖ}。
+
+\apodeixis
+因为 \glet{ΑΗ} 是 \glet{ΓΑ} 的一半，而 \glet{ΔΜ} 是 \glet{ΔΖ} 的一半，所以 \glet{ΒΑ} 对 \glet{ΕΔ} 之比等于 \glet{ΑΗ} 对 \glet{ΔΜ} 之比。又因为夹等角（$\anglegrc{ΒΑΗ} = \anglegrc{ΕΔΜ}$——译者注）的两边成比例，所以（由《几何原本》VI.6，$\triangle\glet{ΒΑΗ} \sim \triangle\glet{ΕΔΜ}$——译者注）角 \anglegrc{ΑΗΒ} 等于角 \anglegrc{ΔΜΕ}，且 \glet{ΑΗ} 对 \glet{ΔΜ} 之比等于 \glet{ΒΗ} 对 \glet{ΕΜ} 之比（同时 $\anglegrc{ΑΒΗ} = \anglegrc{ΔΕΜ}$——译者注）。
+
+又因为 \glet{ΒΗ} 对 \glet{ΒΘ} 之比等于 \glet{ΜΕ} 对 \glet{ΕΝ} 之比，所以（结合 $\glet{ΑΒ}:\glet{ΔΕ} = \glet{ΒΗ}:\glet{ΕΜ}$——译者注）取首末比（\grc{δι’ ἴσου}）得：\glet{ΑΒ} 对 \glet{ΔΕ} 之比等于 \glet{ΒΘ} 对 \glet{ΕΝ} 之比。而这两对成比例的边又夹相等的角（$\anglegrc{ΑΒΘ} = \anglegrc{ΔΕΝ}$——译者注）；如果是这样（$\triangle\glet{ΑΒΘ} \sim \triangle\glet{ΔΕΝ}$——译者注），那么角 \anglegrc{ΒΑΘ} 等于角 \anglegrc{ΕΔΝ}；由此余角 \anglegrc{ΘΑΓ} 也等于余角 \anglegrc{ΝΔΖ}。
+
+出于同样的理由，角 \anglegrc{ΒΓΘ} 等于角 \anglegrc{ΕΖΝ}，且角 \anglegrc{ΘΓΗ} 等于角 \anglegrc{ΝΖΜ}。此前又已证得角 \anglegrc{ΑΒΘ} 等于角 \anglegrc{ΔΕΜ}，因而余角 \anglegrc{ΘΒΓ} 也等于余角 \anglegrc{ΝΕΖ}。
+
+综合上述全部等角关系，点 \glet{Θ} 与点 \glet{Ν} 处于相似位置\eddel{，它们与各对应边夹相等的角}。
+
+\symperasma
+既然点 \glet{Θ} 与点 \glet{Ν} 处于相似位置，且点 \glet{Θ} 是三角形 \glet{ΑΒΓ} 的重心，那么（由 \archref[命题十一]{PE1.11}——译者注）点 \glet{Ν} 也必是三角形 \glet{ΔΕΖ} 的重心（从而位于对应中线 \glet{ΕΜ} 上——译者注）。
+
+\begin{modernnote}[本命题在卷一结构中的定位]
+  值得注意：现存卷一的后续证明并未直接引用本命题（\archref[命题十三]{PE1.13} 两证仅用到 \archref[命题十一]{PE1.11} 与平行四边形重心），它极可能是阿基米德为另一条三角形重心推导路线所准备的引理，或在早期编订时保留下来的独立性质。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十三 (PE1.13) ---
+\begin{archprop}{PE1.13}{II, 150.19--154.25}{命题十三（三角形的重心必位于中线上）}
+\leanref{Archimedes.PE1.prop13}
+\eutociusref{Eut.PE1.13}{注卷一命题十三}
+
+\protasis
+任何三角形的重心，都位于从它的角顶点引向底边中点的直线段（中线）上。
+
+\ekthesis
+设 \glet{ΑΒΓ} 是一个三角形，在其中 \glet{ΑΔ} 从顶点 \glet{Α} 引向底边 \glet{ΒΓ} 的中点 \glet{Δ}。
+
+\diorismos
+需要证明：三角形 \glet{ΑΒΓ} 的重心位于直线段 \glet{ΑΔ} 上。
+
+\archfigure{figures/pe/fig_pe1_13}
+  {《论平面图形的平衡》卷一命题十三原图重建（据 Heiberg II, p.\,152）：将 \glet{ΒΔ}、\glet{ΔΓ} 均等分为足够多份使单份宽 $\glet{ΔΩ}<\glet{ΘΙ}$，在三角形内砌出对称平行四边形 \glet{ΜΝ}、\glet{ΚΞ}、\glet{ΖΟ}（合成重心 \glet{Ρ} 在 \glet{ΑΔ} 上），由 \archref[命题八]{PE1.8} 推出余下小三角形的合成重心 \glet{Χ} 落于 \glet{ΓΦ} 之外，导出矛盾。}
+  {fig:pe1-13}
+
+\kataskeue
+否则，如果可能，设其重心是点 \glet{Θ}，并过点 \glet{Θ} 作 \glet{ΘΙ} 平行于 \glet{ΒΓ}（交 \glet{ΑΔ} 于 \glet{Ι}——译者注）。将 \glet{ΔΓ} 不断地二等分，最终必有一次余下的小段小于 \glet{ΘΙ}；于是将 \glet{ΒΔ} 与 \glet{ΔΓ} 各自等分为相等的小段（图中各分四份，设单份宽 $\glet{ΔΩ} < \glet{ΘΙ}$——译者注），过各分点作平行于 \glet{ΑΔ} 的直线，并连接（腰上对应交点间的——译者注）直线段 \glet{ΕΖ}、\glet{ΗΚ}、\glet{ΛΜ}；这些直线段必都平行于 \glet{ΒΓ}（详细证明见 \archref[欧托基乌斯古注]{Eut.PE1.13}——译者注）。
+
+\apodeixis
+于是，平行四边形 \glet{ΜΝ} 的重心位于 \glet{ΥΣ} 上，平行四边形 \glet{ΚΞ} 的重心位于 \glet{ΤΥ} 上，平行四边形 \glet{ΖΟ} 的重心位于 \glet{ΤΔ} 上（都由 \archref[命题九]{PE1.9}——译者注）；因此，由所有这些平行四边形合成的量的重心必位于直线段 \glet{ΣΔ} 上。设这一合成重心为点 \glet{Ρ}；连接 \glet{ΡΘ} 并加以延长，又过点 \glet{Γ} 作 \glet{ΓΦ} 平行于 \glet{ΑΔ}（交 \glet{ΡΘ} 延长线于 \glet{Φ}；同时记 \glet{ΡΘ} 与过 \glet{Μ} 所作平行线 \glet{ΜΩ} 的交点为 \glet{Π}——译者注）。
+
+现在，\eddel{三角形} \glet{ΑΔΓ} 对所有以 \glet{ΑΜ}、\glet{ΜΚ}、\glet{ΚΖ}、\glet{ΖΓ} 为边向上（沿平行方向）所作且与 \glet{ΑΔΓ} 相似的各个小三角形之和之比，等于 \glet{ΓΑ} 对 \glet{ΑΜ} 之比，因为 \glet{ΑΜ}、\glet{ΜΚ}、\glet{ΚΖ}、\glet{ΖΓ} 彼此相等（设分 $n$ 份，则每个小三角形面积为 $\triangle\glet{ΑΔΓ}/n^2$，共 $n$ 个，因此总面积比恰好为 $n:1 = \glet{ΓΑ}:\glet{ΑΜ}$——译者注）。又因为三角形 \glet{ΑΔΒ} 对所有以 \glet{ΑΛ}、\glet{ΛΗ}、\glet{ΗΕ}、\glet{ΕΒ} 为边所作的相似小三角形之和之比，也等于 \glet{ΒΑ} 对 \glet{ΑΛ} 之比（同样等于 $\glet{ΓΑ}:\glet{ΑΜ}$——译者注），所以整个三角形 \glet{ΑΒΓ} 对所有上述边沿小三角形之和之比，也等于 \glet{ΓΑ} 对 \glet{ΑΜ} 之比。
+
+然而，\glet{ΓΑ} 对 \glet{ΑΜ} 之比大于 \glet{ΦΡ} 对 \glet{ΡΘ} 之比——因为 \glet{ΓΑ} 对 \glet{ΑΜ} 之比等于\eddel{整条}\glet{ΦΡ} 对 \glet{ΡΠ} 之比\eddel{，由于这些三角形相似}（因 $\glet{ΓΑ}:\glet{ΑΜ} = \glet{ΓΔ}:\glet{ΔΩ} = \glet{ΦΡ}:\glet{ΡΠ}$，而由作图构造 $\glet{ΔΩ} < \glet{ΘΙ}$，所以 $\glet{ΡΠ} < \glet{ΡΘ}$——译者注）。因此，三角形 \glet{ΑΒΓ} 对上述所有小三角形之和之比，大于 \glet{ΦΡ} 对 \glet{ΡΘ} 之比；从而取分比（\grc{διελόντι}）得：平行四边形 \glet{ΜΝ}、\glet{ΚΞ}、\glet{ΖΟ} 之和对余下所有小三角形之和之比，大于 \glet{ΦΘ} 对 \glet{ΘΡ} 之比。
+
+于是，在 \glet{ΡΘ} 延长线上取点 \glet{Χ}（必位于 \glet{Φ} 之外侧——译者注），使 \glet{ΧΘ} 对 \glet{ΘΡ} 之比等于这些平行四边形之和对所有余下小三角形之和之比。既然有整体量 \glet{ΑΒΓ}，其重心为点 \glet{Θ}，且从中减去了由平行四边形 \glet{ΜΝ}、\glet{ΚΞ}、\glet{ΖΟ} 合成的量，而被减去部分的重心是点 \glet{Ρ}，那么（由 \archref[命题八]{PE1.8}——译者注）由所有余下小三角形合成的剩余量的重心，必位于 \glet{ΡΘ} 延长线上所截取的一段线段的端点，使该段对 \glet{ΘΡ} 之比等于被减去量对剩余量之比。由此，点 \glet{Χ} 必是由全部余下小三角形合成的量的重心。
+
+然而这是不可能的：因为过点 \glet{Χ} 在该平面内作平行于 \glet{ΑΔ} 的直线时，所有余下小三角形全位于该直线的同一侧\eddel{，也就是说，位于其中一侧}（这与 \archref[公设七]{PE1.Post7} 或凸包内含性矛盾——译者注）。
+
+\symperasma
+因此，所要证明的命题显然成立。
+
+\begin{modernnote}[阶梯状内接平行四边形与黎曼和思想的萌芽]
+  设底边半长 $\glet{ΔΓ} = b$ 等分为 $n = 2^k$ 份，使 $b/n < \glet{ΘΙ}$。内接 $n-1$ 个对称平行四边形之和面积为
+  \[
+    S_{\text{para}} = \left(1 - \frac{1}{n}\right) S_{\triangle\glet{ΑΒΓ}}, \qquad
+    S_{\text{rem}} = \frac{1}{n} S_{\triangle\glet{ΑΒΓ}},
+  \]
+  因此 $S_{\text{para}} : S_{\text{rem}} = (n - 1) : 1$。与此同时，由平行线截比，$\glet{ΦΡ} : \glet{ΡΠ} = n : 1$，而 $\glet{ΡΠ} < \glet{ΡΘ}$ 导出
+  \[
+    \frac{\glet{ΧΘ}}{\glet{ΘΡ}} = \frac{S_{\text{para}}}{S_{\text{rem}}} = n - 1 = \frac{\glet{ΦΡ}}{\glet{ΡΠ}} - 1 > \frac{\glet{ΦΡ}}{\glet{ΡΘ}} - 1 = \frac{\glet{ΦΘ}}{\glet{ΘΡ}} \implies \glet{ΧΘ} > \glet{ΦΘ}!
+  \]
+  因此剩余小三角形的整体重心 \glet{Χ} 被杠杆外分律（\archref[命题八]{PE1.8}）“甩出”了过右顶点 \glet{Γ} 的支撑平行线 \glet{ΓΦ} 之外，与全体小三角形都位于过点 \glet{Χ} 的平行线左侧这一事实直接矛盾！这一以精细阶梯块逼近任意三角形的论证，堪称微积分黎曼和逼近质心的千古先声。
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十三另证 (PE1.13alt) ---
+\begin{archprop}{PE1.13alt}{II, 154.26--158.6}{命题十三另证（\grc{Ἄλλως τὸ αὐτό}：自相似四剖分有限步直接证明）}
+\leanref{Archimedes.PE1.prop13_alt}
+\eutociusref{Eut.PE1.13alt}{注卷一命题十三另证}
+
+\ekthesis
+设 \glet{ΑΒΓ} 是一个三角形，作 \glet{ΑΔ} 引向底边 \glet{ΒΓ} 的中点 \glet{Δ}。
+
+\diorismos
+我说：三角形 \glet{ΑΒΓ} 的重心位于直线段 \glet{ΑΔ} 上。
+
+\archfigure{figures/pe/fig_pe1_13_alt}
+  {《论平面图形的平衡》卷一命题十三另证原图重建（据 Heiberg II, p.\,156）：取腰中点 \glet{Ε}、\glet{Ζ}，将 $\triangle\glet{ΑΒΓ}$ 剖分为平行四边形 \glet{ΑΕΔΖ}（重心 \glet{Μ}）与两半尺寸相似三角形 $\triangle\glet{ΕΒΔ}$、$\triangle\glet{ΖΔΓ}$（重心 \glet{Κ}、\glet{Λ}，合成重心 \glet{Ν}）；直线 \glet{ΜΝ} 严格平行于 \glet{ΑΘ}，因此其延长线绝不可能经过 \glet{Θ}！}
+  {fig:pe1-13-alt}
+
+\kataskeue
+否则，如果可能，设其重心是点 \glet{Θ}。连接 \glet{ΑΘ}、\glet{ΘΒ}、\glet{ΘΓ}；又取边 \glet{ΒΑ}、\glet{ΑΓ} 的中点 \glet{Ε}、\glet{Ζ}，连接 \glet{ΕΔ}、\glet{ΖΕ}（与 \glet{ΖΔ}，且 \glet{ΖΕ} 交 \glet{ΑΔ} 于 \glet{Μ}——译者注）；过 \glet{Ε}、\glet{Ζ} 分别作 \glet{ΕΚ}、\glet{ΖΛ} 平行于 \glet{ΑΘ}（分别交 \glet{ΒΘ} 于 \glet{Κ}、交 \glet{ΓΘ} 于 \glet{Λ}——译者注）；并连接 \glet{ΚΛ}、\glet{ΛΔ}、\glet{ΔΚ}、\glet{ΔΘ} 与 \glet{ΜΝ}（其中 \glet{Ν} 为 \glet{ΚΛ} 与 \glet{ΔΘ} 的交点——译者注）。
+
+\apodeixis
+因为三角形 \glet{ΑΒΓ} 相似于三角形 \glet{ΔΖΓ}（由于 \glet{ΒΑ} 平行于 \glet{ΖΔ}），且点 \glet{Θ} 是三角形 \glet{ΑΒΓ} 的重心，所以点 \glet{Λ} 必是三角形 \glet{ΖΔΓ} 的重心——因为点 \glet{Θ} 与点 \glet{Λ} 在各自三角形中处于相似位置\eddel{，因为它们与各对应边夹相等的角，这一点显而易见}（由 \archref[命题十一]{PE1.11}，详细证明见 \archref[欧托基乌斯古注]{Eut.PE1.13alt}——译者注）。出于同样的理由，点 \glet{Κ} 也是三角形 \glet{ΕΒΔ} 的重心；于是，由 \glet{ΕΒΔ} 与 \glet{ΖΔΓ} 两个三角形合成的量的重心，必位于直线段 \glet{ΚΛ} 的中点上\eddel{，因为三角形 \glet{ΕΒΔ} 与三角形 \glet{ΖΔΓ} 彼此相等}（\archref[命题四]{PE1.4}——译者注）。
+
+而 \glet{ΚΛ} 的中点正是点 \glet{Ν}：因为 \glet{ΒΕ} 对 \glet{ΕΑ} 之比等于 \glet{ΒΚ} 对 \glet{ΘΚ} 之比（因 $\glet{ΕΚ} \parallel \glet{ΑΘ}$——译者注），而 \glet{ΓΖ} 对 \glet{ΖΑ} 之比等于 \glet{ΓΛ} 对 \glet{ΛΘ} 之比（因 $\glet{ΖΛ} \parallel \glet{ΑΘ}$，所以 \glet{Κ}、\glet{Λ} 分别为 \glet{ΒΘ}、\glet{ΓΘ} 中点——译者注）；如果是这样，那么 \glet{ΒΓ} 平行于 \glet{ΚΛ}。又因为连接了 \glet{ΔΘ}，所以 \glet{ΒΔ} 对 \glet{ΔΓ} 之比等于 \glet{ΚΝ} 对 \glet{ΝΛ} 之比（因 $\glet{ΒΔ} = \glet{ΔΓ}$，所以 $\glet{ΚΝ} = \glet{ΝΛ}$——译者注）；由此可见，由上述两个三角形合成的量的重心就是点 \glet{Ν}。
+
+此外，平行四边形 \glet{ΑΕΔΖ} 的重心是点 \glet{Μ}（\archref[命题十]{PE1.10}，因 \glet{ΑΔ}、\glet{ΕΖ} 是其两条对角线——译者注）；从而由全部部分合成的量（即整个三角形 \glet{ΑΒΓ}——译者注）的重心必位于直线段 \glet{ΜΝ} 上。但已知三角形 \glet{ΑΒΓ} 的重心是点 \glet{Θ}；因此 \glet{ΜΝ} 延长后必经过点 \glet{Θ}——然而这是不可能的（因为 \glet{Μ} 是 \glet{ΑΔ} 中点、\glet{Ν} 是 \glet{ΔΘ} 中点，在三角形 \glet{ΑΔΘ} 中，中位线 \glet{ΜΝ} 严格平行于 \glet{ΑΘ}，永不与点 \glet{Θ} 相交！——译者注）。
+
+\symperasma
+由此可见，三角形 \glet{ΑΒΓ} 的重心不可能不位于直线段 \glet{ΑΔ} 上；因此它必位于 \glet{ΑΔ} 上。
+
+\begin{modernnote}[无需极限过程的有限步自相似证明]
+  本另证堪称古典几何的绝世明珠！它完全避开了第一证的无穷倍半穷竭法，仅凭一次中位线剖分：
+  \[
+    \triangle\glet{ΑΒΓ} = \square\glet{ΑΕΔΖ} \cup \triangle\glet{ΕΒΔ} \cup \triangle\glet{ΖΔΓ}
+  \]
+  以及重心对相似变换的协变性（\archref[公设五]{PE1.Post5}、\archref[命题十一]{PE1.11}）：若 $G(\triangle\glet{ΑΒΓ}) = \glet{Θ} \notin \glet{ΑΔ}$，则半尺寸相似三角形的质心为 $\glet{Κ} = \frac{1}{2}(\glet{Β}+\glet{Θ})$、$\glet{Λ} = \frac{1}{2}(\glet{Γ}+\glet{Θ})$，其合成质心恰为 $\glet{Ν} = \frac{1}{2}(\glet{Δ}+\glet{Θ})$；而平行四边形质心为 $\glet{Μ} = \frac{1}{2}(\glet{Α}+\glet{Δ})$。于是向量 $\overrightarrow{\glet{ΜΝ}} = \frac{1}{2}\overrightarrow{\glet{ΑΘ}}$ 严格平行于 $\glet{ΑΘ}$，因此直线 $\glet{ΜΝ}$ 与 $\glet{ΑΘ}$ 永不相交，绝不可能过点 $\glet{Θ}$！事实上，这一自相似方程
+  \[
+    \glet{Θ} = \frac{1}{2}\glet{Μ} + \frac{1}{2}\glet{Ν} = \frac{1}{4}(\glet{Α}+\glet{Δ}) + \frac{1}{4}(\glet{Δ}+\glet{Θ}) \implies \glet{Θ} = \frac{1}{3}\glet{Α} + \frac{2}{3}\glet{Δ}
+  \]
+  甚至顺带直接给出了三角形重心在中线上 $2:1$ 的精确位置！
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十四 (PE1.14) ---
+\begin{archprop}{PE1.14}{II, 158.7--21}{命题十四（三角形的重心为其三中线交点）}
+\leanref{Archimedes.PE1.prop14}
+
+\protasis
+任何三角形的重心，就是从该三角形各角顶点引向对边中点的直线段（中线）相交的点。
+
+\ekthesis
+设 \glet{ΑΒΓ} 是一个三角形，作 \glet{ΑΔ} 引向 \glet{ΒΓ} 的中点 \glet{Δ}，作 \glet{ΒΕ} 引向 \glet{ΑΓ} 的中点 \glet{Ε}（两条直线段相交于点 \glet{Θ}——译者注）。
+
+\archfigure{figures/pe/fig_pe1_14}
+  {《论平面图形的平衡》卷一命题十四原图重建（据 Heiberg II, p.\,158）：中线 \glet{ΑΔ}、\glet{ΒΕ} 交于三角形 \glet{ΑΒΓ} 的重心 \glet{Θ}。}
+  {fig:pe1-14}
+
+\apodeixis
+三角形 \glet{ΑΒΓ} 的重心必同时位于 \glet{ΑΔ} 与 \glet{ΒΕ} 两条直线段之上，因为这一点已经证明（\archref[命题十三]{PE1.13}——译者注）。
+
+\symperasma
+因此，交点 \glet{Θ} 就是三角形 \glet{ΑΒΓ} 的重心。
+
+\begin{modernnote}[三角形重心坐标与三中线共点]
+  由 \archref[命题十三]{PE1.13}，重心必为任意两条中线的唯一交点 \glet{Θ}，这也反过来给出了欧氏几何“三角形三中线共点且互分为 $2:1$”的经典静力学证明（参见 \archref[欧托基乌斯注卷一命题十五]{Eut.PE1.15}）：
+  \[
+    \glet{Θ} = \frac{\glet{Α} + \glet{Β} + \glet{Γ}}{3}, \qquad \glet{ΑΘ} = 2\,\glet{ΘΔ}.
+  \]
+\end{modernnote}
+\end{archprop}
+
+% --- 命题十五 (PE1.15) ---
+\begin{archprop}{PE1.15}{II, 158.22--162.13}{命题十五（梯形的重心公式）}
+\leanref{Archimedes.PE1.prop15}
+\eutociusref{Eut.PE1.15}{注卷一命题十五}
+
+\protasis
+任何有一对对边彼此平行的梯形（\grc{τραπέζιον}），其重心位于连接两平行边中点的直线段上，并将该直线段这样截分：靠近较短平行边中点的那一段对其余一段之比，等于“较长平行边的二倍加较短平行边之和”对“较短平行边的二倍加较长平行边之和”之比。
+
+\ekthesis
+设 \glet{ΑΒΓΔ} 是一个以 \glet{ΑΔ} 与 \glet{ΒΓ} 为平行边的梯形，并设直线段 \glet{ΕΖ} 连接平行边 \glet{ΑΔ} 与 \glet{ΒΓ} 的中点 \glet{Ε}、\glet{Ζ}。
+
+\archfigure{figures/pe/fig_pe1_15}
+  {《论平面图形的平衡》卷一命题十五原图重建（据 Heiberg II, p.\,161）：延长 \glet{ΒΑ}、\glet{ΖΕ}、\glet{ΓΔ} 共交于 \glet{Η}；三等分对角线 \glet{ΒΔ} 于 \glet{Κ}、\glet{Θ} 并作底边平行线 \glet{ΝΚΤ}、\glet{ΛΘΜ}，定出两分三角形重心 \glet{Ο}、\glet{Ξ}，连线 \glet{ΟΞ} 与中线 \glet{ΕΖ} 交点 \glet{Π} 即为梯形重心。}
+  {fig:pe1-15}
+
+\apodeixis
+梯形的重心位于直线段 \glet{ΕΖ} 上，这一点是显而易见的。因为如果你延长 \glet{ΓΔΗ}、\glet{ΖΕΗ}、\glet{ΒΑΗ}，它们显然交于同一点 \glet{Η}（详细证明见 \archref[欧托基乌斯古注]{Eut.PE1.15}——译者注）；于是三角形 \glet{ΗΒΓ} 的重心位于 \glet{ΗΖ} 上，同理三角形 \glet{ΑΗΔ} 的重心位于 \glet{ΕΗ} 上（由 \archref[命题十三]{PE1.13}——译者注）；因此，余下的梯形 \glet{ΑΒΓΔ} 的重心也必位于 \glet{ΕΖ} 上（由 \archref[命题八]{PE1.8}——译者注）。
+
+\kataskeue
+连接对角线 \glet{ΒΔ}，并在点 \glet{Κ}、\glet{Θ} 处将其三等分；过点 \glet{Θ}、\glet{Κ} 分别作平行于 \glet{ΒΓ} 的直线 \glet{ΛΘΜ}、\glet{ΝΚΤ}（分别交 \glet{ΕΖ} 于 \glet{Σ}、\glet{Ρ}——译者注），并连接 \glet{ΔΖ}、\glet{ΒΕ} 以及 \glet{ΟΞ}（其中 \glet{Ξ} 是 \glet{ΔΖ} 与 \glet{ΘΜ} 的交点，\glet{Ο} 是 \glet{ΒΕ} 与 \glet{ΝΚΤ} 的交点，\glet{ΟΞ} 交 \glet{ΕΖ} 于 \glet{Π}——译者注）。
+
+\apodeixis
+于是，三角形 \glet{ΔΒΓ} 的重心必位于 \glet{ΘΜ} 上，因为 \glet{ΘΒ} 是 \glet{ΒΔ} 的三分之一\eddel{，并且过点 \glet{Θ} 作了平行于底边的直线 \glet{ΜΘ}}（三角形中线被重心截成靠近顶点 $2:1$、靠近底边 $1:2$，因此距底边三分之一高处的平行线必过重心，见 \archref[欧托基乌斯古注]{Eut.PE1.15}——译者注）。但三角形 \glet{ΔΒΓ} 的重心又位于中线 \glet{ΔΖ} 上（\archref[命题十三]{PE1.13}——译者注）；因此点 \glet{Ξ} 就是上述三角形 \glet{ΔΒΓ} 的重心。出于同样的理由，点 \glet{Ο} 就是三角形 \glet{ΑΒΔ} 的重心。
+
+由此可见，由 \glet{ΑΒΔ} 与 \glet{ΒΔΓ} 两个三角形合成的量——也就是整个梯形 \glet{ΑΒΓΔ}——的重心，必位于直线段 \glet{ΟΞ} 上。但已知该梯形的重心也位于直线段 \glet{ΕΖ} 上；因此，两线交点 \glet{Π} 就是梯形 \glet{ΑΒΓΔ} 的重心。
+
+于是（由 \archref[命题六]{PE1.6}、\archref[命题七]{PE1.7}——译者注），三角形 \glet{ΒΔΓ} 对三角形 \glet{ΑΒΔ} 之比，等于 \glet{ΟΠ} 对 \glet{ΠΞ} 之比。但是，三角形 \glet{ΒΔΓ} 对三角形 \glet{ΑΒΔ} 之比等于底边 \glet{ΒΓ} 对 \glet{ΑΔ} 之比（因两三角形等高，《几何原本》VI.1——译者注），而 \glet{ΟΠ} 对 \glet{ΠΞ} 之比等于 \glet{ΡΠ} 对 \glet{ΠΣ} 之比（因 $\triangle\glet{ΟΡΠ} \sim \triangle\glet{ΞΣΠ}$——译者注）；因此，\glet{ΒΓ} 对 \glet{ΑΔ} 之比等于 \glet{ΡΠ} 对 \glet{ΠΣ} 之比。
+
+由此可得：二倍的 \glet{ΒΓ} 加 \glet{ΑΔ} 之和，对二倍的 \glet{ΑΔ} 加 \glet{ΒΓ} 之和之比，等于二倍的 \glet{ΡΠ} 加 \glet{ΠΣ} 之和，对二倍的 \glet{ΠΣ} 加 \glet{ΠΡ} 之和之比。但是，二倍的 \glet{ΡΠ} 加 \glet{ΠΣ} 之和等于 \glet{ΣΡ} 与 \glet{ΡΠ} 之和（因 $\glet{ΣΡ} = \glet{ΡΠ} + \glet{ΠΣ}$ 且 $\glet{ΕΡ} = \glet{ΡΣ} = \glet{ΣΖ}$——译者注），也就是 \glet{ΠΕ}；而二倍的 \glet{ΠΣ} 加 \glet{ΠΡ} 之和等于 \glet{ΡΣ} 与 \glet{ΣΠ} 之和（海伯格校作 \grc{ΡΣΠ}，抄本 A、B 误作 \grc{ΡΠΣ}——译者注），也就是 \glet{ΠΖ}。
+
+\symperasma
+这就是所要证明的。
+
+\begin{modernnote}[梯形质心的经典比例公式]
+  记梯形上底 $\glet{ΑΔ} = a$、下底 $\glet{ΒΓ} = b$（$a < b$），两底中点连线长 $\glet{ΕΖ} = m$。由于平行线 \glet{ΝΚΤ}、\glet{ΛΘΜ} 将 \glet{ΕΖ} 精确三等分为 $\glet{ΕΡ} = \glet{ΡΣ} = \glet{ΣΖ} = m/3$，且质心 $\glet{Π} \in \glet{ΡΣ}$ 满足 $\glet{ΡΠ} : \glet{ΠΣ} = b : a$，即有
+  \[
+    \glet{ΡΠ} = \frac{b}{a+b}\cdot\frac{m}{3}, \qquad \glet{ΠΣ} = \frac{a}{a+b}\cdot\frac{m}{3},
+  \]
+  因此
+  \[
+    \frac{\glet{ΠΕ}}{\glet{ΠΖ}} = \frac{\glet{ΕΡ} + \glet{ΡΠ}}{\glet{ΣΖ} + \glet{ΠΣ}}
+    = \frac{(\glet{ΡΠ}+\glet{ΠΣ}) + \glet{ΡΠ}}{(\glet{ΡΠ}+\glet{ΠΣ}) + \glet{ΠΣ}}
+    = \frac{2\glet{ΡΠ} + \glet{ΠΣ}}{2\glet{ΠΣ} + \glet{ΠΡ}}
+    = \frac{2b + a}{2a + b}.
+  \]
+  本命题收束全卷一的直线图形重心理论，并将直接成为卷二 \archref[命题二]{PE2.2}、\archref[命题三]{PE2.3} 用内接阶梯梯形逼近抛物线弓形重心的核心基石！卷一抄本 A 篇末题“\grc{Ἀρχιμήδους ἰσορροπικῶν αʹ}（《阿基米德平衡论》卷一终）”。
+\end{modernnote}
+
+\begin{formalcomment}
+  Lean 4 形式化 \texttt{Archimedes.PE1.prop15} 时，直接以两个子三角形 $\triangle\glet{ΑΒΔ}$、$\triangle\glet{ΔΒΓ}$ 的面积比 $\glet{ΑΔ}:\glet{ΒΓ}$ 与质心（由 \texttt{PE1.prop14}）套用杠杆内分律 \texttt{PE1.prop6}/\texttt{prop7}，即可严格证得 $\glet{ΠΕ}:\glet{ΠΖ} = (2\glet{ΒΓ}+\glet{ΑΔ}):(2\glet{ΑΔ}+\glet{ΒΓ})$。
+\end{formalcomment}
+\end{archprop}

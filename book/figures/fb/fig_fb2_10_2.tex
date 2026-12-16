@@ -1,0 +1,74 @@
+% ============================================================================
+% fig_fb2_10_2.tex — Prop. 10, Case 2 Aux. Diagram: ΞΟ²/ΒΔ² < s < ΒΣ²/ΒΔ² (Heiberg II, p. 394)
+% Fitted segment ΝΟ = Ψ between ΑΠΟΛ and ΑΞΔ; Ϡ on middle parabola above Β′ on Ρς
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \coordinate (A)   at (-2.846, 4.500);
+  \coordinate (L)   at (2.846, 4.500);
+  \coordinate (D)   at (0.000, 4.500);
+  \coordinate (B)   at (0.000, 0.000);
+  \coordinate (K)   at (0.000, 3.000);
+  \coordinate (R)   at (0.000, 2.100);
+  \coordinate (Phi) at (-1.708, 2.340);
+  \coordinate (P)   at (-1.708, 1.620);
+  \coordinate (Xi)  at (-0.569, 3.060);
+  \coordinate (Stg) at (-0.569, 2.100);
+  \coordinate (M)   at (-0.569, 0.180);
+  \coordinate (N)   at (-0.256, 3.763);
+  \coordinate (Smp) at (-0.256, 2.521);
+  \coordinate (Bp)  at (-0.256, 2.100);
+  \coordinate (O)   at (-0.256, 0.036);
+  \coordinate (T)   at (0.000, 0.036);
+  \coordinate (Kop) at (0.000, -0.036);
+  \coordinate (Oe)  at (-1.956, 0.520);
+  \coordinate (Chi) at (2.334, 3.026);
+
+  % Three parabolas
+  \draw[arch main, line width=0.95pt] plot[smooth] coordinates { (-2.846, 4.500) (-2.751, 4.205) (-2.656, 3.920) (-2.561, 3.645) (-2.467, 3.380) (-2.372, 3.125) (-2.277, 2.880) (-2.182, 2.645) (-2.087, 2.420) (-1.992, 2.205) (-1.897, 2.000) (-1.802, 1.805) (-1.708, 1.620) (-1.613, 1.445) (-1.518, 1.280) (-1.423, 1.125) (-1.328, 0.980) (-1.233, 0.845) (-1.138, 0.720) (-1.044, 0.605) (-0.949, 0.500) (-0.854, 0.405) (-0.759, 0.320) (-0.664, 0.245) (-0.569, 0.180) (-0.474, 0.125) (-0.379, 0.080) (-0.285, 0.045) (-0.190, 0.020) (-0.095, 0.005) (0.000, 0.000) (0.095, 0.005) (0.190, 0.020) (0.285, 0.045) (0.379, 0.080) (0.474, 0.125) (0.569, 0.180) (0.664, 0.245) (0.759, 0.320) (0.854, 0.405) (0.949, 0.500) (1.044, 0.605) (1.138, 0.720) (1.233, 0.845) (1.328, 0.980) (1.423, 1.125) (1.518, 1.280) (1.613, 1.445) (1.708, 1.620) (1.802, 1.805) (1.897, 2.000) (1.992, 2.205) (2.087, 2.420) (2.182, 2.645) (2.277, 2.880) (2.372, 3.125) (2.467, 3.380) (2.561, 3.645) (2.656, 3.920) (2.751, 4.205) (2.846, 4.500) };
+  \draw[arch main, color=archSlate]   plot[smooth] coordinates { (-2.846, 4.500) (-2.770, 4.265) (-2.694, 4.041) (-2.618, 3.828) (-2.542, 3.625) (-2.467, 3.433) (-2.391, 3.252) (-2.315, 3.081) (-2.239, 2.921) (-2.163, 2.772) (-2.087, 2.633) (-2.011, 2.505) (-1.935, 2.388) (-1.859, 2.281) (-1.784, 2.185) (-1.708, 2.100) (-1.632, 2.025) (-1.556, 1.961) (-1.480, 1.908) (-1.404, 1.865) (-1.328, 1.833) (-1.252, 1.812) (-1.176, 1.801) (-1.100, 1.801) (-1.025, 1.812) (-0.949, 1.833) (-0.873, 1.865) (-0.797, 1.908) (-0.721, 1.961) (-0.645, 2.025) (-0.569, 2.100) (-0.493, 2.185) (-0.417, 2.281) (-0.342, 2.388) (-0.266, 2.505) (-0.190, 2.633) (-0.114, 2.772) (-0.038, 2.921) (0.038, 3.081) (0.114, 3.252) (0.190, 3.433) (0.266, 3.625) (0.342, 3.828) (0.417, 4.041) (0.493, 4.265) (0.569, 4.500) };
+  \draw[arch main, color=archCrimson] plot[smooth] coordinates { (-2.846, 4.500) (-2.775, 4.281) (-2.704, 4.072) (-2.633, 3.876) (-2.561, 3.690) (-2.490, 3.516) (-2.419, 3.353) (-2.348, 3.201) (-2.277, 3.060) (-2.206, 2.931) (-2.135, 2.812) (-2.063, 2.706) (-1.992, 2.610) (-1.921, 2.526) (-1.850, 2.452) (-1.779, 2.391) (-1.708, 2.340) (-1.636, 2.301) (-1.565, 2.272) (-1.494, 2.256) (-1.423, 2.250) (-1.352, 2.256) (-1.281, 2.272) (-1.210, 2.301) (-1.138, 2.340) (-1.067, 2.391) (-0.996, 2.453) (-0.925, 2.526) (-0.854, 2.610) (-0.783, 2.706) (-0.712, 2.812) (-0.640, 2.931) (-0.569, 3.060) (-0.498, 3.201) (-0.427, 3.353) (-0.356, 3.516) (-0.285, 3.690) (-0.213, 3.876) (-0.142, 4.072) (-0.071, 4.281) (0.000, 4.500) };
+
+  % Base ΑΛ, axis ΒΔ extended to ϙ, horizontal Ρς
+  \draw[arch main] (A) -- (L);
+  \draw[arch aux]  (D) -- (Kop);
+  \draw[arch aux]  (R) -- (-1.708, 2.100);
+
+  % Reference verticals ΠΦ, ΜΞ and fitted vertical ΝΟ (= Ψ)
+  \draw[arch thin] (Phi) -- (P);
+  \draw[arch thin] (Xi) -- (M);
+  \draw[arch accent, line width=0.95pt] (N) -- (O);
+
+  % Chord ΑΝΧ, tangent Οϙ, perpendicular ΟΤ
+  \draw[arch aux]  (A) -- (Chi);
+  \draw[arch main] (Oe) -- (Kop);
+  \draw[arch thin] (O) -- (T);
+
+  % Reference length bar Ψ on left
+  \draw[arch main] (-3.296, 0.5) -- (-3.296, 2.922);
+  \node[arch lbl, left=2pt] at (-3.296, 1.711) {Ψ};
+
+  \foreach \pt in {A,L,D,B,K,R,Phi,P,Xi,Stg,M,N,Smp,Bp,O,T,Kop,Chi} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (Smp) {};
+  \node[arch pt accent] at (Bp)  {};
+
+  \node[arch lbl, above left=1pt]          at (A)   {Α};
+  \node[arch lbl, above right=1pt]         at (L)   {Λ};
+  \node[arch lbl, above=2pt]               at (D)   {Δ};
+  \node[arch lbl, below right=0pt]         at (B)   {Β};
+  \node[arch lbl, right=2pt]               at (K)   {Κ};
+  \node[arch lbl, right=2pt]               at (R)   {Ρ};
+  \node[arch lbl, above left=0pt]          at (Phi) {Φ};
+  \node[arch lbl, left=2pt]                at (P)   {Π};
+  \node[arch lbl, above left=0pt]          at (Xi)  {Ξ};
+  \node[arch lbl, above left=0pt]          at (Stg) {ς};
+  \node[arch lbl, below left=1pt]          at (M)   {Μ};
+  \node[arch lbl, above left=0pt]          at (N)   {Ν};
+  \node[arch lbl accent, above right=0pt]  at (Smp) {Ϡ};
+  \node[arch lbl accent, below right=0pt]  at (Bp)  {Β′};
+  \node[arch lbl, below left=0pt]          at (O)   {Ο};
+  \node[arch lbl, above right=0pt]         at (T)   {Τ};
+  \node[arch lbl, below=2pt]               at (Kop) {ϙ};
+  \node[arch lbl, right=2pt]               at (Chi) {Χ};
+\end{tikzpicture}

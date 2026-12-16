@@ -1,0 +1,29 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_comp1.tex — Eutocius on SC II.4 (Heiberg III, p. 123)
+% Compound ratio proof via denominative size (πηλικότης):
+% Α:Β = (Α:Γ)∘(Γ:Β), with Δ = Α/Γ, Ε = Γ/Β, Ζ = Δ·Ε, Η = Β·Ζ = Α.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Exact consistent numerical scale: B=0.70, E=1.50, Γ=1.05? Let's match Heiberg visual heights cleanly:
+  % Α=3.20, Γ=1.75, Β=0.95, Δ=1.50, Ε=1.05, Ζ=1.85, Η=3.20 (Α=Η equal as proved!)
+  \draw[arch main]   (0.0, 0) -- (0.0, 3.20);
+  \draw[arch main]   (0.7, 0) -- (0.7, 1.75);
+  \draw[arch main]   (1.4, 0) -- (1.4, 0.95);
+  \draw[arch aux]    (2.1, 0) -- (2.1, 1.50);
+  \draw[arch aux]    (2.8, 0) -- (2.8, 1.05);
+  \draw[arch accent] (3.5, 0) -- (3.5, 1.85);
+  \draw[arch accent] (4.2, 0) -- (4.2, 3.20);
+
+  \foreach \x/\h in {0.0/3.20, 0.7/1.75, 1.4/0.95, 2.1/1.50, 2.8/1.05, 3.5/1.85, 4.2/3.20} {
+    \draw[arch thin] (\x-0.07, 0) -- (\x+0.07, 0);
+    \draw[arch thin] (\x-0.07, \h) -- (\x+0.07, \h);
+  }
+
+  \node[arch lbl, left=3pt]        at (0.0, 1.85) {Α};
+  \node[arch lbl, above=3pt]       at (0.7, 1.75) {Γ};
+  \node[arch lbl, above=3pt]       at (1.4, 0.95) {Β};
+  \node[arch lbl, above=3pt]       at (2.1, 1.50) {Δ};
+  \node[arch lbl, above=3pt]       at (2.8, 1.05) {Ε};
+  \node[arch lbl accent, above=3pt] at (3.5, 1.85) {Ζ};
+  \node[arch lbl accent, right=3pt] at (4.2, 1.85) {Η};
+\end{tikzpicture}

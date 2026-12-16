@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_sc2_6.tex — De Sphaera et Cylindro II, Prop. 6 (Heiberg I, p. 203)
+% Three great circles side by side with exact geometric equality ΛM = EZ:
+%   - Left: Given similarity template BAΓΘ (vertical diameter BΘ, chord AΓ at Π, chord BΓ)
+%   - Middle: Sought segment KΛMN (similar to BAΓΘ, scaled by 0.62, chord ΛM)
+%   - Right: Given equal-surface segment ΔEZH (vertical diameter EH, chord ΔZ, chord EZ = ΛM)
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Circle BAΓΘ (R1 = 1.48) ---
+  \begin{scope}[shift={(0,0)}]
+    \def\rA{1.48}
+    \pgfmathsetmacro{\yP}{-0.45 * \rA}
+    \pgfmathsetmacro{\xA}{sqrt(\rA*\rA - \yP*\yP)}
+
+    \coordinate (B)  at (0,  \rA);
+    \coordinate (Th) at (0, -\rA);
+    \coordinate (Pi) at (0,  \yP);
+    \coordinate (A)  at (-\xA, \yP);
+    \coordinate (G)  at ( \xA, \yP);
+
+    \fill[arch fill light] (G) arc (-26.74:206.74:\rA) -- cycle;
+    \draw[arch main]   (0,0) circle (\rA);
+    \draw[arch main]   (B) -- (Th);
+    \draw[arch main]   (A) -- (G);
+    \draw[arch accent] (B) -- (G);
+
+    \foreach \pt in {B, Th, Pi, A, G} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (B)  {Β};
+    \node[arch lbl, below=2pt]       at (Th) {Θ};
+    \node[arch lbl, below right=1pt] at (Pi) {Π};
+    \node[arch lbl, left=2pt]        at (A)  {Α};
+    \node[arch lbl, right=2pt]       at (G)  {Γ};
+  \end{scope}
+
+  % --- Middle: Sought circle KΛMN (R2 = 0.62 * R1 = 0.9176, exact ΛM = 1.5624) ---
+  \begin{scope}[shift={(2.88, 0)}]
+    \pgfmathsetmacro{\rB}{0.62 * 1.48}
+    \pgfmathsetmacro{\yR}{-0.45 * \rB}
+    \pgfmathsetmacro{\xK}{sqrt(\rB*\rB - \yR*\yR)}
+
+    \coordinate (L) at (0,  \rB);
+    \coordinate (N) at (0, -\rB);
+    \coordinate (P) at (0,  \yR);
+    \coordinate (K) at (-\xK, \yR);
+    \coordinate (M) at ( \xK, \yR);
+
+    \fill[arch fill accent] (M) arc (-26.74:206.74:\rB) -- cycle;
+    \draw[arch accent] (0,0) circle (\rB);
+    \draw[arch main]   (L) -- (N);
+    \draw[arch accent] (K) -- (M);
+    \draw[arch accent] (L) -- (M);
+
+    \foreach \pt in {L, N, P, K, M} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (L) {Λ};
+    \node[arch lbl, below=2pt]       at (N) {Ν};
+    \node[arch lbl, below right=1pt] at (P) {Ρ};
+    \node[arch lbl, left=2pt]        at (K) {Κ};
+    \node[arch lbl, right=2pt]       at (M) {Μ};
+  \end{scope}
+
+  % --- Right: Given equal-surface circle ΔEZH (R3 = 1.35, exact EZ = ΛM = 1.5624) ---
+  \begin{scope}[shift={(5.68, 0)}]
+    \def\rC{1.35}
+    \pgfmathsetmacro{\hC}{(1.5624*1.5624) / (2 * \rC)}   % 0.9041
+    \pgfmathsetmacro{\yD}{\rC - \hC}                     % 0.4459
+    \pgfmathsetmacro{\xD}{sqrt(\rC*\rC - \yD*\yD)}       % 1.2742
+
+    \coordinate (E) at (0,  \rC);
+    \coordinate (H) at (0, -\rC);
+    \coordinate (D) at (-\xD, \yD);
+    \coordinate (Z) at ( \xD, \yD);
+
+    \fill[arch fill light] (Z) arc (19.29:160.71:\rC) -- cycle;
+    \draw[arch main]   (0,0) circle (\rC);
+    \draw[arch main]   (E) -- (H);
+    \draw[arch main]   (D) -- (Z);
+    \draw[arch accent] (E) -- (Z);
+
+    \foreach \pt in {E, H, D, Z} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt] at (E) {Ε};
+    \node[arch lbl, below=2pt] at (H) {Η};
+    \node[arch lbl, left=2pt]  at (D) {Δ};
+    \node[arch lbl, right=2pt] at (Z) {Ζ};
+  \end{scope}
+\end{tikzpicture}

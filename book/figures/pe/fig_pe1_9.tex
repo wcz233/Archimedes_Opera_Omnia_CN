@@ -1,0 +1,43 @@
+% ============================================================================
+% fig_pe1_9.tex — De Planorum Aequilibriis I, Prop. 9 (Heiberg II, p. 143)
+% Center of gravity of parallelogram ABΓΔ lies on midline EZ joining midpoints
+% of opposite sides AB, ΓΔ. Subdivided into 8 congruent strips; EK < IΘ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Parallelogram (drawn rectangular as in Heiberg II, p. 143; corners A,B top; Γ,Δ bottom)
+  \def\W{6.8}
+  \def\H{2.4}
+  \def\n{8}
+  \pgfmathsetmacro{\dx}{\W/\n}
+
+  % Subtle highlight on the two middle strips
+  \fill[arch fill light] (3*\dx, 0) rectangle (5*\dx, \H);
+
+  % Outer rectangle & 7 internal vertical parallels
+  \draw[arch main] (0, 0) rectangle (\W, \H);
+  \foreach \k in {1, 2, 3, 5, 6, 7} {
+    \draw[arch aux] (\k*\dx, 0) -- (\k*\dx, \H);
+  }
+  % Central midline EZ
+  \draw[arch accent] (4*\dx, 0) -- (4*\dx, \H);
+
+  % Assumed centroid Θ outside the middle strip KZ, with ΘI parallel to AB
+  \coordinate (I) at (4*\dx, 1.15);
+  \coordinate (T) at (5.38*\dx, 1.15);
+  \draw[arch main] (I) -- (T);
+
+  \node[arch pt] at (I) {};
+  \node[arch pt accent] at (T) {};
+
+  % Labels matching Heiberg II, p. 143
+  \node[arch lbl, above=2pt]        at (0, \H)      {Α};
+  \node[arch lbl accent, above=2pt] at (4*\dx, \H)  {Ε};
+  \node[arch lbl, above=2pt]        at (5*\dx, \H)  {Κ};
+  \node[arch lbl, above=2pt]        at (\W, \H)     {Β};
+  \node[arch lbl, below=2pt]        at (0, 0)       {Γ};
+  \node[arch lbl accent, below=2pt] at (4*\dx, 0)   {Ζ};
+  \node[arch lbl, below=2pt]        at (\W, 0)      {Δ};
+
+  \node[arch lbl, left=3pt]         at (I)          {Ι};
+  \node[arch lbl accent, below right=1pt] at (T)    {Θ};
+\end{tikzpicture}

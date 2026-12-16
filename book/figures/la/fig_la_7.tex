@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_la_7.tex — Liber Assumptorum, Prop. 7 (Heiberg II, p. 517)
+% Circumscribed circle AB and inscribed circle CD of square AEBG,
+% center F, inner diameter CD || AE (and CD = AE).
+% Exact geometry: R = 2.2, r = R/sqrt(2) = 1.55563.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.2}
+  \pgfmathsetmacro{\r}{\R/sqrt(2)}
+  \pgfmathsetmacro{\h}{\R/2}
+
+  \coordinate (F) at (0, 0);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (E) at (0, \R);
+  \coordinate (G) at (0, -\R);
+  \coordinate (C) at (-\h, -\h);
+  \coordinate (D) at (\h, \h);
+
+  % Light shading of inscribed circle
+  \fill[arch fill light] (F) circle (\r);
+
+  % Circles
+  \draw[arch main] (F) circle (\R);
+  \draw[arch accent] (F) circle (\r);
+
+  % Inscribed square AEBG
+  \draw[arch main] (A) -- (E) -- (B) -- (G) -- cycle;
+
+  % Diameters AB and CD (CD || AE)
+  \draw[arch aux] (A) -- (B);
+  \draw[arch accent] (C) -- (D);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 517 Latin labels
+  \node[font=\small, text=archInk, left=2pt]           at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, right=2pt]          at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, above=2pt]          at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, below=2pt]          at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archCrimson, below left=1pt] at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archCrimson, above right=1pt] at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above left=1.5pt]   at (F) {$\mathrm{F}$};
+\end{tikzpicture}

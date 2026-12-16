@@ -1,0 +1,113 @@
+% ============================================================================
+% fig_eut_sc2a_eratosthenes.tex — Eratosthenes' Mesolabe (Heiberg III, pp. 93-94)
+% Left: Initial state of three equal rectangular plates ΑΖ, ΖΙ, ΙΘ with parallel
+%       diagonals ΑΖ, ΛΗ, ΙΘ and given heights ΑΕ, ΔΘ (ΑΕ : ΔΘ = 2 : 1).
+% Right: Slid/votive-stele state with plates pushed under/over middle plate until
+%        Α, Β, Γ, Δ are collinear on ray ΑΒΓΔΚ meeting extended ΕΘ at Κ.
+% Exact progression: ΑΕ : ΒΖ = ΒΖ : ΓΗ = ΓΗ : ΔΘ = 2 : 2^(2/3) : 2^(1/3) : 1.
+% ============================================================================
+\begin{tikzpicture}[scale=0.84]
+  \def\w{1.22}
+  \def\h{2.20}
+
+  % --- Left panel: Initial side-by-side plates (Heiberg III, p. 93) ---
+  \begin{scope}[shift={(0, 0)}]
+    \coordinate (E)  at (0, 0);
+    \coordinate (Z)  at (\w, 0);
+    \coordinate (H)  at (2*\w, 0);
+    \coordinate (Th) at (3*\w, 0);
+    \coordinate (A)  at (0, \h);
+    \coordinate (L)  at (\w, \h);
+    \coordinate (I)  at (2*\w, \h);
+    \coordinate (R)  at (3*\w, \h);
+    \coordinate (D)  at (3*\w, \h/2);
+
+    \fill[arch fill light] (E) rectangle (R);
+    \draw[arch main] (E) rectangle (R);
+    \draw[arch main] (Z) -- (L);
+    \draw[arch main] (H) -- (I);
+
+    % Parallel diagonals ΑΖ, ΛΗ, ΙΘ
+    \draw[arch accent] (A) -- (Z);
+    \draw[arch accent] (L) -- (H);
+    \draw[arch accent] (I) -- (Th);
+
+    % Target height tick Δ on right edge
+    \draw[arch accent, line width=1.1pt] (Th) -- (D);
+    \draw[arch accent] (3*\w-0.12, \h/2) -- (3*\w+0.12, \h/2);
+
+    \foreach \pt in {E, Z, H, Th, A, L, I} \node[arch pt] at (\pt) {};
+    \node[arch pt accent] at (D) {};
+
+    \node[arch lbl, above=2pt]  at (A)  {Α};
+    \node[arch lbl, above=2pt]  at (L)  {Λ};
+    \node[arch lbl, above=2pt]  at (I)  {Ι};
+    \node[arch lbl, below=2pt]  at (E)  {Ε};
+    \node[arch lbl, below=2pt]  at (Z)  {Ζ};
+    \node[arch lbl, below=2pt]  at (H)  {Η};
+    \node[arch lbl, below=2pt]  at (Th) {Θ};
+    \node[arch lbl accent, right=2.5pt] at (D) {Δ};
+
+    \node[font=\footnotesize, text=archMuted] at (1.5*\w, -0.88) {（一）初始并列态（p.\,93）};
+  \end{scope}
+
+  % --- Right panel: Slid overlapping plates / Votive stele diagram (Heiberg p. 94) ---
+  \begin{scope}[shift={(5.15, 0)}]
+    \pgfmathsetmacro{\q}{2^(-1/3)}       % 0.7937005
+    \pgfmathsetmacro{\xZ}{\w}            % 1.220
+    \pgfmathsetmacro{\xH}{\xZ + \w*\q}   % 2.188
+    \pgfmathsetmacro{\xT}{\xH + \w*\q*\q}% 2.957
+    \pgfmathsetmacro{\xK}{\w / (1 - \q)} % 5.914
+
+    \pgfmathsetmacro{\yB}{\h * \q}       % 1.746
+    \pgfmathsetmacro{\yG}{\h * \q * \q}  % 1.386
+    \pgfmathsetmacro{\yD}{\h / 2}        % 1.100
+
+    \coordinate (E2)  at (0, 0);
+    \coordinate (Z2)  at (\xZ, 0);
+    \coordinate (H2)  at (\xH, 0);
+    \coordinate (Th2) at (\xT, 0);
+    \coordinate (K2)  at (\xK, 0);
+
+    \coordinate (A2)  at (0, \h);
+    \coordinate (B2)  at (\xZ, \yB);
+    \coordinate (G2)  at (\xH, \yG);
+    \coordinate (D2)  at (\xT, \yD);
+
+    % Outer frame and visible overlapping plate verticals
+    \fill[arch fill light] (0, 0) rectangle (\xT, \h);
+    \draw[arch main] (0, 0) rectangle (\xT, \h);
+    \draw[arch main] (\xZ, 0) -- (\xZ, \h);
+    \draw[arch main] (\xH, 0) -- (\xH, \h);
+
+    % Extended base ΕΘΚ
+    \draw[arch main] (Th2) -- (K2);
+
+    % Parallel visible diagonal segments ΑΖ, ΒΗ, ΓΘ
+    \draw[arch main] (A2) -- (Z2);
+    \draw[arch main] (B2) -- (H2);
+    \draw[arch main] (G2) -- (Th2);
+
+    % Collinear sighting line Α-Β-Γ-Δ-Κ
+    \draw[arch accent, line width=1.0pt] (A2) -- (K2);
+
+    % Highlighted mean proportionals ΒΖ, ΓΗ
+    \draw[arch accent, line width=1.0pt] (B2) -- (Z2);
+    \draw[arch accent, line width=1.0pt] (G2) -- (H2);
+
+    \foreach \pt in {E2, Z2, H2, Th2, K2} \node[arch pt] at (\pt) {};
+    \foreach \pt in {A2, B2, G2, D2} \node[arch pt accent] at (\pt) {};
+
+    \node[arch lbl accent, above left=0.5pt]  at (A2)  {Α};
+    \node[arch lbl accent, above right=0.5pt] at (B2)  {Β};
+    \node[arch lbl accent, above right=0.5pt] at (G2)  {Γ};
+    \node[arch lbl accent, above right=0.5pt] at (D2)  {Δ};
+    \node[arch lbl, below=2pt]                at (E2)  {Ε};
+    \node[arch lbl, below=2pt]                at (Z2)  {Ζ};
+    \node[arch lbl, below=2pt]                at (H2)  {Η};
+    \node[arch lbl, below=2pt]                at (Th2) {Θ};
+    \node[arch lbl, above=2pt]                at (K2)  {Κ};
+
+    \node[font=\footnotesize, text=archMuted] at (2.85, -0.88) {（二）滑动共线态暨石柱原图（p.\,94）};
+  \end{scope}
+\end{tikzpicture}

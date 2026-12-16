@@ -1,0 +1,70 @@
+% ============================================================================
+% fig_sc1_24.tex — De Sphaera et Cylindro I, Prop. 24 (Heiberg I, p. 95)
+% Left: Great circle ABΓΔ (vertical axis AB, horizontal ΓΔ), 12-gon vertices
+% A, E, H, Γ, K, M, B, N, Λ, Δ, Θ, Z with horizontal chords EZ, HΘ, ΓΔ, KΛ, MN;
+% Middle & Right: Concentric circles (O, Π, P, Ξ) and (Y, T, Σ) matching Heiberg.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left panel: Great circle ABΓΔ with 12-gon ---
+  \begin{scope}[shift={(0,0)}]
+    \def\R{1.85}
+    \coordinate (A)  at ( 90:\R);
+    \coordinate (E)  at (120:\R);
+    \coordinate (H)  at (150:\R);
+    \coordinate (G)  at (180:\R);
+    \coordinate (K)  at (210:\R);
+    \coordinate (M)  at (240:\R);
+    \coordinate (B)  at (270:\R);
+    \coordinate (N)  at (300:\R);
+    \coordinate (La) at (330:\R);
+    \coordinate (D)  at (  0:\R);
+    \coordinate (Th) at ( 30:\R);
+    \coordinate (Z)  at ( 60:\R);
+
+    \fill[arch fill light] (A) -- (E) -- (H) -- (G) -- (K) -- (M) -- (B) -- (N) -- (La) -- (D) -- (Th) -- (Z) -- cycle;
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (A) -- (E) -- (H) -- (G) -- (K) -- (M) -- (B) -- (N) -- (La) -- (D) -- (Th) -- (Z) -- cycle;
+    \draw[arch aux]  (A) -- (B);
+    \draw[arch accent] (E) -- (Z);
+    \draw[arch accent] (H) -- (Th);
+    \draw[arch accent] (G) -- (D);
+    \draw[arch accent] (K) -- (La);
+    \draw[arch accent] (M) -- (N);
+
+    \foreach \pt in {A, E, H, G, K, M, B, N, La, D, Th, Z} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (A)  {Α};
+    \node[arch lbl, above left=1pt]  at (E)  {Ε};
+    \node[arch lbl, above left=1pt]  at (H)  {Η};
+    \node[arch lbl, left=2pt]        at (G)  {Γ};
+    \node[arch lbl, below left=1pt]  at (K)  {Κ};
+    \node[arch lbl, below left=1pt]  at (M)  {Μ};
+    \node[arch lbl, below=2pt]       at (B)  {Β};
+    \node[arch lbl, below right=1pt] at (N)  {Ν};
+    \node[arch lbl, below right=1pt] at (La) {Λ};
+    \node[arch lbl, right=2pt]       at (D)  {Δ};
+    \node[arch lbl, above right=1pt] at (Th) {Θ};
+    \node[arch lbl, above right=1pt] at (Z)  {Ζ};
+  \end{scope}
+
+  % --- Middle panel: Concentric circles O < Π < P < Ξ ---
+  \begin{scope}[shift={(4.15, 0)}]
+    \draw[arch accent, line width=0.95pt] (0,0) circle (1.68);
+    \draw[arch main] (0,0) circle (1.32);
+    \draw[arch main] (0,0) circle (0.98);
+    \draw[arch main] (0,0) circle (0.62);
+    \node[arch lbl accent] at (45:1.50) {Ξ};
+    \node[arch lbl]        at (45:1.15) {Ρ};
+    \node[arch lbl]        at (45:0.80) {Π};
+    \node[arch lbl]        at (45:0.42) {Ο};
+  \end{scope}
+
+  % --- Right panel: Concentric circles Y < T < Σ ---
+  \begin{scope}[shift={(7.80, 0)}]
+    \draw[arch main] (0,0) circle (1.50);
+    \draw[arch main] (0,0) circle (1.12);
+    \draw[arch main] (0,0) circle (0.72);
+    \node[arch lbl] at (0:1.31) {Σ};
+    \node[arch lbl] at (0:0.92) {Τ};
+    \node[arch lbl] at (0:0.50) {Υ};
+  \end{scope}
+\end{tikzpicture}

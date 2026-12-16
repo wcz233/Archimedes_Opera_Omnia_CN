@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_cs_24.tex — De Conoidibus et Sphaeroidibus, Prop. 24 (Heiberg I, p. 369)
+% Ratio of two paraboloid segments = square of their axes K^2 : Λ^2:
+% Two right coaxial segments ABΓ (axis BΔ = K) and EBZ (axis BΘ = Λ),
+% inscribed cones ABΓ and EBZ, and reference axis bars Λ, K below.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\R{2.30}
+  \def\H{2.90}
+  \def\hTh{1.15} % BΘ = 1.15 => yΘ = 2.90 - 1.15 = 1.75
+  \pgfmathsetmacro{\rE}{\R * sqrt(\hTh / \H)} % 1.4483
+
+  \coordinate (B)  at (0, \H);
+  \coordinate (D)  at (0, 0);
+  \coordinate (A)  at (-\R, 0);
+  \coordinate (G)  at ( \R, 0);
+  \coordinate (Th) at (0, {\H - \hTh});
+  \coordinate (E)  at (-\rE, {\H - \hTh});
+  \coordinate (Z)  at ( \rE, {\H - \hTh});
+
+  \fill[arch fill light] (A) -- plot[domain=-\R:\R, samples=60] (\x, {\H*(1 - (\x/\R)^2)}) -- (G) -- cycle;
+  \draw[arch main, domain=-\R:\R, samples=70] plot (\x, {\H*(1 - (\x/\R)^2)});
+
+  \draw[arch main]   (A) -- (G);
+  \draw[arch main]   (B) -- (D);
+  \draw[arch main]   (A) -- (B) -- (G);
+  \draw[arch accent] (E) -- (Z);
+  \draw[arch accent] (E) -- (B) -- (Z);
+
+  % Reference axis bars Λ (= BΘ) and K (= BΔ) below
+  \draw[arch accent] (-2.10, -0.62) -- (-2.10 + \hTh, -0.62);
+  \draw[arch accent] (-2.10, -0.70) -- (-2.10, -0.54);
+  \draw[arch accent] (-2.10 + \hTh, -0.70) -- (-2.10 + \hTh, -0.54);
+  \node[arch lbl accent, above=1.5pt] at (-2.10 + 0.5*\hTh, -0.62) {Λ};
+
+  \draw[arch main] (-2.10, -1.18) -- (-2.10 + \H, -1.18);
+  \draw[arch main] (-2.10, -1.26) -- (-2.10, -1.10);
+  \draw[arch main] (-2.10 + \H, -1.26) -- (-2.10 + \H, -1.10);
+  \node[arch lbl, above=1.5pt] at (-2.10 + 0.5*\H, -1.18) {Κ};
+
+  \foreach \pt in {B, D, A, G, Th, E, Z} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, left=2pt]         at (A)  {Α};
+  \node[arch lbl, right=2pt]        at (G)  {Γ};
+  \node[arch lbl accent, below left=1pt] at (Th) {Θ};
+  \node[arch lbl accent, left=2pt]  at (E)  {Ε};
+  \node[arch lbl accent, right=2pt] at (Z)  {Ζ};
+\end{tikzpicture}

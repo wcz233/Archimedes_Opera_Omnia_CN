@@ -1,0 +1,30 @@
+% ============================================================================
+% fig_qp_20.tex — Quadratura Parabolae, Prop. 20 (Heiberg II, p. 304)
+% Inscribed triangle ABΓ inside circumscribed parallelogram AΔEΓ (ΔE tangent at B ∥ AΓ,
+% AΔ, ΓE ∥ oblique axis): ΔABΓ = 1/2 parallelogram AΔEΓ > 1/2 parabolic segment ABΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{1.85}
+  \def\h{1.90}
+  \def\s{0.68}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (G) at ( \a, 0);
+  \coordinate (B) at ( \s, \h);
+  \coordinate (D) at (-\a + \s, \h);
+  \coordinate (E) at ( \a + \s, \h);
+
+  \fill[arch fill light]  (-\a, 0) -- plot[domain=-1:1, samples=60] ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)}) -- (\a, 0) -- cycle;
+  \fill[arch fill accent] (A) -- (B) -- (G) -- cycle;
+
+  \draw[arch main]   (A) -- (D) -- (E) -- (G) -- cycle;
+  \draw[arch accent] (A) -- (B) -- (G);
+  \draw[arch main, domain=-1:1, samples=60] plot ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)});
+
+  \foreach \pt in {A, G, B, D, E} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (A) {Α};
+  \node[arch lbl, below right=1pt] at (G) {Γ};
+  \node[arch lbl, above=2pt]       at (D) {Δ};
+  \node[arch lbl accent, above=2pt] at (B) {Β};
+  \node[arch lbl, above=2pt]       at (E) {Ε};
+\end{tikzpicture}

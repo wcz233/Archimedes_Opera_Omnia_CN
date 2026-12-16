@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_sl_7.tex — 《论螺线》命题 7（Heiberg II, p. 22）
+% 弦延长线比值插入（νεῦσις）引理（Ζ:Η > ΓΘ:ΘΚ）：ΓΙΝ 落于 ΓΛ 内，得 ΕΙ : ΙΓ = Ζ : Η
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{1.35}
+  \coordinate (K) at (0, 0);
+  \coordinate (B) at (-\R, 0);
+  \coordinate (A) at (-1.0238, 0.88);
+  \coordinate (G) at ( 1.0238, 0.88);
+  \coordinate (Th) at (0, 0.88);
+  \coordinate (L) at ( 1.7802, 0);
+  \coordinate (I) at ( 1.2517, 0.5057);
+  \coordinate (N) at ( 1.5597, 0);
+  \coordinate (E) at ( 2.1781, 0.88);
+
+  % 圆 ΑΒΓ
+  \draw[arch main, line width=0.95pt] (K) circle (\R);
+
+  % 水平直径延长 ΒΚΝΛ、弦延长 ΑΘΓΕ、垂线 ΚΘ、切线 ΓΛ、半径 ΚΓ
+  \draw[arch main] (B) -- (L);
+  \draw[arch main] (A) -- (E);
+  \draw[arch aux]  (K) -- (Th);
+  \draw[arch aux]  (G) -- (L);
+  \draw[arch aux]  (K) -- (G);
+
+  % 关键插入线段 ΓΙΝ 与射线 ΚΙΕ
+  \draw[arch accent, line width=0.95pt] (G) -- (N);
+  \draw[arch main] (K) -- (I);
+  \draw[arch accent, line width=1.05pt] (I) -- (E);
+
+  % 给定量 Η, Ζ（置于图下，与海伯格原图一致：Ζ > Η, Ζ:Η = ΚΓ:ΙΝ ≈ 2.28）
+  \draw[arch main] (-1.20, -1.78) -- (-0.15, -1.78);
+  \node[arch lbl, left=2pt] at (-1.20, -1.78) {Η};
+  \draw[arch main] (-1.20, -2.14) -- ( 1.19, -2.14);
+  \node[arch lbl, left=2pt] at (-1.20, -2.14) {Ζ};
+
+  % 点标记
+  \foreach \p in {A, B, G, K, L, N, Th} { \node[arch pt] at (\p) {}; }
+  \node[arch pt accent] at (I) {};
+  \node[arch pt accent] at (E) {};
+
+  % 标签
+  \node[arch lbl, above left=1pt] at (A) {Α};
+  \node[arch lbl, left=2pt] at (B) {Β};
+  \node[arch lbl, above=2pt] at (G) {Γ};
+  \node[arch lbl accent, above=2pt] at (E) {Ε};
+  \node[arch lbl, below left=1pt] at (Th) {Θ};
+  \node[arch lbl accent, below=3pt] at (I) {Ι};
+  \node[arch lbl, below=2pt] at (K) {Κ};
+  \node[arch lbl, below=2pt] at (N) {Ν};
+  \node[arch lbl, below=2pt] at (L) {Λ};
+\end{tikzpicture}

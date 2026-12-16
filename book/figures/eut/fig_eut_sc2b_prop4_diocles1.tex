@@ -1,0 +1,45 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_diocles1.tex — Diocles's Prologue Sphere Diagram
+% (Heiberg III, p. 161).
+% Sphere great circle ΑΓΒΔ, diameter ΑΒ, center Ε, chord ΓΔ meeting ΑΒ at Ζ,
+% equivalent cone apices Θ (left) and Η (right).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{1.35}
+  \def\xZ{-0.52}
+  \pgfmathsetmacro{\yG}{sqrt(\R*\R - \xZ*\xZ)} % 1.2458
+  % Exact equivalent cone heights from SC2.2:
+  % ΘΖ / ΖΑ = (ΕΒ + ΒΖ) / ΒΖ => ΘΖ = 0.83 * (1.35 + 1.87) / 1.87 = 1.429 => x_Th = -0.52 - 1.429 = -1.949
+  % ΗΖ / ΖΒ = (ΕΑ + ΑΖ) / ΑΖ => ΗΖ = 1.87 * (1.35 + 0.83) / 0.83 = 4.912 (let's use xZ = -0.42 for compact H!)
+  % Wait: let's recompute with xZ = -0.35: AZ=1.00, BZ=1.70, ΘΖ=1.00*(3.05/1.70)=1.794 -> xTh=-2.14; ΗΖ=1.70*(2.35/1.00)=3.995 -> xH=3.645!
+  \def\xZ{-0.35}
+  \pgfmathsetmacro{\yG}{sqrt(\R*\R - \xZ*\xZ)} % 1.3038
+  \pgfmathsetmacro{\xTh}{\xZ - (\R+\xZ)*(2*\R-\xZ)/(\R-\xZ)} % -2.144
+  \pgfmathsetmacro{\xH}{\xZ + (\R-\xZ)*(2*\R+\xZ)/(\R+\xZ)}  %  3.645
+
+  \coordinate (E)  at (0, 0);
+  \coordinate (A)  at (-\R, 0);
+  \coordinate (B)  at (\R, 0);
+  \coordinate (Z)  at (\xZ, 0);
+  \coordinate (G)  at (\xZ, \yG);
+  \coordinate (D)  at (\xZ, -\yG);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (H)  at (\xH, 0);
+
+  \draw[arch main] (E) circle (\R);
+  \draw[arch main] (Th) -- (H);
+  \draw[arch main] (G) -- (D);
+  \draw[arch main] (\xTh, -0.09) -- (\xTh, 0.09);
+  \draw[arch main] (\xH, -0.09)  -- (\xH, 0.09);
+
+  \foreach \pt in {E, A, B, Z, G, D, Th, H} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2.5pt]       at (Th) {Θ};
+  \node[arch lbl, above left=1.5pt]  at (A)  {Α};
+  \node[arch lbl, above right=1pt]   at (Z)  {Ζ};
+  \node[arch lbl, above=2.5pt]       at (E)  {Ε};
+  \node[arch lbl, above right=1.5pt] at (B)  {Β};
+  \node[arch lbl, above=2.5pt]       at (H)  {Η};
+  \node[arch lbl, above=2pt]         at (G)  {Γ};
+  \node[arch lbl, below=2pt]         at (D)  {Δ};
+\end{tikzpicture}

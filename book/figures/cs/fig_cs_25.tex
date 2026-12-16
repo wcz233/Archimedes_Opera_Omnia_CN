@@ -1,0 +1,119 @@
+% ============================================================================
+% fig_cs_25.tex — De Conoidibus et Sphaeroidibus, Prop. 25 (Heiberg I, p. 375)
+% Right hyperboloid segment ABΓ (axis BΔ, attached segment BΘ = ΘZ = ZH, BP = 1/3 BΔ)
+% with cylinder stacks inside ΥΓAΦ, stepped excess-by-square areas Ξ + M, N above,
+% comparison uniform maximum area Ω, and comparison cone Ψ below.
+% ============================================================================
+\begin{tikzpicture}[scale=0.86]
+  % Hyperboloid segment ABΓ in circumscribing cylinder ΥΓAΦ:
+  % Base ΓA at y=0 (Γ left at -2.35, A right at +2.35, matching Heiberg p. 375!),
+  % vertex B at (0, 2.10) (5 slices of 0.42: E=0.42, ..., P=1.40, I=1.68, B=2.10).
+  % Attached segment a = BΘ = 0.72 => Θ=(0, 2.82), Z=(0, 3.54), H=(0, 4.26).
+  % Exact hyperbola: x^2 / R^2 = (h*(h + 2a)) / (H*(H + 2a)), where h = H - y!
+  \def\R{2.35}
+  \def\H{2.10}
+  \def\a{0.58}
+  \pgfmathsetmacro{\denom}{\H*(\H + 2*\a)}
+
+  \coordinate (D)  at (0, 0);
+  \coordinate (B)  at (0, \H);
+  \coordinate (G)  at (-\R, 0);
+  \coordinate (A)  at ( \R, 0);
+  \coordinate (Up) at (-\R, \H);
+  \coordinate (Ph) at ( \R, \H);
+  \coordinate (E)  at (0, 0.42);
+  \coordinate (P)  at (0, {\H - \H/3}); % BP = 1/3 BΔ => y = 1.40
+  \coordinate (I)  at (0, 1.68);
+  \coordinate (Th) at (0, {\H + \a});
+  \coordinate (Z)  at (0, {\H + 2*\a});
+  \coordinate (Hpt) at (0, {\H + 3*\a});
+
+  % Light fill inside hyperboloid segment
+  \fill[arch fill light] (-\R, 0)
+    -- plot[domain=0:\H, samples=30] ({-\R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x)
+    -- plot[domain=\H:0, samples=30] ({ \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x)
+    -- (\R, 0) -- cycle;
+
+  % Circumscribing cylinder ΥΓAΦ, inscribed cone ΓBA, axis Δ—H
+  \draw[arch main] (-\R, 0) rectangle (\R, \H);
+  \draw[arch main] (D) -- (Hpt);
+  \draw[arch aux]  (G) -- (B) -- (A);
+
+  % 4 horizontal slice planes (k=1..4) and cylinder steps
+  \foreach \k in {1,2,3,4} {
+    \pgfmathsetmacro{\yk}{\k*0.42}
+    \pgfmathsetmacro{\hk}{\H - \yk}
+    \pgfmathsetmacro{\rk}{\R*sqrt(\hk*(\hk + 2*\a)/\denom)}
+    \draw[arch aux] (-\R, \yk) -- (\R, \yk);
+    \draw[arch accent, line width=0.6pt] (-\rk, {\yk-0.42}) -- (-\rk, {\yk+0.42});
+    \draw[arch accent, line width=0.6pt] ( \rk, {\yk-0.42}) -- ( \rk, {\yk+0.42});
+  }
+  % Hyperbola curve ΓBA
+  \draw[arch main, line width=0.95pt, domain=0:\H, samples=40] plot ({-\R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x);
+  \draw[arch main, line width=0.95pt, domain=0:\H, samples=40] plot ({ \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x);
+
+  % Points Λ (left) and K (right) at E-level on hyperbola
+  \pgfmathsetmacro{\rOne}{\R*sqrt(1.68*(1.68 + 2*\a)/\denom)}
+  \coordinate (L) at (-\rOne, 0.42);
+  \coordinate (K) at ( \rOne, 0.42);
+
+  % Stepped excess-by-square areas Ξ + M, N stacked cleanly ABOVE Hpt (yBot = 4.28 > Hpt = 3.84)
+  \def\yBot{4.28}
+  \def\hXi{1.05}
+  % 5 stepped columns left-to-right (smallest on left, M second-largest, N largest on right!)
+  \def\xZero{-2.55}
+  \foreach \xa/\xb/\sh in {
+    -2.55/-2.15/0.40,
+    -2.15/-1.55/0.60,
+    -1.55/-0.75/0.80,
+    -0.75/ 0.25/1.00,
+     0.25/ 1.45/1.20
+  } {
+    \fill[arch fill light]  (\xa, \yBot) rectangle (\xb, {\yBot + \hXi});
+    \fill[arch fill accent] (\xa, {\yBot + \hXi}) rectangle (\xb, {\yBot + \hXi + \sh});
+    \draw[arch main] (\xa, \yBot) rectangle (\xb, {\yBot + \hXi});
+    \draw[arch main] (\xa, {\yBot + \hXi}) rectangle (\xb, {\yBot + \hXi + \sh});
+  }
+  % Ξ labels in base strip (re-draw axis Hpt on top so Z, H are crisp!)
+  \node[arch lbl] at (-2.35, {\yBot + 0.52}) {Ξ};
+  \node[arch lbl] at (-1.85, {\yBot + 0.52}) {Ξ};
+  \node[arch lbl] at (-1.15, {\yBot + 0.52}) {Ξ};
+  \node[arch lbl] at (-0.25, {\yBot + 0.52}) {Ξ};
+  \node[arch lbl] at ( 0.85, {\yBot + 0.52}) {Ξ};
+  \node[arch lbl accent] at (-0.25, {\yBot + \hXi + 0.50}) {Μ};
+  \node[arch lbl accent] at ( 0.85, {\yBot + \hXi + 0.60}) {Ν};
+
+  % Re-draw upper axis segment Θ—Z—H cleanly on top of stepped diagram
+  \draw[arch main, line width=0.9pt] (Th) -- (Hpt);
+
+  % Uniform maximum comparison area Ω to the right of stepped diagram
+  \fill[arch fill light] (2.05, \yBot) rectangle (3.25, {\yBot + \hXi + 1.20});
+  \draw[arch main]       (2.05, \yBot) rectangle (3.25, {\yBot + \hXi + 1.20});
+  \node[arch lbl accent] at (2.65, {\yBot + 1.18}) {Ω};
+
+  % Comparison cone Ψ below ΓA
+  \begin{scope}[shift={(0, -2.05)}]
+    \fill[arch fill light] (-2.15, 0) -- (0, 1.55) -- (2.15, 0) -- cycle;
+    \draw[arch main]       (-2.15, 0) -- (0, 1.55) -- (2.15, 0) -- cycle;
+    \node[arch lbl accent] at (0, 0.55) {Ψ};
+  \end{scope}
+
+  \foreach \pt in {D, B, G, A, Up, Ph, E, P, I, Th, Z, Hpt, L, K} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below=2pt]       at (D)   {Δ};
+  \node[arch lbl, left=2pt]        at (G)   {Γ};
+  \node[arch lbl, right=2pt]       at (A)   {Α};
+  \node[arch lbl, left=2pt]        at (Up)  {Υ};
+  \node[arch lbl, right=2pt]       at (Ph)  {Φ};
+  \node[arch lbl, above right=0.5pt] at (B) {Β};
+  \node[arch lbl, below right=0.5pt] at (E) {Ε};
+  \node[arch lbl, left=2pt]        at (P)   {Ρ};
+  \node[arch lbl, left=1.5pt]      at (I)   {Ι};
+  \node[arch lbl, right=2pt]       at (Th)  {Θ};
+  \node[arch lbl, right=2pt]       at (Z)   {Ζ};
+  \node[arch lbl, above=1.5pt]     at (Hpt) {Η};
+  \draw[arch thin] (L) -- (-\R - 0.14, 0.42);
+  \node[arch lbl accent, left=1pt]  at (-\R - 0.14, 0.42) {Λ};
+  \draw[arch thin] (K) -- ( \R + 0.14, 0.42);
+  \node[arch lbl accent, right=1pt] at ( \R + 0.14, 0.42) {Κ};
+\end{tikzpicture}

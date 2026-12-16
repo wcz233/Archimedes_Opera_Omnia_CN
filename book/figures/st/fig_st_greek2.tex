@@ -1,0 +1,78 @@
+% ============================================================================
+% fig_st_greek2.tex — Stomachion, Greek Fragment §4 / ST.2 (Heiberg II, p. 421 top)
+% Double-square rectangle ΓBΔA (ΓA = 2 ΓB) bisected by EZ into squares ΓZ & ZA;
+% diagonals ΓΔ, BE, EΔ; intersections H = ΓΔ ∩ BE, K = ΓΔ ∩ EZ;
+% midpoints Θ of ΓH and X of EΔ; segments BΘ and XZ.
+% Exact Unicode Greek capitals matching Heiberg II, p. 421 & Codex C (Arch69v).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Exact coordinates (1x2 rectangle: width 3.2, height 6.4):
+  % Γ(0,0), B(3.2,0), Δ(3.2,6.4), A(0,6.4), E(0,3.2), Z(3.2,3.2)
+  % K = ΓΔ ∩ EZ = (1.6, 3.2)
+  % H = ΓΔ ∩ BE = (1.0667, 2.1333)
+  % Θ = mid(ΓH) = (0.5333, 1.0667)
+  % X = mid(EΔ) = (1.6, 4.8)
+  \coordinate (G)   at (0, 0);
+  \coordinate (B)   at (3.2, 0);
+  \coordinate (D)   at (3.2, 6.4);
+  \coordinate (A)   at (0, 6.4);
+  \coordinate (E)   at (0, 3.2);
+  \coordinate (Z)   at (3.2, 3.2);
+  \coordinate (K)   at (1.6, 3.2);
+  \coordinate (H)   at (1.0667, 2.1333);
+  \coordinate (Tht) at (0.5333, 1.0667);
+  \coordinate (X)   at (1.6, 4.8);
+  \coordinate (Lam) at (1.6, 6.4); % Λ on AΔ directly above K, X (affine image of Arab N)
+
+  % Subtle fill of lower triangle BΓΘ (application of §3 / ST.1)
+  \fill[arch fill accent] (B) -- (G) -- (Tht) -- cycle;
+  \fill[arch fill light]  (B) -- (Tht) -- (H) -- cycle;
+
+  % Obtuse angle arc at Θ (∠BΘΓ ≈ 94.76°)
+  \pic[draw=archCrimson, line width=0.55pt, angle radius=0.38cm] {angle = G--Tht--B};
+
+  % Double-square rectangle ΓBΔA and midline EZ
+  \draw[arch main] (G) -- (B) -- (D) -- (A) -- cycle;
+  \draw[arch main] (E) -- (Z);
+
+  % Diagonals ΓΔ, BE, EΔ
+  \draw[arch main] (G) -- (D);
+  \draw[arch main] (B) -- (E);
+  \draw[arch main] (E) -- (D);
+
+  % Segments BΘ (accent) and XZ
+  \draw[arch accent, line width=1.05pt] (B) -- (Tht);
+  \draw[arch main] (X) -- (Z);
+
+  % Dashed vertical line K-X-Λ parallel to BΔ (illustrating damaged KΛ in Codex C 172r2, l. 24)
+  \draw[arch dash] (K) -- (Lam);
+
+  % Points
+  \foreach \pt in {G, B, D, A, E, Z, K, H, X} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (Tht) {};
+
+  % Exact Unicode Greek capital labels (Heiberg II, p. 421)
+  \node[arch lbl, below left=1pt]        at (G)   {Γ};
+  \node[arch lbl, below right=1pt]       at (B)   {Β};
+  \node[arch lbl, above right=1pt]       at (D)   {Δ};
+  \node[arch lbl, above left=1pt]        at (A)   {Α};
+  \node[arch lbl, left=2.5pt]            at (E)   {Ε};
+  \node[arch lbl, right=2.5pt]           at (Z)   {Ζ};
+  \node[arch lbl, above left=0.5pt]      at (K)   {Κ};
+  \node[arch lbl, right=2.5pt]           at (H)   {Η};
+  \node[arch lbl accent, left=3pt]       at (Tht) {Θ};
+  \node[arch lbl, above left=0.5pt]      at (X)   {Χ};
+  \node[arch lbl, above=1.5pt, text=archSlate] at (Lam) {Λ};
+
+  % Explanatory note on the right
+  \node[anchor=west, align=left, font=\scriptsize, text=archMuted] at (3.85, 4.75)
+    {倍边矩形 \glet{ΑΒ}（$\glet{ΓΑ} = 2\,\glet{ΓΒ}$）\\[2pt]
+     正方形 \glet{ΓΖ}、\glet{ΖΑ}\\[2pt]
+     由前引理 \archref{ST.1}：\\[1pt]
+     \textcolor{archCrimson}{$\triangle\glet{ΒΓΘ}$ 在 \glet{Θ} 处为钝角}\\[1pt]
+     其邻角 $\anglegrc{ΒΘΗ}$ 为锐角\\[3pt]
+     虚线 \glet{ΚΛ} $\parallel \glet{ΒΔ}$ 示\\
+     残文所及平行线之一};
+\end{tikzpicture}

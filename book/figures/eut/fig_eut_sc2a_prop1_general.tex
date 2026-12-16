@@ -1,0 +1,46 @@
+% ============================================================================
+% fig_eut_sc2a_prop1_general.tex — Eutocius in SC II Prop. 1 (Heiberg III, p. 55)
+% Equal-volume cylinder transformation when neither base nor axis is kept:
+% Left: 3/2-cylinder ΦΥ (base diameter ΤΥ);
+% Right: equal cylinder on given base ΞΟ (center Ρ) with height ΡΣ.
+% Exact volume equality: r1^2 * h1 = r2^2 * h2.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left cylinder ΦΥ: r1 = 0.65, h1 = 2.95 ---
+  \def\rA{0.65}
+  \def\ryA{0.19}
+  \def\hA{2.95}
+
+  \fill[arch fill light] (-\rA, 0) -- (-\rA, \hA) arc [start angle=180, end angle=360, x radius=\rA, y radius=\ryA] -- (\rA, 0) arc [start angle=0, end angle=-180, x radius=\rA, y radius=\ryA] -- cycle;
+  \draw[arch main] (0, 0)   ellipse [x radius=\rA, y radius=\ryA];
+  \draw[arch main] (0, \hA) ellipse [x radius=\rA, y radius=\ryA];
+  \draw[arch main] (-\rA, 0) -- (-\rA, \hA);
+  \draw[arch main] ( \rA, 0) -- ( \rA, \hA);
+  \draw[arch thin] (-\rA, 0) -- ( \rA, 0);
+
+  \node[arch lbl, left=2pt]  at (-\rA, \hA) {Φ};
+  \node[arch lbl, left=2pt]  at (-\rA, 0)   {Τ};
+  \node[arch lbl, right=2pt] at ( \rA, 0)   {Υ};
+
+  % --- Right cylinder ΞΟ-ΡΣ: r2 = 1.05, h2 = hA * (rA/rB)^2 = 1.13 ---
+  \begin{scope}[shift={(3.05, 0.90)}]
+    \def\rB{1.05}
+    \def\ryB{0.30}
+    \pgfmathsetmacro{\hB}{\hA * (\rA/\rB) * (\rA/\rB)}
+
+    \fill[arch fill accent] (-\rB, 0) -- (-\rB, \hB) arc [start angle=180, end angle=360, x radius=\rB, y radius=\ryB] -- (\rB, 0) arc [start angle=0, end angle=-180, x radius=\rB, y radius=\ryB] -- cycle;
+    \draw[arch accent] (0, 0)   ellipse [x radius=\rB, y radius=\ryB];
+    \draw[arch accent] (0, \hB) ellipse [x radius=\rB, y radius=\ryB];
+    \draw[arch accent] (-\rB, 0) -- (-\rB, \hB);
+    \draw[arch accent] ( \rB, 0) -- ( \rB, \hB);
+    \draw[arch main]   (-\rB, 0) -- ( \rB, 0);
+    \draw[arch accent] (0, 0) -- (0, \hB);
+
+    \node[arch pt accent] at (0, 0) {};
+    \node[arch pt accent] at (0, \hB) {};
+    \node[arch lbl accent, left=2pt]   at (-\rB, 0) {Ξ};
+    \node[arch lbl accent, right=2pt]  at ( \rB, 0) {Ο};
+    \node[arch lbl accent, below right=1.5pt] at (0, 0) {Ρ};
+    \node[arch lbl accent, above=4.5pt] at (0, \hB) {Σ};
+  \end{scope}
+\end{tikzpicture}

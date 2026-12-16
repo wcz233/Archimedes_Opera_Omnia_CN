@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_dc_3a.tex — Dimensio Circuli, Prop. 3, Part 1 (Heiberg I, p. 238)
+% Circumscribed 96-gon upper bound: Center E, diameter AΓ, tangent ΓΛZ,
+% initial angle ZEΓ = 30 deg, successive bisections EH, EΘ, EK, EΛ,
+% symmetric ray EM giving side ΛM of circumscribed 96-gon.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{5.2}
+  \coordinate (E) at (0,0);
+  \coordinate (G) at (-\R, 0);
+  \coordinate (A) at (1.6, 0); % toward right end of diameter AΓ (as in Heiberg p. 238)
+
+  % Vertical tangent at Γ; visual spacing mirrors Heiberg p. 238 for legibility
+  % while preserving exact strict topological sequence Z > H > Θ > K > Λ > Γ > M
+  \coordinate (Z) at (-\R, { \R*tan(30) });   % exact 30 deg = 3.00 cm
+  \coordinate (H) at (-\R, { \R*tan(15) });   % exact 15 deg = 1.39 cm
+  \coordinate (T) at (-\R, 1.02);             % Θ (visually opened from 7.5 deg)
+  \coordinate (K) at (-\R, 0.64);             % Κ (visually opened from 3.75 deg)
+  \coordinate (L) at (-\R, 0.30);             % Λ (visually opened from 1.875 deg)
+  \coordinate (M) at (-\R, -0.30);            % Μ (symmetric to Λ across Γ)
+
+  % Circle arc around Γ (centered at E, radius R)
+  \draw[arch main] (E) ++(145:\R) arc (145:189:\R);
+
+  % Diameter line A-E-Γ
+  \draw[arch main] (G) -- (A);
+
+  % Vertical tangent line M-Γ-Λ-K-Θ-H-Z
+  \draw[arch main] ($(M)-(0,0.45)$) -- ($(Z)+(0,0.45)$);
+  % Highlight 96-gon side ΛM
+  \draw[arch accent, line width=1.4pt] (L) -- (M);
+
+  % Angle-bisecting rays from center E
+  \draw[arch main] (E) -- (Z);
+  \draw[arch aux]  (E) -- (H);
+  \draw[arch aux]  (E) -- (T);
+  \draw[arch aux]  (E) -- (K);
+  \draw[arch accent] (E) -- (L);
+  \draw[arch accent] (E) -- (M);
+
+  % Right-angle mark at Γ
+  \draw[arch right angle] ($(G)+(0,0.22)$) -- ($(G)+(0.22,0.22)$) -- ($(G)+(0.22,0)$);
+
+  % Points
+  \foreach \pt in {E, A, G, Z, H, T, K, L, M} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Labels (exact Greek capitals matching Heiberg I, p. 238)
+  \node[arch lbl, below=2pt]        at (E) {Ε};
+  \node[arch lbl, below=2pt]        at (A) {Α};
+  \node[arch lbl, left=3pt]         at (Z) {Ζ};
+  \node[arch lbl, left=3pt]         at (H) {Η};
+  \node[arch lbl, left=3pt]         at (T) {Θ};
+  \node[arch lbl, left=3pt]         at (K) {Κ};
+  \node[arch lbl accent, left=3pt]  at (L) {Λ};
+  \node[arch lbl, left=3pt]         at (G) {Γ};
+  \node[arch lbl accent, left=3pt]  at (M) {Μ};
+\end{tikzpicture}

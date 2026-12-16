@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_sl_28.tex — 《论螺线》命题 28（Heiberg II, p. 119）
+% 任意螺线弧 ΑΒΓ 上下两同心圆弯月区域之比：Ξ : Π = (ΘΑ + 2/3 ΗΑ) : (ΘΑ + 1/3 ΗΑ)
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{2.25} % 第一周满转半径
+  % 按海伯格原图 p. 119：点 Α 在正左方（顺时针 t = 180°，极角 180°），点 Γ 在右上方（顺时针 t = 292°，极角 68°）
+  \def\tA{180}
+  \def\tG{292}
+  \pgfmathsetmacro{\rA}{\a * \tA / 360} % = 1.125（小圆半径 ΘΑ）
+  \pgfmathsetmacro{\rG}{\a * \tG / 360} % = 1.825（大圆半径 ΘΓ = ΘΗ）
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A)  at (-\rA, 0);
+  \coordinate (H)  at (-\rG, 0);
+  \coordinate (G)  at ({\rG*cos(68)}, {\rG*sin(68)});
+  \coordinate (B)  at ({(\a*242/360)*cos(-242)}, {(\a*242/360)*sin(-242)});
+  \coordinate (D)  at ({(\a*316/360)*cos(-316)}, {(\a*316/360)*sin(-316)});
+
+  % 轻着色区分区域 Ξ（外侧弯月）与 Π（内侧弯月）
+  \begin{scope}
+    \fill[arch fill accent]
+      (H) arc (180:68:\rG) --
+      plot[domain=292:180, samples=70] ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)}) --
+      (A) -- cycle;
+    \fill[arch fill light]
+      (A) --
+      plot[domain=180:292, samples=70] ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)}) --
+      ({\rA*cos(68)}, {\rA*sin(68)}) arc (68:180:\rA) -- cycle;
+  \end{scope}
+
+  % 大小两同心圆（圆心 Θ，半径 ΘΑ 与 ΘΓ = ΘΗ）
+  \draw[arch main, line width=0.88pt] (Th) circle (\rA);
+  \draw[arch main, line width=0.92pt] (Th) circle (\rG);
+
+  % 顺时针螺线（起点 Θ 经 Α–Β–Γ 延至 Δ）
+  \draw[arch aux,    line width=0.75pt, domain=0:180, samples=90, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch accent, line width=1.15pt, domain=180:292, samples=80, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  \draw[arch aux,    line width=0.75pt, domain=292:325, samples=30, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 两射线 ΘΑΗ 与 ΘΓ
+  \draw[arch main] (Th) -- (H);
+  \draw[arch main] (Th) -- (G);
+
+  \foreach \p in {Th, A, H, G, B} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, below=2pt] at (Th) {Θ};
+  \node[arch lbl, below left=1pt] at (A) {Α};
+  \node[arch lbl, below right=1pt] at (H) {Η};
+  \node[arch lbl, above left=1pt] at (B) {Β};
+  \node[arch lbl, above=2pt] at (G) {Γ};
+  \node[arch lbl, above right=1pt] at (D) {Δ};
+
+  % 三块区域标识：内扇形 Ν、内弯月 Π、外弯月 Ξ
+  \node[arch lbl] at (-0.36, 0.56) {Ν};
+  \node[arch lbl] at (0.04, 1.24) {Π};
+  \node[arch lbl accent] at (-0.98, 1.05) {Ξ};
+\end{tikzpicture}

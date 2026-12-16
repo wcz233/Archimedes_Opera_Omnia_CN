@@ -1,0 +1,25 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_arch_apply.tex — Application of Cubic Appendix to SC II.4
+% (Heiberg III, p. 151).
+% Sphere diameter ΔΒ = 2 ΒΖ, exterior point Θ on ΒΖ, interior cut point Χ on ΔΒ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{1.45}
+  \coordinate (B)  at (-\R, 0);
+  \coordinate (D)  at (\R, 0);
+  \coordinate (Z)  at ({-2*\R}, 0);
+  \coordinate (Th) at (-2.12, 0);
+  \coordinate (X)  at (-0.55, 0);
+
+  \draw[arch main] (0, 0) circle (\R);
+  \draw[arch main] (Z) -- (D);
+
+  \foreach \pt in {Z, Th, B, D} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (X) {};
+
+  \node[arch lbl, above=2.5pt]        at (Z)  {Ζ};
+  \node[arch lbl, above=2.5pt]        at (Th) {Θ};
+  \node[arch lbl, above right=1.5pt]  at (B)  {Β};
+  \node[arch lbl accent, above=2.5pt] at (X)  {Χ};
+  \node[arch lbl, above left=1.5pt]   at (D)  {Δ};
+\end{tikzpicture}

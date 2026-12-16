@@ -1,0 +1,57 @@
+% ============================================================================
+% fig_sc1_30.tex — De Sphaera et Cylindro I, Prop. 30 (Heiberg I, p. 113)
+% Left: Circle Λ (equal to circumscribed solid surface > 4 * great circle);
+% Right: Concentric circles ABΓΔ (inner, center X) & EZHΘ (outer), polygon side
+% ZK tangent to ABΓΔ at midpoint M, radius XM ⊥ ZK, chord ΘK = 2*XM = diameter.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Circle Λ ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[arch fill accent] (0,0) circle (1.65);
+    \draw[arch accent] (0,0) circle (1.65);
+    \node[arch lbl accent] at (0,0) {Λ};
+  \end{scope}
+
+  % --- Right: Concentric circles ABΓΔ and EZHΘ with side ZK, midpoint M, chord ΘK ---
+  \begin{scope}[shift={(4.45, 0)}]
+    \def\r{1.70}
+    \pgfmathsetmacro{\R}{\r / cos(15)} % 12-gon circumradius (clean visual separation)
+
+    \coordinate (X)  at (0,0);
+    \coordinate (E)  at (180:\R);
+    \coordinate (H)  at (  0:\R);
+    \coordinate (Z)  at ( 90:\R);
+    \coordinate (Th) at (270:\R);
+    \coordinate (K)  at (120:\R);
+    \coordinate (A)  at (180:\r);
+    \coordinate (G)  at (  0:\r);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (D)  at (270:\r);
+    \coordinate (M)  at (105:\r); % exact tangency midpoint of side KZ
+
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (0,0) circle (\r);
+    % Highlight polygon side ZK and chord ΘK and perpendicular radius XM
+    \draw[arch main]   (E) -- (H);
+    \draw[arch main]   (Z) -- (Th);
+    \draw[arch accent] (Z) -- (K);
+    \draw[arch accent] (Th) -- (K);
+    \draw[arch main]   (X) -- (M);
+
+    % Right angle at K (∠ZKΘ = 90°) and M (XM ⊥ ZK)
+    \draw[arch right angle] ($(M)!0.14cm!(X)$) -- ($($(M)!0.14cm!(X)$) + ($(M)!0.14cm!(Z)$) - (M)$) -- ($(M)!0.14cm!(Z)$);
+
+    \foreach \pt in {X, E, H, Z, Th, K, A, G, B, D, M} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (E)  {Ε};
+    \node[arch lbl, right=2pt]       at (H)  {Η};
+    \node[arch lbl, above=2pt]       at (Z)  {Ζ};
+    \node[arch lbl, below=2pt]       at (Th) {Θ};
+    \node[arch lbl accent, above left=1pt] at (K) {Κ};
+    \node[arch lbl, above right=0pt] at (A)  {Α};
+    \node[arch lbl, above left=0pt]  at (G)  {Γ};
+    \node[arch lbl, below right=0pt] at (B)  {Β};
+    \node[arch lbl, above right=0pt] at (D)  {Δ};
+    \node[arch lbl accent, below right=0pt] at (M) {Μ};
+    \node[arch lbl, below right=0pt] at (X)  {Χ};
+  \end{scope}
+\end{tikzpicture}

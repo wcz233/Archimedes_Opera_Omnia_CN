@@ -1,0 +1,112 @@
+% ============================================================================
+% fig_cs_26.tex — De Conoidibus et Sphaeroidibus, Prop. 26 (Heiberg I, p. 387)
+% Oblique hyperboloid segment ABΓ (base chord ΓA, tangent ΥBΦ ∥ ΓA, tilted axis Δ—B—Θ—Z—H,
+% BP = 1/3 BΔ) with sheared cylinder slices, stepped areas Ξ + M, N, uniform area Ω,
+% and comparison cone Ψ below.
+% ============================================================================
+\begin{tikzpicture}[scale=0.86]
+  % Oblique hyperboloid segment with horizontal base ΓA (y=0) and tilted axis x = s*y!
+  % (Matching Heiberg I, p. 387 where ΓA and ΥΦ are horizontal and the axis tilts up-right!)
+  \def\R{2.15}
+  \def\H{2.05}
+  \def\a{0.58}
+  \def\sh{0.44} % horizontal shear per unit y
+  \pgfmathsetmacro{\denom}{\H*(\H + 2*\a)}
+
+  \coordinate (D)  at (0, 0);
+  \coordinate (G)  at (-\R, 0);
+  \coordinate (A)  at ( \R, 0);
+  \coordinate (B)  at ({\sh*\H}, \H);
+  \coordinate (Up) at ({-\R + \sh*\H}, \H);
+  \coordinate (Ph) at ({ \R + \sh*\H}, \H);
+  \coordinate (E)  at ({\sh*0.41}, 0.41);
+  \coordinate (P)  at ({\sh*(\H - \H/3)}, {\H - \H/3});
+  \coordinate (Th) at ({\sh*(\H + \a)}, {\H + \a});
+  \coordinate (Z)  at ({\sh*(\H + 2*\a)}, {\H + 2*\a});
+  \coordinate (Hpt) at ({\sh*(\H + 3*\a)}, {\H + 3*\a});
+
+  \fill[arch fill light] (G)
+    -- plot[domain=0:\H, samples=30] ({\sh*\x - \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x)
+    -- plot[domain=\H:0, samples=30] ({\sh*\x + \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x)
+    -- (A) -- cycle;
+
+  % Outer sheared cylinder slice ΥΓAΦ, inscribed conical segment ΓBA, tilted axis Δ—H
+  \draw[arch main] (G) -- (A) -- (Ph) -- (Up) -- cycle;
+  \draw[arch main] (D) -- (Hpt);
+  \draw[arch aux]  (G) -- (B) -- (A);
+
+  % 4 horizontal slice planes and sheared cylinder slice sides
+  \foreach \k in {1,2,3,4} {
+    \pgfmathsetmacro{\yk}{\k*0.41}
+    \pgfmathsetmacro{\hk}{\H - \yk}
+    \pgfmathsetmacro{\rk}{\R*sqrt(\hk*(\hk + 2*\a)/\denom)}
+    \draw[arch aux] ({-\R + \sh*\yk}, \yk) -- ({\R + \sh*\yk}, \yk);
+    \draw[arch accent, line width=0.6pt]
+      ({\sh*(\yk-0.41) - \rk}, {\yk-0.41}) -- ({\sh*(\yk+0.41) - \rk}, {\yk+0.41});
+    \draw[arch accent, line width=0.6pt]
+      ({\sh*(\yk-0.41) + \rk}, {\yk-0.41}) -- ({\sh*(\yk+0.41) + \rk}, {\yk+0.41});
+  }
+  % Oblique hyperbola curve ΓBA
+  \draw[arch main, line width=0.95pt, domain=0:\H, samples=40]
+    plot ({\sh*\x - \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x);
+  \draw[arch main, line width=0.95pt, domain=0:\H, samples=40]
+    plot ({\sh*\x + \R*sqrt((\H-\x)*(\H-\x+2*\a)/\denom)}, \x);
+
+  % Point K on right branch at E-level
+  \pgfmathsetmacro{\rOne}{\R*sqrt(1.64*(1.64 + 2*\a)/\denom)}
+  \coordinate (K) at ({\sh*0.41 + \rOne}, 0.41);
+
+  % Stepped excess-by-square areas Ξ + M, N stacked cleanly ABOVE Hpt (yBot = 4.22 > Hpt = 3.79)
+  \def\yBot{4.22}
+  \def\hXi{1.02}
+  \foreach \xa/\xb/\shh in {
+    -1.95/-1.55/0.38,
+    -1.55/-0.95/0.56,
+    -0.95/-0.15/0.76,
+    -0.15/ 0.85/0.96,
+     0.85/ 2.05/1.16
+  } {
+    \fill[arch fill light]  (\xa, \yBot) rectangle (\xb, {\yBot + \hXi});
+    \fill[arch fill accent] (\xa, {\yBot + \hXi}) rectangle (\xb, {\yBot + \hXi + \shh});
+    \draw[arch main] (\xa, \yBot) rectangle (\xb, {\yBot + \hXi});
+    \draw[arch main] (\xa, {\yBot + \hXi}) rectangle (\xb, {\yBot + \hXi + \shh});
+  }
+  \node[arch lbl] at (-1.75, {\yBot + 0.51}) {Ξ};
+  \node[arch lbl] at (-1.25, {\yBot + 0.51}) {Ξ};
+  \node[arch lbl] at (-0.55, {\yBot + 0.51}) {Ξ};
+  \node[arch lbl] at ( 0.35, {\yBot + 0.51}) {Ξ};
+  \node[arch lbl] at ( 1.45, {\yBot + 0.51}) {Ξ};
+  \node[arch lbl accent] at ( 0.35, {\yBot + \hXi + 0.48}) {Μ};
+  \node[arch lbl accent] at ( 1.45, {\yBot + \hXi + 0.58}) {Ν};
+
+  % Re-draw upper axis segment Θ—Z—H cleanly on top
+  \draw[arch main, line width=0.9pt] (Th) -- (Hpt);
+
+  % Uniform maximum area Ω to the right
+  \fill[arch fill light] (2.55, \yBot) rectangle (3.70, {\yBot + \hXi + 1.16});
+  \draw[arch main]       (2.55, \yBot) rectangle (3.70, {\yBot + \hXi + 1.16});
+  \node[arch lbl accent] at (3.125, {\yBot + 1.13}) {Ω};
+
+  % Comparison cone Ψ below
+  \begin{scope}[shift={(0.20, -2.00)}]
+    \fill[arch fill light] (-2.10, 0) -- (0, 1.50) -- (2.10, 0) -- cycle;
+    \draw[arch main]       (-2.10, 0) -- (0, 1.50) -- (2.10, 0) -- cycle;
+    \node[arch lbl accent] at (0, 0.52) {Ψ};
+  \end{scope}
+
+  \foreach \pt in {D, G, A, B, Up, Ph, E, P, Th, Z, Hpt, K} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below=2pt]        at (D)   {Δ};
+  \node[arch lbl, left=2pt]         at (G)   {Γ};
+  \node[arch lbl, right=2pt]        at (A)   {Α};
+  \node[arch lbl, above left=0.5pt] at (B)   {Β};
+  \node[arch lbl, left=2pt]         at (Up)  {Υ};
+  \node[arch lbl, right=2pt]        at (Ph)  {Φ};
+  \node[arch lbl, below right=0.5pt] at (E)  {Ε};
+  \node[arch lbl, left=2pt]         at (P)   {Ρ};
+  \node[arch lbl, right=2pt]        at (Th)  {Θ};
+  \node[arch lbl, right=2pt]        at (Z)   {Ζ};
+  \node[arch lbl, above=1.5pt]      at (Hpt) {Η};
+  \draw[arch thin] (K) -- ({\sh*0.41 + \R + 0.14}, 0.41);
+  \node[arch lbl accent, right=1pt] at ({\sh*0.41 + \R + 0.14}, 0.41) {Κ};
+\end{tikzpicture}

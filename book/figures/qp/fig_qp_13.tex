@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_qp_13.tex — Quadratura Parabolae, Prop. 13 (Heiberg II, p. 285)
+% Horizontal balance beam A—B—E—H—Γ (AB = BΓ), oblique trapezoid KΔTP suspended at E, H
+% (sides KΔ, TP converge to Γ; parallel sides ΔT, KP ⊥ BΓ), counterweight Z at A,
+% comparison areas Λ (< Z) and M (> Z).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.60}
+  \def\xE{0.68}
+  \def\xH{1.78}
+  \def\yD{-1.15}
+  \def\yT{-2.40}
+  \pgfmathsetmacro{\yK}{\yD * (\L - \xH) / (\L - \xE)}
+  \pgfmathsetmacro{\yP}{\yT * (\L - \xH) / (\L - \xE)}
+
+  \coordinate (A) at (-\L, 0);
+  \coordinate (B) at (  0, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (G) at ( \L, 0);
+  \coordinate (D) at (\xE, \yD);
+  \coordinate (T) at (\xE, \yT);
+  \coordinate (K) at (\xH, \yK);
+  \coordinate (P) at (\xH, \yP);
+
+  \draw[arch fulcrum] (B) ++(0, 0.22) -- (B);
+  \draw[arch main] (A) -- (G);
+
+  \fill[arch fill light] (D) -- (T) -- (P) -- (K) -- cycle;
+  \draw[arch aux]  (E) -- (D);
+  \draw[arch aux]  (H) -- (K);
+  \draw[arch aux]  (K) -- (G);
+  \draw[arch aux]  (P) -- (G);
+  \draw[arch main] (D) -- (T) -- (P) -- (K) -- cycle;
+
+  % Counterweight Z at A
+  \draw[arch main] (A) -- (-\L, -0.75);
+  \fill[arch fill accent] (-\L-0.42, -0.75) rectangle (-\L+0.42, -1.62);
+  \draw[arch accent] (-\L-0.42, -0.75) rectangle (-\L+0.42, -1.62);
+  \node[arch lbl accent] at (-\L, -1.185) {Ζ};
+
+  % Comparison areas Λ (< Z) and M (> Z)
+  \fill[arch fill light] (-1.38, -1.00) rectangle (-0.52, -1.56);
+  \draw[arch main]       (-1.38, -1.00) rectangle (-0.52, -1.56);
+  \node[arch lbl] at (-0.95, -1.28) {Λ};
+
+  \fill[arch fill light] (-1.92, -1.82) rectangle (-0.18, -2.42);
+  \draw[arch main]       (-1.92, -1.82) rectangle (-0.18, -2.42);
+  \node[arch lbl] at (-1.05, -2.12) {Μ};
+
+  \foreach \pt in {A, B, E, H, G, D, T, K, P} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl, above=2pt]        at (H) {Η};
+  \node[arch lbl, above=2pt]        at (G) {Γ};
+  \node[arch lbl, left=2pt]         at (D) {Δ};
+  \node[arch lbl, below=2pt]        at (T) {Τ};
+  \node[arch lbl, above left=0.5pt] at (K) {Κ};
+  \node[arch lbl, below right=1pt]  at (P) {Ρ};
+\end{tikzpicture}

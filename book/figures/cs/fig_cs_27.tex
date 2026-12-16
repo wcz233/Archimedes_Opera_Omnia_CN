@@ -1,0 +1,132 @@
+% ============================================================================
+% fig_cs_27.tex — 《论劈锥曲面与球体》命题 27（Heiberg I, p. 397）
+% 正截半球体（旋转椭球之半）= 2 × 同底同轴圆锥；右侧 5 叠正方形与曲尺形（gnomon）面积栈
+% ============================================================================
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % ---- 左侧：轴截面椭圆 ΑΒΓΔ（半轴 a=2.50, b=1.65）与上半部 n=5 圆柱栈 ----
+  \def\a{2.50}
+  \def\b{1.65}
+
+  % 内接圆柱栈轻阴影（4 层）
+  \fill[arch fill light]
+    (-1.6167, 0.0) rectangle (1.6167, 0.5)
+    (-1.5122, 0.5) rectangle (1.5122, 1.0)
+    (-1.3200, 1.0) rectangle (1.3200, 1.5)
+    (-0.9900, 1.5) rectangle (0.9900, 2.0);
+
+  % 外包圆柱矩形（高 ΒΘ = 2.50，宽 ΓΑ = 3.30）
+  \draw[arch main] (-\b, 0) -- (-\b, \a) -- (\b, \a) -- (\b, 0);
+
+  % 5 层水平截线与内接/外切圆柱侧壁
+  \draw[arch aux] (-\b, 0.5) -- (\b, 0.5);
+  \draw[arch aux] (-\b, 1.0) -- (\b, 1.0);
+  \draw[arch aux] (-\b, 1.5) -- (\b, 1.5);
+  \draw[arch aux] (-\b, 2.0) -- (\b, 2.0);
+
+  \draw[arch accent, line width=0.6pt] (-1.6167, 0.0) -- (-1.6167, 1.0);
+  \draw[arch accent, line width=0.6pt] ( 1.6167, 0.0) -- ( 1.6167, 1.0);
+  \draw[arch accent, line width=0.6pt] (-1.5122, 0.5) -- (-1.5122, 1.5);
+  \draw[arch accent, line width=0.6pt] ( 1.5122, 0.5) -- ( 1.5122, 1.5);
+  \draw[arch accent, line width=0.6pt] (-1.3200, 1.0) -- (-1.3200, 2.0);
+  \draw[arch accent, line width=0.6pt] ( 1.3200, 1.0) -- ( 1.3200, 2.0);
+  \draw[arch accent, line width=0.6pt] (-0.9900, 1.5) -- (-0.9900, 2.5);
+  \draw[arch accent, line width=0.6pt] ( 0.9900, 1.5) -- ( 0.9900, 2.5);
+
+  % 椭圆 ΑΒΓΔ、竖轴 ΒΔ、水平直径 ΓΑ、内接圆锥 ΓΒΑ
+  \draw[arch main, line width=0.95pt] (0, 0) ellipse [x radius=\b, y radius=\a];
+  \draw[arch main] (0, -\a) -- (0, \a);
+  \draw[arch main] (-\b, 0) -- (\b, 0);
+  \draw[arch aux]  (-\b, 0) -- (0, \a) -- (\b, 0);
+
+  % 关键点标记
+  \node[arch pt] at (0, \a) {};
+  \node[arch pt] at (0, -\a) {};
+  \node[arch pt] at (0, 0) {};
+  \node[arch pt] at (-\b, 0) {};
+  \node[arch pt] at (\b, 0) {};
+  \node[arch pt accent] at (1.6167, 0.5) {};
+
+  % 椭圆与轴标签
+  \node[arch lbl, above=2pt] at (0, \a) {Β};
+  \node[arch lbl, below=2pt] at (0, -\a) {Δ};
+  \node[arch lbl, left=3pt] at (-\b, 0) {Γ};
+  \node[arch lbl, right=3pt] at (\b, 0) {Α};
+  \node[arch lbl, below right=1pt] at (0, 0) {Θ};
+  \draw[arch thin] (1.6167, 0.5) -- (\b + 0.14, 0.5);
+  \node[arch lbl accent, right=4pt] at (\b, 0.5) {Κ};
+
+  % 轴上四等分点标签（白底防与圆锥斜线交叠）
+  \node[arch lbl, fill=white, inner sep=0.8pt, anchor=north west] at (0.04, 1.98) {Ι};
+  \node[arch lbl, fill=white, inner sep=0.8pt, anchor=north west] at (0.04, 1.48) {Χ};
+  \node[arch lbl, fill=white, inner sep=0.8pt, anchor=north west] at (0.04, 0.98) {Π};
+  \node[arch lbl, fill=white, inner sep=0.8pt, anchor=north west] at (0.04, 0.48) {Ε};
+
+  % 下方比较圆锥 Ψ
+  \fill[arch fill light] (-1.05, -4.40) -- (1.05, -4.40) -- (0, -2.90) -- cycle;
+  \draw[arch main]       (-1.05, -4.40) -- (1.05, -4.40) -- (0, -2.90) -- cycle;
+  \node[arch lbl accent] at (0, -3.90) {Ψ};
+
+  % ---- 右侧：5 叠正方形（边长 = ΒΘ，编号 1 至 5）与阴影曲尺形 ----
+  \def\sx{3.35}
+  \def\ss{1.34}
+  \def\ybase{-4.20}
+
+  % 正方形 5（顶层，内剩小正方形边 4/5，曲尺形宽 1/5）
+  \pgfmathsetmacro{\yfive}{\ybase + 4*\ss}
+  \fill[arch fill accent] (\sx, \yfive) rectangle (\sx + \ss, \yfive + \ss);
+  \fill[white] (\sx, \yfive) rectangle (\sx + 0.8*\ss, \yfive + 0.8*\ss);
+  \draw[arch main] (\sx, \yfive) rectangle (\sx + \ss, \yfive + \ss);
+  \draw[arch aux]  (\sx, \yfive) rectangle (\sx + 0.8*\ss, \yfive + 0.8*\ss);
+  \draw[arch thin] (\sx, \yfive) -- (\sx + \ss, \yfive + \ss);
+
+  % 正方形 4（内剩小正方形边 3/5，曲尺形宽 2/5）
+  \pgfmathsetmacro{\yfour}{\ybase + 3*\ss}
+  \fill[arch fill accent] (\sx, \yfour) rectangle (\sx + \ss, \yfour + \ss);
+  \fill[white] (\sx, \yfour) rectangle (\sx + 0.6*\ss, \yfour + 0.6*\ss);
+  \draw[arch main] (\sx, \yfour) rectangle (\sx + \ss, \yfour + \ss);
+  \draw[arch aux]  (\sx, \yfour) rectangle (\sx + 0.6*\ss, \yfour + 0.6*\ss);
+  \draw[arch thin] (\sx, \yfour) -- (\sx + \ss, \yfour + \ss);
+
+  % 正方形 3（内剩小正方形边 2/5，曲尺形宽 3/5）
+  \pgfmathsetmacro{\ythree}{\ybase + 2*\ss}
+  \fill[arch fill accent] (\sx, \ythree) rectangle (\sx + \ss, \ythree + \ss);
+  \fill[white] (\sx, \ythree) rectangle (\sx + 0.4*\ss, \ythree + 0.4*\ss);
+  \draw[arch main] (\sx, \ythree) rectangle (\sx + \ss, \ythree + \ss);
+  \draw[arch aux]  (\sx, \ythree) rectangle (\sx + 0.4*\ss, \ythree + 0.4*\ss);
+  \draw[arch thin] (\sx, \ythree) -- (\sx + \ss, \ythree + \ss);
+
+  % 正方形 2（内剩小正方形边 1/5 = ΘΕ，曲尺形宽 4/5 = ΒΕ）
+  \pgfmathsetmacro{\ytwo}{\ybase + 1*\ss}
+  \fill[arch fill accent] (\sx, \ytwo) rectangle (\sx + \ss, \ytwo + \ss);
+  \fill[white] (\sx, \ytwo) rectangle (\sx + 0.2*\ss, \ytwo + 0.2*\ss);
+  \draw[arch main] (\sx, \ytwo) rectangle (\sx + \ss, \ytwo + \ss);
+  \draw[arch aux]  (\sx, \ytwo) rectangle (\sx + 0.2*\ss, \ytwo + 0.2*\ss);
+  \draw[arch thin] (\sx, \ytwo) -- (\sx + \ss, \ytwo + \ss);
+
+  % 正方形 1（底层，完整正方形无曲尺形扣除）
+  \fill[arch fill light] (\sx, \ybase) rectangle (\sx + \ss, \ybase + \ss);
+  \draw[arch main] (\sx, \ybase) rectangle (\sx + \ss, \ybase + \ss);
+  \draw[arch thin] (\sx, \ybase) -- (\sx + \ss, \ybase + \ss);
+
+  % 左侧顶点 Ξ（共 6 处）
+  \node[arch lbl, left=3pt] at (\sx, \ybase) {Ξ};
+  \node[arch lbl, left=3pt] at (\sx, \ytwo) {Ξ};
+  \node[arch lbl, left=3pt] at (\sx, \ythree) {Ξ};
+  \node[arch lbl, left=3pt] at (\sx, \yfour) {Ξ};
+  \node[arch lbl, left=3pt] at (\sx, \yfive) {Ξ};
+  \node[arch lbl, left=3pt] at (\sx, \yfive + \ss) {Ξ};
+
+  % 对角线分点 Ρ, Σ, Τ, Υ, Φ
+  \node[arch lbl, above right=1pt] at (\sx + \ss, \yfive + \ss) {Ρ};
+  \node[arch lbl, anchor=north east] at (\sx + 0.78*\ss, \yfive + 0.78*\ss) {Σ};
+  \node[arch lbl, below right=0.5pt] at (\sx + 0.6*\ss, \yfour + 0.6*\ss) {Τ};
+  \node[arch lbl, below right=0.5pt] at (\sx + 0.4*\ss, \ythree + 0.4*\ss) {Υ};
+  \node[arch lbl, right=2pt] at (\sx + 0.2*\ss, \ytwo + 0.2*\ss) {Φ};
+
+  % 右侧正方形序号 1..5（依 Heiberg I, p. 397 原图）
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (\sx + \ss, \ybase + 0.5*\ss) {1};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (\sx + \ss, \ytwo + 0.5*\ss) {2};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (\sx + \ss, \ythree + 0.5*\ss) {3};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (\sx + \ss, \yfour + 0.5*\ss) {4};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (\sx + \ss, \yfive + 0.5*\ss) {5};
+\end{tikzpicture}

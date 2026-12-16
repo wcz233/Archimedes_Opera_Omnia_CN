@@ -1,0 +1,24 @@
+% ============================================================================
+% fig_pe1_5.tex — De Planorum Aequilibriis I, Prop. 5 (Heiberg II, p. 131)
+% Three equal magnitudes A, Γ, B collinearly spaced with AΓ = ΓB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \foreach \cx in {0, 2.6, 5.2} {
+    \fill[arch fill light] (\cx-0.58, -1.02) rectangle (\cx+0.58, 1.02);
+    \draw[arch main] (\cx-0.58, -1.02) rectangle (\cx+0.58, 1.02);
+  }
+
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (2.6, 0);
+  \coordinate (B) at (5.2, 0);
+
+  \draw[arch main] (A) -- (B);
+
+  \node[arch pt] at (A) {};
+  \node[arch pt accent] at (G) {};
+  \node[arch pt] at (B) {};
+
+  \node[arch lbl, above=4pt] at (A) {Α};
+  \node[arch lbl accent, above=4pt] at (G) {Γ};
+  \node[arch lbl, above=4pt] at (B) {Β};
+\end{tikzpicture}

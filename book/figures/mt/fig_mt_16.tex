@@ -1,0 +1,170 @@
+% ============================================================================
+% fig_mt_16.tex — Ad Eratosthenem Methodus, Lost Props. 16–17 (Reconstruction)
+% Bicylinder (Steinmetz solid / 牟合方盖) = 2/3 of circumscribing cube:
+% Left: Zeuthen–Reinach (1907) mechanical balance reconstruction (lever ΘΑΓ,
+%       fulcrum Α, inscribed circle ΑΒΓΔ in cube section, circumscribing prism
+%       of side ΕΖ = 2·ΒΔ, pyramid ΑΕΖ, arbitrary cut ΜΝ giving square slices
+%       on ΜΝ, ΟΠ, ΡΣ).
+% Right: 3D orthographic schematic of the bicylinder inside the cube with a
+%        horizontal square cross-section (side 2*sqrt(r^2 - z^2)) illustrating
+%        both Archimedes' reconstructed exhaustion proof and Zu Geng's principle.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % ==================== LEFT PANEL: Zeuthen Mechanical Balance ====================
+  % Circle center K(1.5, 0), radius r = 1.5 => A(0,0), Γ(3.0,0), B(1.5,1.5), Δ(1.5,-1.5)
+  % Lever Θ-A-Γ: Θ(-3.0, 0), fulcrum A(0,0), Γ(3.0,0)
+  % Pyramid ΑΕΖ: E(3.0, 3.0), Z(3.0, -3.0); prism E-Z-Λ-Η: Η(0, 3.0), Λ(0, -3.0)
+  \coordinate (Th) at (-3.0,  0.0); % Θ
+  \coordinate (A)  at ( 0.0,  0.0); % Α (fulcrum)
+  \coordinate (K)  at ( 1.5,  0.0); % Κ (center)
+  \coordinate (G)  at ( 3.0,  0.0); % Γ
+  \coordinate (B)  at ( 1.5,  1.5); % Β
+  \coordinate (D)  at ( 1.5, -1.5); % Δ
+  \coordinate (E)  at ( 3.0,  3.0); % Ε
+  \coordinate (Z)  at ( 3.0, -3.0); % Ζ
+  \coordinate (H)  at ( 0.0,  3.0); % Η
+  \coordinate (La) at ( 0.0, -3.0); % Λ
+
+  % Arbitrary vertical cut ΜΝ at x = 2.1:
+  %   circle y = ±sqrt(1.5^2 - (2.1-1.5)^2) = ±sqrt(2.25 - 0.36) = ±1.3748
+  %   pyramid y = ±x = ±2.1
+  \coordinate (M)  at (2.1,  3.0);    % Μ
+  \coordinate (N)  at (2.1, -3.0);    % Ν
+  \coordinate (Xi) at (2.1,  0.0);    % Ξ
+  \coordinate (R)  at (2.1,  2.1);    % Ρ (pyramid upper)
+  \coordinate (Si) at (2.1, -2.1);    % Σ (pyramid lower)
+  \coordinate (O)  at (2.1,  1.3748); % Ο (bicylinder upper)
+  \coordinate (Pi) at (2.1, -1.3748); % Π (bicylinder lower)
+
+  % Light fill of circle (bicylinder axial section) & cube cross-section
+  \fill[arch fill light] (0.0, -1.5) rectangle (3.0, 1.5);
+  \fill[arch fill accent] (K) circle[radius=1.5];
+
+  % Circumscribing prism ΕΖΛΗ (base 2a × 2a, height a)
+  \draw[arch main] (La) rectangle (E);
+  % Cube section (base a × a)
+  \draw[arch dash] (0.0, -1.5) rectangle (3.0, 1.5);
+  % Pyramid ΑΕΖ
+  \draw[arch main] (A) -- (E) -- (Z) -- cycle;
+  % Circle ΑΒΓΔ
+  \draw[arch main, line width=0.95pt] (K) circle[radius=1.5];
+  % Lever ΘΑΓ
+  \draw[arch main, line width=0.95pt] (Th) -- (G);
+  % Vertical diameter ΒΔ
+  \draw[arch aux] (B) -- (D);
+
+  % Fulcrum at Α
+  \draw[arch fulcrum] ($(A)+(-0.15,-0.20)$) -- (A) -- ($(A)+(0.15,-0.20)$) -- cycle;
+
+  % Arbitrary vertical slice ΜΝ
+  \draw[arch aux] (M) -- (N);
+  \draw[arch accent, line width=1.3pt] (O) -- (Pi);
+  \draw[arch main, line width=1.0pt] (R) -- (O);
+  \draw[arch main, line width=1.0pt] (Pi) -- (Si);
+
+  % Points
+  \foreach \pt in {Th, A, K, G, B, D, E, Z, H, La, M, N, Xi, R, Si, O, Pi} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (Th) {};
+
+  % Labels
+  \node[arch lbl accent, left=2pt]        at (Th) {Θ};
+  \node[arch lbl accent, above left=1pt]  at (A)  {Α};
+  \node[arch lbl, below left=0.5pt]       at (K)  {Κ};
+  \node[arch lbl, right=2pt]              at (G)  {Γ};
+  \node[arch lbl, above=1.5pt]            at (B)  {Β};
+  \node[arch lbl, below=1.5pt]            at (D)  {Δ};
+  \node[arch lbl, above right=1pt]        at (E)  {Ε};
+  \node[arch lbl, below right=1pt]        at (Z)  {Ζ};
+  \node[arch lbl, above left=1pt]         at (H)  {Η};
+  \node[arch lbl, below left=1pt]         at (La) {Λ};
+  \node[arch lbl, above=1.5pt]            at (M)  {Μ};
+  \node[arch lbl, below=1.5pt]            at (N)  {Ν};
+  \node[arch lbl, below right=0.5pt]      at (Xi) {Ξ};
+  \node[arch lbl, above left=1pt]         at (R)  {Ρ};
+  \node[arch lbl, below left=1pt]         at (Si) {Σ};
+  \node[arch lbl accent, below left=1pt]  at (O)  {Ο};
+  \node[arch lbl accent, above left=1pt]  at (Pi) {Π};
+
+  \node[font=\scriptsize, text=archMuted] at (-1.5, 0.55) {天平横梁 \glet{ΘΑΓ}};
+  \node[font=\scriptsize, text=archMuted] at (0.0, -3.65)
+    {（一）力学称重重建（棱柱 \glet{ΗΖ} 与方锥 \glet{ΑΕΖ}、牟合方盖平衡）};
+
+  % ==================== RIGHT PANEL: 3D Bicylinder & Square Slice ====================
+  \begin{scope}[shift={(6.85, 0.0)}]
+    % 3D projection: x -> (1, 0), y -> (0.42, 0.34), z -> (0, 1); half-side r = 1.65
+    % Cube vertices (±r, ±r, ±r):
+    \def\r{1.65}
+    \def\px{0.42}
+    \def\py{0.34}
+
+    % Draw cube back edges (dashed)
+    \draw[arch dash]
+      ({-\r + \px*\r}, {-\r + \py*\r}) -- ({\r + \px*\r}, {-\r + \py*\r})
+      ({-\r + \px*\r}, {-\r + \py*\r}) -- ({-\r + \px*\r}, {\r + \py*\r})
+      ({-\r + \px*\r}, {-\r + \py*\r}) -- ({-\r - \px*\r}, {-\r - \py*\r});
+
+    % Horizontal square cross-section of cube at height z0 = 0.85:
+    % Bicylinder half-width s = sqrt(1.65^2 - 0.85^2) = sqrt(2.7225 - 0.7225) = 1.4142
+    \def\zslice{0.85}
+    \def\s{1.4142}
+    \fill[arch fill light]
+      ({-\r - \px*\r}, {\zslice - \py*\r}) -- ({\r - \px*\r}, {\zslice - \py*\r})
+      -- ({\r + \px*\r}, {\zslice + \py*\r}) -- ({-\r + \px*\r}, {\zslice + \py*\r}) -- cycle;
+    \draw[arch thin]
+      ({-\r - \px*\r}, {\zslice - \py*\r}) -- ({\r - \px*\r}, {\zslice - \py*\r})
+      -- ({\r + \px*\r}, {\zslice + \py*\r}) -- ({-\r + \px*\r}, {\zslice + \py*\r}) -- cycle;
+
+    % Bicylinder square cross-section at height z0 (accent)
+    \fill[arch fill accent]
+      ({-\s - \px*\s}, {\zslice - \py*\s}) -- ({\s - \px*\s}, {\zslice - \py*\s})
+      -- ({\s + \px*\s}, {\zslice + \py*\s}) -- ({-\s + \px*\s}, {\zslice + \py*\s}) -- cycle;
+    \draw[arch accent, line width=1.1pt]
+      ({-\s - \px*\s}, {\zslice - \py*\s}) -- ({\s - \px*\s}, {\zslice - \py*\s})
+      -- ({\s + \px*\s}, {\zslice + \py*\s}) -- ({-\s + \px*\s}, {\zslice + \py*\s}) -- cycle;
+
+    % Bicylinder four elliptical ridge curves:
+    % Ridge 1: x = y = r*cos(u), z = r*sin(u)
+    \draw[arch main, line width=0.95pt]
+      plot[domain=-90:90, samples=50]
+        ({\r*cos(\x) + \px*\r*cos(\x)}, {\r*sin(\x) + \py*\r*cos(\x)});
+    % Ridge 2: x = -y = r*cos(u), z = r*sin(u)
+    \draw[arch main, line width=0.95pt]
+      plot[domain=-90:90, samples=50]
+        ({\r*cos(\x) - \px*\r*cos(\x)}, {\r*sin(\x) - \py*\r*cos(\x)});
+    % Ridge 3: x = -r*cos(u), y = -r*cos(u), z = r*sin(u)
+    \draw[arch main, line width=0.95pt]
+      plot[domain=-90:90, samples=50]
+        ({-\r*cos(\x) - \px*\r*cos(\x)}, {\r*sin(\x) - \py*\r*cos(\x)});
+    % Ridge 4 (back): x = -r*cos(u), y = +r*cos(u), z = r*sin(u)
+    \draw[arch dash]
+      plot[domain=-90:90, samples=50]
+        ({-\r*cos(\x) + \px*\r*cos(\x)}, {\r*sin(\x) + \py*\r*cos(\x)});
+
+    % Equator square of bicylinder at z = 0
+    \draw[arch aux]
+      ({-\r - \px*\r}, {-\py*\r}) -- ({\r - \px*\r}, {-\py*\r})
+      -- ({\r + \px*\r}, {\py*\r}) -- ({-\r + \px*\r}, {\py*\r}) -- cycle;
+
+    % Cube front/outer edges
+    \draw[arch main]
+      ({-\r - \px*\r}, {-\r - \py*\r}) -- ({\r - \px*\r}, {-\r - \py*\r})
+      -- ({\r - \px*\r}, {\r - \py*\r}) -- ({-\r - \px*\r}, {\r - \py*\r}) -- cycle;
+    \draw[arch main]
+      ({\r - \px*\r}, {-\r - \py*\r}) -- ({\r + \px*\r}, {-\r + \py*\r})
+      -- ({\r + \px*\r}, {\r + \py*\r}) -- ({\r - \px*\r}, {\r - \py*\r});
+    \draw[arch main]
+      ({-\r - \px*\r}, {\r - \py*\r}) -- ({-\r + \px*\r}, {\r + \py*\r})
+      -- ({\r + \px*\r}, {\r + \py*\r});
+
+    % Top and bottom apex dots of bicylinder
+    \node[arch pt accent] at (0,  \r) {};
+    \node[arch pt accent] at (0, -\r) {};
+
+    \node[font=\scriptsize, text=archCrimson] at (0.0, 2.75) {水平正方形截面（边长 $2\sqrt{r^2 - z^2}$）};
+    \node[font=\scriptsize, text=archMuted] at (0.0, -3.65)
+      {（二）牟合方盖三维水平截面示意};
+  \end{scope}
+\end{tikzpicture}

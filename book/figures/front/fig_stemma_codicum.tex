@@ -1,0 +1,107 @@
+% ============================================================================
+% fig_stemma_codicum.tex — Heiberg (1915, Vol. III Prolegomena, p. XCI)
+% Stemma Codicum of the Archimedes Manuscripts (Codex A, B, C)
+% ============================================================================
+\begin{tikzpicture}[
+  x=1cm, y=1cm, scale=0.93, transform shape,
+  arche/.style={
+    draw=archCrimson, fill=archCrimsonBg, line width=0.8pt, rounded corners=2pt,
+    font=\scriptsize\bfseries, text=archInk, align=center, inner sep=3.5pt
+  },
+  ms/.style={
+    draw=archSlate, fill=archSlateBg, line width=0.55pt, rounded corners=1.5pt,
+    font=\fontsize{6.8}{8.5}\selectfont, text=archInk, align=center, inner sep=2.6pt
+  },
+  pal/.style={
+    draw=archAmber, fill=archAmberBg, line width=0.8pt, rounded corners=2pt,
+    font=\scriptsize\bfseries, text=archAmber, align=center, inner sep=3.5pt
+  },
+  ed/.style={
+    draw=archSage, fill=archSageBg, line width=0.6pt, rounded corners=1.5pt,
+    font=\fontsize{6.8}{8.5}\selectfont, text=archSage, align=center, inner sep=2.6pt
+  },
+  stem/.style={line width=0.55pt, color=archInk!75, -{Stealth[length=3.8pt, width=2.6pt]}},
+  stemdash/.style={line width=0.5pt, dashed, color=archMuted, -{Stealth[length=3.8pt, width=2.6pt]}}
+]
+
+% ---- Row 1: Three Byzantine Archetypes (Total width ~13.5 cm) ----
+\node[arche, minimum width=4.6cm] (A) at (0, 0)
+  {抄本 A（\textit{Cod. Vallae}, 9 世纪）\\[-1pt]\normalfont\fontsize{6.5}{8}\selectfont 君士坦丁堡利奥抄本，16 世纪散佚};
+
+\node[arche, minimum width=3.4cm] (B) at (5.05, 0)
+  {抄本 B（\textit{Cod. mech.}）\\[-1pt]\normalfont\fontsize{6.5}{8}\selectfont 含《论浮体》等，已佚};
+
+\node[pal, minimum width=3.8cm] (C) at (9.35, 0)
+  {抄本 C（\textit{Hierosol.} 355, 10 世纪）\\[-1pt]\normalfont\fontsize{6.5}{8}\selectfont 阿基米德羊皮纸重抄本};
+
+% ---- Row 2: Direct Medieval / Renaissance Apographs ----
+\node[ms, minimum width=1.65cm] (E) at (-2.45, -1.65) {\textbf{E} (\textit{Marc.} 305)\\15 世纪};
+\node[ms, minimum width=1.65cm] (G) at (-0.62, -1.65) {\textbf{G} (\textit{Paris.} 2360)\\16 世纪};
+\node[ms, minimum width=1.60cm] (H) at (1.15, -1.65) {\textbf{H} (\textit{Paris.} 2361)\\1544 年};
+\node[ms, minimum width=1.50cm] (D) at (2.82, -1.65) {\textbf{D} (\textit{Laur.} 28,4)\\15 世纪};
+
+\node[ms, draw=archCrimson, fill=archParchment, minimum width=3.2cm] (Moerb) at (5.45, -1.65)
+  {\textbf{B} (\textit{Ottob. lat.} 1850)\\莫尔贝克 1269 年拉丁译本};
+
+\node[ed, draw=archAmber, fill=archAmberBg, text=archAmber, minimum width=3.7cm] (HeibC) at (9.35, -1.65)
+  {海伯格 1906--1908 释读\\（Teubner 第二版 1910--1915）};
+
+% ---- Row 3: Secondary Copies & Translations ----
+\node[ms, minimum width=2.95cm] (Edesc) at (-2.10, -3.25)
+  {\textbf{K} (\textit{Paris.} 2359)、\textbf{J} (2362)\\米兰/柏林/埃斯科里亚尔各本};
+
+\node[ms, minimum width=2.70cm] (Crem) at (1.50, -3.25)
+  {克雷莫纳的雅各布（约 1450）\\与纽伦堡副本（\textit{Norimb.}）};
+
+\node[ms, minimum width=3.2cm] (Regin) at (5.45, -3.25)
+  {\textit{Regin. lat.} 1253 / \textit{Matrit.} Aa 30\\（14 世纪拉丁传本）};
+
+\node[ed, draw=archAmber, fill=archAmberBg, text=archAmber, minimum width=3.7cm] (NWC) at (9.35, -3.25)
+  {Netz--Wilson 2008/2011\\多光谱数字公开版（CC BY 3.0）};
+
+% ---- Row 4: Early Printed Editions ----
+\node[ed, minimum width=2.25cm] (Torelli) at (-2.65, -4.80)
+  {1792 牛津托雷利本\\（据 E 校印）};
+\node[ed, minimum width=2.25cm] (Rivalt) at (-0.25, -4.80)
+  {1615 里沃尔特本\\（据 G 校印）};
+\node[ed, minimum width=2.45cm] (Basil) at (2.25, -4.80)
+  {1544 巴塞尔首印本\\（Venatorius 编）};
+
+\node[ed, minimum width=3.2cm] (Tart) at (5.45, -4.80)
+  {1503 高里科 / 1543 塔塔利亚\\早期拉丁印本};
+
+% ---- Clean Non-Overlapping Connectors ----
+% From Codex A bus line at y = -0.85
+\draw[line width=0.55pt, color=archInk!75] (A.south) -- (0, -0.85);
+\draw[line width=0.55pt, color=archInk!75] (-2.45, -0.85) -- (4.70, -0.85);
+\draw[stem] (-2.45, -0.85) -- (E.north);
+\draw[stem] (-0.62, -0.85) -- (G.north);
+\draw[stem] (1.15, -0.85) -- (H.north);
+\draw[stem] (2.82, -0.85) -- (D.north);
+% Codex A -> Moerbeke (left input)
+\draw[stem] (4.70, -0.85) -- (4.70, -1.21);
+
+% From Codex B -> Moerbeke (right input)
+\draw[stem] (B.south) -- (5.05, -0.85) -- (5.75, -0.85) -- (5.75, -1.21);
+
+% E -> Edesc & Torelli
+\draw[stem] (E.south) -- (-2.45, -2.42) -- (-2.10, -2.42) -- (Edesc.north);
+\draw[stem] (-2.45, -2.42) -- (-3.78, -2.42) -- (-3.78, -4.15) -- (-2.65, -4.15) -- (Torelli.north);
+
+% G -> Rivalt (routing cleanly between Edesc and Crem at x = -0.25)
+\draw[stem] (G.south) -- (-0.62, -2.30) -- (-0.25, -2.30) -- (Rivalt.north);
+
+% A & D -> Cremonensis -> Basel 1544
+\draw[stem] (D.south) -- (2.82, -2.42) -- (2.05, -2.42) -- (2.05, -2.81);
+\draw[stemdash] (0.35, -0.85) -- (0.35, -2.42) -- (1.05, -2.42) -- (1.05, -2.81);
+\draw[stem] (Crem.south) -- (1.50, -4.10) -- (2.25, -4.10) -- (Basil.north);
+
+% Moerbeke -> Regin -> Tartaglia
+\draw[stem] (Moerb.south) -- (Regin.north);
+\draw[stem] (Regin.south) -- (Tart.north);
+
+% Codex C -> Heiberg -> Netz-Wilson
+\draw[stem] (C.south) -- (HeibC.north);
+\draw[stem] (HeibC.south) -- (NWC.north);
+
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+% ============================================================================
+% fig_eut_sc1_defs_6.tex — Eutocius in De Sphaera et Cylindro I, Post. 2 (Heiberg III, p. 15)
+% Counterexample without common endpoints (2-segment obtuse case):
+% Obtuse ∠ABΓ, Δ on BΓ, ΔE = AB, Z midpoint of AE -> enclosed ΔZΓ > BAΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (B) at (0.0, 0.0);
+  \coordinate (D) at (1.95, 0.0);
+  \coordinate (G) at (4.45, 0.0);
+  \coordinate (A) at (-1.15, 3.65); % ∠ABΓ > 90 deg (obtuse), so AΔ > AB
+
+  % Compute exact E on AΔ with ΔE = AB, and Z = midpoint(A, E)
+  \pgfmathsetmacro{\lenAB}{veclen(-1.15, 3.65)}
+  \pgfmathsetmacro{\lenAD}{veclen(-1.15 - 1.95, 3.65)}
+  \pgfmathsetmacro{\fracDE}{\lenAB/\lenAD}
+
+  \coordinate (E) at ($(D)!\fracDE!(A)$);
+  \coordinate (Z) at ($(A)!0.5!(E)$);
+
+  % Outer broken line B-A-Γ and base B-Γ
+  \draw[arch main] (B) -- (A) -- (G);
+  \draw[arch aux]  (B) -- (G);
+  % Auxiliary segment AΔ
+  \draw[arch aux]  (A) -- (D);
+  % Enclosed longer broken line Δ-Z-Γ
+  \draw[arch accent] (D) -- (Z) -- (G);
+
+  \foreach \pt in {A, B, D, G, E, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above left=1pt]   at (A) {Α};
+  \node[arch lbl, below=2pt]        at (B) {Β};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below=2pt]        at (G) {Γ};
+  \node[arch lbl, left=2.5pt]       at (E) {Ε};
+  \node[arch lbl accent, above right=1.5pt] at (Z) {Ζ};
+\end{tikzpicture}

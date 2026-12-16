@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_cs_19.tex — De Conoidibus et Sphaeroidibus, Prop. 19 (Heiberg I, p. 339)
+% Inscribed & circumscribed stacks of 6 equal-height cylinders around right
+% segment ABΓ (axis BΔ divided at P, O, Π, Ξ, E): cylinder ΘH = ΘI, KΛ = KM.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\R{2.40}
+  \def\H{3.60} % 6 slices of height 0.60
+  % Parabola x = ±R * sqrt(1 - y/H) for y in [0, H]
+
+  % Outer circumscribing cylinder
+  \draw[arch main] (-\R, 0) rectangle (\R, \H);
+  \draw[arch main] (0, 0) -- (0, \H);
+
+  % Light fill inside parabolic segment
+  \fill[arch fill light] (-\R, 0) -- plot[domain=-\R:\R, samples=60] (\x, {\H*(1 - (\x/\R)^2)}) -- (\R, 0) -- cycle;
+
+  % Horizontal slice planes at k = 1..5 (y = k*0.60)
+  % Inscribed cylinders go DOWN from level k to k-1; circumscribed go UP from level k to k+1
+  \foreach \k in {1,2,3,4,5} {
+    \pgfmathsetmacro{\yk}{\k*0.60}
+    \pgfmathsetmacro{\rk}{\R*sqrt(1 - \k/6)}
+    \draw[arch aux] (-\R, \yk) -- (\R, \yk);
+    % Inscribed vertical sides (from yk-0.60 to yk) and circumscribed (from yk to yk+0.60)
+    \draw[arch accent, line width=0.65pt] (-\rk, {\yk-0.60}) -- (-\rk, {\yk+0.60});
+    \draw[arch accent, line width=0.65pt] ( \rk, {\yk-0.60}) -- ( \rk, {\yk+0.60});
+  }
+  % Parabola curve ABΓ
+  \draw[arch main, line width=0.95pt, domain=-\R:\R, samples=70] plot (\x, {\H*(1 - (\x/\R)^2)});
+
+  % Key points matching Heiberg I, p. 339:
+  % Axis divisions top-to-bottom: B(3.6), P(3.0), O(2.4), Π(1.8), Ξ(1.2), E(0.6), Δ(0.0)
+  \pgfmathsetmacro{\rfive}{\R*sqrt(1/6)}   % 0.9798 at y=3.0 (P)
+  \pgfmathsetmacro{\rfour}{\R*sqrt(2/6)}   % 1.3856 at y=2.4 (O)
+
+  \node[arch pt] at (-\R, 0) {};
+  \node[arch pt] at ( \R, 0) {};
+  \node[arch pt] at (  0, 0) {};
+  \node[arch pt] at (  0, \H) {};
+
+  \node[arch lbl, below left=1pt]  at (-\R, 0)   {Α};
+  \node[arch lbl, below=2pt]       at (  0, 0)   {Δ};
+  \node[arch lbl, below right=1pt] at ( \R, 0)   {Γ};
+  \node[arch lbl, above=2pt]       at (  0, \H)  {Β};
+
+  % Axis division labels slightly below-left of intersections
+  \node[arch lbl, below left=0.5pt] at (0, 3.00) {Ρ};
+  \node[arch lbl, below left=0.5pt] at (0, 2.40) {Ο};
+  \node[arch lbl, below left=0.5pt] at (0, 1.80) {Π};
+  \node[arch lbl, below left=0.5pt] at (0, 1.20) {Ξ};
+  \node[arch lbl, below left=0.5pt] at (0, 0.60) {Ε};
+
+  % Matched cylinder diagonal labels ΘH = ΘI (at P-circle), KΛ = KM (at O-circle)
+  \node[arch lbl accent, below right=0.5pt] at (-\rfive, 3.00) {Θ};
+  \node[arch lbl accent, above=1.5pt]       at ( \rfive, 3.60) {Ι};
+  \node[arch lbl accent, below left=0.5pt]  at ( \rfive, 2.40) {Η};
+
+  \node[arch lbl accent, below right=0.5pt] at (-\rfour, 2.40) {Κ};
+  \node[arch lbl accent, above right=0.5pt] at ( \rfour, 3.00) {Μ};
+  \node[arch lbl accent, below left=0.5pt]  at ( \rfour, 1.80) {Λ};
+\end{tikzpicture}

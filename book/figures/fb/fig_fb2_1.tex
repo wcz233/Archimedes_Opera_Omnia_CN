@@ -1,0 +1,34 @@
+% ============================================================================
+% fig_fb2_1.tex — De Corporibus Fluitantibus II, Prop. 1 (Heiberg II, p. 347)
+% Weight segments Β, ΡΟ (= Ρ + Ο) alongside solid ΦΑ and equal-volume fluid ΝΙ
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Left weight bars: Β (top), Ο (middle), Ρ (bottom); Β = Ρ
+  \draw[arch main] (0, 3.6) -- (0, 4.9);
+  \draw[arch main] (0, 1.5) -- (0, 3.3);
+  \foreach \y in {4.9, 3.6, 3.3, 2.5, 1.5} {
+    \draw[arch main] (-0.12, \y) -- (0.12, \y);
+  }
+  \node[arch lbl, right=4pt] at (0, 4.25) {Β};
+  \node[arch lbl, right=4pt] at (0, 2.90) {Ο};
+  \node[arch lbl, right=4pt] at (0, 2.00) {Ρ};
+  \draw[arch thin] (-0.22, 3.3) -- (-0.34, 3.3) -- (-0.34, 1.5) -- (-0.22, 1.5);
+  \node[font=\scriptsize, text=archMuted, left=2pt] at (-0.34, 2.40) {\glet{ΡΟ}};
+
+  % Top rectangle: solid ΦΑ (upper Φ above fluid, lower Α submerged)
+  \fill[arch fill light] (1.3, 1.8) rectangle (3.3, 2.85);
+  \draw[arch main] (1.3, 1.8) rectangle (3.3, 4.9);
+  \draw[arch aux]  (1.3, 2.85) -- (3.3, 2.85);
+  \node[arch lbl] at (2.3, 3.88) {Φ};
+  \node[arch lbl] at (2.3, 2.32) {Α};
+  \node[font=\scriptsize, text=archMuted, right=4pt] at (3.3, 3.88) {液面以上};
+  \node[font=\scriptsize, text=archMuted, right=4pt] at (3.3, 2.32) {浸没部分};
+
+  % Bottom rectangle: equal-volume fluid ΝΙ (Ν = Φ, Ι = Α)
+  \fill[arch fill accent] (0.5, 0.0) rectangle (3.3, 0.55);
+  \draw[arch main] (0.5, 0.0) rectangle (3.3, 1.35);
+  \draw[arch aux]  (0.5, 0.55) -- (3.3, 0.55);
+  \node[arch lbl] at (1.9, 0.95) {Ν};
+  \node[arch lbl] at (1.9, 0.27) {Ι};
+  \node[font=\scriptsize, text=archMuted, right=4pt] at (3.3, 0.68) {等体积液体 \glet{ΝΙ}};
+\end{tikzpicture}

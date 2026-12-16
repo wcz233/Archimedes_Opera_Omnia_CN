@@ -1,0 +1,125 @@
+% ============================================================================
+% fig_ar_3_trig_lemma.tex — Arenarius Ch. I (I.21-22, Heiberg II, pp. 230-233)
+% Left: Superposed right triangles ΘΚΡ and ΔΚΤ with equal legs ΚΡ = ΚΤ and
+%       unequal legs ΘΡ > ΔΤ illustrating the classical angle-ratio lemma
+%       ΘΚ : ΔΚ < ∠ΤΔΚ : ∠ΡΘΚ < ΘΡ : ΔΤ (i.e. sin α / sin β < α/β < tan α / tan β).
+% Right: Sector of universe great circle ΑΒΓ comparing chord ΒΑ (= d_Sun)
+%        against side of inscribed 812-gon and 1000-gon.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % ==================== Left panel: Right-triangle angle-ratio lemma ====================
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\scriptsize\sffamily\bfseries, text=archInk] at (2.8, 3.65)
+      {（甲）直角三角形角比引理（\textnormal{I.21}）};
+
+    \coordinate (P)     at (0.0, 0.0);   % Ρ (and superposed Τ)
+    \coordinate (K)     at (0.0, 2.55);  % Κ (common top of equal legs ΚΡ = ΚΤ)
+    \coordinate (Delta) at (2.75, 0.0);  % Δ (closer vertex, shorter leg ΔΤ)
+    \coordinate (Theta) at (5.35, 0.0);  % Θ (farther vertex, longer leg ΘΡ)
+
+    % Equal leg ΚΡ = ΚΤ and baseline
+    \draw[arch main] (P) -- (K);
+    \draw[arch main] (P) -- (Theta);
+    % Hypotenuses ΔΚ and ΘΚ
+    \draw[arch accent, line width=0.9pt] (Delta) -- (K);
+    \draw[arch main] (Theta) -- (K);
+
+    % Geometric proof arc (centered at Κ with radius ΚΔ? Classic Commandinus/Ptolemy:
+    % circle centered at Δ with radius ΔΚ cuts ΘΚ? No: centered at Κ with radius ΚΔ cuts
+    % ΘΡ at Δ and cuts ΘΚ at point inside ΘΚ, Wait: better yet, centered at Κ, radius ΚΔ:
+    % Wait: in Commandinus, draw parallel from Δ to ΚΡ, or draw arc centered at Κ of radius ΚΔ?
+    % Exact Euclid/Ptolemy proof: superpose ∠ΡΘΚ inside ∠ΤΔΚ at vertex Δ? No, simpler:
+    % circle centered at Κ with radius ΚΔ cuts ΘΡ at Δ and extends to intersect line?
+    % Actually standard Ptolemy Almagest I.10 proof: draw circle centered at Κ of radius ΚΔ:
+    % Wait, in ΔΚΘ, since ∠ΚΔΘ is obtuse, ΔΚ < ΘΚ, so arc centered at Κ of radius ΚΔ
+    % cuts segment ΘΚ at point inside (call it not needed) and cuts ray ΚΡ extended below Ρ!
+    % Even cleaner: draw arc centered at Κ with radius ΚΔ passing through Δ and cutting ΘΚ!
+    \path let \p1 = ($(Delta)-(K)$), \n1 = {veclen(\x1,\y1)} in
+      coordinate (ArcStart) at ($(K) + (-90:\n1)$);
+    % Angle of Κ->Δ: atan2(-2.55, 2.75) = -42.84 deg; Angle of Κ->Θ: atan2(-2.55, 5.35) = -25.48 deg
+    % Radius r = hypot(2.75, 2.55) = 3.750
+    \draw[arch dash] (K) ++(-42.84:3.750) arc (-42.84:-25.48:3.750);
+    \draw[arch dash] (K) ++(-42.84:3.750) arc (-42.84:-90:3.750);
+    \draw[arch thin] (P) -- (0, -1.20); % extension of ΚΡ down to arc
+
+    % Right-angle mark at Ρ
+    \draw[arch right angle] (0.24, 0) -- (0.24, 0.24) -- (0, 0.24);
+
+    % Angle arcs at Δ and Θ
+    \draw[arch accent] (Delta) ++(180:0.65) arc (180:137.16:0.65);
+    \draw[arch main]   (Theta) ++(180:0.90) arc (180:154.52:0.90);
+
+    % Points
+    \foreach \pt in {P, K, Delta, Theta} {
+      \node[arch pt] at (\pt) {};
+    }
+
+    % Labels (Unicode Greek Capitals)
+    \node[arch lbl, left=2pt]        at (K)     {Κ};
+    \node[arch lbl, below left=1pt]  at (P)     {Ρ（Τ）};
+    \node[arch lbl accent, below=3pt] at (Delta) {Δ};
+    \node[arch lbl, below=3pt]       at (Theta) {Θ};
+
+    % Formula annotation below
+    \node[font=\scriptsize, text=archSlate, align=center] at (2.8, -1.55)
+      {$\glet{ΚΡ}=\glet{ΚΤ},\;\glet{ΘΡ}>\glet{ΔΤ}$\\[1pt]
+       $\dfrac{\glet{ΘΚ}}{\glet{ΔΚ}} < \dfrac{\anglegrc{ΤΔΚ}}{\anglegrc{ΡΘΚ}} < \dfrac{\glet{ΘΡ}}{\glet{ΔΤ}}$};
+  \end{scope}
+
+  % ==================== Right panel: 812-gon vs 1000-gon chord bound ====================
+  \begin{scope}[shift={(6.8, -0.1)}]
+    \node[font=\scriptsize\sffamily\bfseries, text=archInk] at (2.4, 3.75)
+      {（乙）大圆 \glet{ΑΒΓ} 弦长与内接多边形边比较（\textnormal{I.22}）};
+
+    \coordinate (C) at (0.0, 1.35); % Θ (universe center)
+    \def\Ru{4.55}
+
+    % Great circle arc ΑΒΓ
+    \draw[arch main] (C) ++(-26:\Ru) arc (-26:32:\Ru);
+
+    % Chord ΒΑ subtending angle > 1/203 R (visually enlarged to 38 deg: -19 to +19)
+    \coordinate (A2) at ($(C)+(19:\Ru)$);
+    \coordinate (B2) at ($(C)+(-19:\Ru)$);
+    \coordinate (G2) at ($(C)+(-25:\Ru)$);
+
+    % Shorter chord for 812-gon side (say -15 to +15) and 1000-gon side (-11.5 to +11.5)
+    \coordinate (E1) at ($(C)+(14.5:\Ru)$);
+    \coordinate (E2) at ($(C)+(-14.5:\Ru)$);
+    \coordinate (F1) at ($(C)+(10.5:\Ru)$);
+    \coordinate (F2) at ($(C)+(-10.5:\Ru)$);
+
+    % Radii ΘΑ, ΘΒ
+    \draw[arch aux] (C) -- (A2);
+    \draw[arch aux] (C) -- (B2);
+
+    % Chords
+    \draw[arch accent, line width=1.1pt] (A2) -- (B2);
+    \draw[arch dash] (E1) -- (E2);
+    \draw[arch thin] (F1) -- (F2);
+
+    % Angle mark at Θ
+    \draw[arch accent] (C) ++(-19:1.15) arc (-19:19:1.15);
+    \node[font=\scriptsize, text=archCrimson, right=1pt] at ($(C)+(1.15, 0)$) {$> \tfrac{1}{203}$ 直角};
+
+    % Points
+    \foreach \pt in {C, A2, B2} {
+      \node[arch pt] at (\pt) {};
+    }
+
+    % Labels
+    \node[arch lbl, left=2pt]        at (C)  {Θ};
+    \node[arch lbl accent, above right=1pt] at (A2) {Α};
+    \node[arch lbl accent, below right=1pt] at (B2) {Β};
+    \node[arch lbl, below right=1pt] at (G2) {Γ};
+
+    % Chord callouts
+    \node[font=\scriptsize, text=archCrimson, left=2pt, align=right] at (3.92, 1.98)
+      {弦 \glet{ΒΑ}\\（$=d_{\odot}$）};
+    \node[font=\scriptsize, text=archSlate, right=3pt, align=left] at (4.58, 1.80)
+      {$> s_{812}$\\$> s_{1000}$};
+
+    \node[font=\scriptsize, text=archSlate, align=center] at (2.4, -1.45)
+      {$\glet{ΒΑ} = d_{\odot} > s_{812} > s_{1000}$\\[-1pt]
+       （太阳直径大于宇宙大圆内接正一千边形之一边）};
+  \end{scope}
+\end{tikzpicture}

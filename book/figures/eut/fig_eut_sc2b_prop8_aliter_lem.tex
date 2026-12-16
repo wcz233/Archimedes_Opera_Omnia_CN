@@ -1,0 +1,31 @@
+% ============================================================================
+% fig_eut_sc2b_prop8_aliter_lem.tex — Lemma for SC II.8 Aliter
+% (Heiberg III, p. 199).
+% Four terms Α, Γ, Β, Δ; area terms Κ = Α·Β, Λ = Γ^2, Μ (Β:Δ = Λ:Μ);
+% solid terms Ν = Κ·Β, Ξ = Λ·Β, Ο = Λ·Δ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Group 1: Α, Γ, Β, Δ (matching Heiberg III, p. 199)
+  \foreach \x/\h/\lbl in {0.0/1.30/Α, 0.65/1.80/Γ, 1.30/1.50/Β, 1.95/1.00/Δ} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch thin] (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch thin] (\x-0.06, \h) -- (\x+0.06, \h);
+    \node[arch lbl, below=2.5pt] at (\x, 0) {\lbl};
+  }
+
+  % Group 2: Κ, Λ, Μ
+  \foreach \x/\h/\lbl in {3.35/2.55/Κ, 4.00/2.30/Λ, 4.65/1.95/Μ} {
+    \draw[arch aux]  (\x, 0) -- (\x, \h);
+    \draw[arch thin] (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch thin] (\x-0.06, \h) -- (\x+0.06, \h);
+    \node[arch lbl, below=2.5pt] at (\x, 0) {\lbl};
+  }
+
+  % Group 3: Ν, Ξ, Ο
+  \foreach \x/\h/\lbl in {6.05/2.75/Ν, 6.70/2.48/Ξ, 7.35/2.20/Ο} {
+    \draw[arch accent] (\x, 0) -- (\x, \h);
+    \draw[arch thin]   (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch thin]   (\x-0.06, \h) -- (\x+0.06, \h);
+    \node[arch lbl accent, below=2.5pt] at (\x, 0) {\lbl};
+  }
+\end{tikzpicture}

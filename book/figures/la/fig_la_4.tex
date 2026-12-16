@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_la_4.tex — Liber Assumptorum, Prop. 4 (Heiberg II, p. 514): THE ARBELOS
+% Semicircle ABC on diameter AC (C left, D interior, A right per Heiberg p.514),
+% inner semicircles on CD and DA, perpendicular DB, circle on diameter DB
+% equal in area to the Arbelos.
+% Exact geometry: C=(0,0), D=(2.2,0), A=(6.6,0), B=(2.2, 2.2*sqrt(2)).
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\rOne{1.1}   % radius of semicircle CD
+  \def\rTwo{2.2}   % radius of semicircle DA
+  \pgfmathsetmacro{\R}{\rOne + \rTwo}           % 3.3
+  \pgfmathsetmacro{\xD}{2*\rOne}                % 2.2
+  \pgfmathsetmacro{\xA}{2*\R}                   % 6.6
+  \pgfmathsetmacro{\yB}{2*sqrt(\rOne*\rTwo)}    % 2.2*sqrt(2) = 3.11127
+  \pgfmathsetmacro{\rCirc}{\yB/2}               % 1.55563
+
+  \coordinate (C) at (0, 0);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (A) at (\xA, 0);
+  \coordinate (B) at (\xD, \yB);
+  \coordinate (M) at (\xD, \rCirc);
+
+  % Shade the Arbelos (shoemaker's knife) region
+  \fill[arch fill light]
+    (C) arc (180:0:\R)
+    arc (0:180:\rTwo)
+    arc (0:180:\rOne) -- cycle;
+
+  % Light accent fill for the equal circle on diameter DB
+  \fill[arch fill accent, fill opacity=0.55] (M) circle (\rCirc);
+
+  % Three semicircles and diameter CA
+  \draw[arch main] (C) arc (180:0:\R);
+  \draw[arch main] (C) arc (180:0:\rOne);
+  \draw[arch main] (D) arc (180:0:\rTwo);
+  \draw[arch main] (C) -- (A);
+
+  % Perpendicular DB and equal circle on diameter DB
+  \draw[arch aux] (D) -- (B);
+  \draw[arch accent] (M) circle (\rCirc);
+
+  % Right-angle mark at D
+  \draw[arch right angle] ($(D)+(0,0.18)$) -- ($(D)+(0.18,0.18)$) -- ($(D)+(0.18,0)$);
+
+  % Points
+  \foreach \pt in {C, D, A, B} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (B) {};
+
+  % Exact Heiberg II, p. 514 Latin labels (C left, D middle, A right, B top)
+  \node[font=\small, text=archInk, below left=1pt]  at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, below=2pt]       at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below right=1pt] at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archCrimson, above=2pt]   at (B) {$\mathrm{B}$};
+\end{tikzpicture}

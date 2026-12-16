@@ -1,0 +1,68 @@
+% ============================================================================
+% fig_sl_20.tex — 《论螺线》命题 20（Heiberg II, p. 73）
+% 第一周螺线非终点 Δ 处切线极切距等于对应圆弧 ΚΜΝΔ 之长（归谬图：引射线 ΑΡΧΕ 导出矛盾）
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[rotate=-9]
+    \def\a{1.22}   % 第一周满转半径
+    \def\thD{305}  % 切点 Δ 顺时针转角 305°（始线 ΑΚ 位于极角 35°，顺时针转 305° 抵达上方 90°）
+    \pgfmathsetmacro{\rD}{\a * \thD / 360} % 圆 ΔΜΝΚ 半径 ≈ 1.0336
+    \coordinate (A) at (0, 0);
+    \coordinate (D) at (0, \rD);
+    \coordinate (K) at ({\rD*cos(35)}, {\rD*sin(35)});
+    \coordinate (Z) at (-4.65, 0);
+    \coordinate (L) at (-3.75, 0);
+
+    % 半径 ΑΔ 之圆 ΔΜΝΚ
+    \draw[arch main, line width=0.88pt] (A) circle (\rD);
+
+    % 第一周顺时针螺线 Α–Β–Γ–Δ–Χ（自极角 35° 出发顺时针转至 348°）
+    \draw[arch accent, line width=1.05pt, domain=0:348, samples=160, smooth]
+      plot ({(\a*\x/360)*cos(35-\x)}, {(\a*\x/360)*sin(35-\x)});
+
+    % 始线射线 ΑΚ、极径 ΑΔ、垂线 ΑΛΖ
+    \draw[arch main] (A) -- ({1.28*\rD*cos(35)}, {1.28*\rD*sin(35)});
+    \draw[arch main] (A) -- (D);
+    \draw[arch main] (A) -- (Z);
+
+    % 切线 ΖΝΔΕ（过 Z(-4.65,0) 与 D(0, rD)，斜率 m = rD/4.65）
+    \pgfmathsetmacro{\m}{\rD / 4.65}
+    \pgfmathsetmacro{\xN}{-2*\rD*\m / (1 + \m*\m)}
+    \pgfmathsetmacro{\yN}{\rD + \m*\xN}
+    \coordinate (N) at (\xN, \yN);
+
+    % 射线 ΑΡΧΕ（极角 52°，对应顺时针转角 35 - 52 + 360 = 343°）
+    \def\angE{52}
+    \pgfmathsetmacro{\xE}{\rD / (tan(\angE) - \m)}
+    \pgfmathsetmacro{\yE}{\xE * tan(\angE)}
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (P) at ({\rD*cos(\angE)}, {\rD*sin(\angE)});
+    \pgfmathsetmacro{\rX}{\a * 343 / 360}
+    \coordinate (X) at ({\rX*cos(\angE)}, {\rX*sin(\angE)});
+
+    \draw[arch accent, line width=0.95pt] (Z) -- (E);
+    \draw[arch main] (A) -- (E);
+    \draw[arch aux]  (D) -- (P);
+
+    % 其余标识点
+    \coordinate (B) at ({(\a*110/360)*cos(35-110)}, {(\a*110/360)*sin(35-110)});
+    \coordinate (G) at ({(\a*215/360)*cos(35-215)}, {(\a*215/360)*sin(35-215)});
+    \coordinate (M) at ({\rD*cos(175)}, {\rD*sin(175)});
+
+    \foreach \p in {A, D, K, Z, L, N, P} { \node[arch pt] at (\p) {}; }
+    \foreach \p in {X, E} { \node[arch pt accent] at (\p) {}; }
+
+    \node[arch lbl, below=2pt] at (A) {Α};
+    \node[arch lbl, below=2pt] at (B) {Β};
+    \node[arch lbl, left=2pt] at (G) {Γ};
+    \node[arch lbl, above=2pt] at (D) {Δ};
+    \node[arch lbl accent, above=2pt] at (E) {Ε};
+    \node[arch lbl, left=2pt] at (Z) {Ζ};
+    \node[arch lbl, below right=1pt] at (K) {Κ};
+    \node[arch lbl, below=2pt] at (L) {Λ};
+    \node[arch lbl, above left=1pt] at (M) {Μ};
+    \node[arch lbl, above left=1pt] at (N) {Ν};
+    \node[arch lbl, below=3pt] at (P) {Ρ};
+    \node[arch lbl accent, right=2pt] at (X) {Χ};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+% ============================================================================
+% fig_sl_10.tex — 《论螺线》命题 10（Heiberg II, p. 32）
+% 八条公差等于最小项之等差线段 Α–Θ 与补段 Ι–Ο 拼成八条等长竖条
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % 8 条等高竖线段（总高 H=3.60，单步 d=0.45）：
+  % 列 k=0..7: 下段长 (8-k)*d，上补段长 k*d
+  \def\dx{0.62}
+  \def\d{0.45}
+  \def\H{3.60}
+
+  % 第 1 列：整条 Α
+  \draw[arch accent, line width=0.95pt] (0, 0) -- (0, \H);
+  \draw[arch main] (-0.08, 0) -- (0.08, 0);
+  \draw[arch main] (-0.08, \H) -- (0.08, \H);
+  \node[arch lbl accent, left=3pt] at (0, 0.5*\H) {Α};
+
+  % 第 2 至第 8 列：(Β,Ι), (Γ,Κ), (Δ,Λ), (Ε,Μ), (Ζ,Ν), (Η,Ξ), (Θ,Ο)
+  \foreach \k/\botlbl/\toplbl in {
+    1/Β/Ι,
+    2/Γ/Κ,
+    3/Δ/Λ,
+    4/Ε/Μ,
+    5/Ζ/Ν,
+    6/Η/Ξ,
+    7/Θ/Ο%
+  } {
+    \pgfmathsetmacro{\x}{\k * \dx}
+    \pgfmathsetmacro{\y}{(8 - \k) * \d}
+    % 下段（递减等差数列项）
+    \draw[arch main, line width=0.9pt] (\x, 0) -- (\x, \y);
+    % 上补段（互补递增项，使全长恒等于 Α）
+    \draw[arch aux, line width=0.8pt]  (\x, \y) -- (\x, \H);
+    % 端标与分点短横
+    \draw[arch main] (\x-0.08, 0) -- (\x+0.08, 0);
+    \draw[arch main] (\x-0.08, \H) -- (\x+0.08, \H);
+    \draw[arch accent] (\x-0.09, \y) -- (\x+0.09, \y);
+    % 字母标签（忠实还原海伯格左标下段、左标上补段布局）
+    \node[arch lbl, left=2pt] at (\x, {0.5*\y}) {\botlbl};
+    \node[arch lbl, left=2pt] at (\x, {0.5*(\y + \H)}) {\toplbl};
+  }
+\end{tikzpicture}

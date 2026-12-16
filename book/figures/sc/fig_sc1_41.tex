@@ -1,0 +1,78 @@
+% ============================================================================
+% fig_sc1_41.tex — De Sphaera et Cylindro I, Prop. 41 (Heiberg I, p. 153)
+% Left: Concentric circles (center Δ, vertical axis ΘH) with similar
+% circumscribed (EKΘ..Z) and inscribed (AΛB..Γ) 4-sided polylines (EK ∥ AΛ);
+% Middle: Similar cones Ξ (top, inverted per Heiberg) and O (bottom);
+% Right: Equivalent-area circles M (top) and N (bottom).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Similar circumscribed & inscribed sector polygons ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.75}
+    \pgfmathsetmacro{\R}{\r / cos(18)}
+
+    \coordinate (D)  at (0,0);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (A)  at (162:\r);
+    \coordinate (G)  at ( 18:\r);
+    \coordinate (La) at (126:\r);
+    \coordinate (LR) at ( 54:\r);
+
+    \coordinate (Th) at ( 90:\R);
+    \coordinate (H)  at (270:\R);
+    \coordinate (E)  at (162:\R);
+    \coordinate (Z)  at ( 18:\R);
+    \coordinate (K)  at (126:\R);
+    \coordinate (KR) at ( 54:\R);
+
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (0,0) circle (\r);
+
+    \draw[arch aux]  (Th) -- (H);
+    \draw[arch aux]  (D)  -- (E);
+    \draw[arch aux]  (D)  -- (Z);
+    \draw[arch aux]  (E)  -- (Z);
+    \draw[arch main] (A)  -- (G);
+
+    \draw[arch accent] (E) -- (K) -- (Th) -- (KR) -- (Z);
+    \draw[arch main]   (A) -- (La) -- (B) -- (LR) -- (G);
+
+    \foreach \pt in {D, B, A, G, La, Th, H, E, Z, K} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Th) {Θ};
+    \node[arch lbl, below left=0.5pt] at (B)  {Β};
+    \node[arch lbl accent, above left=1pt] at (K) {Κ};
+    \node[arch lbl, below right=0.5pt] at (La) {Λ};
+    \node[arch lbl, left=2pt]         at (E)  {Ε};
+    \node[arch lbl, below right=0.5pt] at (A) {Α};
+    \node[arch lbl, right=2pt]        at (Z)  {Ζ};
+    \node[arch lbl, below left=0.5pt] at (G)  {Γ};
+    \node[arch lbl, below left=1pt]   at (D)  {Δ};
+    \node[arch lbl, above right=0.5pt] at (H) {Η};
+  \end{scope}
+
+  % --- Middle: Similar cones Ξ (inverted, per Heiberg) and O ---
+  \begin{scope}[shift={(3.95, 0)}]
+    % Cone Ξ (top, inverted triangle)
+    \fill[arch fill accent] (-1.05, 1.65) -- (1.05, 1.65) -- (0, 0.20) -- cycle;
+    \draw[arch accent]      (-1.05, 1.65) -- (1.05, 1.65) -- (0, 0.20) -- cycle;
+    \draw[arch dash]        (0, 1.65) -- (0, 0.20);
+    \node[arch lbl accent, fill=archCrimson!10, inner sep=1.2pt]  at (0, 1.15) {Ξ};
+
+    % Cone O (bottom, upright triangle)
+    \fill[arch fill light] (-0.90, -1.65) -- (0.90, -1.65) -- (0, -0.35) -- cycle;
+    \draw[arch main]       (-0.90, -1.65) -- (0.90, -1.65) -- (0, -0.35) -- cycle;
+    \draw[arch dash]       (0, -1.65) -- (0, -0.35);
+    \node[arch lbl, fill=archSlate!9, inner sep=1.2pt]        at (0, -1.18) {Ο};
+  \end{scope}
+
+  % --- Right: Equivalent-area circles M and N ---
+  \begin{scope}[shift={(6.75, 0)}]
+    \fill[arch fill accent] (0,  0.95) circle (0.85);
+    \draw[arch accent]      (0,  0.95) circle (0.85);
+    \node[arch lbl accent]  at (0, 0.95) {Μ};
+
+    \fill[arch fill light]  (0, -0.95) circle (0.72);
+    \draw[arch main]        (0, -0.95) circle (0.72);
+    \node[arch lbl]         at (0, -0.95) {Ν};
+  \end{scope}
+\end{tikzpicture}

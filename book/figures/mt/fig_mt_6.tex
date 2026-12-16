@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_mt_6.tex — Ad Eratosthenem Methodus, Prop. 6
+% (Heiberg II, p. 465 + Codex C Netz-Wilson 2011, 163r1-157r1)
+% Centre of gravity of a hemisphere BAΔ:
+% Great circle ABΓΔ (diameters AΓ, BΔ, center H), inscribed cone ABΔ,
+% lever ΘAΓ (ΘA = AΓ, fulcrum A), slice ΞO cutting cone at Π, Ρ and axis at E,
+% exact hemisphere centroid Φ (AΦ = 5/8 AH) & cone centroid Χ (AΧ = 3/4 AH).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Exact circle: r = 2.00, A(0,0), H(2.00,0), Γ(4.00,0), Θ(-4.00,0)
+  \coordinate (A)   at (0, 0);
+  \coordinate (H)   at (2.00, 0);
+  \coordinate (G)   at (4.00, 0);
+  \coordinate (Tht) at (-4.00, 0);
+  \coordinate (B)   at (2.00, -2.00);
+  \coordinate (D)   at (2.00, 2.00);
+
+  % Vertical slice ΞO at x = 0.60:
+  % circle y = +/- sqrt(2*2.0*0.6 - 0.36) = +/- sqrt(2.04) = +/- 1.4283; cone y = +/- 0.60
+  \coordinate (E)   at (0.60, 0);
+  \coordinate (Xi)  at (0.60, -1.4283);
+  \coordinate (O)   at (0.60, 1.4283);
+  \coordinate (Pi)  at (0.60, -0.60);
+  \coordinate (Rho) at (0.60, 0.60);
+
+  % Exact centroids on AH:
+  % Hemisphere centroid Φ: AΦ = (5/8)*2.00 = 1.25
+  % Cone centroid Χ: AΧ = (3/4)*2.00 = 1.50
+  \coordinate (Phi) at (1.25, 0);
+  \coordinate (Chi) at (1.50, 0);
+
+  % Subtle fill of hemisphere BAΔ (left half of circle)
+  \fill[arch fill light]
+    (D) arc[start angle=90, end angle=270, radius=2.00] -- cycle;
+
+  % Great circle ABΓΔ and perpendicular diameter BΔ
+  \draw[arch main, line width=0.95pt] (H) circle (2.00);
+  \draw[arch main] (B) -- (D);
+
+  % Inscribed cone ABΔ and auxiliary chord AΞ
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (A) -- (D);
+  \draw[arch thin] (A) -- (Xi);
+
+  % Lever ΘAΓ
+  \draw[arch main, line width=0.9pt] (Tht) -- (G);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Vertical slice ΞO (highlighted)
+  \draw[arch accent, line width=1.15pt] (O) -- (Xi);
+
+  % Subtle schematic suspended cone divided 3/8 + 5/8 at Θ (Codex C NW 2011)
+  \draw[arch dash] ($(Tht)+(-0.92,-1.05)$) rectangle ($(Tht)+(-0.10,1.05)$);
+  \draw[arch dash] ($(Tht)+(-0.92,-0.26)$) -- ($(Tht)+(-0.10,-0.26)$);
+  \node[font=\scriptsize, text=archSlate] at ($(Tht)+(-0.51,0.44)$) {$\tfrac{5}{8}$锥};
+  \node[font=\scriptsize, text=archSlate] at ($(Tht)+(-0.51,-0.66)$) {$\tfrac{3}{8}$锥};
+
+  % Points
+  \foreach \pt in {A, H, G, Tht, B, D, E, Xi, O, Pi, Rho, Phi, Chi} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (Phi) {};
+  \node[arch pt accent] at (Chi) {};
+
+  % Exact Unicode Greek labels (matching Heiberg II p. 465 & NW 2011 exact order)
+  \node[arch lbl accent, above left=2pt]  at (A)   {Α};
+  \node[arch lbl, below right=1.5pt]      at (H)   {Η};
+  \node[arch lbl, right=2pt]              at (G)   {Γ};
+  \node[arch lbl, above right=2pt]        at (Tht) {Θ};
+  \node[arch lbl, below=2pt]              at (B)   {Β};
+  \node[arch lbl, above=2pt]              at (D)   {Δ};
+  \node[arch lbl, below right=1pt]        at (E)   {Ε};
+  \node[arch lbl accent, below left=1pt]  at (Xi)  {Ξ};
+  \node[arch lbl accent, above left=1pt]  at (O)   {Ο};
+  \node[arch lbl, right=1.5pt]            at (Pi)  {Π};
+  \node[arch lbl, right=1.5pt]            at (Rho) {Ρ};
+  \node[arch lbl accent, above=3pt]       at (Phi) {Φ};
+  \node[arch lbl accent, below=3pt]       at (Chi) {Χ};
+
+  % Annotations in clean open space
+  \node[font=\scriptsize, text=archMuted] at (-1.85, 0.42) {天平横梁 \glet{ΘΑΓ}（\glet{ΘΑ} $=$ \glet{ΑΓ}）};
+  \node[font=\scriptsize, text=archCrimson] at (-1.85, -0.46) {半球重心 \glet{Φ}（\glet{ΑΦ}:\glet{ΦΗ} $= 5:3$）};
+\end{tikzpicture}

@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_pe1_6.tex — De Planorum Aequilibriis I, Prop. 6 (Heiberg II, p. 135)
+% Law of the Lever for commensurable magnitudes A : B = ΔΓ : ΓE.
+% Example ratio 3:2 (ΔΓ = 3u, ΓE = 2u): ΛE = EH = ΔΓ = 3u, HΔ = ΔK = ΓE = 2u,
+% so ΛH = 6u (even), HK = 4u (even), total ΛK = 10u with midpoint Γ (ΛΓ=ΓK=5u).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\u{0.78} % common measure N
+
+  % Points along ΛK: Λ=0, E=3u, Γ=5u, H=6u, Δ=8u, K=10u
+  \coordinate (L) at (0, 0);
+  \coordinate (E) at (3*\u, 0);
+  \coordinate (G) at (5*\u, 0);
+  \coordinate (H) at (6*\u, 0);
+  \coordinate (D) at (8*\u, 0);
+  \coordinate (K) at (10*\u, 0);
+
+  % Rectangles A (width proportional to 6), B (width proportional to 4), Z (width proportional to 1)
+  % Positioned above ΛK matching Heiberg II, p. 135
+  \fill[arch fill light] (0.4, 0.75) rectangle (3.3, 2.55);
+  \draw[arch main] (0.4, 0.75) rectangle (3.3, 2.55);
+  \node[arch lbl] at (1.85, 1.65) {Α};
+
+  \fill[arch fill light] (4.0, 0.75) rectangle (5.93, 2.55);
+  \draw[arch main] (4.0, 0.75) rectangle (5.93, 2.55);
+  \node[arch lbl] at (4.965, 1.65) {Β};
+
+  \fill[arch fill accent] (6.65, 0.75) rectangle (7.45, 1.95);
+  \draw[arch main] (6.65, 0.75) rectangle (7.45, 1.95);
+  \node[arch lbl] at (7.05, 1.35) {Ζ};
+
+  % Lever line ΛEΓHΔK
+  \draw[arch main] (L) -- (K);
+
+  % Subtle subdivision ticks at every unit N along ΛK
+  \foreach \k in {1, 2, 4, 7, 9} {
+    \draw[arch thin] (\k*\u, -0.07) -- (\k*\u, 0.07);
+  }
+  % Primary ticks & points
+  \foreach \pt in {L, E, H, D, K} {
+    \draw[arch aux] (\pt) ++(0, -0.12) -- ++(0, 0.12);
+    \node[arch pt] at (\pt) {};
+  }
+  \draw[arch fulcrum] (G) ++(0, -0.16) -- ++(0, 0.16);
+  \node[arch pt accent] at (G) {};
+
+  \node[arch lbl, above=3pt] at (L) {Λ};
+  \node[arch lbl, above=3pt] at (E) {Ε};
+  \node[arch lbl accent, above=4pt] at (G) {Γ};
+  \node[arch lbl, above=3pt] at (H) {Η};
+  \node[arch lbl, above=3pt] at (D) {Δ};
+  \node[arch lbl, above=3pt] at (K) {Κ};
+
+  % Common length measure N below ΛE
+  \draw[arch main] (1.1*\u, -0.78) -- (2.1*\u, -0.78);
+  \draw[arch aux] (1.1*\u, -0.88) -- (1.1*\u, -0.68);
+  \draw[arch aux] (2.1*\u, -0.88) -- (2.1*\u, -0.68);
+  \node[arch lbl, above=2pt] at (1.6*\u, -0.78) {Ν};
+\end{tikzpicture}

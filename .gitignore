@@ -1,0 +1,27 @@
+# 默认忽略全部文件，仅白名单跟踪人类公有/开放许可全本源码、自主矢量图与成书 PDF
+*
+
+# 严格隔离参考底本、受版权增补章节、个人合订本与构建缓存
+/sources/
+/book/copyrighted_chapters/
+/book/build/
+
+# 允许进入公有源码与矢量图目录
+!/book/
+!/book/macros/
+!/book/figures/
+!/book/figures/*/
+!/book/public_chapters/
+
+# 白名单跟踪文件
+!.gitignore
+!README.md
+!ROADMAP.md
+!/Archimedes_Opera_Omnia_PublicDomain.pdf
+!/book/README.md
+!/book/build.ps1
+!/book/main_public_domain.tex
+!/book/macros/*.sty
+!/book/macros/*.tex
+!/book/figures/**/*.tex
+!/book/public_chapters/*.tex

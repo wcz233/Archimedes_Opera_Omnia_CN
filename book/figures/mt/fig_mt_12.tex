@@ -1,0 +1,122 @@
+% ============================================================================
+% fig_mt_12.tex — Ad Eratosthenem Methodus, Prop. 12 (Heiberg II, pp. 487 & 489)
+% Left: Axial section AB of square prism & inscribed cylinder, axis ΓΔ,
+%       midline EZ (center Θ), oblique cutting line BΓ, arbitrary vertical
+%       slice N-I-Υ (EI = ΠΧ).
+% Right: Mid-height perpendicular section MN (square) & ΞΟΠΡ (circle, center Θ),
+%        lever ΞΘΠ, cutting-plane intersection KΛ, arbitrary chord ΣΤ at Χ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % ==================== LEFT PANEL: Axial Section AB ====================
+  % Rectangle AB: A(-2,-2), Ω(2,-2), B(2,2), top-left(-2,2)
+  \coordinate (LA)  at (-2.0, -2.0);
+  \coordinate (LO)  at ( 2.0, -2.0); % Ω
+  \coordinate (LB)  at ( 2.0,  2.0);
+  \coordinate (LTL) at (-2.0,  2.0);
+  \coordinate (LG)  at ( 0.0, -2.0); % Γ
+  \coordinate (LD)  at ( 0.0,  2.0); % Δ
+  \coordinate (LZ)  at (-2.0,  0.0); % Ζ
+  \coordinate (LE)  at ( 2.0,  0.0); % Ε
+  \coordinate (LT)  at ( 0.0,  0.0); % Θ
+  % Arbitrary slice at x = 1.35: line ΓB is y = 2x - 2 => y(1.35) = 0.70
+  \coordinate (LN)  at ( 1.35, -2.0); % Ν
+  \coordinate (LI)  at ( 1.35,  0.0); % Ι
+  \coordinate (LU)  at ( 1.35,  0.70); % Υ
+
+  % Subtle shading of cylindrical hoof axial cross-section ΔΓΩΒ
+  \fill[arch fill light] (LG) -- (LO) -- (LB) -- cycle;
+
+  % Outer rectangle AB, axis ΓΔ, midline EZ, oblique cut ΓB
+  \draw[arch main] (LA) rectangle (LB);
+  \draw[arch aux] (LG) -- (LD);
+  \draw[arch aux] (LZ) -- (LE);
+  \draw[arch main, line width=0.95pt] (LG) -- (LB);
+
+  % Highlighted hoof height slice N-I-Υ
+  \draw[arch accent, line width=1.25pt] (LN) -- (LU);
+
+  % Points (left panel)
+  \foreach \pt in {LA, LO, LB, LG, LD, LZ, LE, LT, LN, LI, LU} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (LI) {};
+  \node[arch pt accent] at (LU) {};
+
+  % Labels (left panel — exact Unicode Greek capitals matching Heiberg II, p. 487)
+  \node[arch lbl, below left=1pt]          at (LA) {Α};
+  \node[arch lbl, below right=1pt]         at (LO) {Ω};
+  \node[arch lbl, above right=1pt]         at (LB) {Β};
+  \node[arch lbl, below=2pt]               at (LG) {Γ};
+  \node[arch lbl, above=2pt]               at (LD) {Δ};
+  \node[arch lbl, left=2pt]                at (LZ) {Ζ};
+  \node[arch lbl, right=2pt]               at (LE) {Ε};
+  \node[arch lbl, above left=1pt]          at (LT) {Θ};
+  \node[arch lbl, below=2pt]               at (LN) {Ν};
+  \node[arch lbl, below right=0.5pt]       at (LI) {Ι};
+  \node[arch lbl accent, above left=0.5pt] at (LU) {Υ};
+
+  \node[font=\scriptsize, text=archMuted] at (0.0, -2.65) {（一）过轴纵剖面 \glet{ΑΒ}（斜截线 \glet{ΒΓ}）};
+
+  % ==================== RIGHT PANEL: Mid-Height Section MN ====================
+  \begin{scope}[shift={(6.3, 0.0)}]
+    \coordinate (RM)  at (-2.0, -2.0); % Μ
+    \coordinate (RN)  at ( 2.0,  2.0); % Ν
+    \coordinate (RBR) at ( 2.0, -2.0);
+    \coordinate (RTL) at (-2.0,  2.0);
+    \coordinate (RTh) at ( 0.0,  0.0); % Θ
+    \coordinate (RXi) at (-2.0,  0.0); % Ξ
+    \coordinate (RO)  at ( 0.0, -2.0); % Ο
+    \coordinate (RPi) at ( 2.0,  0.0); % Π
+    \coordinate (RR)  at ( 0.0,  2.0); % Ρ
+    % Mid-chord KΛ at x = 1.0: y = ±sqrt(3) = ±1.7321
+    \coordinate (RK)  at ( 1.0, -1.7321); % Κ
+    \coordinate (RL)  at ( 1.0,  1.7321); % Λ
+    % Arbitrary chord ΣΤ at x = 1.35 (exact match ΘΧ = ΘΙ = 1.35):
+    % y = ±sqrt(4 - 1.35^2) = ±1.4756
+    \coordinate (RS)  at ( 1.35, -1.4756); % Σ
+    \coordinate (RT)  at ( 1.35,  1.4756); % Τ
+    \coordinate (RX)  at ( 1.35,  0.0);    % Χ
+
+    % Subtle shading of semicircle ΟΠΡ
+    \fill[arch fill light] (RO) arc[start angle=-90, end angle=90, radius=2.0] -- cycle;
+
+    % Square MN and inscribed circle ΞΟΠΡ
+    \draw[arch main] (RM) rectangle (RN);
+    \draw[arch main, line width=0.95pt] (RTh) circle[radius=2.0];
+
+    % Diameters ΟΡ and lever ΞΘΠ
+    \draw[arch aux] (RO) -- (RR);
+    \draw[arch main, line width=0.9pt] (RXi) -- (RPi);
+
+    % Subtle fulcrum triangle at Θ
+    \draw[arch fulcrum] ($(RTh)+(-0.13,-0.17)$) -- (RTh) -- ($(RTh)+(0.13,-0.17)$) -- cycle;
+
+    % Intersection line KΛ and arbitrary chord ΣΤ
+    \draw[arch aux] (RK) -- (RL);
+    \draw[arch accent, line width=1.25pt] (RS) -- (RT);
+
+    % Points (right panel)
+    \foreach \pt in {RM, RN, RTh, RXi, RO, RPi, RR, RK, RL, RS, RT, RX} {
+      \node[arch pt] at (\pt) {};
+    }
+    \node[arch pt accent] at (RTh) {};
+    \node[arch pt accent] at (RX) {};
+    \node[arch pt accent] at (RXi) {};
+
+    % Labels (right panel — exact Unicode Greek capitals matching Heiberg II, p. 489)
+    \node[arch lbl, below left=1pt]          at (RM)  {Μ};
+    \node[arch lbl, above right=1pt]         at (RN)  {Ν};
+    \node[arch lbl accent, above left=1pt]   at (RTh) {Θ};
+    \node[arch lbl accent, left=3pt]         at (RXi) {Ξ};
+    \node[arch lbl, below=2pt]               at (RO)  {Ο};
+    \node[arch lbl, right=2pt]               at (RPi) {Π};
+    \node[arch lbl, above=2pt]               at (RR)  {Ρ};
+    \node[arch lbl, above left=1.5pt]        at (RK)  {Κ};
+    \node[arch lbl, below left=1.5pt]        at (RL)  {Λ};
+    \node[arch lbl accent, below right=0pt]  at (RS)  {Σ};
+    \node[arch lbl accent, above right=0pt]  at (RT)  {Τ};
+    \node[arch lbl accent, below right=0.5pt] at (RX) {Χ};
+
+    \node[font=\scriptsize, text=archMuted] at (0.0, -2.65) {（二）中腰横截面 \glet{ΜΝ} 与天平 \glet{ΠΘΞ}};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,94 @@
+% ============================================================================
+% fig_mt_1.tex — Ad Eratosthenem Methodus, Prop. 1 (Heiberg II, p. 435)
+% Exact parabolic geometry + Heiberg/Codex C topology & Greek lettering:
+% Parabolic segment ABΓ (chord AΓ, midpoint Δ, vertex B), axis ΔBE,
+% tangent ΓEZ, vertical AZ, lever ΓBKΘ (KΘ = ΓK, fulcrum K),
+% arbitrary slice M-N-O-Ξ, suspended segment T-Θ-H (= ΞO), centroid X (ΓK = 3 KX).
+% ============================================================================
+\begin{tikzpicture}[scale=1.18]
+  % Exact coordinates:
+  % Base A(0,0), Δ(1.6,0), Γ(3.2,0)
+  % Parabola y(x) = 1.1 * x * (3.2 - x) / (1.6^2)
+  % Vertex B(1.6, 1.1); tangent at Γ: y = 4.4 - 1.375*x => E(1.6, 2.2), Z(0, 4.4)
+  % Lever ΓBKΘ: y = 2.2 - 0.6875*x => K(0, 2.2), Θ(-3.2, 4.4)
+  \coordinate (A) at (0, 0);
+  \coordinate (D) at (1.6, 0);
+  \coordinate (G) at (3.2, 0);
+  \coordinate (B) at (1.6, 1.1);
+  \coordinate (E) at (1.6, 2.2);
+  \coordinate (Z) at (0, 4.4);
+  \coordinate (K) at (0, 2.2);
+  \coordinate (Tht) at (-3.2, 4.4); % Θ
+
+  % Arbitrary vertical slice at x = 0.85:
+  % y_O = 1.1 * 0.85 * 2.35 / 2.56 = 0.8583
+  % y_N = 2.2 * 2.35 / 3.2 = 1.6156
+  % y_M = 4.4 * 2.35 / 3.2 = 3.2313
+  \coordinate (Xi) at (0.85, 0);
+  \coordinate (O)  at (0.85, 0.8583);
+  \coordinate (N)  at (0.85, 1.6156);
+  \coordinate (M)  at (0.85, 3.2313);
+
+  % Suspended segment T-Θ-H centered at Θ, length = ΞO = 0.8583
+  \coordinate (T) at (-3.2, 4.8292);
+  \coordinate (H) at (-3.2, 3.9708);
+
+  % Centroid X of triangle AZΓ on median ΓK: ΓK = 3*KX => X = (2/3)K + (1/3)Γ
+  \coordinate (X) at (1.0667, 1.4667);
+
+  % Subtle fill of parabolic segment ABΓ
+  \fill[arch fill light]
+    (A) -- plot[domain=0:3.2, samples=60] (\x, {1.1*\x*(3.2-\x)/2.56}) -- (G) -- cycle;
+
+  % Parabola arch ABΓ
+  \draw[arch main, line width=0.95pt]
+    plot[domain=0:3.2, samples=60] (\x, {1.1*\x*(3.2-\x)/2.56});
+
+  % Triangle AZΓ & chords AB, BΓ
+  \draw[arch main] (A) -- (G) -- (Z) -- cycle;
+  \draw[arch aux] (A) -- (B) -- (G);
+
+  % Diameter ΔBE
+  \draw[arch aux] (D) -- (E);
+
+  % Lever Γ-B-X-N-K-Θ
+  \draw[arch main, line width=0.9pt] (G) -- (Tht);
+
+  % Subtle fulcrum indicator at K
+  \draw[arch fulcrum] ($(K)+(-0.14,-0.16)$) -- (K) -- ($(K)+(0.14,-0.16)$) -- cycle;
+
+  % Arbitrary vertical line MΞ and highlighted parabolic slice OΞ
+  \draw[arch aux] (M) -- (Xi);
+  \draw[arch accent, line width=1.25pt] (O) -- (Xi);
+
+  % Suspended counterpart TΘH at Θ (equal to OΞ)
+  \draw[arch accent, line width=1.25pt] (T) -- (H);
+
+  % Points
+  \foreach \pt in {A, D, G, B, E, Z, K, Tht, Xi, O, N, M, T, H, X} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (K) {};
+  \node[arch pt accent] at (X) {};
+
+  % Labels (exact Greek capitals matching Heiberg II, p. 435)
+  \node[arch lbl, below left=1pt]          at (A)   {Α};
+  \node[arch lbl, below=2pt]               at (D)   {Δ};
+  \node[arch lbl, below right=1pt]         at (G)   {Γ};
+  \node[arch lbl, above right=0pt]         at (B)   {Β};
+  \node[arch lbl, above right=0pt]         at (E)   {Ε};
+  \node[arch lbl, above=2pt]               at (Z)   {Ζ};
+  \node[arch lbl accent, left=4pt]         at (K)   {Κ};
+  \node[arch lbl, left=3pt]                at (Tht) {Θ};
+  \node[arch lbl, above right=0pt]         at (T)   {Τ};
+  \node[arch lbl, below right=0pt]         at (H)   {Η};
+  \node[arch lbl, below=2pt]               at (Xi)  {Ξ};
+  \node[arch lbl accent, left=2pt]         at (O)   {Ο};
+  \node[arch lbl, left=2pt, yshift=-2pt]   at (N)   {Ν};
+  \node[arch lbl, above right=0pt]         at (M)   {Μ};
+  \node[arch lbl accent, above right=-1pt] at (X)   {Χ};
+
+  % Subtle balance annotation (placed in clean open regions with zero overlap)
+  \node[font=\scriptsize, text=archMuted] at (-2.05, 2.55) {天平横梁 \glet{ΓΚΘ}（支点 \glet{Κ}）};
+  \node[font=\scriptsize, text=archCrimson] at (-3.20, 3.55) {\glet{ΤΗ} $=$ \glet{ΞΟ}};
+\end{tikzpicture}

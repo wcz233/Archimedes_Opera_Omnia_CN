@@ -1,0 +1,31 @@
+% ============================================================================
+% fig_sc1_15.tex — De Sphaera et Cylindro I, Prop. 15 (Heiberg I, p. 69)
+% Exact Heiberg layout & Greek lettering:
+% Circle A (base radius B) above Circle Δ (radius E = mean proportional of B, Γ);
+% right: vertical segments B < E < Γ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Circle A (upper-left)
+  \coordinate (cA) at (0, 2.35);
+  \draw[arch main] (cA) circle (0.72);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cA) {Α};
+
+  % Circle Δ (lower-left)
+  \coordinate (cD) at (0, 0.20);
+  \draw[arch main] (cD) circle (1.05);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cD) {Δ};
+
+  % Vertical segments B < E < Γ (right)
+  \coordinate (Bb) at (1.75, 0.90); \coordinate (Bt) at (1.75, 1.85);
+  \coordinate (Eb) at (2.30, 0.90); \coordinate (Et) at (2.30, 2.25);
+  \coordinate (Gb) at (2.85, 0.90); \coordinate (Gt) at (2.85, 2.82);
+
+  \draw[arch main]   (Bb) -- (Bt);
+  \draw[arch accent] (Eb) -- (Et);
+  \draw[arch main]   (Gb) -- (Gt);
+  \foreach \pt in {Bb, Bt, Eb, Et, Gb, Gt} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below=2pt]        at (Bb) {Β};
+  \node[arch lbl accent, below=2pt] at (Eb) {Ε};
+  \node[arch lbl, below=2pt]        at (Gb) {Γ};
+\end{tikzpicture}

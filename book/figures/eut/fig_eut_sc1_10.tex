@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_eut_sc1_10.tex — Eutocius in De Sphaera et Cylindro I, Prop. 10 (Heiberg III, p. 27)
+% Circular arc ABΓ (center Θ), tangents ΔA, ΔΓ meeting at Δ, midpoint tangent HBZ ∥ AΓ,
+% showing HBZ ∥ AΓ and △HΔZ > 1/2 remainder AΔΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{1.75}
+  \def\ang{64} % Half central angle: A at 90+64=154 deg, Γ at 90-64=26 deg
+  \coordinate (Th) at (0.0, 0.0);
+  \coordinate (B)  at (90:\R);
+  \coordinate (A)  at ({90+\ang}:\R);
+  \coordinate (G)  at ({90-\ang}:\R);
+
+  % Tangent intersection Δ on vertical axis at distance R / cos(ang)
+  \pgfmathsetmacro{\yD}{\R/cos(\ang)}
+  \coordinate (D)  at (0.0, \yD);
+
+  % Tangent at B is horizontal line y = R; intersects ΔA at H and ΔΓ at Z
+  % Distance BH = BZ = R * tan(ang/2)
+  \pgfmathsetmacro{\xZ}{\R*tan(\ang/2)}
+  \coordinate (H)  at (-\xZ, \R);
+  \coordinate (Z)  at ( \xZ, \R);
+
+  % Lightly shade △HΔZ to highlight > 1/2 of remainder AΔΓ
+  \fill[arch fill light] (H) -- (D) -- (Z) -- cycle;
+
+  % Circular arc slightly beyond A and Γ (matching Heiberg III, p. 27)
+  \draw[arch main] ({90+\ang+12}:\R) arc[start angle={90+\ang+12}, end angle={90-\ang-12}, radius=\R];
+
+  % Tangents ΔA, ΔΓ, chord AΓ, radii ΘA, ΘΓ, axis ΘBΔ
+  \draw[arch main]   (D) -- (A);
+  \draw[arch main]   (D) -- (G);
+  \draw[arch main]   (A) -- (G);
+  \draw[arch accent] (H) -- (Z);
+  \draw[arch aux]    (Th) -- (A);
+  \draw[arch aux]    (Th) -- (G);
+  \draw[arch aux]    (Th) -- (D);
+
+  % Right-angle mark at B (ΔB ⟂ HZ)
+  \draw[arch right angle] ($(B)+(-0.17,0)$) -- ($(B)+(-0.17,0.17)$) -- ($(B)+(0,0.17)$);
+
+  \foreach \pt in {Th, A, B, G, D, H, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (D)  {Δ};
+  \node[arch lbl accent, left=2.5pt] at (H) {Η};
+  \node[arch lbl accent, above right=2pt] at (B) {Β};
+  \node[arch lbl accent, right=2.5pt] at (Z) {Ζ};
+  \node[arch lbl, left=2.5pt]       at (A)  {Α};
+  \node[arch lbl, right=2.5pt]      at (G)  {Γ};
+  \node[arch lbl, below=2pt]        at (Th) {Θ};
+\end{tikzpicture}

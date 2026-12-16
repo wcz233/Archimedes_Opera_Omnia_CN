@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_eut_sc1_defs_5.tex — Eutocius in De Sphaera et Cylindro I, Post. 2 (Heiberg III, p. 13)
+% Necessity of enclosure & partial overlap:
+% Above ΔA: intersecting semicircle ΔΓBA and trapezoid ΔZEA.
+% Below ΔA: outer chain AHΘKΔ and partially overlapping inner chain AΛMNΞΔ (sharing AΛ, MN).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Horizontal chord ΔA (Δ left, A right, matching Heiberg III, p. 13)
+  \def\R{1.65}
+  \coordinate (O) at (0, 0);
+  \coordinate (D) at (-\R, 0);
+  \coordinate (A) at ( \R, 0);
+
+  % --- Upper part: Semicircle ΔΓBA and intersecting trapezoid ΔZEA ---
+  \draw[arch main] (D) -- (A);
+  \draw[arch main] (A) arc[start angle=0, end angle=180, radius=\R];
+
+  % Points Γ (138 deg) and B (42 deg) on semicircle; Z and E outside top of semicircle
+  \coordinate (G) at (138:\R);
+  \coordinate (B) at (42:\R);
+  \coordinate (Z) at (-0.65, 1.95);
+  \coordinate (E) at ( 0.65, 1.95);
+  \draw[arch aux] (D) -- (Z) -- (E) -- (A);
+
+  % --- Lower part: Outer AHΘKΔ and partially overlapping inner AΛMNΞΔ ---
+  \coordinate (La) at (\R, -1.65);
+  \coordinate (H)  at (\R, -2.55);
+  \coordinate (Th) at (0.55, -3.75);
+  \coordinate (M)  at (-0.25, -3.75);
+  \coordinate (N)  at (-1.05, -3.75);
+  \coordinate (K)  at (-\R, -3.75);
+  \coordinate (Xi) at (-1.42, -2.55);
+
+  % Outer chain A-H-Θ-K-Δ
+  \draw[arch main] (A) -- (H) -- (Th) -- (K) -- (D);
+  % Inner partially overlapping chain A-Λ-M-N-Ξ-Δ (shares AΛ and MN)
+  \draw[arch accent] (A) -- (La) -- (M) -- (N) -- (Xi) -- (D);
+
+  \foreach \pt in {D, A, G, B, Z, E, La, H, Th, M, N, K, Xi} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]         at (D)  {Δ};
+  \node[arch lbl, right=2pt]        at (A)  {Α};
+  \node[arch lbl, above left=1pt]   at (G)  {Γ};
+  \node[arch lbl, above right=1pt]  at (B)  {Β};
+  \node[arch lbl, above=2pt]        at (Z)  {Ζ};
+  \node[arch lbl, above=2pt]        at (E)  {Ε};
+  \node[arch lbl accent, right=2pt] at (La) {Λ};
+  \node[arch lbl, right=2pt]        at (H)  {Η};
+  \node[arch lbl, below=2pt]        at (Th) {Θ};
+  \node[arch lbl accent, above left=1pt] at (M)  {Μ};
+  \node[arch lbl accent, below=2pt] at (N)  {Ν};
+  \node[arch lbl, below left=1pt]   at (K)  {Κ};
+  \node[arch lbl accent, right=2pt] at (Xi) {Ξ};
+\end{tikzpicture}

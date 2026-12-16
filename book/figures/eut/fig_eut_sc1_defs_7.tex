@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_eut_sc1_defs_7.tex — Eutocius in De Sphaera et Cylindro I, Post. 2 (Heiberg III, p. 14)
+% Multi-segment counterexample without common endpoints:
+% Outer chain B-A-H-Λ-Γ vs. enclosed longer chain Δ-Z-K-N-Γ (schematic after Heiberg III, p. 14,
+% preserving clear separation of ticks E, Z; Θ, K; M, N).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Outer convex pentagon B-A-H-Λ-Γ matching Heiberg III, p. 14 layout
+  \coordinate (B)  at (0.9, 0.0);
+  \coordinate (D)  at (2.45, 0.0);
+  \coordinate (G)  at (3.15, 0.0);
+  \coordinate (A)  at (-0.25, 2.55);
+  \coordinate (H)  at (2.35, 4.65);
+  \coordinate (La) at (4.55, 2.90);
+
+  % Points E, Z on AΔ (schematic for ΔE = AB, Z midpoint of AE)
+  \coordinate (Z)  at ($(A)!0.18!(D)$);
+  \coordinate (E)  at ($(A)!0.36!(D)$);
+
+  % Points Θ, K on ZH (schematic for ZΘ = AH, K midpoint of ΘH)
+  \coordinate (Th) at ($(Z)!0.76!(H)$);
+  \coordinate (K)  at ($(Z)!0.88!(H)$);
+
+  % Points M, N on KΛ (schematic for KM = HΛ, N midpoint of MΛ)
+  \coordinate (M)  at ($(K)!0.72!(La)$);
+  \coordinate (N)  at ($(K)!0.86!(La)$);
+
+  % Outer chain B-A-H-Λ-Γ and base B-Γ
+  \draw[arch main] (B) -- (A) -- (H) -- (La) -- (G);
+  \draw[arch aux]  (B) -- (G);
+
+  % Construction diagonals AΔ, ZH, KΛ
+  \draw[arch aux] (A) -- (D);
+  \draw[arch aux] (Z) -- (H);
+  \draw[arch aux] (K) -- (La);
+
+  % Enclosed longer broken line Δ-Z-K-N-Γ
+  \draw[arch accent] (D) -- (Z) -- (K) -- (N) -- (G);
+
+  \foreach \pt in {B, D, G, A, H, La, Z, E, Th, K, M, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=2pt]        at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below=2pt]        at (G)  {Γ};
+  \node[arch lbl, left=2pt]         at (A)  {Α};
+  \node[arch lbl, above=2pt]        at (H)  {Η};
+  \node[arch lbl, right=2pt]        at (La) {Λ};
+  \node[arch lbl accent, left=2.5pt]        at (Z)  {Ζ};
+  \node[arch lbl, right=2pt]                at (E)  {Ε};
+  \node[arch lbl, below right=1.5pt]        at (Th) {Θ};
+  \node[arch lbl accent, left=2.5pt]        at (K)  {Κ};
+  \node[arch lbl, below left=1.5pt]         at (M)  {Μ};
+  \node[arch lbl accent, below left=2pt]    at (N)  {Ν};
+\end{tikzpicture}

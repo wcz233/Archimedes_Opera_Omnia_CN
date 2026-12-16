@@ -1,0 +1,93 @@
+% ============================================================================
+% fig_qp_16.tex — Quadratura Parabolae, Prop. 16 (Heiberg II, p. 295)
+% Exhaustion proof: parabolic segment BΘΓ = Z (= 1/3 ΔBΔΓ).
+% Vertical BΔ divided into 5 equal parts at E, H, I, K; rays ΓE, ΓH, ΓI, ΓK
+% intersect parabola BΘΓ exactly on the 5-division verticals from M, N, Ξ, Π!
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{3.60}
+  \def\H{5.20}
+
+  \coordinate (B)  at (0, 0);
+  \coordinate (M)  at (\L*0.2, 0);
+  \coordinate (N)  at (\L*0.4, 0);
+  \coordinate (Xi) at (\L*0.6, 0);
+  \coordinate (Pi) at (\L*0.8, 0);
+  \coordinate (G)  at (\L, 0);
+
+  \coordinate (E)  at (0, -\H*0.2);
+  \coordinate (H)  at (0, -\H*0.4);
+  \coordinate (I)  at (0, -\H*0.6);
+  \coordinate (K)  at (0, -\H*0.8);
+  \coordinate (D)  at (0, -\H);
+
+  % Vertical bottoms on tangent ΓΔ
+  \coordinate (Mb) at (\L*0.2, -\H*0.8);
+  \coordinate (Nb) at (\L*0.4, -\H*0.6);
+  \coordinate (Xb) at (\L*0.6, -\H*0.4);
+  \coordinate (Sg) at (\L*0.8, -\H*0.2);
+
+  % Key interior intersection points matching Heiberg II, pp. 295-297:
+  % M-vertical: parabola/ΓE at -0.16H; Φ on ΓH at -0.32H
+  \coordinate (Mpar) at (\L*0.2, -\H*0.16);
+  \coordinate (Ph)   at (\L*0.2, -\H*0.32);
+  % N-vertical: Λ on ΓE (-0.12H); P on ΓH/parabola (-0.24H); Ψ on ΓI (-0.36H)
+  \coordinate (Lm)   at (\L*0.4, -\H*0.12);
+  \coordinate (Rh)   at (\L*0.4, -\H*0.24);
+  \coordinate (Ps)   at (\L*0.4, -\H*0.36);
+  % Ξ-vertical: Θ on ΓI/parabola (-0.24H); T on ΓK (-0.32H)
+  \coordinate (Th)   at (\L*0.6, -\H*0.24);
+  \coordinate (Ta)   at (\L*0.6, -\H*0.32);
+  % Π-vertical: X on ΓE (-0.04H); O on ΓK/parabola (-0.16H); Σ on ΓΔ (-0.20H)
+  \coordinate (Ch)   at (\L*0.8, -\H*0.04);
+  \coordinate (Om)   at (\L*0.8, -\H*0.16);
+
+  % Light fill inside segment BΘΓ
+  \fill[arch fill accent] (0,0) -- plot[domain=0:\L, samples=60] (\x, {-\H*(\x/\L)*(1 - \x/\L)}) -- (\L, 0) -- cycle;
+
+  % Outer triangle BΔΓ and equal-division verticals
+  \draw[arch main] (B) -- (D) -- (G) -- cycle;
+  \draw[arch aux]  (M)  -- (Mb);
+  \draw[arch aux]  (N)  -- (Nb);
+  \draw[arch aux]  (Xi) -- (Xb);
+  \draw[arch aux]  (Pi) -- (Sg);
+
+  % Rays from Γ to E, H, I, K
+  \draw[arch main] (G) -- (E);
+  \draw[arch thin] (G) -- (H);
+  \draw[arch thin] (G) -- (I);
+  \draw[arch thin] (G) -- (K);
+
+  % Parabola curve BΘΓ
+  \draw[arch accent, domain=0:\L, samples=60] plot (\x, {-\H*(\x/\L)*(1 - \x/\L)});
+
+  % Target area Z (= 1/3 ΔBΔΓ) on lower right
+  \fill[arch fill light] (2.45, -2.90) rectangle (3.75, -5.05);
+  \draw[arch main]       (2.45, -2.90) rectangle (3.75, -5.05);
+  \node[arch lbl] at (3.10, -3.975) {Ζ};
+
+  \foreach \pt in {B, M, N, Xi, Pi, G, E, H, I, K, D, Ph, Lm, Rh, Ps, Th, Ta, Ch, Om, Sg} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, above=2pt]        at (M)  {Μ};
+  \node[arch lbl, above=2pt]        at (N)  {Ν};
+  \node[arch lbl, above=2pt]        at (Xi) {Ξ};
+  \node[arch lbl, above=2pt]        at (Pi) {Π};
+  \node[arch lbl, above right=1pt]  at (G)  {Γ};
+
+  \node[arch lbl, left=2pt]         at (E)  {Ε};
+  \node[arch lbl, left=2pt]         at (H)  {Η};
+  \node[arch lbl, left=2pt]         at (I)  {Ι};
+  \node[arch lbl, left=2pt]         at (K)  {Κ};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+
+  \node[arch lbl, left=2pt]         at (Ph) {Φ};
+  \node[arch lbl, above right=0.5pt] at (Lm) {Λ};
+  \node[arch lbl accent, below right=0.5pt] at (Rh) {Ρ};
+  \node[arch lbl, left=2pt]         at (Ps) {Ψ};
+  \node[arch lbl accent, above left=0.5pt]  at (Th) {Θ};
+  \node[arch lbl, left=2pt]         at (Ta) {Τ};
+  \node[arch lbl, below left=0.5pt, xshift=-1pt] at (Ch) {Χ};
+  \node[arch lbl accent, above left=0.5pt]  at (Om) {Ο};
+  \node[arch lbl, below right=1pt]  at (Sg) {Σ};
+\end{tikzpicture}

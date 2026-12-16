@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_sc1_21.tex — De Sphaera et Cylindro I, Prop. 21 (Heiberg I, p. 89)
+% Regular 12-gon AEZBHΘΓMNΔΛK inscribed in circle ABΓΔ, horizontal diameter AΓ,
+% parallel vertical chords EK, ZΛ, BΔ, HN, ΘM; parallel zigzag chords EA, KZ, ΛB,
+% ΔH, NΘ, MΓ; chord EΓ; exact intersection points Ξ, O, Π, P, Σ, T, Y, Φ, X on AΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.18]
+  \def\R{2.45}
+
+  % 12 vertices of regular dodecagon starting from A at 180° going clockwise
+  % A(180), E(150), Z(120), B(90), H(60), Θ(30), Γ(0), M(-30), N(-60), Δ(-90), Λ(-120), K(-150)
+  \coordinate (A)  at (180:\R);
+  \coordinate (E)  at (150:\R);
+  \coordinate (Z)  at (120:\R);
+  \coordinate (B)  at ( 90:\R);
+  \coordinate (H)  at ( 60:\R);
+  \coordinate (Th) at ( 30:\R);
+  \coordinate (G)  at (  0:\R);
+  \coordinate (M)  at (-30:\R);
+  \coordinate (N)  at (-60:\R);
+  \coordinate (D)  at (-90:\R);
+  \coordinate (La) at (-120:\R);
+  \coordinate (K)  at (-150:\R);
+
+  % Circle and inscribed 12-gon
+  \draw[arch main] (0,0) circle (\R);
+  \draw[arch main] (A) -- (E) -- (Z) -- (B) -- (H) -- (Th) -- (G) -- (M) -- (N) -- (D) -- (La) -- (K) -- cycle;
+
+  % Diameter AΓ (define named path for exact intersections)
+  \draw[arch main, name path=diam] (A) -- (G);
+
+  % Parallel vertical chords EK, ZΛ, BΔ, HN, ΘM
+  \draw[arch accent, name path=c1] (E)  -- (K);
+  \draw[arch accent, name path=c2] (Z)  -- (La);
+  \draw[arch accent, name path=c3] (B)  -- (D);
+  \draw[arch accent, name path=c4] (H)  -- (N);
+  \draw[arch accent, name path=c5] (Th) -- (M);
+
+  % Parallel zigzag diagonals ZK, BΛ, HΔ, ΘN (parallel to EA and ΓM)
+  \draw[arch aux, name path=d1] (Z)  -- (K);
+  \draw[arch aux, name path=d2] (B)  -- (La);
+  \draw[arch aux, name path=d3] (H)  -- (D);
+  \draw[arch aux, name path=d4] (Th) -- (N);
+
+  % Chord ΓE (subtending 5 sides = half - 1)
+  \draw[arch dash] (E) -- (G);
+
+  % Exact intersection points along diameter AΓ
+  \path[name intersections={of=diam and c1, by=Xi}];
+  \path[name intersections={of=diam and d1, by=O}];
+  \path[name intersections={of=diam and c2, by=Pi}];
+  \path[name intersections={of=diam and d2, by=P}];
+  \path[name intersections={of=diam and c3, by=Sig}];
+  \path[name intersections={of=diam and d3, by=T}];
+  \path[name intersections={of=diam and c4, by=Up}];
+  \path[name intersections={of=diam and d4, by=Ph}];
+  \path[name intersections={of=diam and c5, by=Ch}];
+
+  % Outer vertex dots and labels
+  \foreach \pt in {A, E, Z, B, H, Th, G, M, N, D, La, K} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]        at (A)  {Α};
+  \node[arch lbl, above left=1pt]  at (E)  {Ε};
+  \node[arch lbl, above left=1pt]  at (Z)  {Ζ};
+  \node[arch lbl, above=2pt]       at (B)  {Β};
+  \node[arch lbl, above right=1pt] at (H)  {Η};
+  \node[arch lbl, above right=1pt] at (Th) {Θ};
+  \node[arch lbl, right=2pt]       at (G)  {Γ};
+  \node[arch lbl, below right=1pt] at (M)  {Μ};
+  \node[arch lbl, below right=1pt] at (N)  {Ν};
+  \node[arch lbl, below=2pt]       at (D)  {Δ};
+  \node[arch lbl, below left=1pt]  at (La) {Λ};
+  \node[arch lbl, below left=1pt]  at (K)  {Κ};
+
+  % Diameter intersection points and alternating clean labels (matching Heiberg p. 89)
+  \foreach \pt in {Xi, O, Pi, P, Sig, T, Up, Ph, Ch} \node[arch pt, inner sep=0.85pt] at (\pt) {};
+  \node[arch lbl, font=\scriptsize\greekfont, above left=0.5pt]   at (Xi)  {Ξ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt]  at (O)   {Ο};
+  \node[arch lbl, font=\scriptsize\greekfont, above left=0.5pt]   at (Pi)  {Π};
+  \node[arch lbl, font=\scriptsize\greekfont, above left=0.5pt]   at (P)   {Ρ};
+  \node[arch lbl, font=\scriptsize\greekfont, above right=0.5pt]  at (Sig) {Σ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt]  at (T)   {Τ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt]  at (Up)  {Υ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt]  at (Ph)  {Φ};
+  \node[arch lbl, font=\scriptsize\greekfont, below right=0.5pt]  at (Ch)  {Χ};
+\end{tikzpicture}

@@ -1,0 +1,87 @@
+% ============================================================================
+% fig_qp_4.tex — Quadratura Parabolae, Prop. 4 (Heiberg II, p. 268, Figs. 1 & 2)
+% Exact parabolic geometry: y = h * (1 - (x/a)^2), a = 1.75, h = 1.80.
+%   - Left (Fig. 1): Z on ΔΓ side (xZ = +0.58*a) => H on parabola, Θ on BΓ
+%   - Right (Fig. 2): Z on AΔ side (xZ = -0.60*a) => H on parabola, Θ on ΓB produced
+% Both satisfy exact ratio ZΘ : ΘH = ΔA : ΔZ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Heiberg Fig. 1 (Z between Δ and Γ) ---
+  \begin{scope}[shift={(-2.65, 0)}]
+    \def\a{1.75}
+    \def\h{1.80}
+    \pgfmathsetmacro{\xZ}{0.58 * \a}
+    \pgfmathsetmacro{\yH}{\h * (1 - (\xZ/\a)^2)}
+    \pgfmathsetmacro{\yT}{\h * (1 - \xZ/\a)}
+    \pgfmathsetmacro{\xI}{\a * (1 - \yH/\h)}
+
+    \coordinate (A) at (-\a, 0);
+    \coordinate (D) at (  0, 0);
+    \coordinate (G) at ( \a, 0);
+    \coordinate (B) at (  0, \h);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (H) at (\xZ, \yH);
+    \coordinate (T) at (\xZ, \yT);
+    \coordinate (K) at (  0, \yH);
+    \coordinate (I) at (\xI, \yH);
+
+    \draw[arch main, domain=-\a:\a, samples=60] plot (\x, {\h*(1 - (\x/\a)^2)});
+    \draw[arch main]   (A) -- (G);
+    \draw[arch main]   (B) -- (D);
+    \draw[arch main]   (B) -- (G);
+    \draw[arch accent] (Z) -- (H);
+    \draw[arch aux]    (K) -- (H);
+
+    \foreach \pt in {A, D, G, B, Z, H, T, K, I} \node[arch pt] at (\pt) {};
+    \node[arch lbl, below left=1pt]   at (A) {Α};
+    \node[arch lbl, below=2pt]        at (D) {Δ};
+    \node[arch lbl, below=2pt]        at (Z) {Ζ};
+    \node[arch lbl, below right=1pt]  at (G) {Γ};
+    \node[arch lbl, above=2pt]        at (B) {Β};
+    \node[arch lbl, left=2pt]         at (K) {Κ};
+    \node[arch lbl, below left=0.5pt] at (I) {Ι};
+    \node[arch lbl accent, above right=1pt] at (H) {Η};
+    \node[arch lbl accent, below left=0.5pt] at (T) {Θ};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0, -0.68) {（图一：\glet{Ζ} 在 \glet{ΔΓ} 侧）};
+  \end{scope}
+
+  % --- Right: Heiberg Fig. 2 (Z between A and Δ) ---
+  \begin{scope}[shift={(2.65, 0)}]
+    \def\a{1.75}
+    \def\h{1.80}
+    \pgfmathsetmacro{\xZ}{-0.60 * \a}
+    \pgfmathsetmacro{\yH}{\h * (1 - (\xZ/\a)^2)}
+    \pgfmathsetmacro{\yT}{\h * (1 - \xZ/\a)}   % = 1.60 * h = 2.88
+    \pgfmathsetmacro{\xI}{\a * (1 - \yH/\h)}   % = 0.36 * a
+
+    \coordinate (A) at (-\a, 0);
+    \coordinate (D) at (  0, 0);
+    \coordinate (G) at ( \a, 0);
+    \coordinate (B) at (  0, \h);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (H) at (\xZ, \yH);
+    \coordinate (T) at (\xZ, \yT);
+    \coordinate (K) at (  0, \yH);
+    \coordinate (I) at (\xI, \yH);
+    \coordinate (H2) at (-\xZ, \yH);
+
+    \draw[arch main, domain=-\a:\a, samples=60] plot (\x, {\h*(1 - (\x/\a)^2)});
+    \draw[arch main]   (A) -- (G);
+    \draw[arch main]   (B) -- (D);
+    \draw[arch main]   (T) -- (G);
+    \draw[arch accent] (Z) -- (T);
+    \draw[arch aux]    (H) -- (H2);
+
+    \foreach \pt in {A, D, G, B, Z, H, T, K, I} \node[arch pt] at (\pt) {};
+    \node[arch lbl, below left=1pt]   at (A) {Α};
+    \node[arch lbl, below=2pt]        at (Z) {Ζ};
+    \node[arch lbl, below=2pt]        at (D) {Δ};
+    \node[arch lbl, below right=1pt]  at (G) {Γ};
+    \node[arch lbl, above right=1pt]  at (B) {Β};
+    \node[arch lbl accent, above=2pt] at (T) {Θ};
+    \node[arch lbl accent, left=2pt]  at (H) {Η};
+    \node[arch lbl, below right=1pt]  at (K) {Κ};
+    \node[arch lbl, below left=1pt]   at (I) {Ι};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0, -0.68) {（图二：\glet{Ζ} 在 \glet{ΑΔ} 侧）};
+  \end{scope}
+\end{tikzpicture}

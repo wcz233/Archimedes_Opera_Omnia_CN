@@ -1,0 +1,78 @@
+% ============================================================================
+% fig_sc1_4.tex — De Sphaera et Cylindro I, Prop. 4 (Heiberg I, p. 17)
+% Exact Heiberg layout & Greek lettering:
+% Circle ABΓ centered at Δ, sector AΔB, bisected angle AΔM, bisector ΔN
+% (meeting chord AM at Π), tangent ΞNO; below: right triangle ΛΘK; right: H, E, Z.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % --- Upper-left: Circle ABΓ centered at Δ ---
+  \def\R{1.75}
+  \coordinate (D) at (0, 3.6);
+  % Angles mirroring Heiberg I, p. 17:
+  % A at 105 deg, N at 128 deg, M at 151 deg, B at 205 deg, Γ at 272 deg
+  \coordinate (A) at ($(D)+(105:\R)$);
+  \coordinate (N) at ($(D)+(128:\R)$);
+  \coordinate (M) at ($(D)+(151:\R)$);
+  \coordinate (B) at ($(D)+(205:\R)$);
+  \coordinate (G) at ($(D)+(272:\R)$);
+
+  % Opposite point of diameter from B (just as drawn in Heiberg p. 17)
+  \coordinate (Bopp) at ($(D)+(25:\R)$);
+
+  % Chord AM and foot Π (midpoint of AM, on ΔN)
+  \coordinate (Pi) at ($(A)!0.5!(M)$);
+
+  % Tangent ΞNO at N(128 deg), meeting extended ΔA(105 deg) at Ξ and ΔM(151 deg) at O
+  \pgfmathsetmacro{\Rext}{\R/cos(23)}
+  \coordinate (Xi) at ($(D)+(105:\Rext)$);
+  \coordinate (O)  at ($(D)+(151:\Rext)$);
+
+  \draw[arch main] (D) circle (\R);
+  \draw[arch aux] (D) -- (Xi);
+  \draw[arch aux] (D) -- (N);
+  \draw[arch aux] (D) -- (O);
+  \draw[arch aux] (B) -- (Bopp);
+  \draw[arch aux] (D) -- (G);
+
+  % Inscribed chord AM and circumscribed tangent ΞO
+  \draw[arch accent, line width=1.1pt] (A) -- (M);
+  \draw[arch accent, line width=1.1pt] (Xi) -- (O);
+
+  \foreach \pt in {D, A, N, M, B, G, Pi, Xi, O} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below right=1pt]          at (D)  {Δ};
+  \node[arch lbl, right=2pt, yshift=-2pt]   at (A)  {Α};
+  \node[arch lbl, above left=1pt]           at (N)  {Ν};
+  \node[arch lbl, below right=1pt]          at (M)  {Μ};
+  \node[arch lbl, below left=1pt]           at (B)  {Β};
+  \node[arch lbl, below=2pt]                at (G)  {Γ};
+  \node[arch lbl, below right=0pt]          at (Pi) {Π};
+  \node[arch lbl accent, above=2pt]         at (Xi) {Ξ};
+  \node[arch lbl accent, left=2pt]          at (O)  {Ο};
+
+  % --- Lower-left: Right triangle ΛΘK (right angle at Θ, KΛ = H) ---
+  \coordinate (Tht) at (1.55, 0.0);
+  \coordinate (K)   at (1.55, 1.45);
+  \coordinate (L)   at (-1.25, 0.0);
+  \fill[arch fill light] (L) -- (Tht) -- (K) -- cycle;
+  \draw[arch main] (L) -- (Tht) -- (K) -- cycle;
+  \draw[arch right angle] ($(Tht)+(0,0.2)$) -- ($(Tht)+(-0.2,0.2)$) -- ($(Tht)+(-0.2,0)$);
+  \foreach \pt in {L, Tht, K} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (L)   {Λ};
+  \node[arch lbl, below right=1pt] at (Tht) {Θ};
+  \node[arch lbl, above=2pt]       at (K)   {Κ};
+
+  % --- Right side: Reference vertical segments H, E, Z ---
+  \coordinate (Ht) at (2.45, 3.15); \coordinate (Hb) at (2.45, 0.0);
+  \coordinate (Et) at (3.25, 4.90); \coordinate (Eb) at (3.25, 0.0);
+  \coordinate (Zt) at (4.05, 2.25); \coordinate (Zb) at (4.05, 0.0);
+
+  \draw[arch main] (Ht) -- (Hb);
+  \draw[arch main] (Et) -- (Eb);
+  \draw[arch main] (Zt) -- (Zb);
+  \foreach \pt in {Ht, Hb, Et, Eb, Zt, Zb} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, right=2pt] at ($(Ht)!0.55!(Hb)$) {Η};
+  \node[arch lbl, right=2pt] at ($(Et)!0.42!(Eb)$) {Ε};
+  \node[arch lbl, right=2pt] at ($(Zt)!0.50!(Zb)$) {Ζ};
+\end{tikzpicture}

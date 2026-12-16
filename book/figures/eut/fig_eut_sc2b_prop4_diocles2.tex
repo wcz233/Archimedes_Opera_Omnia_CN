@@ -1,0 +1,98 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_diocles2.tex — Diocles's Conic Solution (On Burning Mirrors)
+% (Heiberg III, p. 164).
+% Intersection of oblique ellipse ΥΞΤ (diameter ΤΥ at 45 deg, vertical ordinates)
+% and equilateral hyperbola ΒΞ (asymptotes ΘΚ, ΚΜ) at Ξ = (1.32, 0.7667).
+% Exact coordinates: Α=(0,0), Ε=(1.32,0), Β=(2.20,0), d=ΑΚ=ΒΜ=ΑΡ=ΒΣ=1.15,
+% Θ=(0,1.725), Ζ=(-1.725,0), Λ=(2.20,0.7667), Η=(2.9667,0), Ο=(1.32,-0.88),
+% Τ=(3.35,1.15), Υ=(-1.15,-3.35).
+% Ellipse: x(t) = 1.10 + 2.25*cos(t), y(t) = -1.10 + 2.25*cos(t) + 1.6546*sin(t)
+% Hyperbola: x*(y + 1.15) = 2.53.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\bTwo{2.20}
+  \def\d{1.15}
+  \def\xE{1.32}
+  \pgfmathsetmacro{\yTh}{\d * \xE / (\bTwo - \xE)}     % 1.725
+  \pgfmathsetmacro{\yLa}{\d * (\bTwo - \xE) / \xE}     % 0.7667
+  \pgfmathsetmacro{\xZ}{-\yTh}                         % -1.725
+  \pgfmathsetmacro{\xR}{-\d}                           % -1.15
+  \pgfmathsetmacro{\xH}{\bTwo + \yLa}                  %  2.9667
+  \pgfmathsetmacro{\xS}{\bTwo + \d}                    %  3.35
+  \pgfmathsetmacro{\yO}{-(\bTwo - \xE)}                % -0.88
+
+  \coordinate (Z)  at (\xZ, 0);
+  \coordinate (R)  at (\xR, 0);
+  \coordinate (A)  at (0, 0);
+  \coordinate (E)  at (\xE, 0);
+  \coordinate (B)  at (\bTwo, 0);
+  \coordinate (H)  at (\xH, 0);
+  \coordinate (S)  at (\xS, 0);
+  \coordinate (K)  at (0, -\d);
+  \coordinate (Pi) at (\xE, -\d);
+  \coordinate (M)  at (\bTwo, -\d);
+  \coordinate (O)  at (\xE, \yO);
+  \coordinate (N)  at (0, \yLa);
+  \coordinate (Xi) at (\xE, \yLa);
+  \coordinate (La) at (\bTwo, \yLa);
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (T)  at (\xS, \d);
+  \coordinate (Up) at (\xR, -\xS);
+
+  % Main axis ΖΡΕΒΗΣ and perpendiculars
+  \draw[arch main] (Z) -- (S);
+  \draw[arch main] (K) -- (Th);
+  \draw[arch main] (M) -- (La);
+  \draw[arch main] (K) -- (M);
+  \draw[arch aux]  (N) -- (La);
+  \draw[arch aux]  (Pi) -- (Xi);
+  \draw[arch aux]  (R) -- (Up);
+  \draw[arch aux]  (S) -- (T);
+
+  % Diagonals ΘΕΜ, ΚΕΛ and 45-deg diameter ΥΟΒΤ
+  \draw[arch aux]  (Th) -- (M);
+  \draw[arch aux]  (K) -- (La);
+  \draw[arch main] (Up) -- (T);
+
+  % Oblique ellipse arc ΥΞΤ: t in [0, 180] degrees
+  \draw[arch main, line width=0.95pt, samples=90, domain=0:180]
+    plot ({1.10 + 2.25*cos(\x)}, {-1.10 + 2.25*cos(\x) + 1.6546*sin(\x)});
+
+  % Equilateral hyperbola arc ΒΞ: x*(y + 1.15) = 2.53, x in [1.18, 2.20]
+  \draw[arch accent, line width=0.95pt, samples=60, domain=1.18:\bTwo]
+    plot (\x, {2.53/\x - \d});
+
+  % Auxiliary reference segments Γ, Δ (top right, cleanly clear above ellipse arch) and Φ (bottom right)
+  \draw[arch main] (1.95, 2.12) -- (3.85, 2.12);
+  \node[arch lbl, left=2pt] at (1.95, 2.12) {Γ};
+  \draw[arch main] (2.82, 1.76) -- (3.85, 1.76);
+  \node[arch lbl, left=2pt] at (2.82, 1.76) {Δ};
+  \draw[arch main] (1.55, -2.05) -- (3.27, -2.05);
+  \node[arch lbl, right=2pt] at (3.27, -2.05) {Φ};
+
+  % Tick marks at Ζ, Η
+  \draw[arch main] (\xZ, -0.08) -- (\xZ, 0.08);
+  \draw[arch main] (\xH, -0.08) -- (\xH, 0.08);
+
+  \foreach \pt in {Z, R, A, E, B, H, S, K, Pi, M, O, N, La, Th, T, Up}
+    \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (Xi) {};
+
+  \node[arch lbl, above=2pt]         at (Z)  {Ζ};
+  \node[arch lbl, above=2pt]         at (R)  {Ρ};
+  \node[arch lbl, above right=1pt]   at (A)  {Α};
+  \node[arch lbl, above right=1.5pt, xshift=1pt] at (E)  {Ε};
+  \node[arch lbl, below right=1pt]   at (B)  {Β};
+  \node[arch lbl, below=2.5pt]       at (H)  {Η};
+  \node[arch lbl, below=2.5pt]       at (S)  {Σ};
+  \node[arch lbl, left=3pt]          at (K)  {Κ};
+  \node[arch lbl, below=2pt]         at (Pi) {Π};
+  \node[arch lbl, below right=1pt]   at (M)  {Μ};
+  \node[arch lbl, left=1.5pt]        at (O)  {Ο};
+  \node[arch lbl, left=2pt]          at (N)  {Ν};
+  \node[arch lbl accent, above=2.5pt] at (Xi) {Ξ};
+  \node[arch lbl, right=2pt]         at (La) {Λ};
+  \node[arch lbl, left=2pt]          at (Th) {Θ};
+  \node[arch lbl, right=2pt]         at (T)  {Τ};
+  \node[arch lbl, left=2pt]          at (Up) {Υ};
+\end{tikzpicture}

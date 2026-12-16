@@ -1,0 +1,13 @@
+% ============================================================================
+% fig_eut_sc2b_prop8_lem2.tex — Eutocius on SC II.8, Lemma 2 (Heiberg III, p. 192)
+% Three segments Α, Β, Γ with Α : Β < Β : Γ => Α·Γ < Β^2.
+% Exact lengths: Α = 2.40, Β = 1.85, Γ = 1.15 (Α/Β = 1.30 < Β/Γ = 1.61).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x/\h/\lbl in {0.0/2.40/Α, 0.90/1.85/Β, 1.80/1.15/Γ} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch aux]  (\x-0.08, 0) -- (\x+0.08, 0);
+    \draw[arch aux]  (\x-0.08, \h) -- (\x+0.08, \h);
+    \node[arch lbl, left=3pt] at (\x, 0.72) {\lbl};
+  }
+\end{tikzpicture}

@@ -1,0 +1,45 @@
+% ============================================================================
+% fig_qp_6.tex — Quadratura Parabolae, Prop. 6 (Heiberg II, p. 274)
+% Horizontal balance beam A—B—E—Γ (AB = BΓ, ΓE = 2·EB),
+% hanging right triangle BΔΓ (∠B = 90°), vertical centroid line EK with midpoint Θ,
+% counterweight area Z (= 1/3 ΔBΔΓ) suspended from A.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.55}
+  \def\H{2.30}
+
+  \coordinate (A) at (-\L, 0);
+  \coordinate (B) at (  0, 0);
+  \coordinate (G) at ( \L, 0);
+  \coordinate (E) at (\L/3, 0);
+  \coordinate (D) at (  0, -\H);
+  \coordinate (K) at (\L/3, -2*\H/3);
+  \coordinate (T) at (\L/3, -\H/3);
+
+  % Fulcrum mark at B
+  \draw[arch fulcrum] (B) ++(0, 0.22) -- (B);
+
+  % Beam AΓ
+  \draw[arch main] (A) -- (G);
+
+  % Right triangle BΔΓ
+  \fill[arch fill light] (B) -- (G) -- (D) -- cycle;
+  \draw[arch main] (B) -- (G) -- (D) -- cycle;
+  \draw[arch accent] (E) -- (K);
+  \draw[arch thin] (T) ++(-0.08, 0) -- ++(0.16, 0);
+
+  % Counterweight Z at A (area = 1/3 * 0.5 * L * H)
+  \draw[arch main] (A) -- (-\L, -0.78);
+  \fill[arch fill accent] (-\L-0.46, -0.78) rectangle (-\L+0.46, -2.08);
+  \draw[arch accent] (-\L-0.46, -0.78) rectangle (-\L+0.46, -2.08);
+  \node[arch lbl accent] at (-\L, -1.43) {Ζ};
+
+  \foreach \pt in {A, B, E, G, D, K, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl, above=2pt]        at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below right=1pt]  at (K) {Κ};
+  \node[arch lbl accent, right=2pt] at (T) {Θ};
+\end{tikzpicture}

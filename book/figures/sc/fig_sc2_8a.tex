@@ -1,0 +1,65 @@
+% ============================================================================
+% fig_sc2_8a.tex — De Sphaera et Cylindro II, Prop. 8 Main Proof (Heiberg I, p. 213)
+% Great circle ABΓΔ (center E, diameter BΔ, vertical chord AΓ at Z with BZ = 1.5*R),
+% chords BA, AΔ, extension BK = BE to left, equivalent cone vertices Θ (left) & H (right),
+% and mean-proportional point N (BN^2 = ΘB·BK) strictly between Z and Δ.
+% Exact collinear order: Θ — K — B — E — Z — N — Δ — H.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\r{1.30}
+  % Choose BZ = 1.50*r (xZ = 0.50*r, ZΔ = 0.50*r)
+  % Then ΘB = r*(1.5/0.5) = 3.0*r => xT = -4.0*r; BK = r => xK = -2.0*r
+  % BN = sqrt(3)*r = 1.7321*r => xN = 0.7321*r; HZ = 0.5*r*(2.5/1.5) = 0.8333*r => xH = 1.3333*r
+  \pgfmathsetmacro{\xZ}{ 0.5000 * \r}
+  \pgfmathsetmacro{\yA}{ sqrt(\r*\r - \xZ*\xZ)}
+  \pgfmathsetmacro{\xN}{ 0.7321 * \r}
+  \pgfmathsetmacro{\xH}{ 1.3333 * \r}
+  \pgfmathsetmacro{\xK}{-2.0000 * \r}
+  \pgfmathsetmacro{\xT}{-4.0000 * \r}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (B) at (-\r, 0);
+  \coordinate (D) at ( \r, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (T) at (\xT, 0);
+  \coordinate (A) at (\xZ,  \yA);
+  \coordinate (G) at (\xZ, -\yA);
+
+  % Light shading of minor segment AΔΓ
+  \fill[arch fill light] (A) arc (60:-60:\r) -- cycle;
+
+  % Circle and main axis
+  \draw[arch main]   (E) circle (\r);
+  \draw[arch main]   (T) -- (H);
+  \draw[arch main]   (A) -- (G);
+
+  % Chords BA, AΔ
+  \draw[arch aux]    (B) -- (A) -- (D);
+
+  % Cone generatrices ΘA, ΘΓ and HA, HΓ
+  \draw[arch main]   (T) -- (A);
+  \draw[arch main]   (T) -- (G);
+  \draw[arch accent] (H) -- (A);
+  \draw[arch accent] (H) -- (G);
+
+  % Ticks at K, E, N
+  \draw[arch thin] (K) ++(0, -0.09) -- ++(0, 0.18);
+  \draw[arch thin] (E) ++(0, -0.09) -- ++(0, 0.18);
+  \draw[arch thin] (N) ++(0, -0.09) -- ++(0, 0.18);
+
+  \foreach \pt in {E, B, D, Z, N, H, K, T, A, G} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]          at (T) {Θ};
+  \node[arch lbl, above=2pt]         at (K) {Κ};
+  \node[arch lbl, below left=1pt]    at (B) {Β};
+  \node[arch lbl, below=2pt]         at (E) {Ε};
+  \node[arch lbl, below left=1pt]    at (Z) {Ζ};
+  \node[arch lbl accent, above=2pt]  at (N) {Ν};
+  \node[arch lbl, below left=1pt]    at (D) {Δ};
+  \node[arch lbl accent, right=2pt]  at (H) {Η};
+  \node[arch lbl, above=2pt]         at (A) {Α};
+  \node[arch lbl, below=2pt]         at (G) {Γ};
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% ============================================================================
+% fig_qp_19.tex — Quadratura Parabolae, Prop. 19 (Heiberg II, p. 302)
+% Oblique parabolic segment ABΓ: BΔ from midpoint Δ of AΓ, EZ from midpoint E of AΔ
+% (both parallel to oblique axis), ZΘ ∥ AΓ meeting BΔ at Θ. Exact: BΔ = 4/3 EZ, BΔ = 4 BΘ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{1.90}
+  \def\h{1.90}
+  \def\s{0.68}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (E) at (-0.5*\a, 0);
+  \coordinate (D) at (  0, 0);
+  \coordinate (G) at ( \a, 0);
+  \coordinate (B) at ( \s, \h);
+  % At u = -0.5: 1 - u^2 = 0.75 => Z = (-0.5*a + 0.75*s, 0.75*h), Θ = (0.75*s, 0.75*h)
+  \coordinate (Z) at ({-0.5*\a + 0.75*\s}, {0.75*\h});
+  \coordinate (T) at ({0.75*\s}, {0.75*\h});
+
+  \fill[arch fill light] (-\a, 0) -- plot[domain=-1:1, samples=60] ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)}) -- (\a, 0) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)});
+  \draw[arch main]   (A) -- (G);
+  \draw[arch main]   (D) -- (B);
+  \draw[arch accent] (E) -- (Z) -- (T);
+
+  \foreach \pt in {A, E, D, G, B, Z, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]   at (A) {Α};
+  \node[arch lbl, below=2pt]        at (E) {Ε};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below right=1pt]  at (G) {Γ};
+  \node[arch lbl, above=2pt]        at (B) {Β};
+  \node[arch lbl accent, above left=1pt] at (Z) {Ζ};
+  \node[arch lbl accent, right=2pt] at (T) {Θ};
+\end{tikzpicture}

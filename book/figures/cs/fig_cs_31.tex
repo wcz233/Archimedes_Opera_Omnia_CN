@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_cs_31.tex — 《论劈锥曲面与球体》命题 31（Heiberg I, p. 433）
+% 正截较大球体弓形体（V / V_cone = ΕΗ : ΕΔ）；精确满足 ΞΔ : ΘΔ = ΘΔ : ΕΔ
+% ============================================================================
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % 椭圆半轴：水平 a=2.00（轴 ΔΒ），垂直 b=2.35（中心直径 ΚΛ）
+  \def\a{2.00}
+  \def\b{2.35}
+  % 截点 Ε = (-0.75, 0) -> ΕΔ = 1.25，故 ΞΔ = 2.00^2 / 1.25 = 3.20 -> Ξ = (1.20, 0)
+  \def\xE{-0.75}
+  \def\xXi{1.20}
+  \def\yA{2.1785} % 2.35 * sqrt(1 - (-0.75/2.00)^2)
+
+  % 较大弓形体轻阴影提示
+  \begin{scope}
+    \clip (\xE, -\b - 0.1) rectangle (\a + 0.1, \b + 0.1);
+    \fill[arch fill light] (0, 0) ellipse [x radius=\a, y radius=\b];
+  \end{scope}
+
+  % 椭圆 ΑΒΓ
+  \draw[arch main, line width=0.95pt] (0, 0) ellipse [x radius=\a, y radius=\b];
+
+  % 水平轴延长线 Η–Δ–Ε–Θ–Ξ–Β–Ζ（ΔΗ = ΔΘ = ΒΖ = 2.00）
+  \draw[arch main] (-2*\a, 0) -- (2*\a, 0);
+
+  % 中心垂径 ΚΛ 与截弦 ΑΓ
+  \draw[arch aux]  (0, -\b) -- (0, \b);
+  \draw[arch main] (\xE, -\yA) -- (\xE, \yA);
+
+  % 三个内接圆锥剖面：ΔΚΛ（辅助）、ΔΑΓ（辅助）、ΒΑΓ（目标主圆锥，高亮）
+  \draw[arch aux]    (-\a, 0) -- (0, \b);
+  \draw[arch aux]    (-\a, 0) -- (0, -\b);
+  \draw[arch aux]    (-\a, 0) -- (\xE, \yA);
+  \draw[arch aux]    (-\a, 0) -- (\xE, -\yA);
+  \draw[arch accent] (\a, 0) -- (\xE, \yA);
+  \draw[arch accent] (\a, 0) -- (\xE, -\yA);
+
+  % 端点 Η, Ζ 与比例点 Ξ 的短竖刻度
+  \draw[arch main] (-2*\a, -0.10) -- (-2*\a, 0.10);
+  \draw[arch main] ( 2*\a, -0.10) -- ( 2*\a, 0.10);
+  \draw[arch accent] (\xXi, -0.10) -- (\xXi, 0.10);
+
+  % 关键点
+  \node[arch pt] at (-\a, 0) {};
+  \node[arch pt] at (\a, 0) {};
+  \node[arch pt] at (0, 0) {};
+  \node[arch pt] at (\xE, 0) {};
+  \node[arch pt accent] at (\xXi, 0) {};
+  \node[arch pt] at (0, \b) {};
+  \node[arch pt] at (0, -\b) {};
+  \node[arch pt] at (\xE, \yA) {};
+  \node[arch pt] at (\xE, -\yA) {};
+
+  % 标签
+  \node[arch lbl, below=3pt] at (-2*\a, 0) {Η};
+  \node[arch lbl, below left=2pt] at (-\a, 0) {Δ};
+  \node[arch lbl, below left=1pt] at (\xE, 0) {Ε};
+  \node[arch lbl, below right=1pt] at (0, 0) {Θ};
+  \node[arch lbl accent, below=3pt] at (\xXi, 0) {Ξ};
+  \node[arch lbl, below right=2pt] at (\a, 0) {Β};
+  \node[arch lbl, below=3pt] at (2*\a, 0) {Ζ};
+  \node[arch lbl, above=2pt] at (0, \b) {Κ};
+  \node[arch lbl, below=2pt] at (0, -\b) {Λ};
+  \node[arch lbl, above left=1pt] at (\xE, \yA) {Α};
+  \node[arch lbl, below left=1pt] at (\xE, -\yA) {Γ};
+\end{tikzpicture}

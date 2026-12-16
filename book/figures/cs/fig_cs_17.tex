@@ -1,0 +1,43 @@
+% ============================================================================
+% fig_cs_17.tex — De Conoidibus et Sphaeroidibus, Prop. 17 (Heiberg I, p. 331)
+% Two parallel tangent planes EZ, HΘ to spheroid (section ABΓΔ), line BΔ joining
+% contacts through center, central parallel cut ΓA, and off-center cut KΛ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{2.35}
+  \def\b{1.35}
+  \def\xK{-0.95}
+  \pgfmathsetmacro{\yK}{\b * sqrt(1 - (\xK/\a)^2)} % 1.2348
+
+  \coordinate (B) at (-\a, 0);
+  \coordinate (D) at ( \a, 0);
+  \coordinate (G) at (0,  \b);
+  \coordinate (A) at (0, -\b);
+  \coordinate (E) at (-\a,  1.52);
+  \coordinate (Z) at (-\a, -1.52);
+  \coordinate (H) at ( \a,  1.52);
+  \coordinate (Th) at (\a, -1.52);
+  \coordinate (K) at (\xK,  \yK);
+  \coordinate (L) at (\xK, -\yK);
+
+  \fill[arch fill light] (0,0) ellipse (\a cm and \b cm);
+  \draw[arch main]   (0,0) ellipse (\a cm and \b cm);
+  \draw[arch main]   (B) -- (D);
+  \draw[arch main]   (G) -- (A);
+  \draw[arch aux]    (K) -- (L);
+  \draw[arch accent] (E) -- (Z);
+  \draw[arch accent] (H) -- (Th);
+
+  \foreach \pt in {B, D, G, A, E, Z, H, Th, K, L} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]         at (B)  {Β};
+  \node[arch lbl, right=2pt]        at (D)  {Δ};
+  \node[arch lbl, above=2pt]        at (G)  {Γ};
+  \node[arch lbl, below=2pt]        at (A)  {Α};
+  \node[arch lbl accent, above=2pt] at (E)  {Ε};
+  \node[arch lbl accent, below=2pt] at (Z)  {Ζ};
+  \node[arch lbl accent, above=2pt] at (H)  {Η};
+  \node[arch lbl accent, below=2pt] at (Th) {Θ};
+  \node[arch lbl, above left=1pt]   at (K)  {Κ};
+  \node[arch lbl, below left=1pt]   at (L)  {Λ};
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+% ============================================================================
+% fig_cs_4.tex — De Conoidibus et Sphaeroidibus, Prop. 4 (Heiberg I, p. 277)
+% Area of ellipse ABΓΔ vs circumscribed circle AEΓZ (diameter AΓ = EZ) and
+% equal-area comparison circle Ψ (with inscribed regular 12-gons and affine
+% vertical ordinates KΛ, EΘ, etc.).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{2.10}
+  \def\b{1.22}
+  \def\rPsi{1.60} % sqrt(a*b) = 1.6006!
+
+  % --- Left: Circumscribed circle AEΓZ + Ellipse ABΓΔ + inscribed 12-gons ---
+  \begin{scope}[shift={(-2.45, 0)}]
+    \fill[arch fill light] (0,0) ellipse (\a cm and \b cm);
+    \draw[arch main]   (0,0) circle (\a cm);
+    \draw[arch accent] (0,0) ellipse (\a cm and \b cm);
+
+    % Major axis AΓ and vertical diameter EZ (containing minor axis BΔ)
+    \draw[arch main] (-\a, 0) -- (\a, 0);
+    \draw[arch main] (0, -\a) -- (0, \a);
+
+    % Inscribed 12-gon in circle & corresponding affine 12-gon in ellipse
+    \foreach \ang [remember=\ang as \lastang (initially 0)] in {30,60,90,120,150,180,210,240,270,300,330,360} {
+      \draw[arch thin] ({\a*cos(\lastang)}, {\a*sin(\lastang)}) -- ({\a*cos(\ang)}, {\a*sin(\ang)});
+      \draw[arch accent, line width=0.65pt] ({\a*cos(\lastang)}, {\b*sin(\lastang)}) -- ({\a*cos(\ang)}, {\b*sin(\ang)});
+    }
+    % Vertical ordinates through vertices at 30, 60, 120, 150 deg
+    \foreach \ang in {30, 60, 120, 150} {
+      \draw[arch aux] ({\a*cos(\ang)}, {-\a*sin(\ang)}) -- ({\a*cos(\ang)}, {\a*sin(\ang)});
+    }
+
+    \coordinate (A)  at (-\a, 0);
+    \coordinate (G)  at ( \a, 0);
+    \coordinate (E)  at (0,  \a);
+    \coordinate (Z)  at (0, -\a);
+    \coordinate (B)  at (0,  \b);
+    \coordinate (D)  at (0, -\b);
+    \coordinate (Th) at (0, 0);
+    \coordinate (K)  at ({\a*cos(120)}, {\a*sin(120)});
+    \coordinate (L)  at ({\a*cos(120)}, 0);
+    \coordinate (M)  at ({\a*cos(120)}, {\b*sin(120)});
+
+    \foreach \pt in {A, G, E, Z, B, D, Th, K, L, M} \node[arch pt] at (\pt) {};
+
+    \node[arch lbl, left=2pt]        at (A)  {Α};
+    \node[arch lbl, right=2pt]       at (G)  {Γ};
+    \node[arch lbl, above=2pt]       at (E)  {Ε};
+    \node[arch lbl, below=2pt]       at (Z)  {Ζ};
+    \node[arch lbl accent, above right=0.5pt] at (B) {Β};
+    \node[arch lbl accent, below right=0.5pt] at (D) {Δ};
+    \node[arch lbl, below right=1pt] at (Th) {Θ};
+    \node[arch lbl, above left=1pt]  at (K)  {Κ};
+    \node[arch lbl, below right=1pt] at (L)  {Λ};
+    \node[arch lbl accent, below right=0.5pt] at (M) {Μ};
+  \end{scope}
+
+  % --- Right: Equal-area circle Ψ with similar inscribed 12-gon ---
+  \begin{scope}[shift={(2.55, 0)}]
+    \fill[arch fill light] (0,0) circle (\rPsi cm);
+    \draw[arch main] (0,0) circle (\rPsi cm);
+    \draw[arch dash] (-\rPsi, 0) -- (\rPsi, 0);
+    \draw[arch dash] (0, -\rPsi) -- (0, \rPsi);
+    \foreach \ang [remember=\ang as \lastang (initially 0)] in {30,60,90,120,150,180,210,240,270,300,330,360} {
+      \draw[arch accent, line width=0.65pt] ({\rPsi*cos(\lastang)}, {\rPsi*sin(\lastang)}) -- ({\rPsi*cos(\ang)}, {\rPsi*sin(\ang)});
+    }
+    \node[arch lbl accent, fill=archParchment, inner sep=1pt] at (0.28, 0.28) {Ψ};
+  \end{scope}
+\end{tikzpicture}

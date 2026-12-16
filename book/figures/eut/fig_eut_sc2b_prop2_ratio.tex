@@ -1,0 +1,29 @@
+% ============================================================================
+% fig_eut_sc2b_prop2_ratio.tex — Eutocius on SC II.2 Aliter (Heiberg III, p. 114)
+% Auxiliary subdivided lines ΚΘΔ and ΑΕΓ with ΚΘ:ΘΔ = ΑΕ:ΕΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Left segment Κ-Θ-Δ (total length 3.0, ratio ΚΘ:ΘΔ = 2:3)
+  \coordinate (D) at (0, 0);
+  \coordinate (T) at (0, 1.80);
+  \coordinate (K) at (0, 3.00);
+  \draw[arch main] (D) -- (K);
+  \draw[arch aux] (-0.10, 0) -- (0.10, 0)
+                  (-0.10, 1.80) -- (0.10, 1.80)
+                  (-0.10, 3.00) -- (0.10, 3.00);
+  \node[arch lbl, left=3pt] at (K) {Κ};
+  \node[arch lbl, left=3pt] at (T) {Θ};
+  \node[arch lbl, left=3pt] at (D) {Δ};
+
+  % Right segment Α-Ε-Γ (total length 2.1, ratio ΑΕ:ΕΓ = 2:3)
+  \coordinate (G) at (1.50, 0);
+  \coordinate (E) at (1.50, 1.26);
+  \coordinate (A) at (1.50, 2.10);
+  \draw[arch main] (G) -- (A);
+  \draw[arch aux] (1.40, 0) -- (1.60, 0)
+                  (1.40, 1.26) -- (1.60, 1.26)
+                  (1.40, 2.10) -- (1.60, 2.10);
+  \node[arch lbl, right=3pt] at (A) {Α};
+  \node[arch lbl, right=3pt] at (E) {Ε};
+  \node[arch lbl, right=3pt] at (G) {Γ};
+\end{tikzpicture}

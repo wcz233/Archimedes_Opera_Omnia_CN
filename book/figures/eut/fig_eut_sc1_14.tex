@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_eut_sc1_14.tex — Eutocius in De Sphaera et Cylindro I, Prop. 14 (Heiberg III, p. 35)
+% Inscribed equilateral triangle ZΘK in base circle center A, apothem AH extended to radius AM,
+% cone apex Λ vertically above A, slant height ΛH, generator ΛM, parallel HN ∥ MΛ -> AM:MΛ > AH:HΛ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{1.45}
+  \coordinate (A) at (0.0, 0.0);
+
+  % Inscribed equilateral triangle ZΘK matching Heiberg III, p. 35:
+  % K at 150 deg (upper-left), Z at 30 deg (upper-right), Θ at 270 deg (bottom)
+  \coordinate (K)  at (150:\R);
+  \coordinate (Z)  at (30:\R);
+  \coordinate (Th) at (270:\R);
+
+  % Perpendicular AH from A to side ΘK (at 210 deg), extended to circle at M (210 deg)
+  \coordinate (H)  at (210:{0.5*\R});
+  \coordinate (M)  at (210:\R);
+
+  % Cone apex Λ directly above A along vertical axis; N on ΛA with HN ∥ MΛ (midpoint of ΛA)
+  \coordinate (La) at (0.0, 4.15);
+  \coordinate (N)  at ($(A)!0.5!(La)$);
+
+  % Base circle & inscribed equilateral triangle ZΘK
+  \draw[arch main] (A) circle (\R);
+  \draw[arch main] (K) -- (Z) -- (Th) -- cycle;
+
+  % Base radius AM (through H) and vertical cone axis ΛA
+  \draw[arch aux]  (A) -- (M);
+  \draw[arch aux]  (La) -- (A);
+
+  % Cone generators ΛK, ΛM, slant height ΛH, and parallel HN ∥ MΛ
+  \draw[arch aux]    (La) -- (K);
+  \draw[arch main]   (La) -- (M);
+  \draw[arch accent] (La) -- (H);
+  \draw[arch accent] (H)  -- (N);
+
+  \foreach \pt in {A, K, Z, Th, H, M, La, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (La) {Λ};
+  \node[arch lbl accent, right=2.5pt] at (N) {Ν};
+  \node[arch lbl, left=2.5pt]       at (K)  {Κ};
+  \node[arch lbl, right=2.5pt]      at (Z)  {Ζ};
+  \node[arch lbl, right=2.5pt]      at (A)  {Α};
+  \node[arch lbl, below left=1pt]   at (M)  {Μ};
+  \node[arch lbl accent, below=2.5pt, xshift=-2pt] at (H) {Η};
+  \node[arch lbl, below=2pt]        at (Th) {Θ};
+\end{tikzpicture}

@@ -1,0 +1,94 @@
+% ============================================================================
+% fig_fb1_5.tex — De Corporibus Fluitantibus I, Prop. 5 (Archimedes' Principle)
+% Heiberg II, p. 331 / Codex C Arch05r (50v2), Fig. 1.5.1
+% Floating lighter solid ΕΖΗΘ (submerged ΒΗΘΓ, emergent ΒΕΖΓ) balanced against
+% displaced-equivalent fluid volume ΡΣΤΥ in adjacent pyramid
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{3.3}
+  \def\rIn{1.55}
+  \def\angL{134}
+  \def\angM{90}
+  \def\angN{46}
+
+  \coordinate (K)  at (0,0);
+  \coordinate (A)  at (180:\R);
+  \coordinate (D)  at (0:\R);
+  \coordinate (L)  at (\angL:\R);
+  \coordinate (M)  at (\angM:\R);
+  \coordinate (N)  at (\angN:\R);
+  \coordinate (Xi) at (\angL:\rIn);
+  \coordinate (O)  at (\angM:\rIn);
+  \coordinate (Pi) at (\angN:\rIn);
+
+  \def\midL{112}
+  \def\midR{68}
+  \def\wB{0.34}
+  \def\rBot{2.22}
+  \def\rTop{3.82}
+  \pgfmathsetmacro{\rSurf}{sqrt(\R*\R - \wB*\wB)}
+
+  \coordinate (E)  at ({\rTop*cos(\midL) - \wB*sin(\midL)}, {\rTop*sin(\midL) + \wB*cos(\midL)});
+  \coordinate (Z)  at ({\rTop*cos(\midL) + \wB*sin(\midL)}, {\rTop*sin(\midL) - \wB*cos(\midL)});
+  \coordinate (H)  at ({\rBot*cos(\midL) - \wB*sin(\midL)}, {\rBot*sin(\midL) + \wB*cos(\midL)});
+  \coordinate (Th) at ({\rBot*cos(\midL) + \wB*sin(\midL)}, {\rBot*sin(\midL) - \wB*cos(\midL)});
+  \coordinate (B)  at ({\rSurf*cos(\midL) - \wB*sin(\midL)}, {\rSurf*sin(\midL) + \wB*cos(\midL)});
+  \coordinate (G)  at ({\rSurf*cos(\midL) + \wB*sin(\midL)}, {\rSurf*sin(\midL) - \wB*cos(\midL)});
+
+  \coordinate (R)  at ({\rSurf*cos(\midR) - \wB*sin(\midR)}, {\rSurf*sin(\midR) + \wB*cos(\midR)});
+  \coordinate (U)  at ({\rSurf*cos(\midR) + \wB*sin(\midR)}, {\rSurf*sin(\midR) - \wB*cos(\midR)});
+  \coordinate (S)  at ({\rBot*cos(\midR) - \wB*sin(\midR)}, {\rBot*sin(\midR) + \wB*cos(\midR)});
+  \coordinate (T)  at ({\rBot*cos(\midR) + \wB*sin(\midR)}, {\rBot*sin(\midR) - \wB*cos(\midR)});
+
+  % Shaded fluid region above ΞΟΠ
+  \fill[arch fill light] (Xi) -- (L) arc (\angL:\angN:\R) -- (Pi) arc (\angN:\angL:\rIn) -- cycle;
+
+  % Highlight whole lighter solid ΕΖΗΘ vs equivalent displaced fluid ΡΣΤΥ
+  \fill[arch fill accent] (E) -- (Z) -- (G) -- (B) -- cycle;
+  \fill[archCrimson!22]   (B) -- (G) -- (Th) -- (H) -- cycle;
+  \fill[archSlate!22]     (R) -- (U) -- (T) -- (S) -- cycle;
+
+  % Semicircle & base
+  \draw[arch main] (A) -- (D);
+  \draw[arch main] (D) arc (0:180:\R);
+
+  % Pyramid rays
+  \draw[arch aux] (K) -- (L);
+  \draw[arch aux] (K) -- (M);
+  \draw[arch aux] (K) -- (N);
+
+  % Equal-pressure inner arc ΞΟΠ
+  \draw[arch accent] (Pi) arc (\angN:\angL:\rIn);
+
+  % Outlines of ΕΖΗΘ and ΡΣΤΥ
+  \draw[arch main] (E) -- (Z) -- (Th) -- (H) -- cycle;
+  \draw[arch main] (R) -- (S) -- (T) -- (U);
+
+  % Points
+  \foreach \pt in {K, A, D, L, M, N, Xi, O, Pi, E, Z, H, Th, B, G, R, S, T, U} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Unicode Greek labels (Heiberg II, pp. 328-331)
+  \node[arch lbl, below=3pt]       at (K)  {Κ};
+  \node[arch lbl, below left=2pt]  at (A)  {Α};
+  \node[arch lbl, below right=2pt] at (D)  {Δ};
+  \node[arch lbl, above left=2pt]  at (L)  {Λ};
+  \node[arch lbl, above=3pt]       at (M)  {Μ};
+  \node[arch lbl, above right=2pt] at (N)  {Ν};
+  \node[arch lbl, below left=1pt]  at (Xi) {Ξ};
+  \node[arch lbl, below left=1pt]  at (O)  {Ο};
+  \node[arch lbl, below right=1pt] at (Pi) {Π};
+
+  \node[arch lbl accent, above left=1pt]  at (E)  {Ε};
+  \node[arch lbl accent, above right=1pt] at (Z)  {Ζ};
+  \node[arch lbl, left=2.5pt, yshift=-3pt]  at (B)  {Β};
+  \node[arch lbl, right=2.5pt, yshift=-3pt] at (G)  {Γ};
+  \node[arch lbl, below left=1pt]         at (H)  {Η};
+  \node[arch lbl, below right=1pt]        at (Th) {Θ};
+
+  \node[arch lbl, above=2pt]        at (R) {Ρ};
+  \node[arch lbl, above right=1pt]  at (U) {Υ};
+  \node[arch lbl, below left=1pt]   at (S) {Σ};
+  \node[arch lbl, below right=1pt]  at (T) {Τ};
+\end{tikzpicture}

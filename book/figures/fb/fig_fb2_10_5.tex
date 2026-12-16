@@ -1,0 +1,64 @@
+% ============================================================================
+% fig_fb2_10_5.tex — Prop. 10, Case 3 Floating Paraboloid, Base Above Fluid (Heiberg II, p. 398)
+% s = ΞΟ²/ΒΔ², base ΑΛ above waterline ΙΟ; ΠϠ > 2 ϠΘ so Η lies below Ϡ, tilting until Α touches
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \coordinate (A)   at (-4.325, 3.106);
+  \coordinate (L)   at (0.953, 5.238);
+  \coordinate (D)   at (-1.686, 4.172);
+  \coordinate (B)   at (0.000, 0.000);
+  \coordinate (K)   at (-1.124, 2.782);
+  \coordinate (R)   at (-0.787, 1.947);
+  \coordinate (S)   at (-0.028, 0.068);
+  \coordinate (P)   at (-0.365, -0.068);
+  \coordinate (T)   at (-1.444, 2.602);
+  \coordinate (I)   at (-3.899, 2.602);
+  \coordinate (O)   at (1.012, 2.602);
+  \coordinate (Smp) at (-1.124, 1.811);
+  \coordinate (H)   at (-1.084, 1.712);
+  \coordinate (N)   at (0.028, -0.068);
+  \coordinate (Om)  at (-1.162, 3.798);
+
+  \fill[arch fill light] (-3.899, 2.602) -- plot[smooth] coordinates { (-3.899, 2.602) (-3.671, 2.342) (-3.449, 2.095) (-3.231, 1.861) (-3.020, 1.641) (-2.813, 1.434) (-2.612, 1.240) (-2.417, 1.060) (-2.226, 0.893) (-2.042, 0.740) (-1.862, 0.599) (-1.688, 0.473) (-1.520, 0.359) (-1.356, 0.259) (-1.198, 0.172) (-1.046, 0.099) (-0.899, 0.039) (-0.757, -0.008) (-0.621, -0.041) (-0.490, -0.061) (-0.365, -0.068) (-0.245, -0.061) (-0.130, -0.041) (-0.021, -0.008) (0.083, 0.039) (0.182, 0.099) (0.275, 0.172) (0.363, 0.259) (0.445, 0.359) (0.522, 0.473) (0.593, 0.599) (0.660, 0.740) (0.720, 0.893) (0.776, 1.060) (0.826, 1.240) (0.870, 1.434) (0.909, 1.641) (0.943, 1.861) (0.972, 2.095) (0.995, 2.342) (1.012, 2.602) } -- (1.012, 2.602) -- cycle;
+
+  \draw[arch main, line width=0.95pt] plot[smooth] coordinates { (-4.325, 3.106) (-4.126, 2.868) (-3.931, 2.639) (-3.740, 2.420) (-3.553, 2.210) (-3.370, 2.009) (-3.190, 1.817) (-3.014, 1.635) (-2.842, 1.462) (-2.673, 1.298) (-2.508, 1.144) (-2.347, 0.998) (-2.190, 0.862) (-2.037, 0.736) (-1.887, 0.618) (-1.741, 0.510) (-1.599, 0.411) (-1.460, 0.321) (-1.325, 0.241) (-1.194, 0.170) (-1.067, 0.108) (-0.943, 0.056) (-0.824, 0.012) (-0.708, -0.022) (-0.595, -0.046) (-0.487, -0.062) (-0.382, -0.068) (-0.281, -0.065) (-0.183, -0.053) (-0.090, -0.031) (0.000, 0.000) (0.086, 0.040) (0.168, 0.090) (0.247, 0.148) (0.322, 0.216) (0.393, 0.294) (0.460, 0.380) (0.524, 0.476) (0.584, 0.581) (0.640, 0.695) (0.692, 0.819) (0.741, 0.952) (0.786, 1.094) (0.827, 1.245) (0.864, 1.406) (0.898, 1.576) (0.928, 1.755) (0.954, 1.944) (0.976, 2.142) (0.995, 2.349) (1.010, 2.565) (1.021, 2.791) (1.029, 3.026) (1.032, 3.270) (1.032, 3.523) (1.028, 3.786) (1.021, 4.058) (1.009, 4.339) (0.994, 4.630) (0.976, 4.929) (0.953, 5.238) };
+  \draw[arch main] (A) -- (L);
+
+  \draw[arch main, color=archSlate] (-4.249, 2.602) -- (1.362, 2.602);
+  \draw[arch main] (-3.649, -0.068) -- (0.378, -0.068);
+
+  \draw[arch aux] (D) -- (N);
+  \draw[arch aux] (P) -- (T);
+  \draw[arch aux] (P) -- (S);
+  \draw[arch aux] (R) -- (Smp);
+
+  \draw[arch main] (K) -- (Smp);
+  \draw[arch aux] (H) -- (Om);
+
+  % Force arrows: buoyancy up at Η (right of Κ? No, wait: Η is below Ϡ, so x_H > x_K!)
+  \draw[arch accent, ->, >=Stealth] (H)  -- ++(0, 1.35);
+  \draw[arch accent, ->, >=Stealth] (Om) -- ++(0, -1.35);
+
+  \foreach \pt in {A,L,D,B,K,R,S,P,T,I,O,Smp,H,N,Om} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (K)  {};
+  \node[arch pt accent] at (H)  {};
+  \node[arch pt accent] at (Om) {};
+
+  \node[arch lbl, above left=1pt]          at (A)   {Α};
+  \node[arch lbl, above right=1pt]         at (L)   {Λ};
+  \node[arch lbl, above=2pt]               at (D)   {Δ};
+  \node[arch lbl, right=2pt]               at (B)   {Β};
+  \node[arch lbl accent, right=2pt]        at (K)   {Κ};
+  \node[arch lbl, right=2pt]               at (R)   {Ρ};
+  \node[arch lbl, above right=0pt]         at (S)   {Σ};
+  \node[arch lbl, below=2pt]               at (P)   {Π};
+  \node[arch lbl, above=2pt]               at (T)   {Θ};
+  \node[arch lbl, below left=1pt]          at (I)   {Ι};
+  \node[arch lbl, above right=1pt]         at (O)   {Ο};
+  \node[arch lbl, above left=0pt]          at (Smp) {Ϡ};
+  \node[arch lbl accent, below left=0pt]   at (H)   {Η};
+  \node[arch lbl, below right=1pt]         at (N)   {Ν};
+  \node[arch lbl accent, above=2pt]        at (Om)  {Ω};
+\end{tikzpicture}

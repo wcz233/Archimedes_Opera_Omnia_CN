@@ -1,0 +1,73 @@
+% ============================================================================
+% fig_pe2_7.tex — De Planorum Aequilibriis II, Prop. 7 (Heiberg II, p. 186)
+% Centers of gravity K, Λ of two similar parabolic segments ABΓ, EZH divide
+% their diameters BΔ, ZΘ in the same ratio (proved via Props. 3, 5, 6).
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  % Left: Larger similar segment EZH (diameter ZΘ, centroid Λ, inscribed centroid Ξ, target M)
+  \def\a{2.75}
+  \def\sx{-0.70}
+  \def\h{3.25}
+
+  \coordinate (E)  at (-\a, 0);
+  \coordinate (Th) at (0, 0);
+  \coordinate (H)  at (\a, 0);
+  \coordinate (Z)  at (\sx, \h);
+
+  \coordinate (p1) at ({-0.5*\a + 0.75*\sx}, {0.75*\h});
+  \coordinate (p2) at ({ 0.5*\a + 0.75*\sx}, {0.75*\h});
+
+  \coordinate (L)  at ($(Z)!0.54!(Th)$); % segment centroid Λ
+  \coordinate (Xi) at ($(Z)!0.66!(Th)$); % inscribed polygon centroid Ξ
+  \coordinate (M)  at ($(Z)!0.78!(Th)$); % proportional image M of K (ΛΞ < ΛM)
+
+  \fill[arch fill light] (E) -- plot[domain=-1:1, samples=60] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (H) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (E) -- (H);
+  \draw[arch main] (Z) -- (Th);
+  \draw[arch aux]  (E) -- (Z) -- (H);
+  \draw[arch aux]  (E) -- (p1) -- (Z) -- (p2) -- (H);
+
+  \foreach \pt in {E, Z, H, Th} \node[arch pt] at (\pt) {};
+  \foreach \pt in {L, Xi, M} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (E)  {Ε};
+  \node[arch lbl, below=2pt]        at (Th) {Θ};
+  \node[arch lbl, below right=1pt]  at (H)  {Η};
+  \node[arch lbl, above=2pt]        at (Z)  {Ζ};
+  \node[arch lbl accent, left=3pt]  at (L)  {Λ};
+  \node[arch lbl accent, right=3pt] at (Xi) {Ξ};
+  \node[arch lbl accent, left=3pt]  at (M)  {Μ};
+
+  % Right: Smaller similar segment ABΓ (scale 0.78, diameter BΔ, centroid K)
+  \begin{scope}[xshift=5.9cm, yshift=0.30cm]
+    \def\as{2.15}
+    \def\sxs{-0.55}
+    \def\hs{2.54}
+
+    \coordinate (A) at (-\as, 0);
+    \coordinate (D) at (0, 0);
+    \coordinate (G) at (\as, 0);
+    \coordinate (B) at (\sxs, \hs);
+
+    \coordinate (q1) at ({-0.5*\as + 0.75*\sxs}, {0.75*\hs});
+    \coordinate (q2) at ({ 0.5*\as + 0.75*\sxs}, {0.75*\hs});
+    \coordinate (K)  at ($(B)!0.64!(D)$);
+
+    \fill[arch fill light] (A) -- plot[domain=-1:1, samples=60] ({\x*\as + (1 - \x*\x)*\sxs}, {(1 - \x*\x)*\hs}) -- (G) -- cycle;
+    \draw[arch main, domain=-1:1, samples=60] plot ({\x*\as + (1 - \x*\x)*\sxs}, {(1 - \x*\x)*\hs});
+    \draw[arch main] (A) -- (G);
+    \draw[arch main] (B) -- (D);
+    \draw[arch aux]  (A) -- (B) -- (G);
+    \draw[arch aux]  (A) -- (q1) -- (B) -- (q2) -- (G);
+
+    \foreach \pt in {A, B, G, D} \node[arch pt] at (\pt) {};
+    \node[arch pt accent] at (K) {};
+
+    \node[arch lbl, below left=1pt]  at (A) {Α};
+    \node[arch lbl, below=2pt]       at (D) {Δ};
+    \node[arch lbl, below right=1pt] at (G) {Γ};
+    \node[arch lbl, above=2pt]       at (B) {Β};
+    \node[arch lbl accent, left=3pt] at (K) {Κ};
+  \end{scope}
+\end{tikzpicture}

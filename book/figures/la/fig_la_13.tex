@@ -1,0 +1,81 @@
+% ============================================================================
+% fig_la_13.tex — Liber Assumptorum, Prop. 13 (Heiberg II, p. 522)
+% Diameter AB (center I) meeting chord CD at L, perpendiculars AE, BF to CD,
+% perpendicular IG from center produced to H on EB => CF = DE.
+% Exact analytical geometry: R=2.2, AB vertical, CD at 32 deg through (0, 0.90).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{2.2}
+  \def\ang{32}
+  \def\yL{0.90}
+  \pgfmathsetmacro{\ux}{cos(\ang)}
+  \pgfmathsetmacro{\uy}{sin(\ang)}
+  \pgfmathsetmacro{\nx}{-sin(\ang)}
+  \pgfmathsetmacro{\ny}{cos(\ang)}
+  \pgfmathsetmacro{\d}{\yL*\ux}
+  \pgfmathsetmacro{\s}{sqrt(\R*\R - \d*\d)}
+  \pgfmathsetmacro{\xG}{\d*\nx}
+  \pgfmathsetmacro{\yG}{\d*\ny}
+  % Projection length of (A - G) onto u
+  \pgfmathsetmacro{\p}{(0 - \xG)*\ux + (\R - \yG)*\uy}
+
+  \coordinate (I) at (0, 0);
+  \coordinate (A) at (0, \R);
+  \coordinate (B) at (0, -\R);
+  \coordinate (L) at (0, \yL);
+  \coordinate (G) at (\xG, \yG);
+  \coordinate (C) at ({\xG - \s*\ux}, {\yG - \s*\uy});
+  \coordinate (D) at ({\xG + \s*\ux}, {\yG + \s*\uy});
+  \coordinate (E) at ({\xG + \p*\ux}, {\yG + \p*\uy});
+  \coordinate (F) at ({\xG - \p*\ux}, {\yG - \p*\uy});
+  \coordinate (H) at ({0.5*(\xG + \p*\ux)}, {0.5*(\yG + \p*\uy - \R)});
+
+  % Circle
+  \draw[arch main] (I) circle (\R);
+
+  % Diameter AB and inner part FE of chord CD
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (F) -- (E);
+
+  % Equal cut-off segments CF and DE highlighted in accent
+  \draw[arch accent, line width=1.15pt] (C) -- (F);
+  \draw[arch accent, line width=1.15pt] (D) -- (E);
+
+  % Perpendiculars AE, BF, and GIH + chord EB
+  \draw[arch aux] (A) -- (E);
+  \draw[arch aux] (B) -- (F);
+  \draw[arch aux] (E) -- (B);
+  \draw[arch aux] (G) -- (H);
+
+  % Rotated right-angle marks at E, F, G (strictly aligned with chord CD)
+  \def\ra{0.16}
+  \draw[arch right angle]
+    ($(G)+(-\ra*\ux, -\ra*\uy)$) --
+    ($(G)+(-\ra*\ux - \ra*\nx, -\ra*\uy - \ra*\ny)$) --
+    ($(G)+(-\ra*\nx, -\ra*\ny)$);
+  \draw[arch right angle]
+    ($(E)+(-\ra*\ux, -\ra*\uy)$) --
+    ($(E)+(-\ra*\ux + \ra*\nx, -\ra*\uy + \ra*\ny)$) --
+    ($(E)+(\ra*\nx, \ra*\ny)$);
+  \draw[arch right angle]
+    ($(F)+(\ra*\ux, \ra*\uy)$) --
+    ($(F)+(\ra*\ux - \ra*\nx, \ra*\uy - \ra*\ny)$) --
+    ($(F)+(-\ra*\nx, -\ra*\ny)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H, I, L} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 522 Latin labels
+  \node[font=\small, text=archInk, above=2pt]           at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below=2pt]           at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archCrimson, left=2pt]        at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archCrimson, above right=1pt] at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below right=1.5pt]   at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, above left=1.5pt]    at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, above left=1.5pt]    at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, right=2pt]           at (H) {$\mathrm{H}$};
+  \node[font=\small, text=archInk, below left=1.5pt]    at (I) {$\mathrm{I}$};
+  \node[font=\small, text=archInk, above left=1pt]      at (L) {$\mathrm{L}$};
+\end{tikzpicture}

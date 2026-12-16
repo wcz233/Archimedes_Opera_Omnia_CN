@@ -1,0 +1,98 @@
+% ============================================================================
+% fig_mt_2.tex — Ad Eratosthenem Methodus, Prop. 2 (Heiberg II, p. 441)
+% Sphere ABΓΔ (diameters AΓ, BΔ, center K), large cone AEZ, large cylinder ΛEZH,
+% circumscribed cylinder ΦΧΩΨ, lever ΘAΓ (ΘA = AΓ, fulcrum A),
+% arbitrary vertical slice MN cutting circle at Ξ, O, cone at Π, Ρ, axis at Σ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Exact coordinates: r = 1.65, A(0,0), K(1.65,0), Γ(3.30,0), Θ(-3.30,0)
+  \coordinate (A)   at (0, 0);
+  \coordinate (K)   at (1.65, 0);
+  \coordinate (G)   at (3.30, 0);
+  \coordinate (Tht) at (-3.30, 0);
+  \coordinate (B)   at (1.65, -1.65);
+  \coordinate (D)   at (1.65, 1.65);
+
+  % Large cylinder ΛEZH (height 4r = 6.60, width 2r = 3.30)
+  \coordinate (L)   at (0, -3.30);
+  \coordinate (E)   at (3.30, -3.30);
+  \coordinate (Z)   at (3.30, 3.30);
+  \coordinate (H)   at (0, 3.30);
+
+  % Circumscribed cylinder ΦΧΩΨ (tangent at B, Δ)
+  \coordinate (Phi) at (0, -1.65);
+  \coordinate (Chi) at (3.30, -1.65);
+  \coordinate (Psi) at (0, 1.65);
+  \coordinate (Om)  at (3.30, 1.65);
+
+  % Vertical slice MN at x = 0.65:
+  % circle y = sqrt(2*1.65*0.65 - 0.65^2) = 1.3124; cone y = 0.65
+  \coordinate (M)   at (0.65, -3.30);
+  \coordinate (N)   at (0.65, 3.30);
+  \coordinate (S)   at (0.65, 0);
+  \coordinate (Xi)  at (0.65, -1.3124);
+  \coordinate (O)   at (0.65, 1.3124);
+  \coordinate (Pi)  at (0.65, -0.65);
+  \coordinate (Rho) at (0.65, 0.65);
+
+  % Subtle fill of great circle (sphere section)
+  \fill[arch fill light] (K) circle (1.65);
+
+  % Outer large cylinder rectangle ΛEZH
+  \draw[arch main] (L) rectangle (Z);
+
+  % Circumscribed cylinder lines ΦBΧ and ΨΔΩ
+  \draw[arch aux] (Phi) -- (Chi);
+  \draw[arch aux] (Psi) -- (Om);
+
+  % Great circle ABΓΔ and perpendicular diameter BΔ
+  \draw[arch main, line width=0.95pt] (K) circle (1.65);
+  \draw[arch aux] (B) -- (D);
+
+  % Cone rays ABE and AΔZ
+  \draw[arch main] (A) -- (E);
+  \draw[arch main] (A) -- (Z);
+
+  % Lever ΘAΓ (with end tick at Θ and fulcrum at A)
+  \draw[arch main, line width=0.9pt] (Tht) -- (G);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Arbitrary vertical slice MN & highlighted sections
+  \draw[arch aux] (M) -- (N);
+  \draw[arch accent, line width=1.15pt] (O) -- (Xi);
+
+  % Key points
+  \foreach \pt in {A, K, G, Tht, B, D, L, E, Z, H, Phi, Chi, Psi, Om, M, N, S, Xi, O, Pi, Rho} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (K) {};
+
+  % Exact Unicode Greek labels matching Heiberg II, p. 441
+  \node[arch lbl accent, below left=2pt] at (A)   {Α};
+  \node[arch lbl accent, below right=1pt] at (K)  {Κ};
+  \node[arch lbl, right=2pt]             at (G)   {Γ};
+  \node[arch lbl, above=3pt]             at (Tht) {Θ};
+  \node[arch lbl, below=2pt]             at (B)   {Β};
+  \node[arch lbl, above=2pt]             at (D)   {Δ};
+  \node[arch lbl, left=2pt]              at (L)   {Λ};
+  \node[arch lbl, right=2pt]             at (E)   {Ε};
+  \node[arch lbl, right=2pt]             at (Z)   {Ζ};
+  \node[arch lbl, left=2pt]              at (H)   {Η};
+  \node[arch lbl, left=2pt]              at (Phi) {Φ};
+  \node[arch lbl, right=2pt]             at (Chi) {Χ};
+  \node[arch lbl, left=2pt]              at (Psi) {Ψ};
+  \node[arch lbl, right=2pt]             at (Om)  {Ω};
+  \node[arch lbl, below=2pt]             at (M)   {Μ};
+  \node[arch lbl, above=2pt]             at (N)   {Ν};
+  \node[arch lbl, above right=0.5pt]     at (S)   {Σ};
+  \node[arch lbl accent, left=2pt]       at (Xi)  {Ξ};
+  \node[arch lbl accent, left=2pt]       at (O)   {Ο};
+  \node[arch lbl, right=1.5pt]           at (Pi)  {Π};
+  \node[arch lbl, right=1.5pt]           at (Rho) {Ρ};
+
+  % Subtle balance annotation
+  \node[font=\scriptsize, text=archMuted] at (-1.75, 0.42) {天平横梁 \glet{ΘΑΓ}（\glet{ΘΑ} $=$ \glet{ΑΓ}）};
+  \node[font=\scriptsize, text=archMuted] at (-1.75, -0.45) {支点 \glet{Α}；悬重移置 \glet{Θ}};
+\end{tikzpicture}

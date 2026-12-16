@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_eut_sc1_8.tex — Eutocius in De Sphaera et Cylindro I, Prop. 8 (Heiberg III, p. 24)
+% Three-perpendiculars lemma for cone circumscribed pyramid:
+% Base circle center Θ, circumscribed triangle ΔEZ (tangent at A, B, Γ), apex H, right triangle HΘA.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Base circle center Θ, radius r = 1.05; circumscribed equilateral triangle ΔEZ
+  \def\r{1.05}
+  \coordinate (Th) at (0.0, 1.05);
+  % Tangency points: B at bottom (270 deg), A on left side ΔE (150 deg), Γ on right side ΔZ (30 deg)
+  \coordinate (B) at ($(Th)+(270:\r)$);
+  \coordinate (A) at ($(Th)+(150:\r)$);
+  \coordinate (G) at ($(Th)+(30:\r)$);
+
+  % Vertices of circumscribed equilateral triangle ΔEZ (circumradius = 2r)
+  \coordinate (D) at ($(Th)+(90:{2*\r})$);
+  \coordinate (E) at ($(Th)+(210:{2*\r})$);
+  \coordinate (Z) at ($(Th)+(330:{2*\r})$);
+
+  % Cone apex H offset upper-right (matching Heiberg III, p. 24 perspective)
+  \coordinate (H) at (1.85, 4.15);
+
+  % Base circle and circumscribed triangle ΔEZ
+  \draw[arch main] (Th) circle (\r);
+  \draw[arch main] (D) -- (E) -- (Z) -- cycle;
+
+  % Plane HΘA perpendicular to base (axis HΘ, base radius ΘA, slant perpendicular HA)
+  \fill[arch fill light] (H) -- (Th) -- (A) -- cycle;
+  \draw[arch aux]    (Th) -- (A);
+  \draw[arch aux]    (H)  -- (Th);
+  \draw[arch accent] (H)  -- (A);
+
+  % Right-angle mark at A (ΘA ⟂ ΔE)
+  \path (A) -- ($(A)!0.18cm!(D)$) coordinate (ra1);
+  \path (A) -- ($(A)!0.18cm!(Th)$) coordinate (ra2);
+  \draw[arch right angle] (ra1) -- ($(ra1)+(ra2)-(A)$) -- (ra2);
+
+  \foreach \pt in {Th, A, B, G, D, E, Z, H} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=2pt]        at (Th) {Θ};
+  \node[arch lbl accent, left=2.5pt] at (A) {Α};
+  \node[arch lbl, above=1.5pt]      at (B)  {Β};
+  \node[arch lbl, right=2.5pt]      at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (D)  {Δ};
+  \node[arch lbl, below left=1pt]   at (E)  {Ε};
+  \node[arch lbl, below right=1pt]  at (Z)  {Ζ};
+  \node[arch lbl accent, above right=1pt] at (H) {Η};
+\end{tikzpicture}

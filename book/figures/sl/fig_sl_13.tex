@@ -1,0 +1,45 @@
+% ============================================================================
+% fig_sl_13.tex — 《论螺线》命题 13（Heiberg II, p. 49）
+% 螺线切线必仅切于一点（归谬图：若 ΕΖ 切于 Γ、Η 两点，角平分线 ΑΘ 交弦 ΓΗ 于内点）
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{2.25}
+  % 第一周顺时针螺线 Α -> Β -> Γ -> Θ -> Η -> Δ
+  \draw[arch main, line width=0.95pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  % 始线 ΑΔ
+  \draw[arch main] (0,0) -- (\a, 0);
+
+  % 取 Γ (theta=230), Θ (theta=265), Η (theta=300)
+  \pgfmathsetmacro{\rG}{\a*230/360}
+  \pgfmathsetmacro{\rT}{\a*265/360}
+  \pgfmathsetmacro{\rH}{\a*300/360}
+  \coordinate (A)  at (0,0);
+  \coordinate (D)  at (\a, 0);
+  \coordinate (B)  at ({(\a*130/360)*cos(-130)}, {(\a*130/360)*sin(-130)});
+  \coordinate (G)  at ({\rG*cos(-230)}, {\rG*sin(-230)});
+  \coordinate (Th) at ({\rT*cos(-265)}, {\rT*sin(-265)});
+  \coordinate (H)  at ({\rH*cos(-300)}, {\rH*sin(-300)});
+
+  % 射线 ΑΓ, ΑΗ 与角平分线 ΑΘ
+  \draw[arch aux] (A) -- (G);
+  \draw[arch aux] (A) -- (H);
+  \draw[arch accent, line width=0.9pt] (A) -- (Th);
+
+  % 割线/假想双切线 ΕΓΗΖ（过 Γ、Η 两点并向外延长，明显落于 Θ 内侧）
+  \coordinate (E) at ($(G)!-0.45!(H)$);
+  \coordinate (Z) at ($(H)!-0.55!(G)$);
+  \draw[arch accent, line width=0.95pt] (E) -- (Z);
+
+  % 关键点与标签
+  \foreach \p in {A, D, G, H} { \node[arch pt] at (\p) {}; }
+  \node[arch pt accent] at (Th) {};
+  \node[arch lbl, below left=1pt] at (A) {Α};
+  \node[arch lbl, below left=2pt] at (B) {Β};
+  \node[arch lbl, above left=1pt] at (G) {Γ};
+  \node[arch lbl accent, above=2pt] at (Th) {Θ};
+  \node[arch lbl, above right=1pt] at (H) {Η};
+  \node[arch lbl, right=2pt] at (D) {Δ};
+  \node[arch lbl, left=2pt] at (E) {Ε};
+  \node[arch lbl, right=2pt] at (Z) {Ζ};
+\end{tikzpicture}

@@ -1,0 +1,75 @@
+% ============================================================================
+% fig_sc1_18.tex — De Sphaera et Cylindro I, Prop. 18 (Heiberg I, p. 79)
+% Solid rhombus ABΓΔ (common base BΓ, center E, axis AΔ, perpendicular ΔZ
+% from Δ to AB extended), cone HΘK (altitude ΘΛ = ΔZ), cone MNΞ (altitude NO = AΔ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Panel (a): Solid rhombus ABΓΔ ---
+  \begin{scope}[shift={(0, 0)}]
+    \coordinate (A) at (0, 0);
+    \coordinate (E) at (2.10, 0);
+    \coordinate (D) at (3.65, 0);
+    \coordinate (G) at (2.10, 0.95);
+    \coordinate (B) at (2.10, -0.95);
+    % Foot Z of perpendicular from Δ onto line AB (extended past B)
+    \coordinate (Z) at ($(A)!(D)!(B)$);
+
+    \fill[arch fill light] (A) -- (G) -- (D) -- (B) -- cycle;
+    \draw[arch main]   (A) -- (G) -- (D) -- (B) -- cycle;
+    \draw[arch aux]    (A) -- (D);
+    \draw[arch aux]    (G) -- (B);
+    \draw[arch dash]   (B) -- (Z);
+    \draw[arch accent] (D) -- (Z);
+
+    % Right angles at E and Z
+    \draw[arch right angle] ($(E)+(0,0.16)$) -- ($(E)+(0.16,0.16)$) -- ($(E)+(0.16,0)$);
+    \draw[arch right angle] ($(Z)!0.16cm!(D)$) -- ($($(Z)!0.16cm!(D)$) + ($(Z)!0.16cm!(B)$) - (Z)$) -- ($(Z)!0.16cm!(B)$);
+
+    \foreach \pt in {A, B, G, D, E, Z} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]         at (A) {Α};
+    \node[arch lbl, above=2pt]        at (G) {Γ};
+    \node[arch lbl, below left=1pt]   at (B) {Β};
+    \node[arch lbl, right=2pt]        at (D) {Δ};
+    \node[arch lbl, above right=0pt]  at (E) {Ε};
+    \node[arch lbl accent, below right=1pt] at (Z) {Ζ};
+    \node[font=\scriptsize, text=archMuted] at (1.85, -1.95) {(a) 立体菱形 \glet{ΑΒΓΔ} 与垂线 \glet{ΔΖ}};
+  \end{scope}
+
+  % --- Panel (b): Equivalent cones HΘK and MNΞ ---
+  \begin{scope}[shift={(5.4, -0.35)}]
+    % Upper cone HΘK (base HK = surface of ABΓ, altitude ΘΛ = ΔZ)
+    \coordinate (H)  at (0, 0.70);
+    \coordinate (La) at (1.50, 0.70);
+    \coordinate (K)  at (3.00, 0.70);
+    \coordinate (Th) at (1.50, 1.95);
+
+    \fill[arch fill accent] (H) -- (Th) -- (K) -- cycle;
+    \draw[arch main]   (H) -- (Th) -- (K) -- cycle;
+    \draw[arch accent] (Th) -- (La);
+    \draw[arch right angle] ($(La)+(0,0.15)$) -- ($(La)+(0.15,0.15)$) -- ($(La)+(0.15,0)$);
+
+    \foreach \pt in {H, K, La, Th} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]  at (H)  {Η};
+    \node[arch lbl, right=2pt] at (K)  {Κ};
+    \node[arch lbl, above=2pt] at (Th) {Θ};
+    \node[arch lbl, below=2pt] at (La) {Λ};
+
+    % Lower cone MNΞ (base MΞ = base of ABΓ, altitude NO = AΔ)
+    \coordinate (M)  at (0.15, -0.20);
+    \coordinate (O)  at (0.15, -0.80);
+    \coordinate (Xi) at (0.15, -1.40);
+    \coordinate (N)  at (3.25, -0.80);
+
+    \fill[arch fill light] (M) -- (N) -- (Xi) -- cycle;
+    \draw[arch main] (M) -- (N) -- (Xi) -- cycle;
+    \draw[arch aux]  (O) -- (N);
+    \draw[arch right angle] ($(O)+(0,0.15)$) -- ($(O)+(0.15,0.15)$) -- ($(O)+(0.15,0)$);
+
+    \foreach \pt in {M, O, Xi, N} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]  at (M)  {Μ};
+    \node[arch lbl, left=2pt]  at (O)  {Ο};
+    \node[arch lbl, left=2pt]  at (Xi) {Ξ};
+    \node[arch lbl, right=2pt] at (N)  {Ν};
+    \node[font=\scriptsize, text=archMuted] at (1.65, -1.60) {(b) 辅助圆锥 \glet{ΗΘΚ} 与 \glet{ΜΝΞ}};
+  \end{scope}
+\end{tikzpicture}

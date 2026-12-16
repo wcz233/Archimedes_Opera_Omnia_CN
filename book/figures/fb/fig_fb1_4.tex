@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_fb1_4.tex — De Corporibus Fluitantibus I, Prop. 4
+% Heiberg II, p. 327 / Codex C Arch05r (50v1), Fig. 1.4.1
+% Earth center Κ, fluid surface arc ΑΒΓ, equal pyramids ΑΚΒ and ΒΚΓ,
+% inner arc ΞΟΠ, completely submerged lighter solid Ζ and equal fluid volume Η
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{3.2}
+  \def\rIn{1.55}
+  \def\angA{140}
+  \def\angB{90}
+  \def\angG{40}
+
+  \coordinate (K)  at (0,0);
+  \coordinate (L0) at (180:\R);
+  \coordinate (R0) at (0:\R);
+  \coordinate (A)  at (\angA:\R);
+  \coordinate (B)  at (\angB:\R);
+  \coordinate (G)  at (\angG:\R);
+  \coordinate (Xi) at (\angA:\rIn);
+  \coordinate (O)  at (\angB:\rIn);
+  \coordinate (Pi) at (\angG:\rIn);
+
+  % Light fill for the two pyramid frustums ΑΒΟΞ and ΒΓΠΟ
+  \fill[arch fill light] (Xi) -- (A) arc (\angA:\angG:\R) -- (Pi) arc (\angG:\angA:\rIn) -- cycle;
+
+  % Solid Ζ (lighter than fluid, wholly submerged in left pyramid at 115°)
+  \begin{scope}[rotate=25]
+    \fill[arch fill accent] (-0.36, 2.02) rectangle (0.36, 2.74);
+    \draw[arch main] (-0.36, 2.02) rectangle (0.36, 2.74);
+    \node[arch lbl accent, font=\normalsize\bfseries\greekfont] at (0, 2.38) {Ζ};
+  \end{scope}
+
+  % Equal fluid volume Η (in right pyramid at 65°)
+  \begin{scope}[rotate=-25]
+    \fill[archSlate!18] (-0.36, 2.02) rectangle (0.36, 2.74);
+    \draw[arch main] (-0.36, 2.02) rectangle (0.36, 2.74);
+    \node[arch lbl, font=\normalsize\bfseries\greekfont] at (0, 2.38) {Η};
+  \end{scope}
+
+  % Semicircle & horizontal base
+  \draw[arch main] (L0) -- (R0);
+  \draw[arch main] (R0) arc (0:180:\R);
+
+  % Pyramid rays ΚΑ, ΚΒ, ΚΓ
+  \draw[arch aux] (K) -- (A);
+  \draw[arch aux] (K) -- (B);
+  \draw[arch aux] (K) -- (G);
+
+  % Inner spherical arc ΞΟΠ
+  \draw[arch accent] (Pi) arc (\angG:\angA:\rIn);
+
+  % Points
+  \foreach \pt in {K, A, B, G, Xi, O, Pi} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Unicode Greek labels (Heiberg II, pp. 326-328)
+  \node[arch lbl, below=3pt]       at (K)  {Κ};
+  \node[arch lbl, above left=2pt]  at (A)  {Α};
+  \node[arch lbl, above=3pt]       at (B)  {Β};
+  \node[arch lbl, above right=2pt] at (G)  {Γ};
+  \node[arch lbl, below left=2pt]  at (Xi) {Ξ};
+  \node[arch lbl, below left=1pt]  at (O)  {Ο};
+  \node[arch lbl, below right=2pt] at (Pi) {Π};
+\end{tikzpicture}

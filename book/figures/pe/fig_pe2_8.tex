@@ -1,0 +1,68 @@
+% ============================================================================
+% fig_pe2_8.tex — De Planorum Aequilibriis II, Prop. 8 (Heiberg II, p. 189)
+% The 3:2 Center of Gravity Theorem for ANY Parabolic Segment (BΘ : ΘΔ = 3 : 2).
+% Every single division point along oblique diameter BΔ is exact:
+% B(0), Σ(1/4), Ξ(1/3), X(2/5), ZH-mid(1/2), Θ(3/5), E(2/3), Δ(1).
+% ============================================================================
+\begin{tikzpicture}[scale=1.12]
+  \def\a{3.45}
+  \def\sx{-0.85}
+  \def\h{4.60}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (\sx, \h);
+
+  % Exact vertices K (t=-1/2), Λ (t=+1/2), midpoints Z of AB, H of BΓ
+  \coordinate (K) at ({-0.5*\a + 0.75*\sx}, {0.75*\h});
+  \coordinate (L) at ({ 0.5*\a + 0.75*\sx}, {0.75*\h});
+  \coordinate (Z) at ($(A)!0.5!(B)$);
+  \coordinate (H) at ($(G)!0.5!(B)$);
+
+  % Exact centroids M of AKB and N of BΛΓ (at 3/5 from K to Z, i.e., 2/5 along BΔ!)
+  \coordinate (M) at ($(K)!0.60!(Z)$);
+  \coordinate (N) at ($(L)!0.60!(H)$);
+
+  % Exact points along diameter BΔ (t from B to Δ)
+  \coordinate (Sg) at ($(B)!0.2500!(D)$); % Σ: BΣ = 1/4 BΔ (intersection with KΛ)
+  \coordinate (Xi) at ($(B)!0.3333!(D)$); % Ξ: BΞ = 1/3 BΔ (BΣ = 3 ΣΞ)
+  \coordinate (X)  at ($(B)!0.4000!(D)$); % X: BX = 2/5 BΔ (intersection with MN)
+  \coordinate (Th) at ($(B)!0.6000!(D)$); % Θ: BΘ = 3/5 BΔ (TRUE CENTROID!)
+  \coordinate (E)  at ($(B)!0.6667!(D)$); % E: BE = 2/3 BΔ (centroid of △ABΓ)
+
+  \fill[arch fill light] (A) -- plot[domain=-1:1, samples=70] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=70] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (B) -- (D);
+  \draw[arch main] (A) -- (B) -- (G);
+
+  % Sub-segment diameters KZ, ΛH and chords KΛ, MN, ZH
+  \draw[arch aux]    (K) -- (Z);
+  \draw[arch aux]    (L) -- (H);
+  \draw[arch aux]    (K) -- (L);
+  \draw[arch aux]    (Z) -- (H);
+  \draw[arch accent] (M) -- (N);
+
+  \foreach \pt in {A, B, G, D, K, L, Z, H} \node[arch pt] at (\pt) {};
+  \foreach \pt in {M, N, Sg, Xi, X, Th, E} \node[arch pt accent] at (\pt) {};
+
+  % Short ticks on BΔ matching Heiberg II, p. 189
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+
+  \node[arch lbl, above left=1.5pt]  at (K) {Κ};
+  \node[arch lbl, above right=1.5pt] at (L) {Λ};
+  \node[arch lbl, below left=2pt]     at (Z) {Ζ};
+  \node[arch lbl, below right=2pt]    at (H) {Η};
+  \node[arch lbl accent, left=2.5pt] at (M) {Μ};
+  \node[arch lbl accent, right=2.5pt] at (N) {Ν};
+
+  \node[arch lbl accent, above left=0.5pt]  at (Sg) {Σ};
+  \node[arch lbl accent, right=3pt]         at (Xi) {Ξ};
+  \node[arch lbl accent, below left=0.5pt]  at (X)  {Χ};
+  \node[arch lbl accent, left=3pt]          at (Th) {Θ};
+  \node[arch lbl accent, right=3pt]         at (E)  {Ε};
+\end{tikzpicture}

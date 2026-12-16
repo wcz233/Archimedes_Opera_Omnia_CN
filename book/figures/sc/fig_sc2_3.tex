@@ -1,0 +1,64 @@
+% ============================================================================
+% fig_sc2_3.tex — De Sphaera et Cylindro II, Prop. 3 (Heiberg I, p. 187)
+% Left: Great circle AΔBE (vertical diameter AB, chord ΔE ⊥ AB at Γ,
+%       right triangle AΔB with altitude ΓΔ);
+% Right: Concentric circles Θ (radius AΔ) and K (radius ΔB);
+% Bottom: Given ratio segments Z : H = AΓ : ΓB = AΔ^2 : ΔB^2 = Θ : K.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Great circle AΔBE ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.50}
+    \pgfmathsetmacro{\yG}{-0.44 * \r}
+    \pgfmathsetmacro{\xD}{sqrt(\r*\r - \yG*\yG)}
+
+    \coordinate (A) at (0,  \r);
+    \coordinate (B) at (0, -\r);
+    \coordinate (G) at (0,  \yG);
+    \coordinate (D) at (-\xD, \yG);
+    \coordinate (E) at ( \xD, \yG);
+
+    \draw[arch main]   (0,0) circle (\r);
+    \draw[arch main]   (A) -- (B);
+    \draw[arch main]   (D) -- (E);
+    \draw[arch accent] (A) -- (D) -- (B);
+
+    % Right-angle marker at Γ and Δ
+    \draw[arch right angle] (G) ++(0, 0.16) -- ++(-0.16, 0) -- ++(0, -0.16);
+    \draw[arch right angle]
+      ($(D)!0.18cm!(A)$) -- ($($(D)!0.18cm!(A)$) + ($(D)!0.18cm!(B)$) - (D)$) -- ($(D)!0.18cm!(B)$);
+
+    \foreach \pt in {A, B, G, D, E} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (A) {Α};
+    \node[arch lbl, below=2pt]        at (B) {Β};
+    \node[arch lbl, above right=1pt]  at (G) {Γ};
+    \node[arch lbl, left=2pt]         at (D) {Δ};
+    \node[arch lbl, right=2pt]        at (E) {Ε};
+  \end{scope}
+
+  % --- Right: Concentric circles Θ (radius ∝ AΔ) & K (radius ∝ ΔB) ---
+  % AΓ = 1.44*r, ΓB = 0.56*r => AΔ/ΔB = sqrt(1.44/0.56) = 1.6036
+  \begin{scope}[shift={(3.85, 0)}]
+    \def\rT{1.48}
+    \pgfmathsetmacro{\rK}{\rT / 1.6036}
+    \fill[arch fill accent] (0,0) circle (\rT);
+    \fill[white]            (0,0) circle (\rK);
+    \fill[arch fill light]  (0,0) circle (\rK);
+    \draw[arch accent]      (0,0) circle (\rT);
+    \draw[arch main]        (0,0) circle (\rK);
+    \node[arch lbl]         at (0, -0.58) {Κ};
+    \node[arch lbl accent]  at (0, -1.22) {Θ};
+  \end{scope}
+
+  % --- Bottom: Given ratio segments H and Z (Z : H = AΓ : ΓB = 1.44 : 0.56) ---
+  \begin{scope}[shift={(0.55, -2.05)}]
+    \draw[arch main]   (0, 0.00) -- (1.12, 0.00);
+    \draw[arch accent] (0, -0.45) -- (2.88, -0.45);
+    \foreach \y/\len in {0.00/1.12, -0.45/2.88} {
+      \draw[arch thin] (0, \y-0.06) -- (0, \y+0.06);
+      \draw[arch thin] (\len, \y-0.06) -- (\len, \y+0.06);
+    }
+    \node[arch lbl, left=3pt]        at (0,  0.00) {Η};
+    \node[arch lbl accent, left=3pt] at (0, -0.45) {Ζ};
+  \end{scope}
+\end{tikzpicture}

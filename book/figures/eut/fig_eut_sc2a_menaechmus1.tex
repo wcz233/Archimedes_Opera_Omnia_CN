@@ -1,0 +1,51 @@
+% ============================================================================
+% fig_eut_sc2a_menaechmus1.tex — Menaechmus's First Method (Heiberg III, p. 79)
+% Intersection of parabola y^2 = Α·x (axis ΔΗ, vertex Δ, latus rectum Α) and
+% equilateral hyperbola x·y = Α·Ε (asymptotes ΚΔ, ΔΖ) at Θ = (Γ, Β).
+% Exact progression: Α : Β : Γ : Ε = 2 : 2^(2/3) : 2^(1/3) : 1.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\u{1.15}
+  \pgfmathsetmacro{\lenE}{\u}
+  \pgfmathsetmacro{\lenG}{\u * (2^(1/3))} % 1.4489
+  \pgfmathsetmacro{\lenB}{\u * (2^(2/3))} % 1.8255
+  \pgfmathsetmacro{\lenA}{2 * \u}         % 2.30
+
+  \coordinate (D) at (0, 0);
+  \coordinate (Z) at (\lenG, 0);
+  \coordinate (H) at (3.25, 0);
+  \coordinate (K) at (0, \lenB);
+  \coordinate (T) at (\lenG, \lenB);
+
+  % Top reference segments Α, Β, Γ, Ε (matching Heiberg III, p. 79)
+  \begin{scope}[shift={(0.15, 3.35)}]
+    \draw[arch main]   (0, 0.90) -- (\lenA, 0.90) node[arch lbl, right=2pt] {Α};
+    \draw[arch accent] (0, 0.60) -- (\lenB, 0.60) node[arch lbl accent, right=2pt] {Β};
+    \draw[arch accent] (0, 0.30) -- (\lenG, 0.30) node[arch lbl accent, right=2pt] {Γ};
+    \draw[arch main]   (0, 0.00) -- (\lenE, 0.00) node[arch lbl, right=2pt] {Ε};
+  \end{scope}
+
+  % Asymptotes/axes ΚΔ and ΔΖΗ
+  \draw[arch main] (0, 2.55) -- (D) -- (H);
+
+  % Rectangle ΔΖΘΚ
+  \draw[arch aux] (Z) -- (T) -- (K);
+  \draw[arch right angle] (\lenG-0.16, 0) -- (\lenG-0.16, 0.16) -- (\lenG, 0.16);
+
+  % Parabola y^2 = Α·x (y = sqrt(2.30*x))
+  \draw[arch main, line width=0.95pt, samples=60, domain=0:2.80]
+    plot (\x, {sqrt(\lenA * \x)});
+
+  % Equilateral hyperbola x·y = Α·Ε = 2.645
+  \draw[arch accent, line width=0.95pt, samples=60, domain=0.92:2.95]
+    plot (\x, {(\lenA * \lenE) / \x});
+
+  \foreach \pt in {D, Z, H, K} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (T) {};
+
+  \node[arch lbl, below left=1pt]   at (D) {Δ};
+  \node[arch lbl, below=2pt]        at (Z) {Ζ};
+  \node[arch lbl, below=2pt]        at (H) {Η};
+  \node[arch lbl, left=2pt]         at (K) {Κ};
+  \node[arch lbl accent, above right=2pt] at (T) {Θ};
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_eut_sc2b_prop5.tex — Eutocius on SC II.5 (Heiberg III, p. 180)
+% Similar sphere segments ΕΖΗ & ΘΚΛ yield similar equivalent cones ΕΖΩ & ΘΚΨ.
+% Left circle: center Σ=(0,0), R1=1.25, Η=(0,1.25), Ο=(0,-1.25), Φ=(0,0.55), Ω=(0,1.736).
+% Right circle: center Ρ=(3.60,0), R2=1.65, Λ=(3.60,1.65), Ξ=(3.60,-1.65), Υ=(3.60,0.726), Ψ=(3.60,2.291).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Left circle ΕΗΖΟ (R1 = 1.25)
+  \def\Ra{1.25}
+  \def\yPh{0.55}
+  \pgfmathsetmacro{\xZ}{sqrt(\Ra*\Ra - \yPh*\yPh)}               % 1.1225
+  \pgfmathsetmacro{\yOm}{\yPh + (\Ra-\yPh)*(2*\Ra+\yPh)/(\Ra+\yPh)} % 1.736
+
+  \coordinate (Sig) at (0, 0);
+  \coordinate (H)   at (0, \Ra);
+  \coordinate (O)   at (0, -\Ra);
+  \coordinate (Ph)  at (0, \yPh);
+  \coordinate (E)   at (-\xZ, \yPh);
+  \coordinate (Z)   at (\xZ, \yPh);
+  \coordinate (Om)  at (0, \yOm);
+
+  \draw[arch main] (Sig) circle (\Ra);
+  \draw[arch main] (O) -- (Om);
+  \draw[arch main] (-0.09, \yOm) -- (0.09, \yOm);
+  \draw[arch main] (E) -- (Z);
+  \draw[arch aux]  (E) -- (H) -- (Z) -- (O) -- cycle;
+
+  \foreach \pt in {Sig, H, O, Ph, E, Z, Om} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]       at (Om)  {Ω};
+  \node[arch lbl, above right=1pt] at (H)   {Η};
+  \node[arch lbl, above right=1pt] at (Ph)  {Φ};
+  \node[arch lbl, right=2pt]       at (Sig) {Σ};
+  \node[arch lbl, below=2.5pt]     at (O)   {Ο};
+  \node[arch lbl, left=2pt]        at (E)   {Ε};
+  \node[arch lbl, right=2pt]       at (Z)   {Ζ};
+
+  % Right circle ΘΛΚΞ (R2 = 1.65, similar ratio 1.65/1.25 = 1.32)
+  \def\cx{3.70}
+  \def\Rb{1.65}
+  \pgfmathsetmacro{\yUp}{\yPh * \Rb / \Ra}    % 0.726
+  \pgfmathsetmacro{\xK}{sqrt(\Rb*\Rb - \yUp*\yUp)} % 1.4817
+  \pgfmathsetmacro{\yPs}{\yOm * \Rb / \Ra}    % 2.2916
+
+  \coordinate (P)  at (\cx, 0);
+  \coordinate (L)  at (\cx, \Rb);
+  \coordinate (Xi) at (\cx, -\Rb);
+  \coordinate (Up) at (\cx, \yUp);
+  \coordinate (Th) at ({\cx - \xK}, \yUp);
+  \coordinate (K)  at ({\cx + \xK}, \yUp);
+  \coordinate (Ps) at (\cx, \yPs);
+
+  \draw[arch main] (P) circle (\Rb);
+  \draw[arch main] (Xi) -- (Ps);
+  \draw[arch main] ({\cx-0.09}, \yPs) -- ({\cx+0.09}, \yPs);
+  \draw[arch main] (Th) -- (K);
+  \draw[arch aux]  (Th) -- (L) -- (K) -- (Xi) -- cycle;
+
+  \foreach \pt in {P, L, Xi, Up, Th, K, Ps} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]       at (Ps) {Ψ};
+  \node[arch lbl, above right=1pt] at (L)  {Λ};
+  \node[arch lbl, above right=1pt] at (Up) {Υ};
+  \node[arch lbl, right=2pt]       at (P)  {Ρ};
+  \node[arch lbl, below=2.5pt]     at (Xi) {Ξ};
+  \node[arch lbl, left=2pt]        at (Th) {Θ};
+  \node[arch lbl, right=2pt]       at (K)  {Κ};
+\end{tikzpicture}

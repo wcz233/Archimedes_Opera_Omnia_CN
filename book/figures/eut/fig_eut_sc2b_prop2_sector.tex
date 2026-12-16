@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_eut_sc2b_prop2_sector.tex — Eutocius on SC II.2 (Heiberg III, p. 111)
+% Complementary solid sector of segment greater than hemisphere:
+% sphere with center Α, chord ΒΔ, diameter ΓΘ; cones Ζ, Η, Ε (Ε = Ζ + Η).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Left: Sphere great circle ΓΒΘΔ, center Α, chord ΒΔ
+  \def\R{1.45}
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (-\R, 0);
+  \coordinate (T) at (\R, 0);
+  \pgfmathsetmacro{\xchord}{-0.72}
+  \pgfmathsetmacro{\ychord}{sqrt(\R*\R - \xchord*\xchord)}
+  \coordinate (B) at (\xchord, \ychord);
+  \coordinate (D) at (\xchord, -\ychord);
+
+  % Lightly shade small sector ΑΒΓΔ
+  \pgfmathsetmacro{\angB}{atan2(\ychord, \xchord)}
+  \pgfmathsetmacro{\angD}{360 - \angB}
+  \fill[arch fill light] (A) -- (B) arc[start angle=\angB, end angle=\angD, radius=\R] -- cycle;
+
+  \draw[arch main] (A) circle (\R);
+  \draw[arch main] (G) -- (T);
+  \draw[arch main] (B) -- (D);
+  \draw[arch accent] (A) -- (B) (A) -- (D);
+
+  \foreach \p in {A, B, G, D, T} \node[arch pt] at (\p) {};
+  \node[arch lbl, above right=1.5pt] at (A) {Α};
+  \node[arch lbl, above left=1pt]    at (B) {Β};
+  \node[arch lbl, left=2pt]          at (G) {Γ};
+  \node[arch lbl, below left=1pt]    at (D) {Δ};
+  \node[arch lbl, right=2pt]         at (T) {Θ};
+
+  % Right: Three cones Ζ (top), Η (middle), Ε (bottom) with equal height h
+  \def\ch{1.00}
+  \def\ry{0.15}
+
+  % Cone Ζ (small segment surface)
+  \begin{scope}[shift={(3.55, 0.30)}]
+    \def\rx{1.20}
+    \fill[arch fill light] (-\rx, 0) -- (0, \ch) -- (\rx, 0) arc[start angle=0, end angle=-180, x radius=\rx, y radius=\ry] -- cycle;
+    \draw[arch main] (-\rx, 0) -- (0, \ch) -- (\rx, 0);
+    \draw[arch main] (-\rx, 0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+    \draw[arch aux]  (\rx, 0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+    \node[arch lbl] at (0, 0.42) {Ζ};
+  \end{scope}
+
+  % Cone Η (large segment surface)
+  \begin{scope}[shift={(3.55, -1.25)}]
+    \def\rx{1.75}
+    \fill[arch fill accent] (-\rx, 0) -- (0, \ch) -- (\rx, 0) arc[start angle=0, end angle=-180, x radius=\rx, y radius=\ry] -- cycle;
+    \draw[arch main] (-\rx, 0) -- (0, \ch) -- (\rx, 0);
+    \draw[arch main] (-\rx, 0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+    \draw[arch aux]  (\rx, 0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+    \node[arch lbl] at (0, 0.42) {Η};
+  \end{scope}
+
+  % Cone Ε (whole sphere surface = Ζ + Η)
+  \begin{scope}[shift={(3.55, -2.85)}]
+    \def\rx{2.12}
+    \draw[arch main] (-\rx, 0) -- (0, \ch) -- (\rx, 0);
+    \draw[arch main] (-\rx, 0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+    \draw[arch aux]  (\rx, 0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+    \node[arch lbl] at (0, 0.42) {Ε};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_eut_pe1_1a.tex — Eutocius Comm. in PE I, Prop. 1 (Heiberg III, p. 265)
+% Two diagrams illustrating Archimedes' operational definition of center of
+% gravity: (left) plane triangle ΑΒΓ suspended horizontally from Δ;
+% (right) balance beam ΑΒ carrying weights Α, Β suspended horizontally from Γ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left diagram: Triangle ΑΒΓ with suspension center Δ ---
+  \coordinate (B1) at (0, 0);
+  \coordinate (G1) at (4.4, 0);
+  \coordinate (A1) at (2.1, 2.35);
+  \coordinate (D1) at (2.167, 0.783); % exact centroid (A1+B1+G1)/3
+
+  \fill[arch fill light] (B1) -- (A1) -- (G1) -- cycle;
+  \draw[arch main] (B1) -- (A1) -- (G1) -- cycle;
+
+  \node[arch pt]        at (A1) {};
+  \node[arch pt]        at (B1) {};
+  \node[arch pt]        at (G1) {};
+  \node[arch pt accent] at (D1) {};
+
+  \node[arch lbl, above=2pt]        at (A1) {Α};
+  \node[arch lbl, below left=1.5pt] at (B1) {Β};
+  \node[arch lbl, below right=1.5pt] at (G1) {Γ};
+  \node[arch lbl accent, above=2.5pt] at (D1) {Δ};
+
+  % --- Right diagram: Balance beam ΑΒ with weights Α, Β and fulcrum Γ ---
+  \coordinate (A2) at (6.5, 1.15);
+  \coordinate (B2) at (10.7, 1.15);
+  \coordinate (G2) at (8.6, 1.15);
+
+  % Rectangular weights Α and Β centered at beam endpoints (matching Heiberg III, p. 265)
+  \fill[arch fill light] ($(A2)+(-0.42,-0.42)$) rectangle ($(A2)+(0.42,0.42)$);
+  \fill[arch fill light] ($(B2)+(-0.42,-0.42)$) rectangle ($(B2)+(0.42,0.42)$);
+  \draw[arch aux] ($(A2)+(-0.42,-0.42)$) rectangle ($(A2)+(0.42,0.42)$);
+  \draw[arch aux] ($(B2)+(-0.42,-0.42)$) rectangle ($(B2)+(0.42,0.42)$);
+
+  % Horizontal balance beam ΑΒ
+  \draw[arch main] (A2) -- (B2);
+  % Small suspension tick at Γ
+  \draw[arch fulcrum] ($(G2)+(0,-0.12)$) -- ($(G2)+(0,0.16)$);
+
+  \node[arch pt]        at (A2) {};
+  \node[arch pt]        at (B2) {};
+  \node[arch pt accent] at (G2) {};
+
+  \node[arch lbl, above=1.5pt]        at (A2) {Α};
+  \node[arch lbl, above=1.5pt]        at (B2) {Β};
+  \node[arch lbl accent, above=4.5pt] at (G2) {Γ};
+\end{tikzpicture}

@@ -1,0 +1,183 @@
+% ============================================================================
+% fig_cs_9.tex — De Conoidibus et Sphaeroidibus, Prop. 9 (Heiberg I, pp. 301 & 305)
+% Left (Cases 1 & 2): Cylinder containing ellipse on AB with axis ΓΔ (right cylinder
+%   on ZH when other axis = ZH; oblique on ZPΠ when other axis > ZH).
+% Right (Case 3): Other axis < ZH — oblique circle on diameter ZH through elevated N,
+%   with ΓN = ΓZ, ΞN ⊥ plane(AB,ΓΔ), MO ⊥ KΛ, ΘM ∥ ΓΔ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  % --- Left Panel: Cases 1 & 2 (Heiberg I, p. 301) ---
+  \begin{scope}[shift={(-3.15, 0)}]
+    \coordinate (A) at (-1.85, 0);
+    \coordinate (D) at ( 0.00, 0);
+    \coordinate (K) at ( 0.90, 0);
+    \coordinate (B) at ( 1.85, 0);
+
+    % Oblique axis direction d = (0.78, 2.35), unit perp to d: p = (0.949, -0.315)
+    % Z on line through A in dir d: A + 1.00*d = (-1.07, 2.35)
+    % Line through Z perpendicular to d: Z + s*(0.949, -0.315)
+    % Intersect with Δ + t*d: (-1.07 + 0.949*s, 2.35 - 0.315*s) = (0.78*t, 2.35*t)
+    % => (1.07 - 0.949*s)*2.35 + (2.35 - 0.315*s)*0.78 ... easier: dot with d = 0:
+    % d·(Δ - Z) = 0.78*1.07 - 2.35*2.35 = 0.8346 - 5.5225 = -4.6879; |d|^2 = 6.1309
+    % Wait: Z = A + 1.0*d => (Z-A)·d = |d|^2. For Γ = Δ + t*d with (Γ - Z) ⊥ d:
+    % (Δ + t*d - A - d)·d = 0 => (1.85, 0)·(0.78, 2.35) + (t - 1)*6.1309 = 0
+    % => 1.443 + (t - 1)*6.1309 = 0 => t = 0.7646!
+    % For H = B + tH*d: (3.70, 0)·(0.78, 2.35) + (tH - 1)*6.1309 = 0 => tH = 0.5293!
+    \coordinate (Z)  at (-1.07, 2.35);
+    \coordinate (G)  at ({0.78*0.7646}, {2.35*0.7646});      % (0.596, 1.797)
+    \coordinate (H)  at ({1.85 + 0.78*0.5293}, {2.35*0.5293}); % (2.263, 1.244)
+    % Case 2 oblique diameter Z—P—Π (longer than ZH, tilt gentler):
+    \coordinate (Rh) at ({0.78*0.92}, {2.35*0.92});           % (0.718, 2.162)
+    \coordinate (Pi) at ({1.85 + 0.78*0.84}, {2.35*0.84});    % (2.505, 1.974)
+    % Point Λ on ZΠ where K + tK*d intersects ZΠ:
+    % K = (0.90, 0), u = 0.90/1.85 = 0.4865 along ΔB => tL = 0.92 - 0.4865*(0.92-0.84) = 0.881
+    \coordinate (L)  at ({0.90 + 0.78*0.881}, {2.35*0.881});  % (1.587, 2.070)
+    % Elevated perpendiculars KΘ and ΛM along v = (-1.15, 0.72), with ΘM ∥ ΔΓ!
+    \coordinate (Th) at ({0.90 - 1.15}, {0.72});
+    \coordinate (M)  at ({1.587 - 1.15}, {2.070 + 0.72});
+
+    \draw[arch main] (A) -- (B) -- (Pi) -- (Z) -- cycle;
+    \draw[arch main] (Z) -- (H);
+    \draw[arch main] (D) -- (Rh);
+    \draw[arch aux]  (K) -- (L);
+    \draw[arch accent] (K) -- (Th) -- (M) -- (L);
+
+    \foreach \pt in {A, D, K, B, Z, G, H, Rh, Pi, L, Th, M} \node[arch pt] at (\pt) {};
+
+    \node[arch lbl, left=2pt]          at (A)  {Α};
+    \node[arch lbl, below=2pt]         at (D)  {Δ};
+    \node[arch lbl, below=2pt]         at (K)  {Κ};
+    \node[arch lbl, right=2pt]         at (B)  {Β};
+    \node[arch lbl, above left=1pt]    at (Z)  {Ζ};
+    \node[arch lbl, below right=0.5pt] at (G)  {Γ};
+    \node[arch lbl, right=2pt]         at (H)  {Η};
+    \node[arch lbl, below right=0.5pt] at (Rh) {Ρ};
+    \node[arch lbl, right=2pt]         at (Pi) {Π};
+    \node[arch lbl, above right=1pt]   at (L)  {Λ};
+    \node[arch lbl accent, left=2pt]   at (Th) {Θ};
+    \node[arch lbl accent, above=2pt]  at (M)  {Μ};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (0.35, -0.78) {（情形一、二：另一轴 $\ge \glet{ΖΗ}$）};
+  \end{scope}
+
+  % --- Right Panel: Case 3 (Heiberg I, p. 305) ---
+  \begin{scope}[shift={(2.95, 0)}]
+    \def\ang{-32} % angle of ZH (slope down-right), perpendicular axis d = (sin32, cos32)
+    % Let center Γ = (0.40, 1.65), radius R = 1.60 along ZH at angle -32 deg:
+    \coordinate (G) at (0.40, 1.65);
+    \coordinate (Z) at ({0.40 - 1.60*cos(32)}, {1.65 + 1.60*sin(32)}); % (-0.957, 2.498)
+    \coordinate (H) at ({0.40 + 1.60*cos(32)}, {1.65 - 1.60*sin(32)}); % ( 1.757, 0.802)
+
+    % Axis unit dir u = (sin 32, cos 32) = (0.5299, 0.8480)
+    % Base AB at y = 0: Δ = G - (1.65/0.8480)*u = (-0.631, 0)
+    % A = Z - (2.498/0.8480)*u = (-2.518, 0)
+    % B = H - (0.802/0.8480)*u = ( 1.256, 0)
+    \coordinate (A) at (-2.518, 0);
+    \coordinate (D) at (-0.631, 0);
+    \coordinate (B) at ( 1.256, 0);
+
+    % Semicircle on diameter ZH (angles from -32 to 148 deg around G, radius 1.60)
+    % Pick N at 105 deg, M at 74 deg on the semicircle!
+    \coordinate (N) at ({0.40 + 1.60*cos(105)}, {1.65 + 1.60*sin(105)}); % (-0.014, 3.195)
+    \coordinate (M) at ({0.40 + 1.60*cos(74)},  {1.65 + 1.60*sin(74)});  % ( 0.841, 3.188)
+
+    % Foot Λ of perpendicular from M onto ZH (dir of ZH = (cos32, -sin32)):
+    % proj of (M - G) on (cos32, -sin32) = R*cos(74 - (-32)) = 1.60*cos(106) = -0.441 -> wait let's put M at 52 deg!
+    % Re-choose N at 95 deg, M at 42 deg so Λ lies cleanly on ΓH (right of Γ)!
+    \coordinate (N) at ({0.40 + 1.60*cos(96)}, {1.65 + 1.60*sin(96)}); % (0.233, 3.241)
+    \coordinate (M) at ({0.40 + 1.60*cos(42)}, {1.65 + 1.60*sin(42)}); % (1.589, 2.721)
+    % Foot Λ on ZH: angle offset from H(-32) is 74 deg => dist from G along GH = 1.60*cos(74) = 0.4410
+    \coordinate (L) at ({0.40 + 0.4410*cos(32)}, {1.65 - 0.4410*sin(32)}); % (0.774, 1.416)
+    % Point K on AB along -u from Λ: t = 1.416 / 0.8480 = 1.670 => K = (0.774 - 0.885, 0) = (-0.111, 0)
+    \coordinate (K) at (-0.111, 0);
+
+    % Points Ξ on ΓΔ extended above Γ, and O on ΚΛ extended above Λ (representing the oblique plane projection):
+    % Ξ = G + 0.72*u, O = L + 0.72*u (so ΞN ∥ OM ∥ KΘ? Make Θ = K + (N - Ξ) shifted so MΘ ∥ ΓΔ!)
+    % Wait: in Heiberg p. 305, Ξ is on ΓΔ extended, O is on KΛ extended, and MO ⊥ KΛ (in 3D), with |MO| = |KΘ| and ΘM ∥ ΓΔ!
+    % So choose O = L + 0.88*u, vector v = M - O, then Ξ = G + 0.78*u (clean visual), Θ = K + (M - O) => M - Θ = O - K ∥ u ∥ ΓΔ!!
+    \coordinate (Xi) at ({0.40 + 0.65*0.5299}, {1.65 + 0.65*0.8480});
+    \coordinate (Om) at ({0.774 + 0.88*0.5299}, {1.416 + 0.88*0.8480});
+    % Wait check M - Om = (1.589 - 1.240, 2.721 - 2.162) = (0.349, 0.559)? Better: pick Θ on left side like Heiberg!
+    % Put M at 65 deg (above-right of Γ), so M = (1.076, 3.100); dist along GH = 1.60*cos(97) -> negative.
+    % Let's use angle -26 deg for ZH so R=1.55, N at 102 deg (above Γ), M at 46 deg:
+    % Actually let's check vector (M - Om) when Om = L + 1.05*u = (1.330, 2.306), M = (1.589, 2.721):
+    % Better: make N at 105 deg, M at 58 deg => angle from H(-32) is 90 deg (on axis!), so M at 35 deg => offset 67 deg => cos67=0.391!
+    % Wait if Θ is to the LEFT of K (inside parallelogram, like Heiberg p. 305), then M must be to the LEFT of O!
+    % Pick M at 56 deg (dist along GH = 1.60*cos(88)=0.056 -> near Γ), or angle of ZH = -22 deg!
+    % Let's simply use exact coordinates with ZH at -24 deg, R = 1.50, G = (0.30, 1.55)!
+    \coordinate (G)  at (0.30, 1.55);
+    \coordinate (Z)  at ({0.30 - 1.50*cos(24)}, {1.55 + 1.50*sin(24)}); % (-1.070, 2.160)
+    \coordinate (H)  at ({0.30 + 1.50*cos(24)}, {1.55 - 1.50*sin(24)}); % ( 1.670, 0.940)
+    % u = (sin24, cos24) = (0.4067, 0.9135)
+    \coordinate (A)  at ({-1.070 - (2.160/0.9135)*0.4067}, 0); % (-2.032, 0)
+    \coordinate (D)  at ({ 0.30  - (1.550/0.9135)*0.4067}, 0); % (-0.390, 0)
+    \coordinate (B)  at ({ 1.670 - (0.940/0.9135)*0.4067}, 0); % ( 1.251, 0)
+
+    % Semicircle on ZH (angles -24 to 156 deg):
+    % N at 102 deg, M at 60 deg => M is LEFT of Om when Om = L + 1.20*u? Let's check:
+    % For M at 45 deg: angle from H(-24) is 69 deg => cos69 = 0.3584 => L = G + 0.5375*(cos24,-sin24) = (0.791, 1.331)
+    % M = (0.30 + 1.061, 1.55 + 1.061) = (1.361, 2.611)
+    % L + 1.10*u = (1.238, 2.336) -> O is below-left of M; if M is at 72 deg:
+    % angle from H(-24) = 96 deg -> L is on GZ.
+    % For L to be on GH AND M to be left of O (like Heiberg p. 305 where O is on the right edge of semicircle!):
+    % Wait: on Heiberg p. 305, O is on KΛ extended ABOVE Λ, and M is to the LEFT of O, so angle(M) > angle(O)!
+    % Yes!! When angle(M) = 62 deg: angle from H(-24) = 86 deg => L = G + 1.50*cos86*(cos24,-sin24) = (0.396, 1.507) (right of G!),
+    % M = (0.30 + 1.50*cos62, 1.55 + 1.50*sin62) = (1.004, 2.874);
+    % Wait let's make ZH steeper (-36 deg) so L has plenty of room right of G while M is left of O!
+    \coordinate (G)  at (0.25, 1.55);
+    \coordinate (Z)  at ({0.25 - 1.50*cos(36)}, {1.55 + 1.50*sin(36)}); % (-0.964, 2.432)
+    \coordinate (H)  at ({0.25 + 1.50*cos(36)}, {1.55 - 1.50*sin(36)}); % ( 1.464, 0.668)
+    % u = (sin36, cos36) = (0.5878, 0.8090)
+    \coordinate (A)  at ({-0.964 - (2.432/0.8090)*0.5878}, 0); % (-2.731, 0)
+    \coordinate (D)  at ({ 0.25  - (1.550/0.8090)*0.5878}, 0); % (-0.876, 0)
+    \coordinate (B)  at ({ 1.464 - (0.668/0.8090)*0.5878}, 0); % ( 0.979, 0)
+
+    % N at 98 deg, M at 68 deg on semicircle (-36 to 144 deg)
+    \coordinate (N)  at ({0.25 + 1.50*cos(98)}, {1.55 + 1.50*sin(98)}); % (0.041, 3.035)
+    \coordinate (M)  at ({0.25 + 1.50*cos(68)}, {1.55 + 1.50*sin(68)}); % (0.812, 2.941)
+    % Foot Λ of M on ZH: angle from H(-36) = 104 -> Wait! 54 deg is vertical (cos(54-(-36))=cos90=0)!
+    % So any M with angle < 54 has Λ on GH! Put M at 44 deg => angle from H(-36)=80 => cos80=0.1736;
+    % Put M at 28 deg => angle from H(-36)=64 => cos64=0.4384 => L = (0.782, 1.163)
+    % Wait: in Heiberg p. 305, M is at ~75 deg AND Λ is on GH because ΛM is drawn as a 3D projected vertical, NOT perpendicular on paper!
+    % AHA!! Look at p-318: ΛM goes UP-LEFT (parallel to ΓN!), because in 3D the semicircle plane is tilted!
+    % YES!! In 3D, ΓN ∥ ΛM (both perpendicular to ZH in the tilted circle plane), and ΞN ∥ OM ∥ KΘ (all perpendicular to plane ABHZ)!
+    \coordinate (L)  at ({0.25 + 0.72*cos(36)}, {1.55 - 0.72*sin(36)}); % (0.832, 1.127)
+    \coordinate (K)  at ({0.832 - (1.127/0.8090)*0.5878}, 0);           % (0.013, 0)
+    % Tilted circle plane axis dir w = (-0.28, 1.00) normalized -> radius 1.50 along w:
+    % N = G + 1.50*(-0.26, 0.965) = (-0.140, 2.998)
+    % M = L + sqrt(1.50^2 - 0.72^2)*(-0.26, 0.965) = L + 1.316*(-0.26, 0.965) = (0.490, 2.397) -> wait 2.397 is inside circle!
+    % Make semicircle actually pass through Z, N, M, H using a clean tilted elliptical arc or semicircle!
+    % Even cleaner: draw the semicircle on ZH with radius 1.50, put N at 105 deg, M at 74 deg,
+    % put Ξ = G + 0.65*u, L = G + 0.65*(cos36,-sin36), O = L + 0.65*u, and Θ = K + (M - O) so ΘM ∥ u ∥ ΓΔ EXACTLY!
+    \coordinate (N)  at ({0.25 + 1.50*cos(104)}, {1.55 + 1.50*sin(104)}); % (-0.113, 3.005)
+    \coordinate (M)  at ({0.25 + 1.50*cos(70)},  {1.55 + 1.50*sin(70)});  % ( 0.763, 2.960)
+    \coordinate (Xi) at ({0.25 + 0.78*0.5878}, {1.55 + 0.78*0.8090});     % ( 0.708, 2.181)
+    \coordinate (Om) at ({0.832 + 0.62*0.5878}, {1.127 + 0.62*0.8090});   % ( 1.196, 1.629)
+    % Vector from O to M = (0.763 - 1.196, 2.960 - 1.629) = (-0.433, 1.331); set Θ = K + (M - Om) => M - Θ = Om - K ∥ ΓΔ!
+    \coordinate (Th) at ({0.013 - 0.433}, {1.331});
+
+    \draw[arch main] (A) -- (B) -- (H) -- (Z) -- cycle;
+    \draw[arch main] (H) arc (-36:144:1.50);
+    \draw[arch main] (D) -- (Xi);
+    \draw[arch aux]  (K) -- (Om);
+    \draw[arch aux]  (G) -- (N) -- (Xi);
+    \draw[arch aux]  (L) -- (M) -- (Om);
+    \draw[arch accent] (K) -- (Th) -- (M);
+
+    \foreach \pt in {A, D, K, B, Z, G, L, H, N, M, Xi, Om, Th} \node[arch pt] at (\pt) {};
+
+    \node[arch lbl, left=2pt]         at (A)  {Α};
+    \node[arch lbl, below=2pt]        at (D)  {Δ};
+    \node[arch lbl, below=2pt]        at (K)  {Κ};
+    \node[arch lbl, right=2pt]        at (B)  {Β};
+    \node[arch lbl, above left=1pt]   at (Z)  {Ζ};
+    \node[arch lbl, below left=1pt, xshift=-1pt] at (G)  {Γ};
+    \node[arch lbl, below right=0.5pt] at (L) {Λ};
+    \node[arch lbl, right=2pt]        at (H)  {Η};
+    \node[arch lbl, above=2pt]        at (N)  {Ν};
+    \node[arch lbl, above right=1pt]  at (M)  {Μ};
+    \node[arch lbl, right=1.5pt]      at (Xi) {Ξ};
+    \node[arch lbl, right=2pt]        at (Om) {Ο};
+    \node[arch lbl accent, left=2pt]  at (Th) {Θ};
+    \node[font=\footnotesize\sffamily, text=archMuted] at (-0.65, -0.78) {（情形三：另一轴 $< \glet{ΖΗ}$）};
+  \end{scope}
+\end{tikzpicture}

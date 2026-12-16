@@ -1,0 +1,54 @@
+% ============================================================================
+% fig_eut_pe2_8.tex — Eutocius Comm. in PE II, Prop. 8 (Heiberg III, p. 293)
+% Eutocius's proof of Archimedes' missing end-lemma (sign ☉): in parabola ΑΒΓ
+% with diameter ΒΔ and chord ΑΒ bisected at Ζ, the parallel sub-diameter ΕΖ
+% satisfies ΒΔ = 4 ΒΗ = 4 ΕΖ (since ΑΔ = 2 ΖΘ = 2 ΕΗ => ΒΔ = 4 ΒΗ, while
+% ΒΔ = 2 ΒΘ => ΗΘ = ΒΗ = ΕΖ).
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\a{2.6}
+  \def\h{4.6}
+
+  % Exact parabola x(t) = t*a, y(t) = h*(1 - t^2)
+  \coordinate (A)  at (-\a, 0);
+  \coordinate (D)  at (0, 0);
+  \coordinate (G)  at (\a, 0);
+  \coordinate (B)  at (0, \h);
+
+  % Midpoint Ζ of ΑΒ (t = -1/2, y = h/2), vertex Ε on parabola (t = -1/2, y = 3h/4)
+  \coordinate (Z)  at ({-0.5*\a}, {0.50*\h});
+  \coordinate (E)  at ({-0.5*\a}, {0.75*\h});
+  \coordinate (E0) at ({-0.5*\a}, 0); % foot on ΑΔ (drawn in Heiberg III, p. 293)
+
+  % Ordinate feet Η and Θ on diameter ΒΔ
+  \coordinate (H)  at (0, {0.75*\h});
+  \coordinate (Th) at (0, {0.50*\h});
+
+  \fill[arch fill light]
+    (A) -- plot[domain=-1:1, samples=70] ({\x*\a}, {(1 - \x*\x)*\h}) -- (D) -- cycle;
+  \draw[arch main, domain=-1:1, samples=70]
+    plot ({\x*\a}, {(1 - \x*\x)*\h});
+
+  % Main diameter ΒΔ, ordinate ΑΔ, chord ΑΒ
+  \draw[arch main] (B) -- (D);
+  \draw[arch main] (A) -- (D);
+  \draw[arch main] (A) -- (B);
+
+  % Sub-diameter ΕΖ (extended to base ΑΔ as in Heiberg) and ordinates ΕΗ, ΖΘ
+  \draw[arch accent] (E) -- (Z);
+  \draw[arch aux]    (Z) -- (E0);
+  \draw[arch aux]    (E) -- (H);
+  \draw[arch aux]    (Z) -- (Th);
+
+  \foreach \pt in {A, B, G, D, H, Th} \node[arch pt] at (\pt) {};
+  \foreach \pt in {E, Z} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1.5pt]  at (A)  {Α};
+  \node[arch lbl, below=2pt]         at (D)  {Δ};
+  \node[arch lbl, below right=1.5pt] at (G)  {Γ};
+  \node[arch lbl, above right=1.5pt] at (B)  {Β};
+  \node[arch lbl accent, left=2.5pt] at (E)  {Ε};
+  \node[arch lbl accent, left=2.5pt] at (Z)  {Ζ};
+  \node[arch lbl, right=2.5pt]       at (H)  {Η};
+  \node[arch lbl, right=2.5pt]       at (Th) {Θ};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+% ============================================================================
+% fig_pe1_10_alt.tex — De Planorum Aequilibriis I, Prop. 10 Alternative Proof
+% (Heiberg II, p. 145): Diagonal ΔB splits ABΓΔ into congruent triangles ABΔ,
+% BΔΓ whose centers of gravity E, Z satisfy EΘ = ΘZ on midpoint Θ of ΔB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\W{5.4}
+  \def\H{2.4}
+
+  % Corners matching Heiberg II, p. 145: A top-left, B top-right, Δ bottom-left, Γ bottom-right
+  \coordinate (A) at (0, \H);
+  \coordinate (B) at (\W, \H);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\W, 0);
+
+  \coordinate (T) at (0.5*\W, 0.5*\H);
+  % Centroids of triangles ABΔ and BΔΓ lie at 1/3 along AΓ from Θ (exact!)
+  \coordinate (E) at ($(A)!0.3333!(G)$);
+  \coordinate (Z) at ($(G)!0.3333!(A)$);
+
+  \fill[arch fill light] (D) rectangle (B);
+  \draw[arch main] (D) rectangle (B);
+  \draw[arch main] (D) -- (B);
+  \draw[arch accent] (A) -- (G);
+
+  % Short ticks at E and Z matching Heiberg II, p. 145
+  \foreach \pt in {A, B, D, G} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (E) {};
+  \node[arch pt accent] at (Z) {};
+  \node[arch pt accent] at (T) {};
+
+  \node[arch lbl, above left=1.5pt]  at (A) {Α};
+  \node[arch lbl, above right=1.5pt] at (B) {Β};
+  \node[arch lbl, below left=1.5pt]  at (D) {Δ};
+  \node[arch lbl, below right=1.5pt] at (G) {Γ};
+  \node[arch lbl accent, below left=2pt]  at (E) {Ε};
+  \node[arch lbl accent, below=4pt]       at (T) {Θ};
+  \node[arch lbl accent, above right=2pt] at (Z) {Ζ};
+\end{tikzpicture}

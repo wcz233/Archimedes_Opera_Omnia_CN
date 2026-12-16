@@ -1,0 +1,86 @@
+% ============================================================================
+% fig_sl_21.tex — 《论螺线》命题 21（Heiberg II, p. 76）
+% 第一周螺线外切与内接等角相似扇形逼近图（差量恰等于最大外切扇形 ΘΑΚ）
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{1.85} % 第一圆半径 = ΘΑ
+  \coordinate (Th) at (0, 0);
+  \coordinate (A)  at (\a, 0);
+  \coordinate (H)  at (-\a, 0);
+  \coordinate (I)  at (0, \a);
+  \coordinate (Z)  at (0, -\a);
+
+  % 第一圆 ΖΗΙΑ 与正交直径 ΑΗ, ΖΙ
+  \draw[arch main, line width=0.88pt] (Th) circle (\a);
+  \draw[arch main] (H) -- (A);
+  \draw[arch main] (Z) -- (I);
+
+  % 第一周顺时针螺线 Θ–Δ–Γ–Β–...–Α（从极角 0° 顺时针转至 360°）
+  \draw[arch accent, line width=1.08pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 取第四象限（其实为右上第一象限，顺时针 270°..360°，即标准极角 90°..0°）4 等分（每步 22.5°）
+  % 射线角度（顺时针转角 t = 337.5, 315, 292.5, 270 -> 标准极角 22.5, 45, 67.5, 90；以及左侧 112.5° 即 t=247.5°）
+  \foreach \ang in {22.5, 45, 67.5, 112.5} {
+    \draw[arch aux] (Th) -- ({\a*cos(\ang)}, {\a*sin(\ang)});
+  }
+
+  % 绘制右上象限 4 个等角扇形的外切弧（高亮）与内接弧（虚/浅色）
+  % 顺时针转角：t_0=360 (ang=0, r=a), t_1=337.5 (ang=22.5, r=15a/16), t_2=315 (ang=45, r=14a/16), t_3=292.5 (ang=67.5, r=13a/16), t_4=270 (ang=90, r=12a/16)
+  % 对每个扇形 [ang_next, ang_prev]（顺时针前进）：外切半径为较大极径，内接半径为较小极径
+  \foreach \k/\aL/\aR in {1/22.5/0, 2/45/22.5, 3/67.5/45, 4/90/67.5} {
+    \pgfmathsetmacro{\rIn}{\a * (16 - \k) / 16}
+    \pgfmathsetmacro{\rOut}{\a * (17 - \k) / 16}
+    % 外切圆弧（从 aL 到 aR）
+    \draw[arch accent, line width=0.8pt] ({\rOut*cos(\aL)}, {\rOut*sin(\aL)}) arc (\aL:\aR:\rOut);
+    % 内接圆弧（从 aL 到 aR）
+    \draw[arch main, line width=0.65pt]  ({\rIn*cos(\aL)},  {\rIn*sin(\aL)})  arc (\aL:\aR:\rIn);
+  }
+  % 在左上侧多绘一内接弧（t_5 = 247.5 -> r = 11a/16，对齐海伯格原图 Τ–Β）
+  \pgfmathsetmacro{\rFive}{\a * 11 / 16}
+  \pgfmathsetmacro{\rFour}{\a * 12 / 16}
+  \draw[arch accent, line width=0.8pt] ({\rFour*cos(112.5)}, {\rFour*sin(112.5)}) arc (112.5:90:\rFour);
+
+  % 高亮差量扇形 ΘΑΚ（ang 0..22.5, 半径 a）
+  \fill[arch fill accent] (Th) -- (A) arc (0:22.5:\a) -- cycle;
+
+  % 关键标点（严格按海伯格原图 p. 76 字母配置）
+  \pgfmathsetmacro{\rL}{\a*15/16}
+  \pgfmathsetmacro{\rN}{\a*14/16}
+  \pgfmathsetmacro{\rX}{\a*13/16}
+  \pgfmathsetmacro{\rT}{\a*12/16}
+  \coordinate (K)  at ({\a*cos(22.5)},  {\a*sin(22.5)});
+  \coordinate (M)  at ({\rL*cos(45)},   {\rL*sin(45)});
+  \coordinate (P)  at ({\rN*cos(67.5)}, {\rN*sin(67.5)});
+  \coordinate (T)  at ({\rT*cos(90)},   {\rT*sin(90)});
+  \coordinate (L)  at ({\rL*cos(22.5)}, {\rL*sin(22.5)});
+  \coordinate (O)  at (\rL, 0);
+  \coordinate (N)  at ({\rN*cos(45)},   {\rN*sin(45)});
+  \coordinate (Pi) at ({\rN*cos(22.5)}, {\rN*sin(22.5)});
+  \coordinate (X)  at ({\rX*cos(67.5)}, {\rX*sin(67.5)});
+  \coordinate (S)  at ({\rX*cos(45)},   {\rX*sin(45)});
+  \coordinate (B)  at ({\rFive*cos(112.5)}, {\rFive*sin(112.5)});
+  \coordinate (G)  at ({-\a*0.5}, 0);
+  \coordinate (D)  at (0, {-\a*0.25});
+
+  \foreach \p in {Th, A, H, I, Z, K, L, O, N, X, T} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, right=2pt] at (A) {Α};
+  \node[arch lbl, left=2pt] at (B) {Β};
+  \node[arch lbl, below left=1pt] at (G) {Γ};
+  \node[arch lbl, below left=1pt] at (D) {Δ};
+  \node[arch lbl, below=2pt] at (Z) {Ζ};
+  \node[arch lbl, left=2pt] at (H) {Η};
+  \node[arch lbl, below left=1pt] at (Th) {Θ};
+  \node[arch lbl, above=2pt] at (I) {Ι};
+  \node[arch lbl accent, above right=1pt] at (K) {Κ};
+  \node[arch lbl, below right=0pt] at (L) {Λ};
+  \node[arch lbl, above right=0pt] at (M) {Μ};
+  \node[arch lbl, below right=0pt] at (N) {Ν};
+  \node[arch lbl, below=2pt] at (O) {Ο};
+  \node[arch lbl, below=2pt] at (Pi) {Π};
+  \node[arch lbl, above right=0pt] at (P) {Ρ};
+  \node[arch lbl, below=1pt] at (S) {Σ};
+  \node[arch lbl, above left=0pt] at (T) {Τ};
+  \node[arch lbl, below=1pt] at (X) {Χ};
+\end{tikzpicture}

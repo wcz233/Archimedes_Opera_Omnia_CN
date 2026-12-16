@@ -1,0 +1,40 @@
+% ============================================================================
+% fig_pe1_10.tex — De Planorum Aequilibriis I, Prop. 10 (Heiberg II, p. 144)
+% Center of gravity of parallelogram ABΓΔ at intersection Θ of midlines EZ, KΛ
+% (which coincides with the intersection of the diagonals).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\W{5.4}
+  \def\H{2.6}
+
+  \coordinate (A) at (0, \H);
+  \coordinate (B) at (\W, \H);
+  \coordinate (G) at (0, 0);
+  \coordinate (D) at (\W, 0);
+
+  \coordinate (E) at (0.5*\W, \H);
+  \coordinate (Z) at (0.5*\W, 0);
+  \coordinate (K) at (0, 0.5*\H);
+  \coordinate (L) at (\W, 0.5*\H);
+  \coordinate (T) at (0.5*\W, 0.5*\H);
+
+  \fill[arch fill light] (G) rectangle (B);
+  \draw[arch main] (G) rectangle (B);
+  \draw[arch main] (E) -- (Z);
+  \draw[arch main] (K) -- (L);
+  \draw[arch dash] (A) -- (D);
+  \draw[arch dash] (B) -- (G);
+
+  \foreach \pt in {A, B, G, D, E, Z, K, L} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (T) {};
+
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl, above=2pt]        at (B) {Β};
+  \node[arch lbl, left=2.5pt]       at (K) {Κ};
+  \node[arch lbl, right=2.5pt]      at (L) {Λ};
+  \node[arch lbl, below=2pt]        at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (Z) {Ζ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl accent, above right=2pt] at (T) {Θ};
+\end{tikzpicture}

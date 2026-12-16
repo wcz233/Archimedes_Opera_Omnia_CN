@@ -1,0 +1,33 @@
+% ============================================================================
+% fig_pe1_4.tex — De Planorum Aequilibriis I, Prop. 4 (Heiberg II, p. 131)
+% Two equal magnitudes A, B with midpoint Γ of AB and assumed off-center Δ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Two congruent rectangular magnitudes A and B
+  \fill[arch fill light] (-0.58, -1.05) rectangle (0.58, 1.05);
+  \draw[arch main] (-0.58, -1.05) rectangle (0.58, 1.05);
+
+  \fill[arch fill light] (4.42, -1.05) rectangle (5.58, 1.05);
+  \draw[arch main] (4.42, -1.05) rectangle (5.58, 1.05);
+
+  \coordinate (A) at (0, 0);
+  \coordinate (D) at (1.55, 0);
+  \coordinate (G) at (2.5, 0);
+  \coordinate (B) at (5.0, 0);
+
+  \draw[arch main] (A) -- (B);
+
+  % Tick marks faithfully matching Heiberg II, p. 131
+  \foreach \pt in {A, D, G, B} {
+    \draw[arch aux] (\pt) ++(0, -0.10) -- ++(0, 0.20);
+  }
+  \node[arch pt] at (A) {};
+  \node[arch pt] at (B) {};
+  \node[arch pt accent] at (G) {};
+  \node[arch pt] at (D) {};
+
+  \node[arch lbl, above=4pt] at (A) {Α};
+  \node[arch lbl, above=4pt] at (D) {Δ};
+  \node[arch lbl accent, above=4pt] at (G) {Γ};
+  \node[arch lbl, above=4pt] at (B) {Β};
+\end{tikzpicture}

@@ -1,0 +1,57 @@
+% ============================================================================
+% fig_la_1.tex — Liber Assumptorum, Prop. 1 (Heiberg II, p. 510)
+% Two internally tangent circles AEB (center F), CED (center G) at E,
+% parallel diameters AB, CD, auxiliary line DH || GF, straight line EDB.
+% Exact geometry: R = 2.5, r = 1.1, E = (0, 2.5), D = (1.1, 1.4), B = (2.5, 0).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.5}
+  \def\r{1.1}
+
+  \coordinate (F) at (0, 0);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (E) at (0, \R);
+  \coordinate (G) at (0, \R - \r);
+  \coordinate (C) at (-\r, \R - \r);
+  \coordinate (D) at (\r, \R - \r);
+  \coordinate (H) at (\r, 0);
+
+  % Circles
+  \draw[arch main] (F) circle (\R);
+  \draw[arch main] (G) circle (\r);
+
+  % Parallel diameters AB, CD and line of centers FGE
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (C) -- (D);
+  \draw[arch aux] (F) -- (E);
+
+  % Auxiliary parallel DH || GF
+  \draw[arch dash] (D) -- (H);
+
+  % Collinear chord EDB
+  \draw[arch accent] (E) -- (B);
+
+  % Right-angle marks at G, F, H (matching the special-case proof in the text)
+  \draw[arch right angle] ($(G)+(0,0.18)$) -- ($(G)+(0.18,0.18)$) -- ($(G)+(0.18,0)$);
+  \draw[arch right angle] ($(F)+(0,0.18)$) -- ($(F)+(0.18,0.18)$) -- ($(F)+(0.18,0)$);
+  \draw[arch right angle] ($(H)+(0,0.18)$) -- ($(H)+(0.18,0.18)$) -- ($(H)+(0.18,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (E) {};
+  \node[arch pt accent] at (D) {};
+  \node[arch pt accent] at (B) {};
+
+  % Exact Heiberg II, p. 510 Latin labels (upright roman)
+  \node[font=\small, text=archInk, above left=1.5pt]    at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archCrimson, below right=1pt] at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, left=2pt]            at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archCrimson, above right=1pt] at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archCrimson, above=2pt]       at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, below=2pt]           at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, below left=1pt]      at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, below=2pt]           at (H) {$\mathrm{H}$};
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_sc1_33.tex — De Sphaera et Cylindro I, Prop. 33 (Heiberg I, p. 123)
+% Great circle EZHΘ with similar inscribed and circumscribed regular 4n-gons,
+% three geometric-progression segments B, Δ, Γ (B : Δ = Δ : Γ), and circle A
+% (= 4 * great circle).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Three segments B > Δ > Γ ---
+  \begin{scope}[shift={(0, -0.3)}]
+    \draw[arch main]   (0.0, 0) -- (0.0, 2.35);
+    \draw[arch accent] (0.5, 0) -- (0.5, 1.98);
+    \draw[arch main]   (1.0, 0) -- (1.0, 1.67);
+    \foreach \x/\h in {0.0/2.35, 0.5/1.98, 1.0/1.67} {
+      \draw[arch thin] (\x-0.06, 0) -- (\x+0.06, 0);
+      \draw[arch thin] (\x-0.06, \h) -- (\x+0.06, \h);
+    }
+    \node[arch lbl, above=2pt]        at (0.0, 2.35) {Β};
+    \node[arch lbl accent, above=2pt] at (0.5, 1.98) {Δ};
+    \node[arch lbl, above=2pt]        at (1.0, 1.67) {Γ};
+    \node[font=\scriptsize, text=archMuted] at (0.5, -0.45) {$\glet{Β}:\glet{Δ}=\glet{Δ}:\glet{Γ}$};
+  \end{scope}
+
+  % --- Middle: Great circle EZHΘ with inscribed & circumscribed 8-gons ---
+  \begin{scope}[shift={(3.55, 0.85)}]
+    \def\r{1.55}
+    \pgfmathsetmacro{\R}{\r / cos(22.5)}
+    \draw[arch accent]
+      (0:\R) -- (45:\R) -- (90:\R) -- (135:\R) -- (180:\R) -- (225:\R) -- (270:\R) -- (315:\R) -- cycle;
+    \draw[arch main] (0,0) circle (\r);
+    \draw[arch main]
+      (0:\r) -- (45:\r) -- (90:\r) -- (135:\r) -- (180:\r) -- (225:\r) -- (270:\r) -- (315:\r) -- cycle;
+
+    \node[arch lbl] at (180:1.25) {Ε};
+    \node[arch lbl] at ( 90:1.25) {Ζ};
+    \node[arch lbl] at (  0:1.25) {Η};
+    \node[arch lbl] at (270:1.25) {Θ};
+    \node[font=\scriptsize, text=archMuted] at (0, -2.05) {大圆 \glet{ΕΖΗΘ} 及其内外相似多边形};
+  \end{scope}
+
+  % --- Right: Circle A (= 4 * great circle EZHΘ) ---
+  \begin{scope}[shift={(7.55, 0.85)}]
+    \fill[arch fill accent] (0,0) circle (1.70);
+    \draw[arch accent] (0,0) circle (1.70);
+    \node[arch lbl accent] at (0,0) {Α};
+    \node[font=\scriptsize, text=archMuted] at (0, -2.05) {圆 \glet{Α} $= 4\times$大圆 \glet{ΕΖΗΘ}};
+  \end{scope}
+\end{tikzpicture}

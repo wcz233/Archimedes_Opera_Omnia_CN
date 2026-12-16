@@ -1,0 +1,33 @@
+% ============================================================================
+% fig_qp_17.tex — Quadratura Parabolae, Prop. 17 (Heiberg II, p. 301)
+% Tangent triangle BΔΓ (BΔ ∥ axis, ΓΔ tangent at Γ), diameter EΘK from midpoint E
+% of BΓ (so EΘ = ΘK = 1/4 BΔ), inscribed triangle BΘΓ = 1/4 ΔBΔΓ,
+% hence parabolic segment BΘΓ (= 1/3 ΔBΔΓ) = 4/3 ΔBΘΓ!
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.80}
+  \def\H{4.00}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (E) at (\L/2, 0);
+  \coordinate (G) at (\L, 0);
+  \coordinate (D) at (0, -\H);
+  \coordinate (K) at (\L/2, -\H/2);
+  \coordinate (T) at (\L/2, -\H/4);
+
+  \fill[arch fill accent] (0,0) -- plot[domain=0:\L, samples=60] (\x, {-\H*(\x/\L)*(1 - \x/\L)}) -- (\L, 0) -- cycle;
+  \fill[arch fill light]  (B) -- (T) -- (G) -- cycle;
+
+  \draw[arch main]   (B) -- (D) -- (G) -- cycle;
+  \draw[arch main]   (E) -- (K);
+  \draw[arch main]   (B) -- (T) -- (G);
+  \draw[arch accent, domain=0:\L, samples=60] plot (\x, {-\H*(\x/\L)*(1 - \x/\L)});
+
+  \foreach \pt in {B, E, G, D, K, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl, above right=1pt]  at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below right=1pt]  at (K) {Κ};
+  \node[arch lbl accent, below left=1pt] at (T) {Θ};
+\end{tikzpicture}

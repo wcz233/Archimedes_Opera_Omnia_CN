@@ -1,0 +1,89 @@
+% ============================================================================
+% fig_fb2_8b.tex — De Corporibus Fluitantibus II, Prop. 8, Fig. 2 (tilt < angle Β, Heiberg II, p. 377)
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Auxiliary construction cleanly above paraboloid ---
+  \coordinate (aB)   at (-4.300, 5.350);
+  \coordinate (aPsi) at (-4.031, 5.350);
+  \coordinate (aR)   at (-3.181, 5.350);
+  \coordinate (aT)   at (-2.621, 5.350);
+  \coordinate (aK)   at (-2.033, 5.350);
+  \coordinate (aD)   at (-0.900, 5.350);
+  \coordinate (aE)   at (-4.031, 5.882);
+  \draw[arch main] (aB) -- (aD);
+  \draw[arch main] (aB) -- (aE) -- (aPsi);
+  \foreach \pt in {aB,aPsi,aR,aT,aK,aD} {
+    \draw[arch main] ($(\pt)+(0,-0.07)$) -- ($(\pt)+(0,0.07)$);
+  }
+  \node[arch lbl, below=2pt] at (aB)   {Β};
+  \node[arch lbl, below=2pt] at (aPsi) {Ψ};
+  \node[arch lbl, above=2pt] at (aR)   {Ρ};
+  \node[arch lbl, above=2pt] at (aT)   {Τ};
+  \node[arch lbl, above=2pt] at (aK)   {Κ};
+  \node[arch lbl, above=2pt] at (aD)   {Δ};
+  \node[arch lbl, above=1pt] at (aE)   {Ε};
+
+  \coordinate (b0) at (-0.200, 5.350);
+  \coordinate (bm) at (0.650, 5.350);
+  \coordinate (b1) at (1.075, 5.350);
+  \draw[arch main] (b0) -- (b1);
+  \foreach \pt in {b0,bm,b1} {
+    \draw[arch main] ($(\pt)+(0,-0.07)$) -- ($(\pt)+(0,0.07)$);
+  }
+  \node[arch lbl, above=2pt] at ($(b0)!0.5!(bm)$) {Φ};
+  \node[arch lbl, above=2pt] at ($(bm)!0.5!(b1)$) {Χ};
+
+  % --- Main paraboloid ΑΠΟΛ ---
+  \coordinate (A)   at (-5.112, 0.818);
+  \coordinate (L)   at (-0.189, 5.173);
+  \coordinate (N)   at (-2.650, 2.996);
+  \coordinate (O)   at (0.000, 0.000);
+  \coordinate (P)   at (-1.245, -0.396);
+  \coordinate (M)   at (-2.239, 0.728);
+  \coordinate (Xi)  at (-4.926, 0.728);
+  \coordinate (S)   at (0.448, 0.728);
+  \coordinate (I)   at (-0.350, 0.396);
+  \coordinate (Om)  at (-0.872, 0.986);
+  \coordinate (Tht) at (-1.767, 1.997);
+  \coordinate (H)   at (-1.767, 0.195);
+  \coordinate (Z)   at (-1.907, 0.353);
+  \coordinate (Y)   at (0.350, -0.396);
+  \coordinate (G)   at (-1.648, 3.395);
+  \coordinate (tL)  at (-5.226, -0.396);
+  \coordinate (tR)  at (0.800, -0.396);
+
+  \fill[arch fill light] (-4.926, 0.728) -- plot[smooth] coordinates { (-4.926, 0.728) (-4.694, 0.618) (-4.468, 0.514) (-4.247, 0.416) (-4.030, 0.323) (-3.819, 0.236) (-3.613, 0.155) (-3.411, 0.079) (-3.215, 0.009) (-3.023, -0.056) (-2.837, -0.115) (-2.655, -0.168) (-2.478, -0.216) (-2.307, -0.258) (-2.140, -0.295) (-1.979, -0.325) (-1.822, -0.351) (-1.670, -0.370) (-1.523, -0.384) (-1.381, -0.393) (-1.245, -0.396) (-1.113, -0.393) (-0.986, -0.384) (-0.864, -0.370) (-0.747, -0.351) (-0.635, -0.325) (-0.528, -0.295) (-0.426, -0.258) (-0.329, -0.216) (-0.237, -0.168) (-0.150, -0.115) (-0.067, -0.056) (0.010, 0.009) (0.082, 0.079) (0.149, 0.155) (0.212, 0.236) (0.269, 0.323) (0.321, 0.416) (0.369, 0.514) (0.411, 0.618) (0.448, 0.728) } -- (0.448, 0.728) -- cycle;
+  \draw[arch main, line width=0.95pt] plot[smooth] coordinates { (-5.112, 0.818) (-4.856, 0.694) (-4.606, 0.577) (-4.362, 0.467) (-4.124, 0.363) (-3.892, 0.266) (-3.665, 0.175) (-3.445, 0.091) (-3.230, 0.014) (-3.022, -0.056) (-2.819, -0.120) (-2.622, -0.177) (-2.431, -0.228) (-2.246, -0.272) (-2.067, -0.309) (-1.893, -0.340) (-1.726, -0.364) (-1.564, -0.381) (-1.409, -0.392) (-1.259, -0.396) (-1.115, -0.393) (-0.977, -0.384) (-0.845, -0.368) (-0.719, -0.345) (-0.598, -0.316) (-0.484, -0.280) (-0.375, -0.237) (-0.273, -0.188) (-0.176, -0.132) (-0.085, -0.069) (0.000, 0.000) (0.079, 0.076) (0.152, 0.158) (0.220, 0.248) (0.281, 0.344) (0.337, 0.446) (0.386, 0.555) (0.430, 0.671) (0.468, 0.794) (0.500, 0.923) (0.526, 1.059) (0.546, 1.201) (0.560, 1.350) (0.569, 1.506) (0.571, 1.669) (0.568, 1.838) (0.559, 2.014) (0.544, 2.196) (0.523, 2.385) (0.496, 2.581) (0.463, 2.783) (0.424, 2.992) (0.380, 3.208) (0.329, 3.430) (0.273, 3.659) (0.210, 3.895) (0.142, 4.137) (0.068, 4.386) (-0.012, 4.642) (-0.097, 4.904) (-0.189, 5.173) };
+  \draw[arch main] (A) -- (L);
+  \draw[arch main, color=archSlate] (-5.326, 0.728) -- (0.898, 0.728);
+  \draw[arch main] (tL) -- (tR);
+  \draw[arch aux] (N) -- (Y);
+  \draw[arch aux] (P) -- (M);
+  \draw[arch aux] (P) -- (I);
+  \draw[arch aux] (Om) -- (H);
+  \draw[arch main] (Tht) -- (H);
+  \draw[arch aux] (Z) -- (G);
+  \draw[arch accent, ->, >=Stealth] (Z) -- ++(0, 1.35);
+  \draw[arch accent, ->, >=Stealth] (G) -- ++(0, -1.30);
+
+  \foreach \pt in {A,L,N,O,P,M,Xi,S,I,Om,Tht,H,Z,Y,G} {\node[arch pt] at (\pt) {};}
+  \node[arch pt accent] at (Tht) {};
+  \node[arch pt accent] at (Z)   {};
+  \node[arch pt accent] at (G)   {};
+
+  \node[arch lbl, above left=1pt]          at (A)   {Α};
+  \node[arch lbl, above right=1pt]         at (L)   {Λ};
+  \node[arch lbl, above=2pt]               at (N)   {Ν};
+  \node[arch lbl, right=2pt]               at (O)   {Ο};
+  \node[arch lbl, below=2pt]               at (P)   {Π};
+  \node[arch lbl, above left=0pt]          at (M)   {Μ};
+  \node[arch lbl, left=2pt]                at (Xi)  {Ξ};
+  \node[arch lbl, right=2pt]               at (S)   {Σ};
+  \node[arch lbl, above right=0pt]         at (I)   {Ι};
+  \node[arch lbl, right=2pt]               at (Om)  {Ω};
+  \node[arch lbl accent, right=2pt]        at (Tht) {Θ};
+  \node[arch lbl, below left=0pt]                 at (H)   {Η};
+  \node[arch lbl accent, left=2pt]          at (Z)   {Ζ};
+  \node[arch lbl, below right=1pt]         at (Y)   {Υ};
+  \node[arch lbl accent, above right=1pt]  at (G)   {Γ};
+\end{tikzpicture}

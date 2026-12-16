@@ -1,0 +1,79 @@
+% ============================================================================
+% fig_cs_30.tex — 《论劈锥曲面与球体》命题 30（Heiberg I, p. 427）
+% 斜截不经中心之较小球体弓形体（V / V_cone = ΔΗ : ΔΖ）
+% ============================================================================
+\begin{tikzpicture}[scale=0.94, >=Stealth]
+  % 斜椭圆 ΑΒΓ：水平半轴 u=(1.55, 0)，斜共轭半轴 v=(0.58, 1.72)
+  \def\ux{1.55}
+  \def\vx{0.58}
+  \def\vy{1.72}
+  % 截弦 ΑΓ 在中心之上 s0 = 0.35 处：Δ = 0.35*v = (0.203, 0.602)
+  % 半宽 w0 = 1.55 * sqrt(1 - 0.35^2) = 1.4519
+  \def\xD{0.203}
+  \def\yD{0.602}
+  \def\wZero{1.4519}
+
+  % 内接斜截柱栈轻阴影（3 层，n=4 等分）
+  \fill[arch fill light]
+    (\xD - 1.3310, \yD) -- (\xD + 1.3310, \yD) -- (0.2973 + 1.3310, 0.8815) -- (0.2973 - 1.3310, 0.8815) -- cycle
+    (0.2973 - 1.1436, 0.8815) -- (0.2973 + 1.1436, 0.8815) -- (0.3915 + 1.1436, 1.1610) -- (0.3915 - 1.1436, 1.1610) -- cycle
+    (0.3915 - 0.8469, 1.1610) -- (0.3915 + 0.8469, 1.1610) -- (0.4858 + 0.8469, 1.4405) -- (0.4858 - 0.8469, 1.4405) -- cycle;
+
+  % 外包斜截柱（底弦 ΑΓ，顶面在切线 ΠΡ 内，侧边平行于 ΒΖ）
+  \draw[arch main] (\xD - \wZero, \yD) -- (\vx - \wZero, \vy) -- (\vx + \wZero, \vy) -- (\xD + \wZero, \yD);
+
+  % 截柱分层水平线与斜侧壁
+  \draw[arch aux] (0.2973 - \wZero, 0.8815) -- (0.2973 + \wZero, 0.8815);
+  \draw[arch aux] (0.3915 - \wZero, 1.1610) -- (0.3915 + \wZero, 1.1610);
+  \draw[arch aux] (0.4858 - \wZero, 1.4405) -- (0.4858 + \wZero, 1.4405);
+
+  \draw[arch accent, line width=0.6pt] (\xD - 1.3310, \yD) -- (0.3915 - 1.3310, 1.1610);
+  \draw[arch accent, line width=0.6pt] (\xD + 1.3310, \yD) -- (0.3915 + 1.3310, 1.1610);
+  \draw[arch accent, line width=0.6pt] (0.2973 - 1.1436, 0.8815) -- (0.4858 - 1.1436, 1.4405);
+  \draw[arch accent, line width=0.6pt] (0.2973 + 1.1436, 0.8815) -- (0.4858 + 1.1436, 1.4405);
+  \draw[arch accent, line width=0.6pt] (0.3915 - 0.8469, 1.1610) -- (\vx - 0.8469, \vy);
+  \draw[arch accent, line width=0.6pt] (0.3915 + 0.8469, 1.1610) -- (\vx + 0.8469, \vy);
+
+  % 平行切线 ΠΒΡ（顶）与 ΣΖΤ（底）
+  \draw[arch main] (-1.20, \vy) -- (2.35, \vy);
+  \draw[arch main] (-2.35, -\vy) -- (1.20, -\vy);
+
+  % 精确斜椭圆 ΑΒΓ
+  \draw[arch main, line width=0.95pt, smooth, samples=120, domain=0:360]
+    plot ({\ux*cos(\x) + \vx*sin(\x)}, {\vy*sin(\x)});
+
+  % 截弦 ΑΓ、斜共轭直径 ΒΖ 及延长段 ΖΗ = ΘΖ、内接斜截锥 ΑΒΓ
+  \draw[arch main] (\xD - \wZero, \yD) -- (\xD + \wZero, \yD);
+  \draw[arch main] (-2*\vx, -2*\vy) -- (\vx, \vy);
+  \draw[arch aux]  (\xD - \wZero, \yD) -- (\vx, \vy) -- (\xD + \wZero, \yD);
+
+  % 中心 Θ 与端点 Η 刻度
+  \draw[arch main] (-0.08, 0.03) -- (0.08, -0.03);
+  \draw[arch main] (-2*\vx - 0.08, -2*\vy + 0.03) -- (-2*\vx + 0.08, -2*\vy - 0.03);
+
+  % 关键点
+  \node[arch pt] at (\vx, \vy) {};
+  \node[arch pt] at (-\vx, -\vy) {};
+  \node[arch pt] at (0, 0) {};
+  \node[arch pt] at (\xD, \yD) {};
+  \node[arch pt] at (\xD - \wZero, \yD) {};
+  \node[arch pt] at (\xD + \wZero, \yD) {};
+
+  % 标签
+  \node[arch lbl, above=2pt] at (\vx, \vy) {Β};
+  \node[arch lbl, left=3pt] at (-1.20, \vy) {Π};
+  \node[arch lbl, right=3pt] at (2.35, \vy) {Ρ};
+  \node[arch lbl, left=3pt] at (\xD - \wZero, \yD) {Α};
+  \node[arch lbl, right=3pt] at (\xD + \wZero, \yD) {Γ};
+  \node[arch lbl, below right=1pt] at (\xD, \yD) {Δ};
+  \node[arch lbl, right=3pt] at (0, 0) {Θ};
+  \node[arch lbl, below right=1pt] at (-\vx, -\vy) {Ζ};
+  \node[arch lbl, left=3pt] at (-2.35, -\vy) {Σ};
+  \node[arch lbl, right=3pt] at (1.20, -\vy) {Τ};
+  \node[arch lbl, below left=1pt] at (-2*\vx, -2*\vy) {Η};
+
+  % ---- 右下侧：比较圆锥 Ψ ----
+  \fill[arch fill light] (2.40, -3.35) -- (5.10, -3.35) -- (3.75, -0.70) -- cycle;
+  \draw[arch main]       (2.40, -3.35) -- (5.10, -3.35) -- (3.75, -0.70) -- cycle;
+  \node[arch lbl accent] at (3.75, -2.35) {Ψ};
+\end{tikzpicture}

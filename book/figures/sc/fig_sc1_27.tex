@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_sc1_27.tex — De Sphaera et Cylindro I, Prop. 27 (Heiberg I, p. 105)
+% Great circle ABΓΔ (vertical AB, horizontal ΓΔ, center X, vertex Z) with
+% inscribed octagon, cone Ξ (base = great circle, altitude = radius), and
+% cone P (equal to inscribed solid).
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  % --- Left: Great circle ABΓΔ with inscribed octagon ---
+  \begin{scope}[shift={(0,0)}]
+    \def\R{1.75}
+    \coordinate (X)  at (0,0);
+    \coordinate (A)  at ( 90:\R);
+    \coordinate (Z)  at ( 45:\R);
+    \coordinate (D)  at (  0:\R);
+    \coordinate (V1) at (-45:\R);
+    \coordinate (B)  at (-90:\R);
+    \coordinate (V2) at (-135:\R);
+    \coordinate (G)  at (180:\R);
+    \coordinate (V3) at (135:\R);
+    % Foot of perpendicular from X to AZ
+    \coordinate (F)  at ($(A)!(X)!(Z)$);
+
+    \fill[arch fill light] (A) -- (Z) -- (D) -- (V1) -- (B) -- (V2) -- (G) -- (V3) -- cycle;
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (A) -- (Z) -- (D) -- (V1) -- (B) -- (V2) -- (G) -- (V3) -- cycle;
+    \draw[arch aux]  (A) -- (B);
+    \draw[arch aux]  (G) -- (D);
+    \draw[arch aux]  (V3) -- (Z);
+    \draw[arch aux]  (V2) -- (V1);
+    \draw[arch accent] (X) -- (F);
+
+    \foreach \pt in {X, A, Z, D, B, G} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (A) {Α};
+    \node[arch lbl, above right=1pt] at (Z) {Ζ};
+    \node[arch lbl, right=2pt]       at (D) {Δ};
+    \node[arch lbl, below=2pt]       at (B) {Β};
+    \node[arch lbl, left=2pt]        at (G) {Γ};
+    \node[arch lbl, above right=0pt] at (X) {Χ};
+  \end{scope}
+
+  % --- Right: Cones Ξ (top) and P (bottom) ---
+  \begin{scope}[shift={(3.0, 0)}]
+    % Cone Ξ (base = great circle, height = radius)
+    \coordinate (X1) at (0.6, 0.35);
+    \coordinate (X2) at (2.8, 0.35);
+    \coordinate (X3) at (1.7, 1.55);
+    \fill[arch fill light] (X1) -- (X3) -- (X2) -- cycle;
+    \draw[arch main] (X1) -- (X3) -- (X2) -- cycle;
+    \draw[arch dash] (X3) -- (1.7, 0.35);
+    \node[arch lbl] at (1.7, 0.78) {Ξ};
+
+    % Cone P (base = inscribed solid surface < 4*great circle, height = apothem < radius)
+    \coordinate (P1) at (0.0, -1.55);
+    \coordinate (P2) at (3.7, -1.55);
+    \coordinate (P3) at (1.85, -0.50);
+    \fill[arch fill accent] (P1) -- (P3) -- (P2) -- cycle;
+    \draw[arch main] (P1) -- (P3) -- (P2) -- cycle;
+    \draw[arch dash] (P3) -- (1.85, -1.55);
+    \node[arch lbl accent] at (1.85, -1.15) {Ρ};
+  \end{scope}
+\end{tikzpicture}

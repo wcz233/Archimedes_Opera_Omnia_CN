@@ -1,0 +1,45 @@
+% ============================================================================
+% fig_cs_15.tex — De Conoidibus et Sphaeroidibus, Prop. 15 (Heiberg I, p. 325)
+% Tangent plane to a conoid at Θ (not vertex): axial section ABΓ (axis BΔ),
+% tangent line EΘZ touching at Θ, perpendicular ΘK ⊥ BΔ (radius of circular section).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\h{2.70}
+  \def\c{0.72}
+  % Parabola y = h - c*x^2: at y=0, x = ±sqrt(2.70/0.72) = ±1.9365
+  % Point Θ at x = 1.15 => yΘ = 2.70 - 0.72*1.3225 = 1.7478; K = (0, 1.7478)
+  % Tangent at Θ: slope m = -2*0.72*1.15 = -1.656
+  % Z at x = 0.45 => yZ = 1.7478 - 1.656*(-0.70) = 2.907
+  % E at x = 2.00 => yE = 1.7478 - 1.656*( 0.85) = 0.340
+
+  \coordinate (B)  at (0, \h);
+  \coordinate (D)  at (0, 0);
+  \coordinate (A)  at (-1.9365, 0);
+  \coordinate (G)  at ( 1.9365, 0);
+  \coordinate (Th) at ( 1.15, 1.7478);
+  \coordinate (K)  at ( 0,    1.7478);
+  \coordinate (Kl) at (-1.15, 1.7478);
+  \coordinate (Z)  at ( 0.45, 2.9070);
+  \coordinate (E)  at ( 2.00, 0.3402);
+
+  \fill[arch fill light] (A) -- plot[domain=-1.9365:1.9365, samples=60] (\x, {\h - \c*\x*\x}) -- (G) -- cycle;
+  \draw[arch main, domain=-1.9365:1.9365, samples=60] plot (\x, {\h - \c*\x*\x});
+
+  \draw[arch main]   (B) -- (D);
+  \draw[arch aux]    (Kl) -- (Th);
+  \draw[arch accent] (Z) -- (E);
+
+  % Right angle at K
+  \draw[arch thin] (K) ++(0.18, 0) -- ++(0, -0.18) -- ++(-0.18, 0);
+
+  \foreach \pt in {B, D, A, G, Th, K, Z, E} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+  \node[arch lbl, below left=1pt]   at (K)  {Κ};
+  \node[arch lbl accent, above right=1pt] at (Th) {Θ};
+  \node[arch lbl accent, right=2pt]       at (Z)  {Ζ};
+  \node[arch lbl accent, right=2pt]       at (E)  {Ε};
+\end{tikzpicture}

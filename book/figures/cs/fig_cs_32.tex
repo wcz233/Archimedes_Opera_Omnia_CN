@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_cs_32.tex — 《论劈锥曲面与球体》命题 32（Heiberg I, p. 441）
+% 斜截不经中心之较大球体弓形体（V / V_cone = ΕΗ : ΕΔ）；精确满足 ΞΔ : ΘΔ = ΘΔ : ΕΔ
+% ============================================================================
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % 斜椭圆 ΑΒΓΔ：斜共轭半轴 u=(1.90, 0.55)，竖直共轭半轴 v=(0, 2.30)
+  \def\ux{1.90}
+  \def\uy{0.55}
+  \def\vy{2.30}
+
+  % 较大斜弓形体轻阴影提示
+  \begin{scope}
+    \clip (-0.7125, -2.8) rectangle (\ux + 0.1, 2.8);
+    \fill[arch fill light, smooth, samples=120, domain=0:360]
+      plot ({\ux*cos(\x)}, {\uy*cos(\x) + \vy*sin(\x)});
+  \end{scope}
+
+  % 精确解析斜椭圆 ΑΒΓΔ
+  \draw[arch main, line width=0.95pt, smooth, samples=120, domain=0:360]
+    plot ({\ux*cos(\x)}, {\uy*cos(\x) + \vy*sin(\x)});
+
+  % 平行竖直切线 ΠΔΡ（左，切于 Δ）与 ΣΒΤ（右，切于 Β）
+  \draw[arch main] (-\ux, -2.65) -- (-\ux, 2.15);
+  \draw[arch main] ( \ux, -2.15) -- ( \ux, 2.65);
+
+  % 斜轴延长线 Η–Δ–Ε–Θ–Ξ–Β–Ζ
+  \draw[arch main] (-2*\ux, -2*\uy) -- (2*\ux, 2*\uy);
+
+  % 中心平行截弦（过 Θ）与原截弦 ΑΓ（过 Ε）
+  \draw[arch aux]  (0, -\vy) -- (0, \vy);
+  \draw[arch main] (-0.7125, -2.3384) -- (-0.7125, 1.9259);
+
+  % 三个内接斜截锥剖面（过中心半球截锥、较小弓形体截锥、较大弓形体截锥高亮）
+  \draw[arch aux]    (-\ux, -\uy) -- (0, \vy);
+  \draw[arch aux]    (-\ux, -\uy) -- (0, -\vy);
+  \draw[arch aux]    (-\ux, -\uy) -- (-0.7125, 1.9259);
+  \draw[arch aux]    (-\ux, -\uy) -- (-0.7125, -2.3384);
+  \draw[arch accent] ( \ux,  \uy) -- (-0.7125, 1.9259);
+  \draw[arch accent] ( \ux,  \uy) -- (-0.7125, -2.3384);
+
+  % 端点 Η, Ζ 与比例点 Ξ 的短法向刻度
+  \draw[arch main]   (-3.80 - 0.03, -1.10 + 0.10) -- (-3.80 + 0.03, -1.10 - 0.10);
+  \draw[arch main]   ( 3.80 - 0.03,  1.10 + 0.10) -- ( 3.80 + 0.03,  1.10 - 0.10);
+  \draw[arch accent] ( 1.14 - 0.03,  0.33 + 0.10) -- ( 1.14 + 0.03,  0.33 - 0.10);
+
+  % 关键点
+  \node[arch pt] at (-\ux, -\uy) {};
+  \node[arch pt] at ( \ux,  \uy) {};
+  \node[arch pt] at (0, 0) {};
+  \node[arch pt] at (-0.7125, -0.20625) {};
+  \node[arch pt accent] at (1.14, 0.33) {};
+  \node[arch pt] at (-0.7125, 1.9259) {};
+  \node[arch pt] at (-0.7125, -2.3384) {};
+
+  % 标签
+  \node[arch lbl, above=2pt] at (-3.80, -1.10) {Η};
+  \node[arch lbl, below left=2pt] at (-\ux, -\uy) {Δ};
+  \node[arch lbl, below left=1pt] at (-0.7125, -0.20625) {Ε};
+  \node[arch lbl, below right=1pt] at (0, 0) {Θ};
+  \node[arch lbl accent, below=3pt] at (1.14, 0.33) {Ξ};
+  \node[arch lbl, below right=2pt] at (\ux, \uy) {Β};
+  \node[arch lbl, below=3pt] at (3.80, 1.10) {Ζ};
+
+  \node[arch lbl, left=3pt] at (-\ux, 2.15) {Π};
+  \node[arch lbl, left=3pt] at (-\ux, -2.65) {Ρ};
+  \node[arch lbl, right=3pt] at (\ux, 2.65) {Σ};
+  \node[arch lbl, right=3pt] at (\ux, -2.15) {Τ};
+
+  \node[arch lbl, above left=1pt] at (-0.7125, 1.9259) {Α};
+  \node[arch lbl, below left=1pt] at (-0.7125, -2.3384) {Γ};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% ============================================================================
+% fig_pe1_3.tex — De Planorum Aequilibriis I, Prop. 3 (Heiberg II, p. 129)
+% Unequal weights A > B balancing at unequal arms AΓ < ΓB, faithfully
+% reproducing Heiberg's triangular weights and lever arm with fulcrum Γ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Lever bar endpoints at centroids A and B, fulcrum Γ closer to larger weight A
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (2.85, 0);
+  \coordinate (B) at (6.5, 0);
+
+  % Larger triangle A (centered horizontally at x=0, centroid at y=0)
+  \fill[arch fill light] (-1.05, -0.78) -- (1.05, -0.78) -- (0, 1.32) -- cycle;
+  \draw[arch main] (-1.05, -0.78) -- (1.05, -0.78) -- (0, 1.32) -- cycle;
+
+  % Smaller triangle B (centered horizontally at x=6.5, centroid at y=0)
+  \fill[arch fill light] (5.72, -0.78) -- (7.28, -0.78) -- (6.5, 0.96) -- cycle;
+  \draw[arch main] (5.72, -0.78) -- (7.28, -0.78) -- (6.5, 0.96) -- cycle;
+
+  % Lever line AΓB
+  \draw[arch main] (A) -- (B);
+
+  % Fulcrum tick & small accent triangle at Γ
+  \draw[arch fulcrum] (G) ++(0, -0.14) -- ++(0, 0.28);
+  \node[arch pt accent] at (G) {};
+  \node[arch pt] at (A) {};
+  \node[arch pt] at (B) {};
+
+  \node[arch lbl, above=3pt] at (A) {Α};
+  \node[arch lbl accent, above=4pt] at (G) {Γ};
+  \node[arch lbl, below=4pt] at (B) {Β};
+\end{tikzpicture}

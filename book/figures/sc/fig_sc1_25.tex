@@ -1,0 +1,55 @@
+% ============================================================================
+% fig_sc1_25.tex — De Sphaera et Cylindro I, Prop. 25 (Heiberg I, p. 99)
+% Great circle ABΓΔ with 12-gon AEZBHΘΓMΛΔKI, horizontal diameter AΓ,
+% parallel vertical chords EI, ZK, BΔ, HΛ, ΘM, chord EΓ, and circle P.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Great circle ABΓΔ with 12-gon and chord EΓ ---
+  \begin{scope}[shift={(0,0)}]
+    \def\R{2.05}
+    \coordinate (A)  at (180:\R);
+    \coordinate (E)  at (150:\R);
+    \coordinate (Z)  at (120:\R);
+    \coordinate (B)  at ( 90:\R);
+    \coordinate (H)  at ( 60:\R);
+    \coordinate (Th) at ( 30:\R);
+    \coordinate (G)  at (  0:\R);
+    \coordinate (M)  at (-30:\R);
+    \coordinate (La) at (-60:\R);
+    \coordinate (D)  at (-90:\R);
+    \coordinate (K)  at (-120:\R);
+    \coordinate (I)  at (-150:\R);
+
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (A) -- (E) -- (Z) -- (B) -- (H) -- (Th) -- (G) -- (M) -- (La) -- (D) -- (K) -- (I) -- cycle;
+    \draw[arch main]   (A) -- (G);
+    \draw[arch aux]    (E) -- (I);
+    \draw[arch aux]    (Z) -- (K);
+    \draw[arch aux]    (B) -- (D);
+    \draw[arch aux]    (H) -- (La);
+    \draw[arch aux]    (Th) -- (M);
+    \draw[arch accent] (E) -- (G);
+
+    \foreach \pt in {A, E, Z, B, H, Th, G, M, La, D, K, I} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (A)  {Α};
+    \node[arch lbl, above left=1pt]  at (E)  {Ε};
+    \node[arch lbl, above left=1pt]  at (Z)  {Ζ};
+    \node[arch lbl, above=2pt]       at (B)  {Β};
+    \node[arch lbl, above right=1pt] at (H)  {Η};
+    \node[arch lbl, above right=1pt] at (Th) {Θ};
+    \node[arch lbl, right=2pt]       at (G)  {Γ};
+    \node[arch lbl, below right=1pt] at (M)  {Μ};
+    \node[arch lbl, below right=1pt] at (La) {Λ};
+    \node[arch lbl, below=2pt]       at (D)  {Δ};
+    \node[arch lbl, below left=1pt]  at (K)  {Κ};
+    \node[arch lbl, below left=1pt]  at (I)  {Ι};
+  \end{scope}
+
+  % --- Right: Equivalent circle P (area = inscribed solid surface < 4 * ABΓΔ) ---
+  \begin{scope}[shift={(4.6, 0)}]
+    \fill[arch fill accent] (0,0) circle (1.38);
+    \draw[arch accent] (0,0) circle (1.38);
+    \node[arch lbl accent] at (0,0) {Ρ};
+    \node[font=\scriptsize, text=archMuted] at (0, -1.78) {等面积圆 \glet{Ρ}（半径 $<\glet{ΑΓ}$）};
+  \end{scope}
+\end{tikzpicture}

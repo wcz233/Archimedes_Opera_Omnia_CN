@@ -1,0 +1,54 @@
+% ============================================================================
+% fig_sc1_2.tex — De Sphaera et Cylindro I, Prop. 2 (Heiberg I, p. 13)
+% Exact Heiberg vertical-line layout & Greek lettering:
+% Left: E-H-Z (ZH = n*HE); Middle: A-Γ-B-Θ (BΓ = Δ, AΘ = n*AΓ > Δ); Right: Δ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Exact arithmetic proportions with multiplier n = 3:
+  % AΓ = 1.40, ΓB = 2.15 (= Δ), AB = 3.55, AΘ = 3*1.40 = 4.20 > AB > Δ
+  % Separation B-Θ = 0.65 cm (crystal clear labels!)
+  % EH = 1.00, HZ = 3*1.00 = 3.00, EZ = 4.00
+  % Check: EZ/ZH = 4/3 = 1.333 < AB/Δ = 3.55/2.15 = 1.651
+
+  % Left line E-H-Z
+  \coordinate (E) at (0, 4.00);
+  \coordinate (H) at (0, 3.00);
+  \coordinate (Z) at (0, 0.00);
+  \draw[arch main] (E) -- (Z);
+  \draw[arch accent, line width=1.15pt] (E) -- (H);
+  % Tick marks showing ZH = 3 * HE
+  \foreach \y in {1.00, 2.00} {
+    \draw[arch thin] (-0.08, \y) -- (0.08, \y);
+  }
+  \foreach \pt in {E, H, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=3pt] at (E) {Ε};
+  \node[arch lbl, left=3pt] at (H) {Η};
+  \node[arch lbl, left=3pt] at (Z) {Ζ};
+
+  % Middle line A-Γ-B-Θ
+  \coordinate (A) at (2.2, 4.20);
+  \coordinate (G) at (2.2, 2.80); % AΓ = 1.40
+  \coordinate (B) at (2.2, 0.65); % ΓB = 2.15
+  \coordinate (T) at (2.2, 0.00); % AΘ = 4.20 = 3*AΓ
+  \draw[arch main] (A) -- (T);
+  \draw[arch accent, line width=1.15pt] (A) -- (G);
+  % Tick mark showing 2*AΓ
+  \draw[arch thin] (2.12, 1.40) -- (2.28, 1.40);
+  \foreach \pt in {A, G, B, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=3pt] at (A) {Α};
+  \node[arch lbl, left=3pt] at (G) {Γ};
+  \node[arch lbl, left=3pt] at (B) {Β};
+  \node[arch lbl, left=3pt] at (T) {Θ};
+
+  % Right magnitude Δ (= ΓB = 2.15)
+  \coordinate (Dtop) at (3.8, 2.80);
+  \coordinate (Dbot) at (3.8, 0.65);
+  \draw[arch main] (Dtop) -- (Dbot);
+  \node[arch pt] at (Dtop) {};
+  \node[arch pt] at (Dbot) {};
+  \node[arch lbl, right=3pt] at ($(Dtop)!0.5!(Dbot)$) {Δ};
+
+  % Faint alignment guides showing ΓB = Δ
+  \draw[arch dash, opacity=0.55] (G) -- (Dtop);
+  \draw[arch dash, opacity=0.55] (B) -- (Dbot);
+\end{tikzpicture}

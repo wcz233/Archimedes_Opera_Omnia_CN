@@ -1,0 +1,39 @@
+% ============================================================================
+% fig_eut_sc1_defs_3.tex — Eutocius in De Sphaera et Cylindro I, Post. 2, Case 1 (Heiberg III, p. 8)
+% Outer convex broken line ABΓΔEZ enclosing inner convex broken line AHΘZ on base AZ,
+% with auxiliary diagonals BΘ, ΓZ, ΔZ (and dashed ΘA for Euclid I.21).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \coordinate (A)  at (1.2, 0.0);
+  \coordinate (Z)  at (4.6, 0.0);
+  \coordinate (B)  at (0.0, 1.7);
+  \coordinate (G)  at (1.2, 3.2);
+  \coordinate (D)  at (4.6, 3.2);
+  \coordinate (E)  at (5.7, 1.6);
+
+  % Inner convex broken line A-H-Θ-Z strictly inside ABΓΔEZ
+  \coordinate (H)  at (0.95, 1.05);
+  \coordinate (Th) at (1.35, 1.95);
+
+  % Outer polygonal boundary & base AZ
+  \draw[arch main] (A) -- (B) -- (G) -- (D) -- (E) -- (Z) -- cycle;
+
+  % Inner polygonal line A-H-Θ-Z
+  \draw[arch accent] (A) -- (H) -- (Th) -- (Z);
+
+  % Auxiliary chords BΘ, ΓZ, ΔZ and implicit ΘA (dashed)
+  \draw[arch aux]  (B) -- (Th);
+  \draw[arch aux]  (G) -- (Z);
+  \draw[arch aux]  (D) -- (Z);
+  \draw[arch dash] (Th) -- (A);
+
+  \foreach \pt in {A, B, G, D, E, Z, H, Th} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, left=2pt]         at (B)  {Β};
+  \node[arch lbl, above=2pt]        at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (D)  {Δ};
+  \node[arch lbl, right=2pt]        at (E)  {Ε};
+  \node[arch lbl, below right=1pt]  at (Z)  {Ζ};
+  \node[arch lbl accent, left=2.5pt] at (H)  {Η};
+  \node[arch lbl accent, above=2pt] at (Th) {Θ};
+\end{tikzpicture}

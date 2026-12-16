@@ -1,0 +1,81 @@
+% ============================================================================
+% fig_sc1_20.tex — De Sphaera et Cylindro I, Prop. 20 (Heiberg I, p. 85)
+% Solid rhombus ABΓΔ cut by EZ || AΓ, inner rhombus EBΔZ, perpendicular ΔH
+% from Δ to BA extended; three equal-altitude cones ΘKΛ, MNΞ, OΠP.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left panel: Solid rhombus ABΓΔ with inner rhombus EBΔZ ---
+  \begin{scope}[shift={(0, 0)}]
+    \coordinate (B) at (1.50, 2.75);
+    \coordinate (A) at (0.55, 0.70);
+    \coordinate (G) at (2.45, 0.70);
+    \coordinate (D) at (1.50, -0.75);
+    \coordinate (E) at ($(B)!0.52!(A)$);
+    \coordinate (Z) at ($(B)!0.52!(G)$);
+    % Foot H of perpendicular from Δ to line BA extended
+    \coordinate (H) at ($(B)!(D)!(A)$);
+
+    % Shade remainder (outer rhombus minus inner rhombus EBΔZ)
+    \fill[arch fill accent] (A) -- (E) -- (D) -- cycle;
+    \fill[arch fill accent] (G) -- (Z) -- (D) -- cycle;
+    \fill[arch fill light]  (B) -- (E) -- (D) -- (Z) -- cycle;
+
+    \draw[arch main]   (B) -- (A) -- (D) -- (G) -- cycle;
+    \draw[arch main]   (A) -- (G);
+    \draw[arch main]   (E) -- (Z);
+    \draw[arch main]   (E) -- (D) -- (Z);
+    \draw[arch aux]    (B) -- (D);
+    \draw[arch dash]   (A) -- (H);
+    \draw[arch accent] (D) -- (H);
+
+    \draw[arch right angle] ($(H)!0.15cm!(D)$) -- ($($(H)!0.15cm!(D)$) + ($(H)!0.15cm!(A)$) - (H)$) -- ($(H)!0.15cm!(A)$);
+
+    \foreach \pt in {A, B, G, D, E, Z, H} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (B) {Β};
+    \node[arch lbl, left=2pt]         at (A) {Α};
+    \node[arch lbl, right=2pt]        at (G) {Γ};
+    \node[arch lbl, below=2pt]        at (D) {Δ};
+    \node[arch lbl, left=2pt]         at (E) {Ε};
+    \node[arch lbl, right=2pt]        at (Z) {Ζ};
+    \node[arch lbl accent, left=2pt]  at (H) {Η};
+    \node[font=\scriptsize, text=archMuted] at (1.40, -1.35) {(a) 菱形 \glet{ΑΒΓΔ} 减去内菱形 \glet{ΕΒΔΖ}};
+  \end{scope}
+
+  % --- Right panel: Three equal-altitude cones ΘKΛ, MNΞ, OΠP ---
+  \begin{scope}[shift={(4.3, 0.0)}]
+    % Cone ΘKΛ (top, matching Heiberg p. 85 order)
+    \coordinate (Th) at (0.35, 1.80);
+    \coordinate (K)  at (2.95, 1.80);
+    \coordinate (La) at (1.65, 2.58);
+    \fill[arch fill accent] (Th) -- (La) -- (K) -- cycle;
+    \draw[arch main] (Th) -- (La) -- (K) -- cycle;
+    \draw[arch dash] (La) -- (1.65, 1.80);
+    \node[arch lbl, left=2pt]  at (Th) {Θ};
+    \node[arch lbl, right=2pt] at (K)  {Κ};
+    \node[arch lbl, above=1pt] at (La) {Λ};
+
+    % Cone MNΞ (middle — largest base = surface of ABΓ)
+    \coordinate (M)  at (0.00, 0.55);
+    \coordinate (N)  at (3.50, 0.55);
+    \coordinate (Xi) at (1.75, 1.33);
+    \fill[arch fill light] (M) -- (Xi) -- (N) -- cycle;
+    \draw[arch main] (M) -- (Xi) -- (N) -- cycle;
+    \draw[arch dash] (Xi) -- (1.75, 0.55);
+    \node[arch lbl, left=2pt]  at (M)  {Μ};
+    \node[arch lbl, right=2pt] at (N)  {Ν};
+    \node[arch lbl, above=1pt] at (Xi) {Ξ};
+
+    % Cone OΠP (bottom — base = surface of EBZ)
+    \coordinate (O)  at (0.65, -0.65);
+    \coordinate (P)  at (2.55, -0.65);
+    \coordinate (Pi) at (1.60, 0.13);
+    \fill[arch fill light] (O) -- (Pi) -- (P) -- cycle;
+    \draw[arch main] (O) -- (Pi) -- (P) -- cycle;
+    \draw[arch dash] (Pi) -- (1.60, -0.65);
+    \node[arch lbl, left=2pt]  at (O)  {Ο};
+    \node[arch lbl, right=2pt] at (P)  {Ρ};
+    \node[arch lbl, above=1pt] at (Pi) {Π};
+
+    \node[font=\scriptsize, text=archMuted] at (1.75, -1.35) {(b) 等高圆锥 \glet{ΘΚΛ}、\glet{ΜΝΞ} 与 \glet{ΟΠΡ}};
+  \end{scope}
+\end{tikzpicture}

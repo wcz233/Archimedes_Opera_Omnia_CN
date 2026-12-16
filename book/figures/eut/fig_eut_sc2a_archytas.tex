@@ -1,0 +1,99 @@
+% ============================================================================
+% fig_eut_sc2a_archytas.tex — Archytas's 3D Construction (Heiberg III, p. 87)
+% True 3D axonometric projection (x->(1,0), y->(0.30,0.46), z->(0,0.92)) with
+% exact parameters ΑΔ = a = 4.20, Γ = ΑΒ = b = 3.00:
+%   Base circle ΑΒΔΖ on diameter ΑΔ (in horizontal z=0 plane),
+%   Right half-cylinder erected on semicircle ΑΒΔ (with vertical generator ΚΙ),
+%   Revolving vertical semicircle ΑΚΔ' generating Archytas's cylindrical curve,
+%   Cone (vertex Α, axis ΑΔ, generator ΑΠ -> ΑΛ) & vertical semicircle ΒΜΖ,
+%   Exact progression: ΑΔ : ΑΚ = ΑΚ : ΑΙ = ΑΙ : ΑΜ (= Γ).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Reference segment Γ = b = 3.00 placed above (matching Heiberg III, p. 87)
+  \draw[arch main] (0.55, 3.85) -- (3.55, 3.85);
+  \node[arch pt] at (0.55, 3.85) {};
+  \node[arch pt] at (3.55, 3.85) {};
+  \node[arch lbl, right=2pt] at (3.55, 3.85) {Γ};
+
+  % Exact projected coordinates of all 13 3D points:
+  % proj(x, y, z) = (x + 0.30*y, 0.46*y + 0.92*z)
+  \coordinate (A)  at (0.000,  0.000);
+  \coordinate (D)  at (4.200,  0.000);
+  \coordinate (E)  at (2.143,  0.000);
+  \coordinate (B)  at (2.773,  0.966);
+  \coordinate (Z)  at (1.513, -0.966);
+  \coordinate (Pi) at (5.435,  1.893);
+  \coordinate (O)  at (3.480, -1.104);
+  \coordinate (I)  at (3.287,  0.928);
+  \coordinate (K)  at (3.287,  2.477);
+  \coordinate (Dp) at (4.114,  1.162);
+  \coordinate (Th) at (2.627,  0.742);
+  \coordinate (M)  at (2.627,  1.979);
+  \coordinate (L)  at (5.148,  3.879);
+
+  % 1. Base circle ΑΒΔΖ in horizontal z=0 plane: (2.1+2.1 cos t, 2.1 sin t, 0)
+  \fill[arch fill light, opacity=0.7]
+    plot[samples=72, domain=0:360] ({2.1+2.1*cos(\x) + 0.30*(2.1*sin(\x))}, {0.46*(2.1*sin(\x))});
+  \draw[arch main, samples=72, domain=0:360]
+    plot ({2.1+2.1*cos(\x) + 0.30*(2.1*sin(\x))}, {0.46*(2.1*sin(\x))});
+
+  % 2. Half-cylinder faint vertical guide generators at B, I, Δ and top rim hint
+  \draw[arch thin, dotted] (B) -- ++(0, 1.85);
+  \draw[arch thin, dotted] (D) -- ++(0, 1.85);
+  \draw[arch thin, dotted, samples=36, domain=0:180]
+    plot ({2.1+2.1*cos(\x) + 0.30*(2.1*sin(\x))}, {0.46*(2.1*sin(\x)) + 1.85});
+
+  % 3. Archytas's 3D cylindrical-torus intersection curve on the half-cylinder:
+  %    x = 4.2 cos^2(t), y = 4.2 cos(t) sin(t), z = 4.2 sqrt(cos(t)*(1-cos(t)))
+  \draw[arch fulcrum, line width=0.95pt, samples=55, domain=0:89.5]
+    plot ({4.2*cos(\x)*cos(\x) + 0.30*(4.2*cos(\x)*sin(\x))},
+          {0.46*(4.2*cos(\x)*sin(\x)) + 0.92*(4.2*sqrt(cos(\x)*(1-cos(\x))))});
+
+  % 4. Vertical semicircle ΒΜΖ (on cone cross-section x = 2.143, radius yB = 2.10)
+  %    y = 2.10 cos(t), z = 2.10 sin(t), t in [0, 180]
+  \draw[arch main, dashed, samples=48, domain=0:180]
+    plot ({2.143 + 0.30*(2.10*cos(\x))}, {0.46*(2.10*cos(\x)) + 0.92*(2.10*sin(\x))});
+
+  % 5. Rotated vertical semicircle ΑΚΔ' (in vertical plane through Α and Ι)
+  %    Along unit dir u = (0.800, 0.600, 0), radius 2.10:
+  %    r(t) = 2.10*(1 + cos t), z(t) = 2.10*sin t, t in [0, 180]
+  \draw[arch accent, line width=0.95pt, samples=48, domain=0:180]
+    plot ({2.10*(1+cos(\x))*(0.800 + 0.30*0.600)},
+          {0.46*2.10*(1+cos(\x))*0.600 + 0.92*(2.10*sin(\x))});
+
+  % 6. Horizontal plane lines: diameter ΑΔ, chord ΒΕΖ, tangent ΠΔΟ, ΑΒΠ, ΑΘΙΔ'
+  \draw[arch main] (A)  -- (D);
+  \draw[arch main] (B)  -- (Z);
+  \draw[arch main] (Pi) -- (O);
+  \draw[arch main] (A)  -- (Pi);
+  \draw[arch aux]  (A)  -- (Dp);
+
+  % 7. Verticals ΚΙ (on half-cylinder) and ΜΘ (intersection of semicircles Δ'ΚΑ, ΒΜΖ)
+  \draw[arch accent] (K) -- (I);
+  \draw[arch main]   (M) -- (Th);
+
+  % 8. Cone triangle ΑΛΔ (rotated from ΑΠΔ), and key chords ΜΙ, ΚΔ'
+  \draw[arch accent] (A) -- (L);
+  \draw[arch aux]    (D) -- (L);
+  \draw[arch main]   (M) -- (I);
+  \draw[arch accent] (K) -- (Dp);
+
+  % Points
+  \foreach \pt in {A, D, E, B, Z, Pi, O, I, Dp, Th, L} \node[arch pt] at (\pt) {};
+  \foreach \pt in {K, M} \node[arch pt accent] at (\pt) {};
+
+  % Labels (faithful to Heiberg III, p. 87)
+  \node[arch lbl, left=2pt]            at (A)  {Α};
+  \node[arch lbl, right=2.5pt]         at (D)  {Δ};
+  \node[arch lbl, below=2pt]           at (E)  {Ε};
+  \node[arch lbl, above left=1pt]      at (B)  {Β};
+  \node[arch lbl, below=2pt]           at (Z)  {Ζ};
+  \node[arch lbl, right=2pt]           at (Pi) {Π};
+  \node[arch lbl, right=2pt]           at (O)  {Ο};
+  \node[arch lbl, below right=1pt]     at (I)  {Ι};
+  \node[arch lbl, below right=1.5pt]   at (Dp) {Δ′};
+  \node[arch lbl, below left=0.5pt]    at (Th) {Θ};
+  \node[arch lbl accent, above=2.5pt]  at (K)  {Κ};
+  \node[arch lbl accent, above left=1pt] at (M) {Μ};
+  \node[arch lbl, right=2pt]           at (L)  {Λ};
+\end{tikzpicture}

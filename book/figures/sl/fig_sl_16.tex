@@ -1,0 +1,70 @@
+% ============================================================================
+% fig_sl_16.tex — 《论螺线》命题 16（Heiberg II, p. 56）
+% 第一周螺线切线夹角定理（归谬图：假设 ∠ΑΔΖ 为直角即 ΕΔΖ 切于圆 ΔΤΝ，引 ΑΡΛΣΙ 导出矛盾）
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{1.85} % 第一圆半径 = ΑΘ
+  \def\thD{235} % 切点 Δ 顺时针极角 235°（位于左上方）
+  \pgfmathsetmacro{\rD}{\a * \thD / 360} % 圆 ΔΤΝ 半径
+  \coordinate (A)  at (0, 0);
+  \coordinate (Th) at (\a, 0);
+  \coordinate (T)  at (\rD, 0);
+  \coordinate (D)  at ({\rD*cos(-\thD)}, {\rD*sin(-\thD)});
+  \coordinate (H)  at ({\a*cos(-\thD)},  {\a*sin(-\thD)});
+
+  % 第一圆 ΘΚΗΣ 与半径 ΑΔ 的辅助圆 ΔΤΝΡ
+  \draw[arch main, line width=0.85pt] (A) circle (\a);
+  \draw[arch aux,  line width=0.8pt]  (A) circle (\rD);
+
+  % 第一周顺时针螺线 Α–Β–Γ–Δ–Λ–Θ
+  \draw[arch accent, line width=1.05pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 始线 ΑΤΘ 与极径 ΑΔΗ
+  \draw[arch main] (A) -- (Th);
+  \draw[arch main] (A) -- (H);
+
+  % 假设为直角的圆切线 ΕΔΖΙ（垂直于 ΑΔ，单位切向量沿顺时针前导方向：(sin(235), cos(235)) = (-sin 235? Wait: 极角 alpha=-235=125°, 半径方向 (cos 125, sin 125), 顺时针切向 (sin 125, -cos 125))
+  % 检查：alpha=125°, cos=-0.5736, sin=0.8192；顺时针前导方向在右上方 (+0.8192, +0.5736)!
+  \pgfmathsetmacro{\tx}{sin(125)}
+  \pgfmathsetmacro{\ty}{-cos(125)}
+  \coordinate (E) at ($(D) + (-1.95*\tx, -1.95*\ty)$);
+  \coordinate (Z) at ($(D) + ( 1.45*\tx,  1.45*\ty)$);
+
+  % 取前导侧射线 ΑΡΛΣΙ（极角 alpha_I = 78°，即顺时针 theta_I = 282°）
+  \def\thI{282}
+  \pgfmathsetmacro{\rL}{\a * \thI / 360}
+  \pgfmathsetmacro{\dth}{\thI - \thD} % 47°
+  \pgfmathsetmacro{\rI}{\rD / cos(\dth)} % 与圆切线交点 Ι 之极径
+  \coordinate (P) at ({\rD*cos(-\thI)}, {\rD*sin(-\thI)});
+  \coordinate (L) at ({\rL*cos(-\thI)}, {\rL*sin(-\thI)});
+  \coordinate (S) at ({\a*cos(-\thI)},  {\a*sin(-\thI)});
+  \coordinate (I) at ({\rI*cos(-\thI)}, {\rI*sin(-\thI)});
+  \coordinate (Zpt) at ($(D)!0.76!(I)$); % Ζ 标在 Δ 与 Ι 间之切线上
+  \coordinate (B) at ({(\a*110/360)*cos(-110)}, {(\a*110/360)*sin(-110)});
+  \coordinate (G) at ({(\a*180/360)*cos(-180)}, {(\a*180/360)*sin(-180)});
+  \coordinate (N) at ({\rD*cos(-95)}, {\rD*sin(-95)});
+  \coordinate (K) at ({\a*cos(-95)},  {\a*sin(-95)});
+
+  \draw[arch accent, line width=0.95pt] (E) -- ($(D)!1.18!(I)$);
+  \draw[arch main] (A) -- (I);
+
+  \foreach \p in {A, Th, T, H, S, P} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {D, L, I} { \node[arch pt accent] at (\p) {}; }
+
+  \node[arch lbl, left=2pt] at (A) {Α};
+  \node[arch lbl, below=2pt] at (B) {Β};
+  \node[arch lbl, left=2pt] at (G) {Γ};
+  \node[arch lbl accent, left=3pt] at (D) {Δ};
+  \node[arch lbl, left=2pt] at (E) {Ε};
+  \node[arch lbl, above left=1pt] at (Zpt) {Ζ};
+  \node[arch lbl, above left=1pt] at (H) {Η};
+  \node[arch lbl, right=2pt] at (Th) {Θ};
+  \node[arch lbl accent, right=2pt] at (I) {Ι};
+  \node[arch lbl, below=2pt] at (K) {Κ};
+  \node[arch lbl accent, right=2pt] at (L) {Λ};
+  \node[arch lbl, below=2pt] at (N) {Ν};
+  \node[arch lbl, right=2pt] at (P) {Ρ};
+  \node[arch lbl, above right=1pt] at (S) {Σ};
+  \node[arch lbl, below right=1pt] at (T) {Τ};
+\end{tikzpicture}

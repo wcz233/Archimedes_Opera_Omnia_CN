@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_cs_3.tex — De Conoidibus et Sphaeroidibus, Prop. 3 (Heiberg I, p. 273)
+% Two parabolic segments ΘBΓ (right chord ΓΘ ⊥ axis BH) and AΔE (oblique chord AE,
+% diameter ΔZ ∥ BH with ΔZ = BH); perpendicular AK ⊥ ΔZ; latus rectum M, oblique N.
+% Exact parabola: y = h0 - c * x^2, h0 = 2.60, c = 0.40:
+%   B = (0, 2.60), H = (0, 1.00) => BH = 1.60; Γ = (-2, 1.00), Θ = (2, 1.00).
+%   Oblique diameter ΔZ = 1.60 at xD = 0.75: Δ = (0.75, 2.375), Z = (0.75, 0.775).
+%   Chord AE has slope tangent at Δ: m = -2*c*xD = -0.60, passing through Z:
+%     y = 0.775 - 0.60*(x - 0.75) meets parabola at x = xD ± 2 => E=(-1.25, 1.975), A=(2.75, -0.425)!
+%   Check: y(E) = 2.60 - 0.40*1.5625 = 1.975; y(A) = 2.60 - 0.40*7.5625 = -0.425;
+%          midpoint of AE = (0.75, 0.775) = Z! EXACT!
+%   Perpendicular AK ⊥ ΔZ => K = (0.75, -0.425). Check AK = 2.00 = ΘH! EXACT!
+% ============================================================================
+\begin{tikzpicture}[scale=0.90]
+  \def\hzero{2.60}
+  \def\c{0.40}
+
+  \coordinate (B)  at (0, \hzero);
+  \coordinate (H)  at (0, 1.00);
+  \coordinate (G)  at (-2.00, 1.00);
+  \coordinate (Th) at ( 2.00, 1.00);
+
+  \coordinate (D)  at (0.75, 2.375);
+  \coordinate (Z)  at (0.75, 0.775);
+  \coordinate (E)  at (-1.25, 1.975);
+  \coordinate (A)  at ( 2.75, -0.425);
+  \coordinate (K)  at ( 0.75, -0.425);
+
+  % Light fill inside both segments
+  \fill[arch fill light] (G) -- plot[domain=-2.0:2.0, samples=50] (\x, {\hzero - \c*\x*\x}) -- (Th) -- cycle;
+
+  % Parabola arc from x=-2.15 to x=2.85
+  \draw[arch main, domain=-2.10:2.82, samples=70] plot (\x, {\hzero - \c*\x*\x});
+
+  % Right segment ΘBΓ & inscribed triangle
+  \draw[arch main] (G) -- (Th);
+  \draw[arch main] (B) -- (H);
+  \draw[arch aux]  (G) -- (B) -- (Th);
+
+  % Oblique segment AΔE & inscribed triangle + diameter ΔZ & perpendicular AK
+  \draw[arch accent] (E) -- (A);
+  \draw[arch accent] (D) -- (K);
+  \draw[arch accent] (K) -- (A);
+  \draw[arch thin]   (E) -- (D) -- (A);
+
+  % Right angle mark at K
+  \draw[arch thin] (K) ++(0, 0.18) -- ++(0.18, 0) -- ++(0, -0.18);
+
+  % Parameter bars M and N on the right (M : N = AK^2 : AZ^2 = 1 : 1.36)
+  \draw[arch main] (3.45, 2.55) -- (3.45, 1.05);
+  \draw[arch main] (3.37, 2.55) -- (3.53, 2.55);
+  \draw[arch main] (3.37, 1.05) -- (3.53, 1.05);
+  \node[arch lbl, left=2pt] at (3.45, 1.80) {Μ};
+
+  \draw[arch accent] (4.10, 2.55) -- (4.10, 0.51);
+  \draw[arch accent] (4.02, 2.55) -- (4.18, 2.55);
+  \draw[arch accent] (4.02, 0.51) -- (4.18, 0.51);
+  \node[arch lbl accent, right=2pt] at (4.10, 1.53) {Ν};
+
+  \foreach \pt in {B, H, G, Th, D, Z, E, A, K} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]         at (B)  {Β};
+  \node[arch lbl, below=2pt]         at (H)  {Η};
+  \node[arch lbl, left=2pt]          at (G)  {Γ};
+  \node[arch lbl, right=2pt]         at (Th) {Θ};
+  \node[arch lbl accent, above right=1pt] at (D) {Δ};
+  \node[arch lbl accent, below left=1pt]  at (Z) {Ζ};
+  \node[arch lbl accent, left=2pt]        at (E) {Ε};
+  \node[arch lbl accent, right=2pt]       at (A) {Α};
+  \node[arch lbl accent, left=2pt]        at (K) {Κ};
+\end{tikzpicture}

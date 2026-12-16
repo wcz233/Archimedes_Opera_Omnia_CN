@@ -1,0 +1,105 @@
+% ============================================================================
+% fig_ar_5_octads_explaw.tex — Arenarius Ch. III (III.2-8, Heiberg II, pp. 236-243)
+% Top: Geometric progression Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ (with Α = 1)
+%      illustrating the exponent addition law Δ × Θ = Χ = Λ (1-based index:
+%      pos(Λ) = pos(Θ) + pos(Δ) - 1 = 8 + 4 - 1 = 11).
+% Bottom: Octad & Order ladder of Archimedes' First Period (orders 1..8),
+%         pinpointing 10^51 (ordinary universe) and 10^63 (Aristarchus' sphere).
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  % ==================== Top panel: Exponent Addition Law ====================
+  \begin{scope}[shift={(0, 2.55)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=archInk] at (-0.2, 2.15)
+      {（甲）从单位起连比例数列乘法项位律（\textnormal{III.6--8}）：$\glet{Δ}\cdot\glet{Θ}=\glet{Χ}=\glet{Λ}$};
+
+    % 11 terms: Α(1) Β(2) Γ(3) Δ(4) Ε(5) Ζ(6) Η(7) Θ(8) Ι(9) Κ(10) Λ(11)
+    \foreach \idx/\gr/\pw in {
+      1/Α/{1}, 2/Β/{a^1}, 3/Γ/{a^2}, 4/Δ/{a^3}, 5/Ε/{a^4},
+      6/Ζ/{a^5}, 7/Η/{a^6}, 8/Θ/{a^7}, 9/Ι/{a^8}, 10/Κ/{a^9}, 11/Λ/{a^{10}}%
+    } {
+      \pgfmathsetmacro{\xpos}{(\idx - 1) * 1.12}
+      \node[draw=archRule, fill=archParchment, rounded corners=1.5pt,
+            minimum width=0.84cm, minimum height=0.62cm, font=\small\greekfont, text=archInk]
+        (T\idx) at (\xpos, 0.35) {\gr};
+      \node[font=\scriptsize, text=archMuted, below=2pt] at (T\idx.south) {第\,\idx\,项};
+      \node[font=\scriptsize, text=archSlate, above=1pt] at (T\idx.north) {$\pw$};
+    }
+
+    % Highlight Α (unit), Δ (4th), Θ (8th), Λ (11th)
+    \node[draw=archSlate, line width=0.9pt, fill=archSlateBg, rounded corners=1.5pt,
+          minimum width=0.84cm, minimum height=0.62cm, font=\small\greekfont, text=archSlate]
+      at (T1) {Α};
+    \node[draw=archCrimson, line width=0.9pt, fill=archCrimsonBg, rounded corners=1.5pt,
+          minimum width=0.84cm, minimum height=0.62cm, font=\small\greekfont, text=archCrimson]
+      at (T4) {Δ};
+    \node[draw=archCrimson, line width=0.9pt, fill=archCrimsonBg, rounded corners=1.5pt,
+          minimum width=0.84cm, minimum height=0.62cm, font=\small\greekfont, text=archCrimson]
+      at (T8) {Θ};
+    \node[draw=archAmber, line width=1.0pt, fill=archAmberBg, rounded corners=1.5pt,
+          minimum width=0.84cm, minimum height=0.62cm, font=\small\greekfont, text=archAmber]
+      at (T11) {Λ};
+
+    % Top brackets: inclusive spans Α..Δ (4 terms) and Θ..Λ (4 terms)
+    \draw[arch accent, <->]
+      (0.0, 1.18) -- (3.36, 1.18)
+      node[midway, above=1pt, font=\scriptsize, text=archCrimson] {含端点计 4 项（$\glet{Δ}:\glet{Α}$）};
+    \draw[arch accent, <->]
+      (7.84, 1.18) -- (11.20, 1.18)
+      node[midway, above=1pt, font=\scriptsize, text=archCrimson] {含端点计 4 项（$\glet{Λ}:\glet{Θ}$）};
+
+    % Bottom brackets: Α..Θ (8 terms) + Ι..Λ (4-1 = 3 terms)
+    \draw[arch aux, <->]
+      (0.0, -0.52) -- (7.84, -0.52)
+      node[midway, below=1pt, font=\scriptsize, text=archSlate] {\glet{Α} 至 \glet{Θ} 共 8 项};
+    \draw[arch fulcrum, <->]
+      (8.96, -0.52) -- (11.20, -0.52)
+      node[midway, below=1pt, font=\scriptsize, text=archAmber] {\glet{Ι, Κ, Λ} 共 $4-1=3$ 项};
+  \end{scope}
+
+  % ==================== Bottom panel: Octad Ladder (Orders 1 to 8) ====================
+  \begin{scope}[shift={(0, -1.65)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=archInk] at (-0.2, 1.85)
+      {（乙）第一周期前八个八元阶（\grc{ὀκτάδες}）暨常规宇宙（$10^{51}$）与恒星天球（$10^{63}$）上界定位};
+
+    \foreach \ord/\rng/\lbl in {
+      1/{1\text{--}10^7}/{第1阶},
+      2/{10^8\text{--}10^{15}}/{第2阶},
+      3/{10^{16}\text{--}10^{23}}/{第3阶},
+      4/{10^{24}\text{--}10^{31}}/{第4阶},
+      5/{10^{32}\text{--}10^{39}}/{第5阶},
+      6/{10^{40}\text{--}10^{47}}/{第6阶},
+      7/{10^{48}\text{--}10^{55}}/{第7阶},
+      8/{10^{56}\text{--}10^{63}}/{第8阶}%
+    } {
+      \pgfmathsetmacro{\xleft}{(\ord - 1) * 1.48 - 0.15}
+      \draw[arch main, fill=archParchment, rounded corners=1.2pt]
+        (\xleft, 0.35) rectangle (\xleft + 1.38, 1.32);
+      \node[font=\scriptsize\bfseries, text=archInk] at (\xleft + 0.69, 1.06) {\lbl};
+      \node[font=\scriptsize, text=archSlate] at (\xleft + 0.69, 0.62) {$\rng$};
+    }
+
+    % Highlight 7th and 8th octads
+    \draw[arch accent, line width=0.95pt, fill=archCrimsonBg, rounded corners=1.2pt]
+      (8.73, 0.35) rectangle (10.11, 1.32);
+    \node[font=\scriptsize\bfseries, text=archCrimson] at (9.42, 1.06) {第7阶};
+    \node[font=\scriptsize, text=archCrimson] at (9.42, 0.62) {$10^{48}\text{--}10^{55}$};
+
+    \draw[arch fulcrum, line width=0.95pt, fill=archAmberBg, rounded corners=1.2pt]
+      (10.21, 0.35) rectangle (11.59, 1.32);
+    \node[font=\scriptsize\bfseries, text=archAmber] at (10.90, 1.06) {第8阶};
+    \node[font=\scriptsize, text=archAmber] at (10.90, 0.62) {$10^{56}\text{--}10^{63}$};
+
+    % Pointer arrows & non-overlapping annotations below octad boxes
+    \draw[arch accent, <-, line width=0.8pt] (9.42, 0.30) -- (9.42, -0.25) -- (9.05, -0.25);
+    \node[font=\scriptsize, text=archCrimson, align=right, anchor=east] at (9.00, -0.25)
+      {\textbf{常规宇宙沙粒上界（第 52 项）：}$1000\times 10^{48} = 10^{51}$（第七阶数之一千单位）};
+
+    \draw[arch fulcrum, <-, line width=0.8pt] (10.90, 0.30) -- (10.90, -0.92) -- (10.45, -0.92);
+    \node[font=\scriptsize, text=archAmber, align=right, anchor=east] at (10.40, -0.92)
+      {\textbf{阿里斯塔克斯恒星天球上界（第 64 项）：}$1000\text{万}\times 10^{56} = 10^{63}$（第八阶数之一千万单位）};
+
+    % Compact scale note cleanly below both callouts
+    \node[font=\scriptsize, text=archMuted, align=left, anchor=west] at (-0.15, -1.52)
+      {注：每阶含 8 项十进连比数（进率 $10^8$）；第一周期终数 $P = 10^{8\cdot 10^8}$；第一亿周期终数 $P^{10^8} = 10^{8\cdot 10^{16}}$。};
+  \end{scope}
+\end{tikzpicture}

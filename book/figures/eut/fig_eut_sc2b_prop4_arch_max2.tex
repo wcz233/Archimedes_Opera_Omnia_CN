@@ -1,0 +1,92 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_arch_max2.tex — Archimedes' Lost Cubic Appendix:
+% Proof of Maximum (Diorismos), Case 2: ϛ ∈ (Ε, Α) (Heiberg III, p. 147).
+% Same exact tangent parabola ΗΚΝ & hyperbola ΒΚΡ (tangency at Κ=(1.20,2.40));
+% Point ϛ=(0.72, 0.80) => Ρ=(0.72, 4.00) on hyperbola, Α'=(0.5016, 4.00) on
+% parabola, Γ'=(0, 4.00), Β'=(3.60, 4.00), p_Ω=ΗΩ=2.0736 < p_M=ΗΜ=2.40.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{3.60}
+  \def\c{0.80}
+  \def\xE{1.20}
+  \def\yZ{2.40}
+  \def\pM{2.40}
+  \def\xSt{0.72}
+  \pgfmathsetmacro{\yP}{(\a * \c) / \xSt}              % 4.00
+  \pgfmathsetmacro{\xAp}{\a - sqrt(\pM * \yP)}         % 0.5016
+  \pgfmathsetmacro{\pW}{(\a - \xSt)*(\a - \xSt) / \yP} % 2.0736
+
+  \coordinate (G)  at (0, 0);
+  \coordinate (Q)  at (\xSt, 0);
+  \coordinate (L)  at (\xE, 0);
+  \coordinate (Pi) at (2.40, 0);
+  \coordinate (H)  at (\a, 0);
+  \coordinate (W)  at ({\a + \pW}, 0);
+  \coordinate (M)  at ({\a + \pM}, 0);
+  \coordinate (A)  at (0, \c);
+  \coordinate (St) at (\xSt, \c);
+  \coordinate (E)  at (\xE, \c);
+  \coordinate (B)  at (\a, \c);
+  \coordinate (Th) at (0, \yZ);
+  \coordinate (K)  at (\xE, \yZ);
+  \coordinate (Z)  at (\a, \yZ);
+  \coordinate (Gp) at (0, \yP);
+  \coordinate (Ap) at (\xAp, \yP);
+  \coordinate (P)  at (\xSt, \yP);
+  \coordinate (Bp) at (\a, \yP);
+  \coordinate (O)  at (0, 4.80);
+  \coordinate (N)  at (0, 5.40);
+  \coordinate (Xi) at (\a, -\yZ);
+
+  % Axes & lines
+  \draw[arch main] (N) -- (G) -- (M);
+  \draw[arch main] (Bp) -- (Xi);
+  \draw[arch aux]  (Gp) -- (Bp);
+  \draw[arch aux]  (Th) -- (Z);
+  \draw[arch aux]  (A) -- (B);
+  \draw[arch aux]  (L) -- (K);
+  \draw[arch aux]  (Q) -- (P);
+  \draw[arch aux]  (G) -- (Z);
+  \draw[arch aux]  (G) -- (Bp);
+
+  % Common tangent ΟΚΠΞ
+  \draw[arch dash, color=archAmber!90!black, line width=0.7pt] (O) -- (Xi);
+
+  % Outer parabola ΗΚΝ
+  \draw[arch main, line width=0.95pt, samples=80, domain=0:5.40]
+    plot ({\a - sqrt(\pM * \x)}, \x);
+
+  % Hyperbola ΒΚΡ
+  \draw[arch accent, line width=0.95pt, samples=80, domain=0.58:\a]
+    plot (\x, {(\a * \c) / \x});
+
+  % Ticks at Ω, Μ
+  \draw[arch main] ({\a+\pW}, -0.09) -- ({\a+\pW}, 0.09);
+  \draw[arch main] ({\a+\pM}, -0.09) -- ({\a+\pM}, 0.09);
+
+  \foreach \pt in {G, Q, L, Pi, H, A, St, E, B, Th, Z, Gp, Ap, Bp, O, N, Xi}
+    \node[arch pt] at (\pt) {};
+  \foreach \pt in {K, P} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1.5pt]  at (G)  {Γ};
+  \node[arch lbl, below=2pt]         at (Q)  {ϙ};
+  \node[arch lbl, below=2pt]         at (L)  {Λ};
+  \node[arch lbl, below left=1pt]    at (Pi) {Π};
+  \node[arch lbl, below left=1.5pt]  at (H)  {Η};
+  \node[arch lbl, below=3pt, xshift=-2pt] at (W)  {Ω};
+  \node[arch lbl, below=3pt, xshift=2pt]  at (M)  {Μ};
+  \node[arch lbl, left=2pt]          at (A)  {Α};
+  \node[arch lbl, above left=0.5pt]  at (St) {ϛ};
+  \node[arch lbl, below right=0.5pt] at (E)  {Ε};
+  \node[arch lbl, right=2pt]         at (B)  {Β};
+  \node[arch lbl, left=2pt]          at (Th) {Θ};
+  \node[arch lbl accent, above right=1.5pt] at (K) {Κ};
+  \node[arch lbl, right=2pt]         at (Z)  {Ζ};
+  \node[arch lbl, left=2pt]          at (Gp) {Γ$'$};
+  \node[arch lbl, below left=1.8pt]  at (Ap) {Α$'$};
+  \node[arch lbl accent, above right=1pt] at (P) {Ρ};
+  \node[arch lbl, right=2pt]         at (Bp) {Β$'$};
+  \node[arch lbl, left=2pt]          at (O)  {Ο};
+  \node[arch lbl, left=2pt]          at (N)  {Ν};
+  \node[arch lbl, right=2pt]         at (Xi) {Ξ};
+\end{tikzpicture}

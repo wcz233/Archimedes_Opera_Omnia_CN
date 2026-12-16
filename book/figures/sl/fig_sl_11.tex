@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_sl_11.tex — 《论螺线》命题 11（Heiberg II, p. 40）
+% 一般等差线段列（公差不必等于最小项）七竖列及古希腊双补充字母 Ϡ (Sampi)、Ϙ (Koppa)
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % 7 列总高 H = 4.20；底段（均等于最小项 ΝΞ）高 b = 0.72；步长 d = (4.20 - 0.72)/6 = 0.58
+  \def\dx{0.72}
+  \def\H{4.20}
+  \def\b{0.72}
+  \def\d{0.58}
+
+  % 第 1 列：Α — Φ — Β（无上补段）
+  \draw[arch main, line width=0.95pt] (0, 0) -- (0, \H);
+  \draw[arch main] (-0.08, 0) -- (0.08, 0);
+  \draw[arch main] (-0.08, \H) -- (0.08, \H);
+  \draw[arch accent] (-0.09, \b) -- (0.09, \b);
+  \node[arch lbl, left=2pt] at (0, \H) {Α};
+  \node[arch lbl accent, left=2pt] at (0, \b) {Φ};
+  \node[arch lbl, left=2pt] at (0, 0) {Β};
+
+  % 第 2 至第 6 列：顶 / 阶梯分点 / 底段分点 / 底端点
+  \foreach \k/\tlbl/\mlbl/\blbl/\elbl in {
+    1/Ο/Γ/Χ/Δ,
+    2/Π/Ε/Ψ/Ζ,
+    3/Ρ/Η/Ω/Θ,
+    4/Σ/Ι/Ϡ/Κ,
+    5/Τ/Λ/Ϙ/Μ%
+  } {
+    \pgfmathsetmacro{\x}{\k * \dx}
+    \pgfmathsetmacro{\ym}{\H - \k * \d}
+    \draw[arch main, line width=0.9pt] (\x, 0) -- (\x, \ym);
+    \draw[arch aux,  line width=0.75pt] (\x, \ym) -- (\x, \H);
+    \draw[arch main] (\x-0.08, 0) -- (\x+0.08, 0);
+    \draw[arch main] (\x-0.08, \H) -- (\x+0.08, \H);
+    \draw[arch accent] (\x-0.09, \b) -- (\x+0.09, \b);
+    \draw[arch main] (\x-0.09, \ym) -- (\x+0.09, \ym);
+    \node[arch lbl, left=2pt] at (\x, \H) {\tlbl};
+    \node[arch lbl, left=2pt] at (\x, \ym) {\mlbl};
+    \node[arch lbl accent, left=2pt] at (\x, \b) {\blbl};
+    \node[arch lbl, left=2pt] at (\x, 0) {\elbl};
+  }
+
+  % 第 7 列：Υ — Ν — Ξ（最小项 ΝΞ 恰等于底段高度 b）
+  \pgfmathsetmacro{\x}{6 * \dx}
+  \draw[arch main, line width=0.95pt] (\x, 0) -- (\x, \b);
+  \draw[arch aux,  line width=0.75pt] (\x, \b) -- (\x, \H);
+  \draw[arch main] (\x-0.08, 0) -- (\x+0.08, 0);
+  \draw[arch main] (\x-0.08, \H) -- (\x+0.08, \H);
+  \draw[arch accent] (\x-0.09, \b) -- (\x+0.09, \b);
+  \node[arch lbl, left=2pt] at (\x, \H) {Υ};
+  \node[arch lbl accent, left=2pt] at (\x, \b) {Ν};
+  \node[arch lbl, left=2pt] at (\x, 0) {Ξ};
+
+  % 底部等高虚线，标示 ΦΒ = ΧΔ = ΨΖ = ΩΘ = ϠΚ = ϘΜ = ΝΞ
+  \draw[arch dash] (-0.25, \b) -- (6*\dx + 0.25, \b);
+\end{tikzpicture}

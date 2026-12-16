@@ -1,0 +1,44 @@
+% ============================================================================
+% fig_qp_9.tex — Quadratura Parabolae, Prop. 9 (Heiberg II, p. 279)
+% Horizontal balance beam A—B—E—Γ (AB = BΓ), obtuse triangle ΓΔK suspended at E, Γ,
+% counterweight Z at A, comparison area Λ (< Z < ΔΓΔK).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.55}
+  \def\xE{0.78}
+  \def\H{2.25}
+  \def\hK{0.68}
+
+  \coordinate (A) at (-\L, 0);
+  \coordinate (B) at (  0, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (G) at ( \L, 0);
+  \coordinate (K) at (\xE, -\hK);
+  \coordinate (D) at (\xE, -\H);
+
+  \draw[arch fulcrum] (B) ++(0, 0.22) -- (B);
+  \draw[arch main] (A) -- (G);
+
+  \fill[arch fill light] (G) -- (D) -- (K) -- cycle;
+  \draw[arch aux]  (E) -- (K);
+  \draw[arch main] (K) -- (D) -- (G) -- cycle;
+
+  % Counterweight Z at A
+  \draw[arch main] (A) -- (-\L, -0.82);
+  \fill[arch fill accent] (-\L-0.46, -0.82) rectangle (-\L+0.46, -2.18);
+  \draw[arch accent] (-\L-0.46, -0.82) rectangle (-\L+0.46, -2.18);
+  \node[arch lbl accent] at (-\L, -1.50) {Ζ};
+
+  % Comparison area Λ
+  \fill[arch fill light] (-1.10, -1.35) rectangle (-0.25, -2.05);
+  \draw[arch main]       (-1.10, -1.35) rectangle (-0.25, -2.05);
+  \node[arch lbl] at (-0.675, -1.70) {Λ};
+
+  \foreach \pt in {A, B, E, G, K, D} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]      at (A) {Α};
+  \node[arch lbl, above left=1pt] at (B) {Β};
+  \node[arch lbl, above=2pt]      at (E) {Ε};
+  \node[arch lbl, above=2pt]      at (G) {Γ};
+  \node[arch lbl, left=2pt]       at (K) {Κ};
+  \node[arch lbl, below=2pt]      at (D) {Δ};
+\end{tikzpicture}

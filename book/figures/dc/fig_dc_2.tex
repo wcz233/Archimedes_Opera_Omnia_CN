@@ -1,0 +1,56 @@
+% ============================================================================
+% fig_dc_2.tex — Dimensio Circuli, Prop. 2 (Heiberg I, p. 236)
+% Exact Heiberg topology & Greek lettering: Circle with diameter AB,
+% circumscribed square ΓH (corners Γ, Δ, H), extended top line ΔE = 2 ΓΔ,
+% EZ = (1/7) ΓΔ, triangles AΓΔ, AΓE, AΓZ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\s{2.3} % side of circumscribed square = diameter AB
+  \pgfmathsetmacro{\r}{\s/2}
+
+  \coordinate (G)  at (0, \s);
+  \coordinate (D)  at (\s, \s);
+  \coordinate (H)  at (\s, 0);
+  \coordinate (BL) at (0, 0);
+
+  \coordinate (A)  at (0, \r);
+  \coordinate (B)  at (\s, \r);
+  \coordinate (C)  at (\r, \r);
+
+  % ΔE = 2 ΓΔ, EZ = (1/7) ΓΔ (exact proportions!)
+  \coordinate (E) at ({3*\s}, \s);
+  \coordinate (Z) at ({(3 + 1/7)*\s}, \s);
+
+  % Subtle fill of right triangle AΓZ
+  \fill[arch fill light] (A) -- (G) -- (Z) -- cycle;
+
+  % Circumscribed square ΓH
+  \draw[arch main] (BL) -- (G) -- (D) -- (H) -- cycle;
+
+  % Circle with diameter AB
+  \draw[arch main] (C) circle (\r);
+  \draw[arch aux] (A) -- (B);
+
+  % Extended top line ΓΔEZ and hypotenuses from A
+  \draw[arch main] (D) -- (Z);
+  \draw[arch aux] (A) -- (D);
+  \draw[arch aux] (A) -- (E);
+  \draw[arch accent] (A) -- (Z);
+
+  % Right-angle mark at Γ
+  \draw[arch right angle] ($(G)+(0,-0.2)$) -- ($(G)+(0.2,-0.2)$) -- ($(G)+(0.2,0)$);
+
+  % Points
+  \foreach \pt in {A, B, G, D, H, E, Z} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Labels (exact Greek capitals matching Heiberg I, p. 236)
+  \node[arch lbl, left]         at (A) {Α};
+  \node[arch lbl, right]        at (B) {Β};
+  \node[arch lbl, above left]   at (G) {Γ};
+  \node[arch lbl, above]        at (D) {Δ};
+  \node[arch lbl, below right]  at (H) {Η};
+  \node[arch lbl, above]        at (E) {Ε};
+  \node[arch lbl accent, right] at (Z) {Ζ};
+\end{tikzpicture}

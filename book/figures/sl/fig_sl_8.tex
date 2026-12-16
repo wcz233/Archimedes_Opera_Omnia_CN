@@ -1,0 +1,62 @@
+% ============================================================================
+% fig_sl_8.tex — 《论螺线》命题 8（Heiberg II, p. 26）
+% 弦内切线截段比值插入（Ζ:Η < ΓΘ:ΘΚ）：外接圆 ΚΛΞ 上取 ΙΝ = ΓΜ，得 ΒΕ : ΙΓ = Ζ : Η
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{1.35}
+  \coordinate (K)  at (0, 0);
+  \coordinate (A)  at (-1.2093, 0.60);
+  \coordinate (G)  at ( 1.2093, 0.60);
+  \coordinate (Th) at (0, 0.60);
+  \coordinate (L)  at ( 1.5070, 0);
+  \coordinate (Xi) at ( 0.4354, 2.1600);
+  \coordinate (C)  at ( 0.7535, 0.9720);
+  \def\RC{1.2299}
+  \coordinate (M)  at ( 1.9833, 0.9840);
+  \coordinate (E)  at ( 0.3763, 0.6000);
+  \coordinate (B)  at ( 0.7173, 1.1437);
+  \coordinate (I)  at ( 0.8414, 1.3416);
+  \coordinate (N)  at ( 1.3005, 2.0735);
+  \coordinate (D)  at ( 1.05, -0.848); % Δ 在内圆右下弧，对齐海伯格原图
+
+  % 内圆 ΑΒΓΔ 与辅助外接圆 ΚΛΞ
+  \draw[arch main, line width=0.95pt] (K) circle (\R);
+  \draw[arch aux,  line width=0.8pt]  (C) circle (\RC);
+
+  % 水平线（过 Κ 平行 ΑΓ）、弦 ΑΓ、垂线 ΚΘ、切线 ΞΙΓΛ、射线 ΚΓΜ
+  \draw[arch main] (-\R, 0) -- (L);
+  \draw[arch main] (A) -- (G);
+  \draw[arch aux]  (K) -- (Th);
+  \draw[arch main] (Xi) -- (L);
+  \draw[arch aux]  (K) -- (M);
+
+  % 关键插入射线 ΚΕΒΙΝ（强调 ΒΕ 与 ΙΝ = ΓΜ）
+  \draw[arch main] (K) -- (E);
+  \draw[arch accent, line width=1.1pt] (E) -- (B);
+  \draw[arch main] (B) -- (I);
+  \draw[arch accent, line width=1.05pt] (I) -- (N);
+
+  % 给定量 Ζ, Η（比例 Ζ:Η = ΚΓ:ΓΞ ≈ 0.775）
+  \draw[arch main] (1.35, -0.82) -- (2.45, -0.82);
+  \node[arch lbl, above=1pt] at (1.90, -0.82) {Ζ};
+  \draw[arch main] (1.35, -1.25) -- (2.77, -1.25);
+  \node[arch lbl, above=1pt] at (2.06, -1.25) {Η};
+
+  % 关键点
+  \foreach \p in {A, G, K, L, Xi, M, Th} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {E, B, I, N} { \node[arch pt accent] at (\p) {}; }
+
+  % 标签
+  \node[arch lbl, left=2pt] at (A) {Α};
+  \node[arch lbl accent, left=2pt] at (B) {Β};
+  \node[arch lbl, right=2pt] at (G) {Γ};
+  \node[arch lbl, below right=1pt] at (D) {Δ};
+  \node[arch lbl accent, below right=1pt] at (E) {Ε};
+  \node[arch lbl, below left=1pt] at (Th) {Θ};
+  \node[arch lbl accent, above right=1pt] at (I) {Ι};
+  \node[arch lbl, below=2pt] at (K) {Κ};
+  \node[arch lbl, below right=1pt] at (L) {Λ};
+  \node[arch lbl, right=2pt] at (M) {Μ};
+  \node[arch lbl accent, above right=1pt] at (N) {Ν};
+  \node[arch lbl, above left=1pt] at (Xi) {Ξ};
+\end{tikzpicture}

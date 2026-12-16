@@ -1,0 +1,160 @@
+% ============================================================================
+% fig_fb1_9b.tex — De Corporibus Fluitantibus I, Prop. 9 (Cases 2 & 3)
+% Heiberg II, p. 345 / Codex C Arch07r (17r2), Figs. 1.9.1b-c
+% Left: Hemisphere (sphere center = base midpoint Θ)
+% Right: Less than a hemisphere (sphere center Π lies below base midpoint Θ)
+% ============================================================================
+\begin{tikzpicture}[scale=0.86]
+  % ==================== LEFT PANEL: HEMISPHERE ====================
+  \begin{scope}[xshift=0cm]
+    \coordinate (L)  at (0, -2.55);
+    \def\Re{3.75}
+    \coordinate (Th) at (0, -0.15); % sphere center = base midpoint Θ (submerged)
+    \def\rs{1.80}
+    \coordinate (N)  at (0, {-0.15 + \rs}); % (0, 1.65)
+
+    % Tilt φ = 14° counterclockwise (Ζ upper-left, Ε left, Η right)
+    \def\phi{14}
+    \pgfmathsetmacro{\ux}{-sin(\phi)}
+    \pgfmathsetmacro{\uy}{cos(\phi)}
+    \pgfmathsetmacro{\angE}{90 + \phi + 90} % 194°
+    \pgfmathsetmacro{\angH}{90 + \phi - 90} % 14°
+
+    \coordinate (Z)  at ($(Th)+({\rs*\ux}, {\rs*\uy})$);
+    \coordinate (E)  at ($(Th)+(\angE:\rs)$);
+    \coordinate (H)  at ($(Th)+(\angH:\rs)$);
+
+    % Exact intersections Β, Γ
+    \coordinate (B)  at (-1.458, 0.905);
+    \coordinate (G)  at ( 1.458, 0.905);
+    \coordinate (A)  at ($(L)+(136:\Re)$);
+    \coordinate (D)  at ($(L)+(44:\Re)$);
+
+    % CGs: Ρ on ΘΝ (above fluid y=1.20), Τ on ΘΖ (at 3/8 rs from Θ), Ο on ΡΤ produced
+    \coordinate (P) at (0, 1.38);
+    \coordinate (T) at ($(Th)+({0.72*\ux}, {0.72*\uy})$);
+    \coordinate (O) at ($(P)!1.80!(T)$);
+
+    % Shade submerged portion (interrupt bbox for clip circle!)
+    \begin{pgfinterruptboundingbox}
+    \begin{scope}
+      \clip (L) circle (\Re);
+      \fill[archSlate!16] (E) -- (H) arc (\angH:\angE:\rs) -- cycle;
+    \end{scope}
+    \end{pgfinterruptboundingbox}
+
+    % Fluid surface arc ΑΒΓΔ
+    \draw[arch main] (D) arc (44:136:\Re);
+    % Hemisphere dome ΕΖΗ + wholly submerged flat base ΕΘΗ
+    \draw[arch main] (E) -- (H);
+    \draw[arch main] (H) arc (\angH:\angE:\rs);
+
+    % Lines
+    \draw[arch accent] (L) -- (N);
+    \draw[arch aux]    (Z) -- (Th);
+    \draw[arch aux]    (P) -- (O);
+    \draw[arch accent] (L) -- (O);
+
+    \foreach \pt in {L, Th, N, Z, E, H, B, G, A, D, P, T, O} {
+      \node[arch pt] at (\pt) {};
+    }
+    \foreach \pt in {P, T, O} {
+      \node[arch pt accent] at (\pt) {};
+    }
+
+    \node[arch lbl, below=2pt]        at (L)  {Λ};
+    \node[arch lbl, below left=1pt]   at (A)  {Α};
+    \node[arch lbl, below right=1pt]  at (D)  {Δ};
+    \node[arch lbl, above left=1pt]   at (B)  {Β};
+    \node[arch lbl, above right=1pt]  at (G)  {Γ};
+    \node[arch lbl, above=2pt]        at (N)  {Ν};
+    \node[arch lbl, above left=1pt]   at (Z)  {Ζ};
+    \node[arch lbl, below left=1pt]   at (E)  {Ε};
+    \node[arch lbl, below right=1pt]  at (H)  {Η};
+    \node[arch lbl, below right=2pt]  at (Th) {Θ};
+    \node[arch lbl accent, right=2pt] at (P)  {Ρ};
+    \node[arch lbl accent, above left=1pt] at (T) {Τ};
+    \node[arch lbl accent, left=2pt]  at (O)  {Ο};
+
+    \node[font=\footnotesize, text=archMuted] at (0, -3.20) {（一）半球情形（球心与 \glet{Θ} 重合）};
+  \end{scope}
+
+  % ==================== RIGHT PANEL: < HEMISPHERE ====================
+  \begin{scope}[xshift=7.0cm]
+    \coordinate (L)  at (0, -2.55);
+    \def\Re{3.75}
+    \coordinate (Pi) at (0, -0.60); % sphere center Π lies BELOW submerged flat base ΕΘΗ
+    \def\rs{2.25}
+    \coordinate (N)  at (0, {-0.60 + \rs}); % (0, 1.65)
+
+    % Tilt φ = 12° counterclockwise; base chord at c = 0.52 above Π
+    \def\phi{12}
+    \def\cbase{0.52}
+    \pgfmathsetmacro{\ux}{-sin(\phi)}
+    \pgfmathsetmacro{\uy}{cos(\phi)}
+    \pgfmathsetmacro{\angAxis}{90 + \phi} % 102°
+    \pgfmathsetmacro{\halfAng}{acos(\cbase/\rs)} % 76.64°
+    \pgfmathsetmacro{\angE}{\angAxis + \halfAng} % 178.64°
+    \pgfmathsetmacro{\angH}{\angAxis - \halfAng} % 25.36°
+
+    \coordinate (Z)  at ($(Pi)+({\rs*\ux}, {\rs*\uy})$);
+    \coordinate (Th) at ($(Pi)+({\cbase*\ux}, {\cbase*\uy})$);
+    \coordinate (E)  at ($(Pi)+(\angE:\rs)$);
+    \coordinate (H)  at ($(Pi)+(\angH:\rs)$);
+
+    % Exact intersections Β, Γ
+    \coordinate (B)  at (-1.813, 0.733);
+    \coordinate (G)  at ( 1.813, 0.733);
+    \coordinate (A)  at ($(L)+(136:\Re)$);
+    \coordinate (D)  at ($(L)+(44:\Re)$);
+
+    % CGs: Ρ on ΠΝ (above fluid), Τ on ΘΖ, Ο on ΡΤ produced
+    \coordinate (P) at (0, 1.38);
+    \coordinate (T) at ($(Th)!0.42!(Z)$);
+    \coordinate (O) at ($(P)!1.75!(T)$);
+
+    % Shade submerged portion (interrupt bbox for clip circle!)
+    \begin{pgfinterruptboundingbox}
+    \begin{scope}
+      \clip (L) circle (\Re);
+      \fill[archSlate!16] (E) -- (H) arc (\angH:\angE:\rs) -- cycle;
+    \end{scope}
+    \end{pgfinterruptboundingbox}
+
+    % Fluid surface arc ΑΒΓΔ
+    \draw[arch main] (D) arc (44:136:\Re);
+    % Segment dome ΕΖΗ + wholly submerged flat base ΕΘΗ
+    \draw[arch main] (E) -- (H);
+    \draw[arch main] (H) arc (\angH:\angE:\rs);
+
+    % Lines (vertical ΛΠΡΝ, extended axis ΖΤΘΠ, CG line ΡΤΟ, buoyancy ΟΛ)
+    \draw[arch accent] (L) -- (N);
+    \draw[arch aux]    (Z) -- (Pi);
+    \draw[arch aux]    (P) -- (O);
+    \draw[arch accent] (L) -- (O);
+
+    \foreach \pt in {L, Pi, Th, N, Z, E, H, B, G, A, D, P, T, O} {
+      \node[arch pt] at (\pt) {};
+    }
+    \foreach \pt in {P, T, O} {
+      \node[arch pt accent] at (\pt) {};
+    }
+
+    \node[arch lbl, below=2pt]        at (L)  {Λ};
+    \node[arch lbl, below left=1pt]   at (A)  {Α};
+    \node[arch lbl, below right=1pt]  at (D)  {Δ};
+    \node[arch lbl, above left=1pt]   at (B)  {Β};
+    \node[arch lbl, above right=1pt]  at (G)  {Γ};
+    \node[arch lbl, above=2pt]        at (N)  {Ν};
+    \node[arch lbl, above left=1pt]   at (Z)  {Ζ};
+    \node[arch lbl, below left=1pt]   at (E)  {Ε};
+    \node[arch lbl, below right=1pt]  at (H)  {Η};
+    \node[arch lbl, right=2pt]        at (Pi) {Π};
+    \node[arch lbl, above right=1pt]  at (Th) {Θ};
+    \node[arch lbl accent, right=2pt] at (P)  {Ρ};
+    \node[arch lbl accent, above left=1pt] at (T) {Τ};
+    \node[arch lbl accent, left=2pt]  at (O)  {Ο};
+
+    \node[font=\footnotesize, text=archMuted] at (0, -3.20) {（二）小于半球情形（球心 \glet{Π} 位于底面下方）};
+  \end{scope}
+\end{tikzpicture}

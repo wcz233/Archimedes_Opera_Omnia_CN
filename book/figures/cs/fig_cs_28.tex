@@ -1,0 +1,63 @@
+% ============================================================================
+% fig_cs_28.tex — 《论劈锥曲面与球体》命题 28（Heiberg I, p. 409）
+% 斜截过中心半球体 = 2 × 同底同轴斜截锥
+% ============================================================================
+\begin{tikzpicture}[scale=0.94, >=Stealth]
+  % 斜切椭圆 ΑΒΓΔ：水平共轭半轴 u=(1.60, 0)，斜共轭半轴 v=(0.56, 2.24)
+  \def\ux{1.60}
+  \def\vx{0.56}
+  \def\vy{2.24}
+
+  % 上半部内接斜截柱栈（3 层阴影，对应 n=4 等分）
+  \fill[arch fill light]
+    (-1.5492, 0.00) -- (1.5492, 0.00) -- (1.5492 + 0.14, 0.56) -- (-1.5492 + 0.14, 0.56) -- cycle
+    (-1.3856 + 0.14, 0.56) -- (1.3856 + 0.14, 0.56) -- (1.3856 + 0.28, 1.12) -- (-1.3856 + 0.28, 1.12) -- cycle
+    (-1.0583 + 0.28, 1.12) -- (1.0583 + 0.28, 1.12) -- (1.0583 + 0.42, 1.68) -- (-1.0583 + 0.42, 1.68) -- cycle;
+
+  % 外包平行四边形 ΚΛΝΜ（过 Α, Γ 平行于 ΒΔ，切线 ΚΛ, ΜΝ 平行于 ΑΓ）
+  \draw[arch main] (-\ux + \vx, \vy) -- (\ux + \vx, \vy) -- (\ux - \vx, -\vy) -- (-\ux - \vx, -\vy) -- cycle;
+
+  % 上半部 4 层斜截柱栈的水平截线与斜侧壁
+  \draw[arch aux] (-\ux + 0.14, 0.56) -- (\ux + 0.14, 0.56);
+  \draw[arch aux] (-\ux + 0.28, 1.12) -- (\ux + 0.28, 1.12);
+  \draw[arch aux] (-\ux + 0.42, 1.68) -- (\ux + 0.42, 1.68);
+
+  \draw[arch accent, line width=0.6pt] (-1.5492, 0.00) -- (-1.5492 + 0.28, 1.12);
+  \draw[arch accent, line width=0.6pt] ( 1.5492, 0.00) -- ( 1.5492 + 0.28, 1.12);
+  \draw[arch accent, line width=0.6pt] (-1.3856 + 0.14, 0.56) -- (-1.3856 + 0.42, 1.68);
+  \draw[arch accent, line width=0.6pt] ( 1.3856 + 0.14, 0.56) -- ( 1.3856 + 0.42, 1.68);
+  \draw[arch accent, line width=0.6pt] (-1.0583 + 0.28, 1.12) -- (-1.0583 + 0.56, 2.24);
+  \draw[arch accent, line width=0.6pt] ( 1.0583 + 0.28, 1.12) -- ( 1.0583 + 0.56, 2.24);
+
+  % 精确解析参数化斜椭圆 ΑΒΓΔ
+  \draw[arch main, line width=0.95pt, smooth, samples=120, domain=0:360]
+    plot ({\ux*cos(\x) + \vx*sin(\x)}, {\vy*sin(\x)});
+
+  % 中心弦 ΑΓ、斜共轭直径 ΒΘΔ、内接斜截锥 ΑΒΓ
+  \draw[arch main] (-\ux, 0) -- (\ux, 0);
+  \draw[arch main] (-\vx, -\vy) -- (\vx, \vy);
+  \draw[arch aux]  (-\ux, 0) -- (\vx, \vy) -- (\ux, 0);
+
+  % 关键点
+  \node[arch pt] at (-\ux, 0) {};
+  \node[arch pt] at (\ux, 0) {};
+  \node[arch pt] at (\vx, \vy) {};
+  \node[arch pt] at (-\vx, -\vy) {};
+  \node[arch pt] at (0, 0) {};
+
+  % 标签
+  \node[arch lbl, left=3pt] at (-\ux, 0) {Α};
+  \node[arch lbl, right=3pt] at (\ux, 0) {Γ};
+  \node[arch lbl, above=2pt] at (\vx, \vy) {Β};
+  \node[arch lbl, below=2pt] at (-\vx, -\vy) {Δ};
+  \node[arch lbl, below right=1pt] at (0, 0) {Θ};
+  \node[arch lbl, left=3pt] at (-\ux + \vx, \vy) {Κ};
+  \node[arch lbl, right=3pt] at (\ux + \vx, \vy) {Λ};
+  \node[arch lbl, left=3pt] at (-\ux - \vx, -\vy) {Μ};
+  \node[arch lbl, right=3pt] at (\ux - \vx, -\vy) {Ν};
+
+  % ---- 右侧：比较圆锥 Ψ ----
+  \fill[arch fill light] (2.90, -2.24) -- (5.50, -2.24) -- (4.20, 1.95) -- cycle;
+  \draw[arch main]       (2.90, -2.24) -- (5.50, -2.24) -- (4.20, 1.95) -- cycle;
+  \node[arch lbl accent] at (4.20, -0.75) {Ψ};
+\end{tikzpicture}

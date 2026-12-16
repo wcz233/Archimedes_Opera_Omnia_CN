@@ -1,0 +1,23 @@
+% ============================================================================
+% fig_eut_sc2b_prop8_lem4.tex — Eutocius on SC II.8, End-of-Book Lemma
+% (Heiberg III, p. 198).
+% If ΑΒ^2 : Γ^2 > Γ : Δ, then ΑΒ : Δ > (Γ : Δ)^(3/2).
+% Exact geometric progression ΒΖ : Γ = Γ : Ε = Ε : Δ = 1.471, with ΑΒ > ΒΖ:
+% Δ = 0.85, Ε = 1.25, Γ = 1.838, ΒΖ = 2.703, ΑΒ = 3.15.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Segment Α-Ζ-Β (Β at bottom, Ζ at 2.703, Α at 3.15)
+  \draw[arch main] (0, 0) -- (0, 3.15);
+  \foreach \y in {0, 2.703, 3.15} \draw[arch aux] (-0.09, \y) -- (0.09, \y);
+  \node[arch lbl, left=3pt]        at (0, 3.15)  {Α};
+  \node[arch lbl accent, left=3pt] at (0, 2.703) {Ζ};
+  \node[arch lbl, left=3pt]        at (0, 0.00)  {Β};
+
+  % Segments Γ, Ε, Δ
+  \foreach \x/\h/\lbl in {0.95/1.838/Γ, 1.75/1.250/Ε, 2.55/0.850/Δ} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch aux]  (\x-0.07, 0) -- (\x+0.07, 0);
+    \draw[arch aux]  (\x-0.07, \h) -- (\x+0.07, \h);
+    \node[arch lbl, left=2.5pt] at (\x, 0.55) {\lbl};
+  }
+\end{tikzpicture}

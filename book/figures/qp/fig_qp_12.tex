@@ -1,0 +1,62 @@
+% ============================================================================
+% fig_qp_12.tex — Quadratura Parabolae, Prop. 12 (Heiberg II, p. 282)
+% Horizontal balance beam A—B—E—I—H—Γ (AB = BΓ), right trapezoid ΔEKH suspended at E, H
+% (KΔ converges toward Γ), exact centroid Θ on vertical line ΘI,
+% counterweight Z at A, comparison areas Λ (< Z) and M (> Z).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\L{2.65}
+  \def\xE{0.68}
+  \def\xH{1.90}
+  \def\H{2.28}
+  \pgfmathsetmacro{\hK}{\H * (\L - \xH) / (\L - \xE)}
+  % Exact trapezoid centroid xI between xE and xH
+  \pgfmathsetmacro{\xI}{\xE + (\xH - \xE) * (2*\hK + \H) / (3*(\H + \hK))}
+  \pgfmathsetmacro{\yIb}{-\H * (\L - \xI) / (\L - \xE)}
+
+  \coordinate (A)  at (-\L, 0);
+  \coordinate (B)  at (  0, 0);
+  \coordinate (E)  at (\xE, 0);
+  \coordinate (I)  at (\xI, 0);
+  \coordinate (H)  at (\xH, 0);
+  \coordinate (G)  at ( \L, 0);
+  \coordinate (D)  at (\xE, -\H);
+  \coordinate (K)  at (\xH, -\hK);
+  \coordinate (Ib) at (\xI, \yIb);
+  \coordinate (T)  at (\xI, \yIb/2);
+
+  \draw[arch fulcrum] (B) ++(0, 0.22) -- (B);
+  \draw[arch main] (A) -- (G);
+
+  \fill[arch fill light] (E) -- (D) -- (K) -- (H) -- cycle;
+  \draw[arch main]   (E) -- (D) -- (K) -- (H) -- cycle;
+  \draw[arch aux]    (K) -- (G);
+  \draw[arch accent] (I) -- (Ib);
+  \draw[arch thin]   (T) ++(-0.08, 0) -- ++(0.16, 0);
+
+  % Counterweight Z at A
+  \draw[arch main] (A) -- (-\L, -0.68);
+  \fill[arch fill accent] (-\L-0.44, -0.68) rectangle (-\L+0.44, -1.78);
+  \draw[arch accent] (-\L-0.44, -0.68) rectangle (-\L+0.44, -1.78);
+  \node[arch lbl accent] at (-\L, -1.23) {Ζ};
+
+  % Comparison areas Λ (< Z) and M (> Z)
+  \fill[arch fill light] (-1.58, -0.92) rectangle (-0.42, -1.36);
+  \draw[arch main]       (-1.58, -0.92) rectangle (-0.42, -1.36);
+  \node[arch lbl] at (-1.00, -1.14) {Λ};
+
+  \fill[arch fill light] (-1.58, -1.56) rectangle (-0.42, -2.35);
+  \draw[arch main]       (-1.58, -1.56) rectangle (-0.42, -2.35);
+  \node[arch lbl] at (-1.00, -1.955) {Μ};
+
+  \foreach \pt in {A, B, E, I, H, G, D, K, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl accent, above=2pt] at (I) {Ι};
+  \node[arch lbl, above=2pt]        at (H) {Η};
+  \node[arch lbl, above=2pt]        at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below right=1pt]  at (K) {Κ};
+  \node[arch lbl accent, right=2pt] at (T) {Θ};
+\end{tikzpicture}

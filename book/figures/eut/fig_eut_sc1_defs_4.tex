@@ -1,0 +1,44 @@
+% ============================================================================
+% fig_eut_sc1_defs_4.tex — Eutocius in De Sphaera et Cylindro I, Post. 2, Case 2 (Heiberg III, p. 11)
+% Outer convex chain ABΓΔE enclosing inner convex chain AZHΘKE on base AE;
+% extensions of AZ and ΘH meet at Λ inside triangle ABΘ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \coordinate (A)  at (0.0, 0.0);
+  \coordinate (E)  at (4.2, 0.0);
+  \coordinate (B)  at (-1.2, 1.55);
+  \coordinate (G)  at (1.65, 3.75);
+  \coordinate (D)  at (4.95, 1.85);
+
+  % Inner strictly convex chain A-Z-H-Θ-K-E
+  \coordinate (Z)  at (-0.26, 0.76);
+  \coordinate (H)  at (0.06, 1.56);
+  \coordinate (Th) at (1.12, 2.24);
+  \coordinate (K)  at (2.38, 2.34);
+
+  % Exact intersection Λ of extended AZ and extended ΘH
+  \coordinate (La) at (intersection of A--Z and Th--H);
+
+  % Outer chain ABΓΔE and base AE
+  \draw[arch main] (A) -- (B) -- (G) -- (D) -- (E) -- cycle;
+
+  % Inner chain A-Z-H-Θ-K-E
+  \draw[arch accent] (A) -- (Z) -- (H) -- (Th) -- (K) -- (E);
+
+  % Extensions to Λ (dashed) and auxiliary chords BΘ, ΓK
+  \draw[arch dash] (Z) -- (La) -- (H);
+  \draw[arch aux]  (B) -- (Th);
+  \draw[arch aux]  (G) -- (K);
+
+  \foreach \pt in {A, B, G, D, E, Z, H, Th, K, La} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=2pt]        at (A)  {Α};
+  \node[arch lbl, left=2pt]         at (B)  {Β};
+  \node[arch lbl, above=2pt]        at (G)  {Γ};
+  \node[arch lbl, right=2pt]        at (D)  {Δ};
+  \node[arch lbl, below=2pt]        at (E)  {Ε};
+  \node[arch lbl accent, right=2pt] at (Z)  {Ζ};
+  \node[arch lbl accent, below right=0.5pt] at (H) {Η};
+  \node[arch lbl accent, above=2pt] at (Th) {Θ};
+  \node[arch lbl accent, right=2pt] at (K)  {Κ};
+  \node[arch lbl, left=2pt]         at (La) {Λ};
+\end{tikzpicture}

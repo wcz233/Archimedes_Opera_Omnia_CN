@@ -1,0 +1,74 @@
+% ============================================================================
+% fig_qp_5.tex — Quadratura Parabolae, Prop. 5 (Heiberg II, p. 270)
+% Exact parabolic geometry: A=(-a,0), Δ=(0,0), Γ=(a,0), parabola y = h*(1-(x/a)^2),
+% tangent at Γ: y = (2h/a)*(a - x), so E=(0, 2h) with EB = BΔ = h, Z=(-a, 4h).
+% Line ΓB: y = (h/a)*(a - x), meeting ZA at (-a, 2h).
+% Both cases of parallel KΛ shown (left K on AΔ side, right K on ΔΓ side),
+% faithfully reproducing Heiberg II, p. 270.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{1.75}
+  \def\h{1.15}
+
+  \coordinate (A)  at (-\a, 0);
+  \coordinate (D)  at (  0, 0);
+  \coordinate (G)  at ( \a, 0);
+  \coordinate (B)  at (  0, \h);
+  \coordinate (E)  at (  0, 2*\h);
+  \coordinate (Z)  at (-\a, 4*\h);
+  \coordinate (M)  at (-\a, 2*\h); % ΓB produced meets ZA
+
+  % Left KΛ at x = -0.52*a
+  \pgfmathsetmacro{\xKl}{-0.52 * \a}
+  \pgfmathsetmacro{\yTl}{\h * (1 - (\xKl/\a)^2)}
+  \pgfmathsetmacro{\yIl}{\h * (1 - \xKl/\a)}
+  \pgfmathsetmacro{\yLl}{2*\h * (1 - \xKl/\a)}
+
+  \coordinate (Kl) at (\xKl, 0);
+  \coordinate (Tl) at (\xKl, \yTl);
+  \coordinate (Il) at (\xKl, \yIl);
+  \coordinate (Ll) at (\xKl, \yLl);
+
+  % Right KΛ at x = +0.44*a
+  \pgfmathsetmacro{\xKr}{0.44 * \a}
+  \pgfmathsetmacro{\yTr}{\h * (1 - (\xKr/\a)^2)}
+  \pgfmathsetmacro{\yIr}{\h * (1 - \xKr/\a)}
+  \pgfmathsetmacro{\yLr}{2*\h * (1 - \xKr/\a)}
+
+  \coordinate (Kr) at (\xKr, 0);
+  \coordinate (Tr) at (\xKr, \yTr);
+  \coordinate (Ir) at (\xKr, \yIr);
+  \coordinate (Lr) at (\xKr, \yLr);
+
+  % Light fill inside parabolic segment
+  \fill[arch fill light] (-\a, 0) -- plot[domain=-\a:\a, samples=60] (\x, {\h*(1 - (\x/\a)^2)}) -- (\a, 0) -- cycle;
+
+  % Parabola, triangle ZAΓ, midline ΔE, ray ΓBM
+  \draw[arch main, domain=-\a:\a, samples=60] plot (\x, {\h*(1 - (\x/\a)^2)});
+  \draw[arch main]   (A) -- (G) -- (Z) -- cycle;
+  \draw[arch main]   (D) -- (E);
+  \draw[arch aux]    (G) -- (M);
+  \draw[arch accent] (Kl) -- (Ll);
+  \draw[arch accent] (Kr) -- (Lr);
+
+  \foreach \pt in {A, D, G, B, E, Z, Kl, Tl, Il, Ll, Kr, Tr, Ir, Lr} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below=2pt]       at (A)  {Α};
+  \node[arch lbl, below=2pt]       at (D)  {Δ};
+  \node[arch lbl, below=2pt]       at (G)  {Γ};
+  \node[arch lbl, above=2pt]       at (Z)  {Ζ};
+  \node[arch lbl, above right=1pt] at (E)  {Ε};
+  \node[arch lbl, above right=1.5pt] at (B) {Β};
+
+  % Left KΛ labels
+  \node[arch lbl accent, below=2pt]      at (Kl) {Κ};
+  \node[arch lbl accent, below right=0.5pt] at (Tl) {Θ};
+  \node[arch lbl accent, above right=0.5pt] at (Il) {Ι};
+  \node[arch lbl accent, above right=1pt]   at (Ll) {Λ};
+
+  % Right KΛ labels
+  \node[arch lbl accent, below=2pt]       at (Kr) {Κ};
+  \node[arch lbl accent, below left=0.5pt] at (Ir) {Ι};
+  \node[arch lbl accent, above left=1.5pt] at (Tr) {Θ};
+  \node[arch lbl accent, above right=1pt]  at (Lr) {Λ};
+\end{tikzpicture}

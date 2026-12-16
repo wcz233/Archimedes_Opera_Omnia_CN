@@ -1,0 +1,88 @@
+% ============================================================================
+% fig_mt_8.tex — Ad Eratosthenem Methodus, Prop. 8 (editorial schematic)
+% Volume of any segment of a spheroid cut perpendicular to its axis:
+% Axial ellipse ABΓΔ (axis AΓ, center K, semi-axis KΓ = r_a),
+% cutting plane BΔ at H, segment BAΔ, inscribed cone ABΔ, opposite axis HΓ,
+% auxiliary cone AEZ & cylinder on KΛ (dashed, parallel to Prop. 7), lever ΘAΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Prolate ellipse: a = 1.85, b = 1.25; A(0,0), K(1.85,0), Γ(3.70,0), Θ(-3.70,0)
+  \coordinate (A)   at (0, 0);
+  \coordinate (K)   at (1.85, 0);
+  \coordinate (G)   at (3.70, 0);
+  \coordinate (Tht) at (-3.70, 0);
+
+  % Cutting plane at H(2.45, 0): opposite axis HΓ = 1.25
+  % y_B = 1.25 * sqrt(1 - ((2.45-1.85)/1.85)^2) = 1.1824
+  \coordinate (H)   at (2.45, 0);
+  \coordinate (B)   at (2.45, 1.1824);
+  \coordinate (D)   at (2.45, -1.1824);
+
+  % Auxiliary cone AEZ (slope b/a = 1.25/1.85 => y_Z = 1.6554)
+  \coordinate (Z)   at (2.45, 1.6554);
+  \coordinate (E)   at (2.45, -1.6554);
+
+  % Auxiliary cylinder on Λ'K' (radius 2b = 2.50, height AH = 2.45)
+  \coordinate (Ltop) at (2.45, 2.50);
+  \coordinate (Kbot) at (2.45, -2.50);
+  \coordinate (Ctl)  at (0, 2.50);
+  \coordinate (Cbl)  at (0, -2.50);
+
+  % Extension ΓΩ = semi-axis a = 1.85 -> Ω(5.55, 0) (compactly scaled to 1.85)
+  % Keep width tidy: show KΓ = a directly and dashed ΓΩ = a
+  \coordinate (Om)  at (5.55, 0);
+
+  % Subtle fill of spheroid segment BAΔ
+  \begin{scope}
+    \clip (-0.1, -1.5) rectangle (2.45, 1.5);
+    \fill[arch fill light] (K) ellipse [x radius=1.85, y radius=1.25];
+  \end{scope}
+
+  % Auxiliary cylinder (dashed, since Prop. 8 invokes Prop. 7 by analogy)
+  \draw[arch dash] (Cbl) rectangle (Ltop);
+
+  % Axial ellipse ABΓΔ and cutting chord BΔ
+  \draw[arch main, line width=0.95pt] (K) ellipse [x radius=1.85, y radius=1.25];
+  \draw[arch main] (B) -- (D);
+
+  % Inscribed cone ABΔ (solid) and auxiliary cone AEZ (dashed)
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (A) -- (D);
+  \draw[arch dash] (A) -- (Z);
+  \draw[arch dash] (A) -- (E);
+
+  % Lever ΘAΓ and semi-axis extension ΓΩ = KΓ
+  \draw[arch main, line width=0.9pt] (Tht) -- (G);
+  \draw[arch dash] (G) -- (Om);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch main] ($(Om)+(0,-0.12)$) -- ($(Om)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Highlight opposite axis HΓ and semi-axis extension ΓΩ
+  \draw[arch accent, line width=1.2pt] (H) -- (G);
+
+  % Points
+  \foreach \pt in {A, K, G, Tht, H, B, D, Z, E, Om} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (H) {};
+
+  % Exact Unicode Greek labels
+  \node[arch lbl accent, above left=2pt]  at (A)   {Α};
+  \node[arch lbl, below=2.5pt]            at (K)   {Κ};
+  \node[arch lbl, above right=1.5pt]      at (G)   {Γ};
+  \node[arch lbl, above=3pt]              at (Tht) {Θ};
+  \node[arch lbl accent, above right=1.5pt] at (H) {Η};
+  \node[arch lbl, right=2.5pt]            at (B)   {Β};
+  \node[arch lbl, right=2.5pt]            at (D)   {Δ};
+  \node[arch lbl, above=2pt]              at (Z)   {Ζ};
+  \node[arch lbl, below=2pt]              at (E)   {Ε};
+  \node[arch lbl, above=3pt]              at (Om)  {Ω};
+
+  % Annotations
+  \node[font=\scriptsize, text=archMuted]   at (-1.85, 0.42) {天平横梁 \glet{ΘΑΓ}（\glet{ΘΑ} $=$ \glet{ΑΓ}）};
+  \node[font=\scriptsize, text=archCrimson] at (3.20, -1.55) {对置轴 \glet{ΗΓ}};
+  \draw[arch thin, ->, >=Stealth] (3.15, -1.35) -- (3.08, -0.10);
+  \node[font=\scriptsize, text=archMuted]   at (4.68, -0.38) {\glet{ΓΩ} $=$ 半轴 \glet{ΚΓ}};
+\end{tikzpicture}

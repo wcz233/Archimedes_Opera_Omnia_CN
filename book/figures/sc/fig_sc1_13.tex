@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_sc1_13.tex — De Sphaera et Cylindro I, Prop. 13 (Heiberg I, p. 57)
+% Exact Heiberg layout & Greek lettering:
+% Upper-left: vertical Δ-T-Γ (ΔT = TΓ = r) with right triangle KΔT (KΔ = perimeter);
+% Upper-right: rectangle EΛ (EZ = side h, ΛZ = KΔ) and equal triangle PΖΛ (PE = EZ);
+% Bottom: circle B (radius H), vertical segment H, circle A (radius r).
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  % --- Upper-left: Δ-T-Γ and right triangle KΔT ---
+  \coordinate (D)  at (0, 4.4);
+  \coordinate (T)  at (0, 3.7); % ΔT = r = 0.7
+  \coordinate (G)  at (0, 3.0); % ΔΓ = 2r = 1.4
+  \coordinate (K)  at (2.4, 4.4); % KΔ = perimeter = 2.4
+
+  \fill[arch fill light] (D) -- (T) -- (K) -- cycle;
+  \draw[arch main] (D) -- (G);
+  \draw[arch main] (D) -- (K) -- (T);
+  \draw[arch right angle] ($(D)+(0,-0.16)$) -- ($(D)+(0.16,-0.16)$) -- ($(D)+(0.16,0)$);
+
+  % --- Upper-right: Rectangle EΛ (EZ = h = 1.5, ΛZ = KΔ = 2.4) & Triangle PΖΛ ---
+  \coordinate (P)  at (0.7, 1.8);
+  \coordinate (E)  at (2.2, 1.8); % PE = 1.5
+  \coordinate (Z)  at (3.7, 1.8); % EZ = 1.5 => PZ = 3.0
+  \coordinate (L)  at (3.7, 4.2); % ΛZ = 2.4 = KΔ
+  \coordinate (EL) at (2.2, 4.2); % top-left of rectangle EΛ
+
+  \fill[arch fill accent] (P) -- (Z) -- (L) -- cycle;
+  \draw[arch main] (E) -- (Z) -- (L) -- (EL) -- cycle;
+  \draw[arch main] (P) -- (E);
+  \draw[arch accent] (P) -- (L);
+  \draw[arch right angle] ($(Z)+(0,0.18)$) -- ($(Z)+(-0.18,0.18)$) -- ($(Z)+(-0.18,0)$);
+
+  % --- Bottom: Circle B (radius H = sqrt(1.4*1.5) = 1.45, scaled cleanly), H, Circle A ---
+  \coordinate (cB) at (1.1, 0.25);
+  \draw[arch main] (cB) circle (1.02);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cB) {Β};
+
+  \coordinate (Ht) at (2.55, 0.90);
+  \coordinate (Hb) at (2.55, -0.40);
+  \draw[arch accent] (Ht) -- (Hb);
+  \draw[arch thin] ($(Ht)+(-0.07,0)$) -- ($(Ht)+(0.07,0)$);
+  \draw[arch thin] ($(Hb)+(-0.07,0)$) -- ($(Hb)+(0.07,0)$);
+  \node[arch lbl accent, left=2pt] at ($(Ht)!0.5!(Hb)$) {Η};
+
+  \coordinate (cA) at (3.45, 0.25);
+  \draw[arch main] (cA) circle (0.52);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cA) {Α};
+
+  % Points & Labels
+  \foreach \pt in {D, T, G, K, P, E, Z, L} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]        at (D) {Δ};
+  \node[arch lbl, left=2pt]        at (T) {Τ};
+  \node[arch lbl, left=2pt]        at (G) {Γ};
+  \node[arch lbl, above=1pt]       at (K) {Κ};
+  \node[arch lbl, below left=1pt]  at (P) {Ρ};
+  \node[arch lbl, below=2pt]       at (E) {Ε};
+  \node[arch lbl, below right=1pt] at (Z) {Ζ};
+  \node[arch lbl, above right=1pt] at (L) {Λ};
+\end{tikzpicture}

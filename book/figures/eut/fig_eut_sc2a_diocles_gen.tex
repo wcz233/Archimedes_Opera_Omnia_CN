@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_eut_sc2a_diocles_gen.tex — Diocles' Cissoid Generation (Heiberg III, p. 67)
+% Circle (center Λ, perpendicular diameters ΑΒ, ΓΔ), equal arcs ΕΒ=ΒΖ and ΜΒ=ΒΝ,
+% verticals ΕΚ, ΖΗ, ΝΞ, chords ΔΕ (cutting ΖΗ at Θ) and ΔΜ (cutting ΝΞ at Ο),
+% radii ΛΕ, ΛΖ. Points Θ, Ο generate the cissoid curve.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{2.15}
+  \pgfmathsetmacro{\xZ}{\R*sin(36)}
+  \pgfmathsetmacro{\yZ}{-\R*cos(36)}
+  \pgfmathsetmacro{\yT}{\yZ*(1-sin(36))/(1+sin(36))}
+
+  \pgfmathsetmacro{\xN}{\R*sin(62)}
+  \pgfmathsetmacro{\yN}{-\R*cos(62)}
+  \pgfmathsetmacro{\yO}{\yN*(1-sin(62))/(1+sin(62))}
+
+  \coordinate (L)  at (0, 0);
+  \coordinate (A)  at (0,  \R);
+  \coordinate (B)  at (0, -\R);
+  \coordinate (G)  at (-\R, 0);
+  \coordinate (D)  at ( \R, 0);
+
+  \coordinate (E)  at (-\xZ, \yZ);
+  \coordinate (Z)  at ( \xZ, \yZ);
+  \coordinate (K)  at (-\xZ, 0);
+  \coordinate (H)  at ( \xZ, 0);
+  \coordinate (T)  at ( \xZ, \yT);
+
+  \coordinate (M)  at (-\xN, \yN);
+  \coordinate (N)  at ( \xN, \yN);
+  \coordinate (Xi) at ( \xN, 0);
+  \coordinate (O)  at ( \xN, \yO);
+
+  % Circle and perpendicular diameters
+  \draw[arch main] (L) circle (\R);
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (G) -- (D);
+
+  % Verticals ΕΚ, ΖΗ, ΝΞ and radii ΛΕ, ΛΖ
+  \draw[arch main] (E) -- (K);
+  \draw[arch main] (Z) -- (H);
+  \draw[arch main] (N) -- (Xi);
+  \draw[arch aux]  (L) -- (E);
+  \draw[arch aux]  (L) -- (Z);
+
+  % Chords ΔΕ and ΔΜ
+  \draw[arch main] (D) -- (E);
+  \draw[arch main] (D) -- (M);
+
+  % Dashed preview of Diocles' cissoid locus through Β, Θ, Ο, Δ
+  \draw[arch accent, dashed, samples=45, domain=0:89.5]
+    plot ({\R*sin(\x)}, {-\R*cos(\x)*(1-sin(\x))/(1+sin(\x))});
+
+  \foreach \pt in {L, A, B, G, D, E, Z, K, H, M, N, Xi} \node[arch pt] at (\pt) {};
+  \foreach \pt in {T, O} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, above=2pt]         at (A)  {Α};
+  \node[arch lbl, below=2pt]         at (B)  {Β};
+  \node[arch lbl, left=2pt]          at (G)  {Γ};
+  \node[arch lbl, right=2pt]         at (D)  {Δ};
+  \node[arch lbl, above left=1pt]    at (L)  {Λ};
+  \node[arch lbl, above=2pt]         at (K)  {Κ};
+  \node[arch lbl, above=2pt]         at (H)  {Η};
+  \node[arch lbl, above=2pt]         at (Xi) {Ξ};
+  \node[arch lbl, below left=1pt]    at (E)  {Ε};
+  \node[arch lbl, below right=1pt]   at (Z)  {Ζ};
+  \node[arch lbl, below left=1.5pt]  at (M)  {Μ};
+  \node[arch lbl, below right=1.5pt] at (N)  {Ν};
+  \node[arch lbl accent, below right=0.5pt] at (T) {Θ};
+  \node[arch lbl accent, below left=1.5pt]  at (O) {Ο};
+\end{tikzpicture}

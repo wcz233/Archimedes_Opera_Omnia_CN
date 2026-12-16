@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_sc2_7.tex — De Sphaera et Cylindro II, Prop. 7 (Heiberg I, pp. 207, 209)
+% Left: Vertical given ratio segment Θ—Λ—K with ΘK : KΛ = (EΔ+ΔZ) : ΔZ = 2.48 : 1.48 > 3 : 2;
+% Right: Great circle ABΓΔ (center E, diameter BΔ, chord AΓ ⊥ BΔ at Z),
+%        inscribed cone ABΓ and equivalent cone AΗΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.96]
+  % --- Left: Vertical ratio segment Θ—Λ—K (exact match to EΔ=1.00, ΔZ=1.48) ---
+  \begin{scope}[shift={(-3.15, 0)}]
+    \coordinate (Th) at (0,  1.00);
+    \coordinate (Lm) at (0,  0.00);
+    \coordinate (Kp) at (0, -1.48);
+
+    \draw[arch accent] (Th) -- (Lm);
+    \draw[arch main]   (Lm) -- (Kp);
+    \foreach \pt in {Th, Lm, Kp} \draw[arch thin] (\pt) ++(-0.07, 0) -- ++(0.14, 0);
+    \foreach \pt in {Th, Lm, Kp} \node[arch pt] at (\pt) {};
+    \node[arch lbl accent, right=3pt] at (Th) {Θ};
+    \node[arch lbl, right=3pt]        at (Lm) {Λ};
+    \node[arch lbl, right=3pt]        at (Kp) {Κ};
+  \end{scope}
+
+  % --- Right: Great circle ABΓΔ with cones ABΓ and AΗΓ ---
+  \begin{scope}[shift={(0.40, 0)}]
+    \def\r{1.45}
+    \pgfmathsetmacro{\xZ}{-0.48 * \r}
+    \pgfmathsetmacro{\yA}{sqrt(\r*\r - \xZ*\xZ)}
+    % HZ / ZB = (1 + 1.48) / 1.48 = 1.6757 => HZ = 0.8714 * r => xH = -1.3514 * r
+    \pgfmathsetmacro{\xH}{-1.3514 * \r}
+
+    \coordinate (E) at (0, 0);
+    \coordinate (B) at (-\r, 0);
+    \coordinate (D) at ( \r, 0);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (A) at (\xZ,  \yA);
+    \coordinate (G) at (\xZ, -\yA);
+    \coordinate (H) at (\xH, 0);
+
+    \fill[arch fill light] (A) arc (118.69:241.31:\r) -- cycle;
+
+    \draw[arch main]   (E) circle (\r);
+    \draw[arch main]   (H) -- (D);
+    \draw[arch main]   (A) -- (G);
+    \draw[arch aux]    (B) -- (A);
+    \draw[arch aux]    (B) -- (G);
+    \draw[arch accent] (H) -- (A);
+    \draw[arch accent] (H) -- (G);
+    \draw[arch thin]   (E) ++(0, -0.09) -- ++(0, 0.18);
+
+    \foreach \pt in {E, B, D, Z, A, G, H} \node[arch pt] at (\pt) {};
+    \node[arch lbl accent, left=2pt]  at (H) {Η};
+    \node[arch lbl, above right=1pt]  at (B) {Β};
+    \node[arch lbl, below right=1pt]  at (Z) {Ζ};
+    \node[arch lbl, below=2pt]        at (E) {Ε};
+    \node[arch lbl, right=2pt]        at (D) {Δ};
+    \node[arch lbl, above=2pt]        at (A) {Α};
+    \node[arch lbl, below=2pt]        at (G) {Γ};
+  \end{scope}
+\end{tikzpicture}

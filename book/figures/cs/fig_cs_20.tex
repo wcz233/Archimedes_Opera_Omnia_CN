@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_cs_20.tex — De Conoidibus et Sphaeroidibus, Prop. 20 (Heiberg I, p. 343)
+% Oblique segment ABΓ (base chord ΓA, tangent ΥBΦ ∥ ΓA, axis BΔ divided equally
+% with bottom slice EΔ): inscribed & circumscribed stacks of equal-height cylinder slices.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\R{2.35}
+  \def\H{3.40}
+  \def\s{-0.40} % shear slope: y_sheared = y + s * x
+
+  % Outer oblique cylinder slice ΥΦAΓ
+  \coordinate (G)  at (-\R, {-\s*\R});      % Wait: Γ on left, A on right (like Heiberg p. 343: Γ left-higher, A right-lower!)
+  % With s = -0.40: at x=-R, s*x = +0.94 (higher); at x=+R, s*x = -0.94 (lower)!
+  \coordinate (G)  at (-\R, { \s*(-\R)});
+  \coordinate (A)  at ( \R, { \s*( \R)});
+  \coordinate (D)  at (  0, 0);
+  \coordinate (B)  at (  0, \H);
+  \coordinate (Up) at (-\R, {\H + \s*(-\R)});
+  \coordinate (Ph) at ( \R, {\H + \s*( \R)});
+  \coordinate (E)  at (  0, {\H/6});
+
+  % Light fill inside oblique parabolic segment
+  \fill[arch fill light] (G) -- plot[domain=-\R:\R, samples=60] (\x, {\H*(1 - (\x/\R)^2) + \s*\x}) -- (A) -- cycle;
+
+  % Outer oblique parallelogram ΥΦAΓ and axis BΔ
+  \draw[arch main] (G) -- (A) -- (Ph) -- (Up) -- cycle;
+  \draw[arch main] (D) -- (B);
+
+  % 5 interior parallel planes (k=1..5) and inscribed/circumscribed vertical slice sides
+  \foreach \k in {1,2,3,4,5} {
+    \pgfmathsetmacro{\yk}{\k*\H/6}
+    \pgfmathsetmacro{\rk}{\R*sqrt(1 - \k/6)}
+    \draw[arch aux] (-\R, {\yk + \s*(-\R)}) -- (\R, {\yk + \s*\R});
+    \draw[arch accent, line width=0.65pt] (-\rk, {\yk - \H/6 + \s*(-\rk)}) -- (-\rk, {\yk + \H/6 + \s*(-\rk)});
+    \draw[arch accent, line width=0.65pt] ( \rk, {\yk - \H/6 + \s*( \rk)}) -- ( \rk, {\yk + \H/6 + \s*( \rk)});
+  }
+
+  % Oblique parabola curve ABΓ
+  \draw[arch main, line width=0.95pt, domain=-\R:\R, samples=70] plot (\x, {\H*(1 - (\x/\R)^2) + \s*\x});
+
+  \foreach \pt in {G, A, D, B, Up, Ph, E} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]        at (G)  {Γ};
+  \node[arch lbl, below right=1pt] at (A)  {Α};
+  \node[arch lbl, below=2pt]       at (D)  {Δ};
+  \node[arch lbl, above=2pt]       at (B)  {Β};
+  \node[arch lbl, above left=1pt]  at (Up) {Υ};
+  \node[arch lbl, right=2pt]       at (Ph) {Φ};
+  \node[arch lbl, below left=0.5pt] at (E) {Ε};
+\end{tikzpicture}

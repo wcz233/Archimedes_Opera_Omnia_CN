@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_sc1_35.tex — De Sphaera et Cylindro I, Prop. 35 (Heiberg I, p. 133)
+% Left: Great circle AHΘ with segment base AH, vertical diameter through Θ and K,
+% inscribed 6-sided equilateral polyline AΓEΘZΔH, parallel chords EZ, ΓΔ, AH;
+% Right: Four concentric circles M < N < Ξ < Λ (Λ = M + N + Ξ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Great circle AHΘ & inscribed equilateral polygon ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.70}
+    \draw[arch main] (0,0) circle (\r);
+
+    % 7 vertices at 210°, 170°, 130°, 90°, 50°, 10°, -30° (6 strictly equal 40° arcs)
+    \coordinate (A)  at (210:\r);
+    \coordinate (G)  at (170:\r);
+    \coordinate (E)  at (130:\r);
+    \coordinate (Th) at ( 90:\r);
+    \coordinate (Z)  at ( 50:\r);
+    \coordinate (D)  at ( 10:\r);
+    \coordinate (H)  at (-30:\r);
+    \coordinate (Bot) at (270:\r);
+    \coordinate (K)  at (0, {-0.5*\r}); % exact intersection of AH with vertical diameter
+
+    % Inscribed equilateral polyline
+    \draw[arch accent] (A) -- (G) -- (E) -- (Th) -- (Z) -- (D) -- (H);
+    % Base chord and parallel chords
+    \draw[arch main] (A) -- (H);
+    \draw[arch aux]  (G) -- (D);
+    \draw[arch aux]  (E) -- (Z);
+    % Vertical diameter
+    \draw[arch aux]  (Th) -- (Bot);
+
+    \foreach \pt in {A, G, E, Th, Z, D, H, K} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Th) {Θ};
+    \node[arch lbl, above left=1pt]   at (E)  {Ε};
+    \node[arch lbl, above right=1pt]  at (Z)  {Ζ};
+    \node[arch lbl, left=2pt]         at (G)  {Γ};
+    \node[arch lbl, right=2pt]        at (D)  {Δ};
+    \node[arch lbl, below left=1pt]   at (A)  {Α};
+    \node[arch lbl, below right=1pt]  at (H)  {Η};
+    \node[arch lbl, below right=1pt]  at (K)  {Κ};
+  \end{scope}
+
+  % --- Right: Four concentric equivalent-area circles Λ, Ξ, N, M ---
+  \begin{scope}[shift={(4.40, 0)}]
+    \fill[arch fill accent] (0,0) circle (1.70);
+    \fill[white]            (0,0) circle (1.32);
+    \fill[arch fill light]  (0,0) circle (1.32);
+    \fill[white]            (0,0) circle (0.94);
+
+    \draw[arch accent] (0,0) circle (1.70);
+    \draw[arch main]   (0,0) circle (1.32);
+    \draw[arch main]   (0,0) circle (0.94);
+    \draw[arch main]   (0,0) circle (0.58);
+
+    \node[arch lbl accent, above=2pt] at (90:1.70) {Λ};
+    \node[arch lbl]                   at (90:1.51) {Ξ};
+    \node[arch lbl]                   at (45:1.13) {Ν};
+    \node[arch lbl]                   at (0, 0.15) {Μ};
+  \end{scope}
+\end{tikzpicture}

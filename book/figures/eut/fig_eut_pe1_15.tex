@@ -1,0 +1,41 @@
+% ============================================================================
+% fig_eut_pe1_15.tex — Eutocius Comm. in PE I, Prop. 15 (Heiberg III, p. 277)
+% Triangle ΑΒΓ with midpoints Δ, Ε, Ζ and three concurrent medians ΑΕ, ΒΖ, ΓΔ
+% meeting at centroid Η (ΑΗ = 2 ΗΕ); parallel ΘΚ through Η to base ΒΓ cuts
+% ΑΒ so that ΑΘ = 2 ΘΒ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (B) at (-2.6, 0);
+  \coordinate (G) at ( 2.6, 0);
+  \coordinate (A) at ( 0.0, 4.4);
+
+  % Midpoints Δ of ΑΒ, Ε of ΒΓ, Ζ of ΑΓ
+  \coordinate (D) at ($(A)!0.5!(B)$);
+  \coordinate (E) at ($(B)!0.5!(G)$);
+  \coordinate (Z) at ($(A)!0.5!(G)$);
+
+  % Exact centroid Η = (A + B + G)/3 (2/3 down from A along AE)
+  \coordinate (H) at ($(A)!0.6667!(E)$);
+
+  % Parallel ΘΚ through Η to base ΒΓ (at 2/3 down from A along AB and AG)
+  \coordinate (Th) at ($(A)!0.6667!(B)$);
+  \coordinate (K)  at ($(A)!0.6667!(G)$);
+
+  \fill[arch fill light] (B) -- (A) -- (G) -- cycle;
+  \draw[arch main]   (B) -- (A) -- (G) -- cycle;
+  \draw[arch aux]    (A) -- (E) (B) -- (Z) (G) -- (D);
+  \draw[arch accent] (Th) -- (K);
+
+  \foreach \pt in {A, B, G, D, E, Z, Th, K} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (H) {};
+
+  \node[arch lbl, above=2pt]        at (A)  {Α};
+  \node[arch lbl, below left=1.5pt] at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (E)  {Ε};
+  \node[arch lbl, below right=1.5pt] at (G) {Γ};
+  \node[arch lbl, above left=1.5pt] at (D)  {Δ};
+  \node[arch lbl, above right=1.5pt] at (Z) {Ζ};
+  \node[arch lbl accent, left=2.5pt]  at (Th) {Θ};
+  \node[arch lbl accent, right=2.5pt] at (K)  {Κ};
+  \node[arch lbl accent] at ($(H)+(-0.18,-0.34)$) {Η};
+\end{tikzpicture}

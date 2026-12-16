@@ -1,0 +1,48 @@
+% ============================================================================
+% fig_sl_5.tex — 《论螺线》命题 5（Heiberg II, p. 18）
+% 圆切线插入（νεῦσις）引理：ΘΗ = Ε 指向切点 Β，得 ΘΖ : ΘΚ < 弧 ΒΘ : 给定圆周
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\R{1.35}
+  \coordinate (K) at (0, 0);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (G) at (\R, 0);
+  \coordinate (B) at (0, \R);
+  \coordinate (D) at (-1.55, \R);
+  \coordinate (T) at (1.1920, 0.6338); % Θ
+  \coordinate (H) at (2.2468, 0);      % Η
+  \coordinate (Z) at (2.5390, \R);     % Ζ
+
+  % 参考线段 Ε（长度 = |ΘΗ| = 1.2306）
+  \draw[arch main] (-0.95, 2.02) -- (0.2806, 2.02);
+  \draw[arch main] (-0.95, 1.95) -- (-0.95, 2.02);
+  \draw[arch main] (0.2806, 1.95) -- (0.2806, 2.02);
+  \node[arch lbl, above=2pt] at (-0.33, 2.02) {Ε};
+
+  % 圆 ΑΒΓ
+  \draw[arch main, line width=0.95pt] (K) circle (\R);
+
+  % 切线 ΔΒΖ 与过圆心平行线 ΑΚΓΗ
+  \draw[arch main] (D) -- (Z);
+  \draw[arch main] (A) -- (H);
+
+  % 插入直线 ΒΘΗ（突出 ΘΗ = Ε）与射线 ΚΘΖ
+  \draw[arch aux] (B) -- (T);
+  \draw[arch accent, line width=1.05pt] (T) -- (H);
+  \draw[arch main] (K) -- (T);
+  \draw[arch accent, line width=1.05pt] (T) -- (Z);
+
+  % 关键点
+  \foreach \p in {A, B, G, K, H, Z} { \node[arch pt] at (\p) {}; }
+  \node[arch pt accent] at (T) {};
+
+  % 字母标签（严格对齐海伯格原图）
+  \node[arch lbl, left=2pt] at (A) {Α};
+  \node[arch lbl, above=2pt] at (B) {Β};
+  \node[arch lbl, below right=1pt] at (G) {Γ};
+  \node[arch lbl, above=2pt] at (D) {Δ};
+  \node[arch lbl, above=2pt] at (Z) {Ζ};
+  \node[arch lbl, below=2pt] at (K) {Κ};
+  \node[arch lbl, below=2pt] at (H) {Η};
+  \node[arch lbl accent, below=4pt, xshift=-2pt] at (T) {Θ};
+\end{tikzpicture}

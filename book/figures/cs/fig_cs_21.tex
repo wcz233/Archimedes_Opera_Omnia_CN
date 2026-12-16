@@ -1,0 +1,76 @@
+% ============================================================================
+% fig_cs_21.tex — De Conoidibus et Sphaeroidibus, Prop. 21 (Heiberg I, p. 349)
+% Volume of right paraboloid segment ABΓ = 3/2 inscribed cone ABΓ:
+% 5 equal-height cylinder slices along B—I—Θ—Z—E—Δ, inscribed triangle ABΓ
+% cutting linear segments EΞ, ZO, etc. (proportional to radii^2 of parabola!),
+% and comparison cone Ψ (= 3/2 inscribed cone = 1/2 circumscribing cylinder).
+% ============================================================================
+\begin{tikzpicture}[scale=0.90]
+  \def\R{2.40}
+  \def\H{3.25} % 5 slices of height 0.65
+
+  % Light fill inside parabolic segment
+  \fill[arch fill light] (-\R, 0) -- plot[domain=-\R:\R, samples=60] (\x, {\H*(1 - (\x/\R)^2)}) -- (\R, 0) -- cycle;
+
+  % Outer circumscribing cylinder, axis BΔ, inscribed triangle ABΓ
+  \draw[arch main] (-\R, 0) rectangle (\R, \H);
+  \draw[arch main] (0, 0) -- (0, \H);
+  \draw[arch aux]  (-\R, 0) -- (0, \H) -- (\R, 0);
+
+  % 4 horizontal slice planes (k=1..4, y = k*0.65) and cylinder steps
+  \foreach \k in {1,2,3,4} {
+    \pgfmathsetmacro{\yk}{\k*0.65}
+    \pgfmathsetmacro{\rk}{\R*sqrt(1 - \k/5)}
+    \draw[arch aux] (-\R, \yk) -- (\R, \yk);
+    \draw[arch accent, line width=0.65pt] (-\rk, {\yk-0.65}) -- (-\rk, {\yk+0.65});
+    \draw[arch accent, line width=0.65pt] ( \rk, {\yk-0.65}) -- ( \rk, {\yk+0.65});
+  }
+  % Parabola ABΓ
+  \draw[arch main, line width=0.95pt, domain=-\R:\R, samples=70] plot (\x, {\H*(1 - (\x/\R)^2)});
+
+  % Key coordinates matching Heiberg I, p. 349:
+  % E(0.65), Z(1.30), Θ(1.95), I(2.60), B(3.25)
+  \pgfmathsetmacro{\rOne}{\R*sqrt(4/5)}  % 2.1466 at E (K, Λ)
+  \pgfmathsetmacro{\rFour}{\R*sqrt(1/5)} % 1.0733 at I (Σ, T)
+  \pgfmathsetmacro{\xXi}{-\R*4/5}        % -1.92 on AB at E
+  \pgfmathsetmacro{\xO}{-\R*3/5}         % -1.44 on AB at Z
+
+  \node[arch pt] at (-\R, 0) {};
+  \node[arch pt] at ( \R, 0) {};
+  \node[arch pt] at (  0, 0) {};
+  \node[arch pt] at (  0, \H) {};
+  \node[arch pt] at (-\R, 0.65) {};
+  \node[arch pt] at (-\rOne, 0.65) {};
+  \node[arch pt] at ( \rOne, 0.65) {};
+  \node[arch pt] at (\xXi, 0.65) {};
+  \node[arch pt] at (\xO,  1.30) {};
+  \node[arch pt] at (-\rFour, 2.60) {};
+  \node[arch pt] at ( \rFour, 2.60) {};
+
+  \node[arch lbl, below left=1pt]   at (-\R, 0)      {Α};
+  \node[arch lbl, below=2pt]        at (  0, 0)      {Δ};
+  \node[arch lbl, below right=1pt]  at ( \R, 0)      {Γ};
+  \node[arch lbl, above=2pt]        at (  0, \H)     {Β};
+
+  \node[arch lbl, below left=0.5pt] at (0, 0.65)     {Ε};
+  \node[arch lbl, below left=0.5pt] at (0, 1.30)     {Ζ};
+  \node[arch lbl, below right=0.5pt] at (0, 1.95)    {Θ};
+  \node[arch lbl, below right=0.5pt] at (0, 2.60)    {Ι};
+
+  \node[arch lbl, left=2pt]         at (-\R, 0.65)   {Π};
+  \draw[arch thin] (-\rOne, 0.65) -- (-\R - 0.14, 1.02);
+  \node[arch lbl accent, left=1pt]  at (-\R - 0.14, 1.02) {Κ};
+  \draw[arch thin] ( \rOne, 0.65) -- ( \R + 0.14, 0.65);
+  \node[arch lbl accent, right=1pt] at ( \R + 0.14, 0.65) {Λ};
+  \node[arch lbl, below right=0.5pt] at (\xXi, 0.65) {Ξ};
+  \node[arch lbl, below right=0.5pt] at (\xO,  1.30) {Ο};
+  \node[arch lbl accent, above left=0.5pt]  at (-\rFour, 2.60) {Σ};
+  \node[arch lbl accent, above right=0.5pt] at ( \rFour, 2.60) {Τ};
+
+  % Comparison cone Ψ on the right
+  \begin{scope}[shift={(4.10, 0.35)}]
+    \fill[arch fill light] (-1.05, 0) -- (0, 2.25) -- (1.05, 0) -- cycle;
+    \draw[arch main]       (-1.05, 0) -- (0, 2.25) -- (1.05, 0) -- cycle;
+    \node[arch lbl accent] at (0, 0.78) {Ψ};
+  \end{scope}
+\end{tikzpicture}

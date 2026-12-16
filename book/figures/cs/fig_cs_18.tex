@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_cs_18.tex — De Conoidibus et Sphaeroidibus, Prop. 18 (Heiberg I, p. 333)
+% Central plane bisects any spheroid and its surface: two congruent axial
+% sections ABΓΔ (axis BΔ, center Θ, oblique cut AΓ) and EZHN (axis EH, center K,
+% congruent cut ZN with ∠K = ∠Θ) superimposed in both orientations.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\rx{1.25}
+  \def\ry{1.90}
+  \def\ang{136}
+  \pgfmathsetmacro{\xA}{\rx * cos(\ang)}
+  \pgfmathsetmacro{\yA}{\ry * sin(\ang)}
+
+  % Left spheroid section ABΓΔ
+  \begin{scope}[shift={(-2.15, 0)}]
+    \fill[arch fill light] (0,0) ellipse (\rx cm and \ry cm);
+    \draw[arch main]   (0,0) ellipse (\rx cm and \ry cm);
+    \draw[arch main]   (0, \ry) -- (0, -\ry);
+    \draw[arch aux]    (-\rx, 0) -- (\rx, 0);
+    \draw[arch accent] (\xA, \yA) -- (-\xA, -\yA);
+
+    \node[arch pt] at (0,  \ry) {};
+    \node[arch pt] at (0, -\ry) {};
+    \node[arch pt] at (0, 0) {};
+    \node[arch pt] at (\xA, \yA) {};
+    \node[arch pt] at (-\xA, -\yA) {};
+    \node[arch lbl, above=2pt]       at (0,  \ry)   {Β};
+    \node[arch lbl, below=2pt]       at (0, -\ry)   {Δ};
+    \node[arch lbl, above right=1pt] at (0, 0)      {Θ};
+    \node[arch lbl, above left=1pt]  at (\xA, \yA)  {Α};
+    \node[arch lbl, below right=1pt] at (-\xA,-\yA) {Γ};
+  \end{scope}
+
+  % Right congruent spheroid section EZHN
+  \begin{scope}[shift={(2.15, 0)}]
+    \fill[arch fill light] (0,0) ellipse (\rx cm and \ry cm);
+    \draw[arch main]   (0,0) ellipse (\rx cm and \ry cm);
+    \draw[arch main]   (0, \ry) -- (0, -\ry);
+    \draw[arch aux]    (-\rx, 0) -- (\rx, 0);
+    \draw[arch accent] (\xA, \yA) -- (-\xA, -\yA);
+
+    \node[arch pt] at (0,  \ry) {};
+    \node[arch pt] at (0, -\ry) {};
+    \node[arch pt] at (0, 0) {};
+    \node[arch pt] at (\xA, \yA) {};
+    \node[arch pt] at (-\xA, -\yA) {};
+    \node[arch lbl, above=2pt]       at (0,  \ry)   {Ε};
+    \node[arch lbl, below=2pt]       at (0, -\ry)   {Η};
+    \node[arch lbl, above right=1pt] at (0, 0)      {Κ};
+    \node[arch lbl, above left=1pt]  at (\xA, \yA)  {Ζ};
+    \node[arch lbl, below right=1pt] at (-\xA,-\yA) {Ν};
+  \end{scope}
+\end{tikzpicture}

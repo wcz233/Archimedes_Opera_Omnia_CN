@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_la_11.tex — Liber Assumptorum, Prop. 11 (Heiberg II, p. 520)
+% Two perpendicular chords AB, CD meeting at E (not center), diameter AF,
+% auxiliary chords AC, AD, CF, DB => AE^2 + BE^2 + CE^2 + DE^2 = AF^2.
+% Exact geometry: circle center (0,0), R=2.2, E=(-0.55, 0.90), F=-A.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{2.2}
+  \def\xE{-0.55}
+  \def\yE{0.90}
+  \pgfmathsetmacro{\yA}{sqrt(\R*\R - \xE*\xE)}
+  \pgfmathsetmacro{\xC}{sqrt(\R*\R - \yE*\yE)}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (A) at (\xE, \yA);
+  \coordinate (B) at (\xE, -\yA);
+  \coordinate (C) at (\xC, \yE);
+  \coordinate (D) at (-\xC, \yE);
+  \coordinate (F) at (-\xE, -\yA);
+
+  % Circle
+  \draw[arch main] (O) circle (\R);
+
+  % Perpendicular chords AB and CD
+  \draw[arch main] (A) -- (B);
+  \draw[arch main] (C) -- (D);
+
+  % Diameter AF highlighted in accent
+  \draw[arch accent] (A) -- (F);
+
+  % Auxiliary chords AC, AD, CF, DB
+  \draw[arch aux] (A) -- (C);
+  \draw[arch aux] (A) -- (D);
+  \draw[arch aux] (C) -- (F);
+  \draw[arch aux] (D) -- (B);
+
+  % Right-angle mark at E
+  \draw[arch right angle] ($(E)+(0,0.17)$) -- ($(E)+(-0.17,0.17)$) -- ($(E)+(-0.17,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 520 Latin labels
+  \node[font=\small, text=archInk, above left=1pt]    at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below left=1pt]    at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, right=2pt]         at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, left=2pt]          at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above left=1.5pt]  at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archCrimson, below right=1pt] at (F) {$\mathrm{F}$};
+\end{tikzpicture}

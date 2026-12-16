@@ -1,0 +1,51 @@
+% ============================================================================
+% fig_pe1_12.tex — De Planorum Aequilibriis I, Prop. 12 (Heiberg II, p. 148)
+% Similar triangles ABΓ (median BH, centroid Θ) and ΔEZ (median EM, point N
+% dividing EM in same ratio BH:BΘ = EM:EN).
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  % Left triangle ABΓ (apex B, base AΓ, midpoint H, Θ on BH)
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (2.7, 0);
+  \coordinate (H) at (1.35, 0);
+  \coordinate (B) at (1.55, 2.75);
+  \coordinate (T) at ($(B)!0.6667!(H)$);
+
+  \fill[arch fill light] (A) -- (B) -- (G) -- cycle;
+  \draw[arch main] (A) -- (B) -- (G) -- cycle;
+  \draw[arch accent] (B) -- (H);
+  \draw[arch aux] (A) -- (T) -- (G);
+
+  \foreach \pt in {A, B, G, H} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (T) {};
+
+  \node[arch lbl, above=2pt]        at (B) {Β};
+  \node[arch lbl, below left=1pt]   at (A) {Α};
+  \node[arch lbl, below=2pt]        at (H) {Η};
+  \node[arch lbl, below right=1pt]  at (G) {Γ};
+  \node[arch lbl accent, above right=1.5pt] at (T) {Θ};
+
+  % Right similar triangle ΔEZ (scale factor 1.55; apex E, base ΔZ, midpoint M, N on EM)
+  \def\ox{4.0}
+  \def\oy{-0.45}
+  \def\k{1.55}
+  \coordinate (D) at (\ox, \oy);
+  \coordinate (Z) at (\ox + \k*2.7, \oy);
+  \coordinate (M) at (\ox + \k*1.35, \oy);
+  \coordinate (E) at (\ox + \k*1.55, \oy + \k*2.75);
+  \coordinate (N) at ($(E)!0.6667!(M)$);
+
+  \fill[arch fill light] (D) -- (E) -- (Z) -- cycle;
+  \draw[arch main] (D) -- (E) -- (Z) -- cycle;
+  \draw[arch accent] (E) -- (M);
+  \draw[arch aux] (D) -- (N) -- (Z);
+
+  \foreach \pt in {D, E, Z, M} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (N) {};
+
+  \node[arch lbl, above=2pt]        at (E) {Ε};
+  \node[arch lbl, below left=1pt]   at (D) {Δ};
+  \node[arch lbl, below=2pt]        at (M) {Μ};
+  \node[arch lbl, below right=1pt]  at (Z) {Ζ};
+  \node[arch lbl accent, above right=1.5pt] at (N) {Ν};
+\end{tikzpicture}

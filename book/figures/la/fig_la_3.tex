@@ -1,0 +1,51 @@
+% ============================================================================
+% fig_la_3.tex — Liber Assumptorum, Prop. 3 (Heiberg II, p. 513)
+% Circular segment (drawn as semicircle per Codex/Heiberg II, p. 513) on AC,
+% B on arc, BD perp AC, DE = DA, arc BF = arc BA => CF = CE.
+% Exact geometry: R = 2.8, B at 134 deg, F at 88 deg.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.8}
+  \pgfmathsetmacro{\angB}{134}
+  \pgfmathsetmacro{\angF}{134 - (180 - 134)} % 88 deg, so arc BF = arc BA = 46 deg
+  \pgfmathsetmacro{\Bx}{\R*cos(\angB)}
+  \pgfmathsetmacro{\By}{\R*sin(\angB)}
+  \pgfmathsetmacro{\Ex}{-\R + 2*(\Bx - (-\R))}
+  \pgfmathsetmacro{\Fx}{\R*cos(\angF)}
+  \pgfmathsetmacro{\Fy}{\R*sin(\angF)}
+
+  \coordinate (A) at (-\R, 0);
+  \coordinate (C) at (\R, 0);
+  \coordinate (B) at (\Bx, \By);
+  \coordinate (D) at (\Bx, 0);
+  \coordinate (E) at (\Ex, 0);
+  \coordinate (F) at (\Fx, \Fy);
+
+  % Arc and chord AC
+  \draw[arch main] (C) arc (0:180:\R);
+  \draw[arch main] (A) -- (E);
+
+  % Equal target segments CF = CE highlighted in accent
+  \draw[arch accent] (E) -- (C);
+  \draw[arch accent] (C) -- (F);
+
+  % Auxiliary chords and perpendicular
+  \draw[arch aux] (A) -- (B) -- (F) -- (E) -- (B);
+  \draw[arch aux] (B) -- (D);
+
+  % Right-angle mark at D
+  \draw[arch right angle] ($(D)+(0,0.18)$) -- ($(D)+(0.18,0.18)$) -- ($(D)+(0.18,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 513 Latin labels
+  \node[font=\small, text=archInk, below left=1pt]   at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, above left=1.5pt] at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, below right=1pt]  at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, below=2pt]        at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below=2pt]        at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, above=2pt]        at (F) {$\mathrm{F}$};
+\end{tikzpicture}

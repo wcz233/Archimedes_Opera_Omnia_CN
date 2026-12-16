@@ -1,0 +1,108 @@
+% ============================================================================
+% fig_dc_1.tex — Dimensio Circuli, Prop. 1 (Heiberg I, pp. 232-233)
+% Exact Heiberg topology & Greek lettering: Circle ABΓΔ with center N,
+% inscribed square/octagon, circumscribed square/octagon corner O, tangent ΠAP,
+% perpendicular NΞ, and right triangle E.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{2.1}
+  \coordinate (N) at (0,0);
+
+  % Inscribed square vertices (counterclockwise: A top-left, B bottom-left, Γ bottom-right, Δ top-right)
+  \coordinate (A) at (135:\R);
+  \coordinate (B) at (225:\R);
+  \coordinate (G) at (315:\R);
+  \coordinate (D) at (45:\R);
+
+  % Arc midpoints (inscribed octagon vertices & tangency points of circumscribed square)
+  \coordinate (M) at (90:\R);
+  \coordinate (Z) at (180:\R);
+  \coordinate (Bot) at (270:\R);
+  \coordinate (Rgt) at (0:\R);
+
+  % Circumscribed square corners
+  \coordinate (O)  at (-\R, \R);
+  \coordinate (UR) at (\R, \R);
+  \coordinate (LR) at (\R, -\R);
+  \coordinate (LL) at (-\R, -\R);
+
+  % Tangent at A(135 deg) cuts OM at P and OZ at Π
+  % Line: -x + y = sqrt(2)*R
+  \pgfmathsetmacro{\tval}{(sqrt(2)-1)*\R}
+  \coordinate (P)  at (-\tval, \R);
+  \coordinate (Pi) at (-\R, \tval);
+
+  % Foot Ξ of perpendicular from N to chord AZ (midpoint of AZ)
+  \coordinate (Xi) at ($(A)!0.5!(Z)$);
+
+  % Subtle highlight of right triangle POΠ (key to > 1/2 OZAM step)
+  \fill[arch fill accent] (O) -- (P) -- (Pi) -- cycle;
+
+  % Circumscribed square
+  \draw[arch main] (O) -- (UR) -- (LR) -- (LL) -- cycle;
+
+  % Circle ABΓΔ
+  \draw[arch main] (N) circle (\R);
+
+  % Inscribed square ABΓΔ
+  \draw[arch aux] (A) -- (B) -- (G) -- (D) -- cycle;
+
+  % Inscribed octagon
+  \draw[arch aux] (A) -- (M) -- (D) -- (Rgt) -- (G) -- (Bot) -- (B) -- (Z) -- cycle;
+
+  % Tangent ΠAP at A (part of circumscribed octagon)
+  \draw[arch accent] (Pi) -- (P);
+
+  % Symmetric corner tangents of circumscribed octagon (light)
+  \draw[arch thin] (\tval, \R) -- (\R, \tval);
+  \draw[arch thin] (\R, -\tval) -- (\tval, -\R);
+  \draw[arch thin] (-\tval, -\R) -- (-\R, -\tval);
+
+  % Auxiliary radii and perpendicular NΞ
+  \draw[arch aux] (N) -- (O);
+  \draw[arch aux] (N) -- (M);
+  \draw[arch aux] (N) -- (Z);
+  \draw[arch accent] (N) -- (Xi);
+
+  % Right-angle mark at Ξ (NΞ ⟂ AZ)
+  \coordinate (uAZ) at ($(A)-(Z)$);
+  \path (Xi) -- ($(Xi)!0.18cm!(A)$) coordinate (ra1);
+  \path (Xi) -- ($(Xi)!0.18cm!(N)$) coordinate (ra2);
+  \draw[arch right angle] (ra1) -- ($(ra1)+(ra2)-(Xi)$) -- (ra2);
+
+  % Right-angle mark at A (OA ⟂ AP)
+  \path (A) -- ($(A)!0.17cm!(O)$) coordinate (rb1);
+  \path (A) -- ($(A)!0.17cm!(P)$) coordinate (rb2);
+  \draw[arch right angle] (rb1) -- ($(rb1)+(rb2)-(A)$) -- (rb2);
+
+  % Points
+  \foreach \pt in {N, A, B, G, D, M, Z, O, P, Pi, Xi} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Labels (exact Greek capitals matching Heiberg I, p. 232)
+  \node[arch lbl, above left]  at (O)  {Ο};
+  \node[arch lbl, above]       at (P)  {Ρ};
+  \node[arch lbl, above]       at (M)  {Μ};
+  \node[arch lbl, left]        at (Pi) {Π};
+  \node[arch lbl, left]        at (Z)  {Ζ};
+  \node[arch lbl, below=2pt]   at (N)  {Ν};
+  \node[arch lbl, below right=2pt] at (A) {Α};
+  \node[arch lbl, below left]  at (B)  {Β};
+  \node[arch lbl, below right] at (G)  {Γ};
+  \node[arch lbl, above right] at (D)  {Δ};
+  \node[arch lbl accent, right=3pt, yshift=-2pt] at (Xi) {Ξ};
+
+  % --- Right Triangle E (Heiberg I, p. 233) ---
+  \coordinate (E0) at (3.2, -1.05);
+  \coordinate (E1) at (3.2, -1.05+\R);
+  \coordinate (E2) at (8.0, -1.05);
+
+  \fill[arch fill light] (E0) -- (E1) -- (E2) -- cycle;
+  \draw[arch main] (E0) -- (E1) -- (E2) -- cycle;
+  % Right-angle mark
+  \draw[arch right angle] ($(E0)+(0,0.22)$) -- ($(E0)+(0.22,0.22)$) -- ($(E0)+(0.22,0)$);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (4.45, -0.32) {Ε};
+  \node[font=\scriptsize, text=archMuted, rotate=90, above=3pt] at ($(E0)!0.5!(E1)$) {等于半径};
+  \node[font=\scriptsize, text=archMuted, below=3pt] at ($(E0)!0.5!(E2)$) {等于圆周长};
+\end{tikzpicture}

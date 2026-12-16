@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_la_8.tex — Liber Assumptorum, Prop. 8 (Heiberg II, p. 518)
+% ARCHIMEDES' ANGLE TRISECTION NEUSIS LEMMA
+% Circle center D, chord AB produced to C with BC = radius, line CDFE,
+% parallel chord EG || AB => arc AE = arc BG = 3 * arc BF.
+% Exact geometry: R = 2.1, alpha = 26 deg (2*alpha = 52 deg, 3*alpha = 78 deg).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{2.1}
+  \def\a{26} % angle BDF = angle BCD = alpha
+
+  \coordinate (D) at (0, 0);
+  \coordinate (F) at (\a:\R);
+  \coordinate (B) at ({2*\a}:\R);
+  \coordinate (A) at ({180 - 2*\a}:\R);
+  \coordinate (E) at ({180 + \a}:\R);
+  \coordinate (G) at (-\a:\R);
+  % Exact C = (x_B + R, y_B) = (2*R*cos^2(a), R*sin(2a))
+  \coordinate (C) at ({\R*cos(2*\a) + \R}, {\R*sin(2*\a)});
+
+  % Circle
+  \draw[arch main] (D) circle (\R);
+
+  % Highlight the triple arc AE and unit arc BF in crimson accent
+  \draw[arch accent, line width=1.2pt] ({180 - 2*\a}:\R) arc ({180 - 2*\a}:{180 + \a}:\R);
+  \draw[arch accent, line width=1.2pt] (\a:\R) arc (\a:{2*\a}:\R);
+
+  % Chord AB produced to C, secant EDFC, parallel chord EG || AB
+  \draw[arch main] (A) -- (C);
+  \draw[arch main] (E) -- (C);
+  \draw[arch aux] (E) -- (G);
+
+  % Radii DB and DG
+  \draw[arch aux] (D) -- (B);
+  \draw[arch aux] (D) -- (G);
+
+  % Tick marks showing BC = DB (radius)
+  \draw[arch aux] ($(B)!0.5!(C)+(0,-0.08)$) -- ($(B)!0.5!(C)+(0,0.08)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 518 Latin labels
+  \node[font=\small, text=archInk, above left=1.5pt]    at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, above=2pt]           at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, right=2pt]           at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above left=1.5pt]    at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below left=1.5pt]    at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archCrimson, below right=1pt] at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, below right=1.5pt]   at (G) {$\mathrm{G}$};
+\end{tikzpicture}

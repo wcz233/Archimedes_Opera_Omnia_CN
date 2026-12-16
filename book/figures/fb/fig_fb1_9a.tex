@@ -1,0 +1,98 @@
+% ============================================================================
+% fig_fb1_9a.tex — De Corporibus Fluitantibus I, Prop. 9 (Case 1: > Hemisphere)
+% Heiberg II, p. 343 / Codex C Arch07r (17r2), Fig. 1.9.1a
+% Base ΕΘΗ wholly submerged; dome ΕΖΗ protruding above fluid arc ΑΒΓΔ;
+% sphere center Κ, vertical ΛΚΡΝ, axis ΖΤΚΘ, CGs Ρ (emergent), Τ (whole), Ο (submerged)
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \coordinate (L) at (0, -2.50);
+  \def\Re{3.55}
+
+  % Sphere center Κ and radius rs = 1.65
+  \coordinate (K) at (0, 0.35);
+  \def\rs{1.65}
+  \coordinate (N) at (0, {0.35 + \rs}); % top of emergent dome on vertical ΛΚ
+
+  % Analytical intersections Β (left) and Γ (right)
+  \coordinate (B) at (-1.621, 0.658);
+  \coordinate (G) at ( 1.621, 0.658);
+  \coordinate (A) at ($(L)+(146:\Re)$);
+  \coordinate (D) at ($(L)+(34:\Re)$);
+
+  % Axis ΘΚΖ tilted 18° counterclockwise (Ζ upper-left, Θ lower-right)
+  \def\phi{18}
+  \def\cbase{0.85}
+  \pgfmathsetmacro{\ux}{-sin(\phi)}
+  \pgfmathsetmacro{\uy}{cos(\phi)}
+  \pgfmathsetmacro{\angAxis}{90 + \phi} % 108°
+  \pgfmathsetmacro{\halfAng}{acos(-\cbase/\rs)} % angle from +u to base edge ≈ 121.0°
+  \pgfmathsetmacro{\angE}{\angAxis + \halfAng}  % 229.0° (bottom-left)
+  \pgfmathsetmacro{\angH}{\angAxis - \halfAng}  % -13.0° (bottom-right)
+
+  \coordinate (Z)  at ($(K)+({\rs*\ux}, {\rs*\uy})$);
+  \coordinate (Th) at ($(K)+({-\cbase*\ux}, {-\cbase*\uy})$);
+  \coordinate (E)  at ($(K)+(\angE:\rs)$);
+  \coordinate (H)  at ($(K)+(\angH:\rs)$);
+
+  % Exact centers of gravity: Ρ (emergent cap on ΚΝ), Τ (whole segment on ΚΖ), Ο (submerged on ΡΤ produced)
+  \coordinate (P) at (0, 1.48);
+  \coordinate (T) at ($(K)+({0.604*\ux}, {0.604*\uy})$);
+  \coordinate (O) at ($(P)!2.12!(T)$);
+
+  % Shade submerged part and emergent cap (interrupt bbox for clip circles!)
+  \begin{pgfinterruptboundingbox}
+  \begin{scope}
+    \clip (L) circle (\Re);
+    \fill[archSlate!16] (E) -- (H) arc (\angH:\angE:\rs) -- cycle;
+  \end{scope}
+
+  \begin{scope}
+    \clip (K) circle (\rs);
+    \fill[arch fill accent, opacity=0.5]
+      (-3, 2.5) -- (3, 2.5) -- (D) arc (34:146:\Re) -- (-3, 2.5);
+  \end{scope}
+  \end{pgfinterruptboundingbox}
+
+  % Fluid surface arc ΑΒΓΔ
+  \draw[arch main] (D) arc (34:146:\Re);
+
+  % Spherical segment dome ΕΖΗ + wholly submerged base ΕΘΗ
+  \draw[arch main] (E) -- (H);
+  \draw[arch main] (H) arc (\angH:\angE:\rs);
+
+  % Vertical line ΛΚΡΝ (downward weight along ΡΛ)
+  \draw[arch accent] (L) -- (N);
+  \draw[arch accent, ->, >=Stealth] (P) -- ($(P)!0.42!(K)$);
+
+  % Axis ΖΤΚΘ
+  \draw[arch aux] (Z) -- (Th);
+
+  % CG line ΡΤΟ & upward buoyancy line ΟΛ
+  \draw[arch aux] (P) -- (O);
+  \draw[arch accent] (L) -- (O);
+  \draw[arch accent, ->, >=Stealth] ($(L)!0.58!(O)$) -- ($(L)!0.86!(O)$);
+
+  % Points
+  \foreach \pt in {L, K, N, B, G, A, D, Z, Th, E, H, P, T, O} {
+    \node[arch pt] at (\pt) {};
+  }
+  \foreach \pt in {P, T, O} {
+    \node[arch pt accent] at (\pt) {};
+  }
+
+  % Exact Unicode Greek labels (Heiberg II, pp. 342-344)
+  \node[arch lbl, below=3pt]        at (L)  {Λ};
+  \node[arch lbl, below left=2pt]   at (A)  {Α};
+  \node[arch lbl, below right=2pt]  at (D)  {Δ};
+  \node[arch lbl, above left=2pt]   at (B)  {Β};
+  \node[arch lbl, above right=2pt]  at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (N)  {Ν};
+  \node[arch lbl, above left=2pt]   at (Z)  {Ζ};
+  \node[arch lbl, below left=2pt]   at (E)  {Ε};
+  \node[arch lbl, below right=2pt]  at (H)  {Η};
+  \node[arch lbl, below right=2pt]  at (Th) {Θ};
+  \node[arch lbl, right=3pt]        at (K)  {Κ};
+  \node[arch lbl accent, right=3pt] at (P)  {Ρ};
+  \node[arch lbl accent, above left=2.5pt, xshift=-1pt] at (T) {Τ};
+  \node[arch lbl accent, left=3pt]  at (O)  {Ο};
+\end{tikzpicture}

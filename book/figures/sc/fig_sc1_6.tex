@@ -1,0 +1,35 @@
+% ============================================================================
+% fig_sc1_6.tex — De Sphaera et Cylindro I, Prop. 6 (Heiberg I, p. 22)
+% Exact Heiberg layout & Greek lettering:
+% Rectangle B (given area) above; Circle A with inscribed & circumscribed
+% regular pentagons below.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Given area B (rectangle) above
+  \fill[arch fill light] (-1.05, 2.35) rectangle (1.05, 3.45);
+  \draw[arch main] (-1.05, 2.35) rectangle (1.05, 3.45);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (0, 2.90) {Β};
+
+  % Circle A centered at (0,0)
+  \def\R{1.45}
+  \pgfmathsetmacro{\Rout}{\R/cos(36)} % circumradius of circumscribed regular pentagon
+  \coordinate (O) at (0,0);
+
+  % Shade excess regions between circumscribed pentagon and circle subtly
+  \fill[arch fill accent]
+    (90:\Rout) -- (162:\Rout) -- (234:\Rout) -- (306:\Rout) -- (18:\Rout) -- cycle;
+  \fill[white] (O) circle (\R);
+
+  % Inscribed regular pentagon
+  \draw[arch aux]
+    (90:\R) -- (162:\R) -- (234:\R) -- (306:\R) -- (18:\R) -- cycle;
+
+  % Circle A
+  \draw[arch main] (O) circle (\R);
+
+  % Circumscribed regular pentagon (tangent at 54, 126, 198, 270, 342 deg => vertices at 90, 162, 234, 306, 18)
+  \draw[arch main]
+    (90:\Rout) -- (162:\Rout) -- (234:\Rout) -- (306:\Rout) -- (18:\Rout) -- cycle;
+
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (O) {Α};
+\end{tikzpicture}

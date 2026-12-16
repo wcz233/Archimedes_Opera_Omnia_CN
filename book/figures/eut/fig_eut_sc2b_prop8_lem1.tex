@@ -1,0 +1,26 @@
+% ============================================================================
+% fig_eut_sc2b_prop8_lem1.tex — Eutocius on SC II.8, Lemma 1 (Heiberg III, p. 192)
+% Unequal segments ΑΒ > ΓΔ extended by equal parts ΒΕ = ΔΖ:
+% ΑΒ : ΓΔ > ΑΕ : ΓΖ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Left segment Α-Β-Ε: ΒΕ = 0.80, ΑΒ = 2.00 => ΑΕ = 2.80
+  \coordinate (E) at (0, 0);
+  \coordinate (B) at (0, 0.80);
+  \coordinate (A) at (0, 2.80);
+  \draw[arch main] (E) -- (A);
+  \foreach \y in {0, 0.80, 2.80} \draw[arch aux] (-0.09, \y) -- (0.09, \y);
+  \node[arch lbl, left=3pt] at (A) {Α};
+  \node[arch lbl, left=3pt] at (B) {Β};
+  \node[arch lbl, left=3pt] at (E) {Ε};
+
+  % Right segment Γ-Δ-Ζ: ΔΖ = 0.80, ΓΔ = 1.35 => ΓΖ = 2.15
+  \coordinate (Z) at (1.35, 0);
+  \coordinate (D) at (1.35, 0.80);
+  \coordinate (G) at (1.35, 2.15);
+  \draw[arch main] (Z) -- (G);
+  \foreach \y in {0, 0.80, 2.15} \draw[arch aux] (1.26, \y) -- (1.44, \y);
+  \node[arch lbl, left=3pt] at (G) {Γ};
+  \node[arch lbl, left=3pt] at (D) {Δ};
+  \node[arch lbl, left=3pt] at (Z) {Ζ};
+\end{tikzpicture}

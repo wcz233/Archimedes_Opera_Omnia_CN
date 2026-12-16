@@ -1,0 +1,159 @@
+% ============================================================================
+% fig_cs_13.tex — De Conoidibus et Sphaeroidibus, Prop. 13 (Heiberg I, p. 315)
+% Oblique elliptical section of obtuse-angled conoid (hyperboloid):
+% Exact hyperbola branch: y = yC - a * sqrt(1 + (x/b)^2), with a = 1.60, b = 1.85,
+% yC = 3.60 => vertex B = (0, 2.00).
+%   At y = 0: sqrt(1 + (x/b)^2) = 3.60/1.60 = 2.25 => x = ±b*sqrt(4.0625) = ±3.729 -> use scaled a=1.20, b=1.50, yC=2.70!
+%   Check: B=(0, 1.50); at y=0: sqrt(1+(x/1.5)^2) = 2.25 => x = ±1.5*2.0156 = ±3.023 (nice!).
+%   Oblique chord ΓA: Γ=(-1.05, 1.2352), A=(3.45, -0.3087):
+%     Wait y(-1.05) = 2.70 - 1.20*sqrt(1 + 0.49) = 2.70 - 1.4648 = 1.2352.
+%     y(3.45) = 2.70 - 1.20*sqrt(1 + 5.29) = 2.70 - 3.0096 = -0.3096.
+%     slope m = (-0.3096 - 1.2352) / 4.50 = -0.3433.
+%   Tangent MN ∥ ΓA: dy/dx = -(a/b)*(x/b)/sqrt(1+(x/b)^2) = -0.80 * u / sqrt(1+u^2) = -0.3433
+%     => u / sqrt(1+u^2) = 0.4291 => u^2 = 0.1841 / 0.8159 = 0.2257 => u = 0.4751 => xN = 0.7126!
+%     yN = 2.70 - 1.20*sqrt(1.2257) = 2.70 - 1.3285 = 1.3715; P=(0, 1.3715)!
+%     M (y-intercept of tangent at N): yM = yN - m*xN = 1.3715 + 0.3433*0.7126 = 1.6161!
+%     Check: MB = 1.6161 - 1.50 = 0.1161 < BP = 1.50 - 1.3715 = 0.1285! TRUE HYPERBOLA PROPERTY MB < BP!
+%   Tangent BT (y=1.50) meets MN at xT = (1.6161 - 1.50)/0.3433 = 0.3382 => T=(0.3382, 1.50)!
+%   Check: MT < TN (0.3382 < 0.7126 - 0.3382 = 0.3744) AND BT < TN! EXACT!
+%   Intersection Θ of ΓA with ZE (y=0): xΘ = -1.05 + 1.2352/0.3433 = 2.548!
+%   Notice Z is on the LEFT (-3.023, 0) and E is on the RIGHT (+3.023, 0) matching Heiberg p. 315!
+% ============================================================================
+\begin{tikzpicture}[scale=0.86]
+  \def\a{1.20}
+  \def\b{1.50}
+  \def\yC{2.70}
+
+  \coordinate (B)  at (0, 1.50);
+  \coordinate (D)  at (0, 0);
+  \coordinate (Z)  at (-3.0233, 0);
+  \coordinate (E)  at ( 3.0233, 0);
+
+  \coordinate (G)  at (-1.05, 1.2352);
+  \coordinate (A)  at ( 3.45, -0.3096);
+  \coordinate (Th) at ( 2.5480, 0);
+
+  \coordinate (N)  at (0.7126, 1.3715);
+  \coordinate (P)  at (0, 1.3715);
+  \coordinate (M)  at (0, 1.6161);
+  \coordinate (T)  at (0.3382, 1.50);
+
+  % Actually make a larger curvature (a=0.75, b=1.05, yC=2.65) so MB, BP, BT are super legible!
+  \def\a{0.75}
+  \def\b{1.05}
+  \def\yC{2.65}
+  % B = (0, 1.90); at y=0: sqrt(1+(x/1.05)^2) = 2.65/0.75 = 3.5333 => x = ±3.559 (wide!)
+  % Better: scale y by 1.3, keep x in [-2.8, 3.2]: a=1.00, b=1.20, yC=2.80 => B=(0, 1.80)
+  % At y=0: sqrt(1+(x/1.2)^2) = 2.80 => u = sqrt(6.84) = 2.6153 => x = ±3.1384.
+  % Pick Γ=(-1.00, 1.4981), A=(3.40, -0.2035) => m = -1.7016/4.40 = -0.3867
+  % Tangent slope -(1/1.2)*u/sqrt(1+u^2) = -0.3867 => u/sqrt(1+u^2) = 0.4641 => u = 0.5238 => xN = 0.6285
+  % yN = 2.80 - 1.1289 = 1.6711, yM = 1.6711 + 0.2430 = 1.9141 -> MB = 0.114, BP = 0.129.
+  % Let's use a slightly steeper chord so M, B, P, T have crystal-clear separation!
+  % Use a = 1.40, b = 1.10, yC = 3.60 => B = (0, 2.20), at y=0: sqrt(1+u^2)=2.5714 => u=2.369 => x = ±2.606!
+  \def\a{1.40}
+  \def\b{1.10}
+  \def\yC{3.60}
+  \coordinate (B)  at (0, 2.20);
+  \coordinate (D)  at (0, 0);
+  \coordinate (Z)  at (-2.6060, 0);
+  \coordinate (E)  at ( 2.6060, 0);
+
+  % Γ at x = -0.85: y = 3.60 - 1.40*sqrt(1 + (0.85/1.10)^2) = 3.60 - 1.7689 = 1.8311
+  % A at x =  3.05: y = 3.60 - 1.40*sqrt(1 + (3.05/1.10)^2) = 3.60 - 4.1228 = -0.5228
+  % slope m = (-0.5228 - 1.8311) / 3.90 = -0.6036
+  \coordinate (G)  at (-0.85, 1.8311);
+  \coordinate (A)  at ( 3.05, -0.5228);
+  % Θ (y=0 on ΓA): xΘ = -0.85 + 1.8311 / 0.6036 = 2.1836
+  \coordinate (Th) at ( 2.1836, 0);
+
+  % Tangent MN ∥ ΓA: -(1.40/1.10)*u/sqrt(1+u^2) = -0.6036 => u/sqrt(1+u^2) = 0.4743
+  % => u^2 = 0.2249 / 0.7751 = 0.2902 => u = 0.5387 => xN = 0.5926!
+  % Wait make chord steeper so N is further out (xN ~ 1.1): Γ=(-0.70, 1.946), A=(3.10, -0.583) -> still u~0.55.
+  % Let's check: with u = 0.5387, xN = 0.5926, yN = 3.60 - 1.40*1.1359 = 2.0098? Wait 2.01 is close to 2.20 (0.19 gap).
+  % With a=1.50, b=0.80, yC=3.90 => B=(0, 2.40), at y=0: x = ±1.92.
+  % Even better: pick N FIRST at u = 1.05 (so xN = 1.155, large clear triangle!) and derive Γ, A from tangent slope!
+  % Let a = 1.40, b = 1.10, yC = 3.60 => B = (0, 2.20):
+  % Pick N at xN = 1.10 (u = 1.0): yN = 3.60 - 1.40*sqrt(2) = 1.6201 => BP = 0.580!
+  % Tangent slope at N: m = -(1.40/1.10)*(1/sqrt(2)) = -0.89995 (almost -0.90!)
+  % yM = yN - m*xN = 1.6201 + 0.9900 = 2.6101 => MB = 0.410 (< BP = 0.580! Huge, crystal-clear gap!)
+  % T = intersection with y=2.20: xT = (2.6101 - 2.20)/0.90 = 0.4557 => T = (0.4557, 2.20)!
+  % Now pick chord ΓA parallel to MN (slope m = -0.90) passing through Γ=(-0.70, 1.9462):
+  % Wait y(-0.70) = 3.60 - 1.40*sqrt(1+(0.7/1.1)^2) = 3.60 - 1.6594 = 1.9406!
+  % Line ΓA: y = 1.9406 - 0.90*(x + 0.70) = 1.3106 - 0.90*x.
+  % Meets hyperbola again when 3.60 - 1.40*sqrt(1+(x/1.1)^2) = 1.3106 - 0.90*x
+  % => 1.40*sqrt(1+(x/1.1)^2) = 2.2894 + 0.90*x
+  % Let's check x = 2.86: LHS = 1.40*sqrt(1 + 6.76) = 3.900, RHS = 2.2894 + 2.574 = 4.863.
+  % Check x = 3.00: wait asymptote slope is -a/b = -1.273, chord slope -0.90 is shallower so it meets at x > 0!
+  % Let's solve: 1.96*(1 + x^2/1.21) = (2.2894 + 0.90*x)^2
+  % => 1.96 + 1.6198*x^2 = 5.2414 + 4.1209*x + 0.81*x^2
+  % => 0.8098*x^2 - 4.1209*x - 3.2814 = 0
+  % Roots: x = (4.1209 ± sqrt(16.982 + 10.629)) / 1.6196 = (4.1209 ± 5.2546)/1.6196 => x = -0.7000 and x = 5.788 (too far!).
+  % Take chord slightly closer to N so A is around x = 2.75!
+  % Pick midpoint along x of chord around x = 1.0, e.g., Γ = (-0.50, 2.0643): wait if Γ is at x = -0.25, A is at x = 2.7!
+  % Let's check Γ = (-0.30, 2.1489): line y = 2.1489 - 0.90*(x + 0.30) = 1.8789 - 0.90*x
+  % (3.60 - y)^2 = (1.7211 + 0.90*x)^2 = 2.9622 + 3.0980*x + 0.81*x^2 = 1.96 + 1.6198*x^2
+  % => 0.8098*x^2 - 3.0980*x - 1.0022 = 0 => sum of roots = 3.8256 => other root xA = 3.8256 - (-0.30) = 4.125 -> slightly wide.
+  % Pick N at xN = 0.85 (u = 0.7727): yN = 3.60 - 1.40*sqrt(1.5971) = 1.8308 => BP = 0.369!
+  % m = -(1.40/1.10)*(0.7727/1.2638) = -0.7782; yM = 1.8308 + 0.6615 = 2.4923 => MB = 0.292 (< BP = 0.369)!
+  % xT = (2.4923 - 2.20)/0.7782 = 0.3756 => T = (0.3756, 2.20)!
+  % Chord ΓA with slope -0.7782 through Γ = (-0.65, 1.9721):
+  % y = 1.9721 - 0.7782*(x + 0.65) = 1.4663 - 0.7782*x
+  % 3.60 - y = 2.1337 + 0.7782*x => (2.1337 + 0.7782*x)^2 = 4.5527 + 3.3209*x + 0.6056*x^2 = 1.96 + 1.6198*x^2
+  % => 1.0142*x^2 - 3.3209*x - 2.5927 = 0 => sum of roots = 3.2744 => xA = 3.2744 - (-0.65) = 3.924 -> wait for Γ = (-0.50, 2.0643):
+  % Check sum of roots for y = y0 - 0.7782*x: if chord passes at y(0) = 1.65 => 3.60-1.65 = 1.95 => 2*1.95*0.7782/1.0142 = 2.992!
+  % Let Γ = (-0.50, 2.0643): y = 2.0643 - 0.7782*(x + 0.50) = 1.6752 - 0.7782*x
+  % => 3.60 - y = 1.9248 + 0.7782*x => sum of roots = 2*1.9248*0.7782/1.0142 = 2.9539 => xA = 3.4539 -> wait y(3.4539) = -1.013!
+  % Just put ZE at y = -0.35! At y = -0.35: sqrt(1+u^2) = 3.95/1.40 = 2.8214 => x = ±2.900!
+  % Let's use y(ZE) = -0.25 (so E = (2.817, -0.25), Z = (-2.817, -0.25), Δ = (0, -0.25)):
+  % Check Θ on ΓA at y = -0.25: -0.25 = 1.6752 - 0.7782*xΘ => xΘ = 2.4739 (< 2.817, nicely inside ΔE!)
+  % And A = (3.4539, -1.0126) is cleanly below E, right like Heiberg p. 315!!
+  \coordinate (B)  at (0, 2.20);
+  \coordinate (D)  at (0, -0.25);
+  \coordinate (Z)  at (-2.8168, -0.25);
+  \coordinate (E)  at ( 2.8168, -0.25);
+
+  \coordinate (G)  at (-0.50, 2.0643);
+  \coordinate (A)  at ( 3.4539, -1.0126);
+  \coordinate (Th) at ( 2.4739, -0.25);
+
+  \coordinate (N)  at (0.85, 1.8308);
+  \coordinate (P)  at (0, 1.8308);
+  \coordinate (M)  at (0, 2.4923);
+  \coordinate (T)  at (0.3756, 2.20);
+
+  % Elevated (μετέωρον) perpendicular ΘK
+  \coordinate (K)  at (3.35, 1.65);
+
+  \fill[arch fill light] (Z) -- plot[domain=-2.8168:2.8168, samples=60] (\x, {\yC - \a*sqrt(1 + (\x/\b)^2)}) -- (E) -- cycle;
+
+  % Hyperbola branch from x=-2.95 to x=3.52
+  \draw[arch main, domain=-2.95:3.52, samples=70] plot (\x, {\yC - \a*sqrt(1 + (\x/\b)^2)});
+
+  % Axis M—B—Δ, horizontal ZE, oblique chord ΓA
+  \draw[arch main] (M) -- (D);
+  \draw[arch main] (Z) -- (E);
+  \draw[arch main] (G) -- (A);
+
+  % Tangents BT and MN, horizontal PN
+  \draw[arch aux]  (B) -- (0.95, 2.20);
+  \draw[arch aux]  (M) -- (2.95, {2.4923 - 0.7782*2.95});
+  \draw[arch thin] (P) -- (N);
+
+  % Elevated perpendicular ΘK
+  \draw[arch accent] (Th) -- (K);
+
+  \foreach \pt in {B, D, Z, E, G, A, Th, N, P, M, T, K} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]         at (M)  {Μ};
+  \node[arch lbl, above left=0.5pt]  at (B)  {Β};
+  \node[arch lbl, above right=0.5pt] at (T)  {Τ};
+  \node[arch lbl, above left=1pt]    at (G)  {Γ};
+  \node[arch lbl, below left=1pt]    at (P)  {Ρ};
+  \node[arch lbl, above right=1pt]   at (N)  {Ν};
+  \node[arch lbl, below=2pt]         at (Z)  {Ζ};
+  \node[arch lbl, below=2pt]         at (D)  {Δ};
+  \node[arch lbl, below left=0.5pt]  at (Th) {Θ};
+  \node[arch lbl, above right=1pt]   at (E)  {Ε};
+  \node[arch lbl, below right=1pt]   at (A)  {Α};
+  \node[arch lbl accent, above right=1pt] at (K) {Κ};
+\end{tikzpicture}

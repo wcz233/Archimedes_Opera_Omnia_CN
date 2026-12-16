@@ -1,0 +1,66 @@
+% ============================================================================
+% fig_la_14.tex — Liber Assumptorum, Prop. 14 (Heiberg II, p. 523): THE SALINON
+% Outer semicircle AB (center E, radius R=3.0), two equal inner semicircles
+% on AC and DB (radius 0.6), one outward middle semicircle on CD (radius 1.8),
+% symmetry axis FG perp AB => area(Salinon) = area(circle on diameter FG).
+% Exact geometry: E=(0,0), A=(-3,0), C=(-1.8,0), D=(1.8,0), B=(3,0),
+% G=(0,3), F=(0,-1.8); circle on FG has center (0, 0.6) and radius 2.4.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\R{3.0}
+  \def\rMid{1.8}
+  \pgfmathsetmacro{\rSmall}{(\R - \rMid)/2}      % 0.6
+  \pgfmathsetmacro{\rCirc}{(\R + \rMid)/2}       % 2.4
+  \pgfmathsetmacro{\yCirc}{(\R - \rMid)/2}       % 0.6
+
+  \coordinate (E)  at (0, 0);
+  \coordinate (A)  at (-\R, 0);
+  \coordinate (B)  at (\R, 0);
+  \coordinate (C)  at (-\rMid, 0);
+  \coordinate (D)  at (\rMid, 0);
+  \coordinate (G)  at (0, \R);
+  \coordinate (F)  at (0, -\rMid);
+  \coordinate (Oc) at (0, \yCirc);
+
+  % Shade the Salinon region bounded by the four semicircles
+  \fill[arch fill light]
+    (A) arc (180:0:\R)
+    arc (0:180:\rSmall)
+    arc (0:-180:\rMid)
+    arc (0:180:\rSmall) -- cycle;
+
+  % Light accent fill for the equal circle on diameter FG
+  \fill[arch fill accent, fill opacity=0.48] (Oc) circle (\rCirc);
+
+  % Four semicircles forming the Salinon boundary
+  \draw[arch main] (A) arc (180:0:\R);
+  \draw[arch main] (B) arc (0:180:\rSmall);
+  \draw[arch main] (D) arc (0:-180:\rMid);
+  \draw[arch main] (C) arc (0:180:\rSmall);
+
+  % Base diameter AB and symmetry axis FG
+  \draw[arch aux] (A) -- (B);
+  \draw[arch aux] (F) -- (G);
+
+  % Equal circle on diameter FG highlighted in accent
+  \draw[arch accent] (Oc) circle (\rCirc);
+
+  % Right-angle mark at E
+  \draw[arch right angle] ($(E)+(0,0.18)$) -- ($(E)+(0.18,0.18)$) -- ($(E)+(0.18,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (F) {};
+  \node[arch pt accent] at (G) {};
+
+  % Exact Heiberg II, p. 523 Latin labels
+  \node[font=\small, text=archInk, below left=1pt]      at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below right=1pt]     at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, above right=1.5pt]   at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above left=1.5pt]    at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above right=1.5pt]   at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archCrimson, below=2pt]       at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archCrimson, above=2pt]       at (G) {$\mathrm{G}$};
+\end{tikzpicture}

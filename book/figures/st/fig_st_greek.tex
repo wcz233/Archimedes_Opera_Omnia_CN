@@ -1,0 +1,64 @@
+% ============================================================================
+% fig_st_greek.tex — Stomachion, Greek Fragment §3 / ST.1 (Heiberg II, p. 419)
+% Square ΓBZE with midpoint K of EZ, diagonals BE & ΓZ,
+% extensions ΓK and BZ meeting at Δ, intersection H = ΓK ∩ BE,
+% midpoint X of ΓH, segment BX creating obtuse ∠ΓXB (~94.76°) & acute ∠BXH (~85.24°).
+% Exact Unicode Greek capitals matching Heiberg II, p. 419 & Codex C (Arch69v).
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Exact coordinates (square side = 3.2):
+  % Γ(0,0), B(3.2,0), Z(3.2,3.2), E(0,3.2), K(1.6,3.2), Δ(3.2,6.4)
+  % H = ΓK ∩ BE = (3.2/3, 6.4/3) = (1.0667, 2.1333)
+  % X = mid(ΓH) = (0.5333, 1.0667)
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (3.2, 0);
+  \coordinate (Z) at (3.2, 3.2);
+  \coordinate (E) at (0, 3.2);
+  \coordinate (K) at (1.6, 3.2);
+  \coordinate (D) at (3.2, 6.4);
+  \coordinate (H) at (1.0667, 2.1333);
+  \coordinate (X) at (0.5333, 1.0667);
+
+  % Subtle fill of the key triangle ΓBH
+  \fill[arch fill light] (G) -- (B) -- (H) -- cycle;
+
+  % Obtuse angle arc at X (∠ΓXB ≈ 94.76°)
+  \pic[draw=archCrimson, fill=archCrimson!12, line width=0.55pt, angle radius=0.40cm] {angle = G--X--B};
+
+  % Square ΓBZE
+  \draw[arch main] (G) -- (B) -- (Z) -- (E) -- cycle;
+
+  % Extensions to Δ
+  \draw[arch main] (Z) -- (D);
+  \draw[arch main] (G) -- (D);
+
+  % Square diagonals BE and ΓZ
+  \draw[arch aux] (B) -- (E);
+  \draw[arch aux] (G) -- (Z);
+
+  % Highlighted median BX of triangle ΓBH
+  \draw[arch accent, line width=1.05pt] (B) -- (X);
+
+  % Points
+  \foreach \pt in {G, B, Z, E, K, D, H} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (X) {};
+
+  % Exact Unicode Greek capital labels (Heiberg II, p. 419)
+  \node[arch lbl, below left=1pt]        at (G) {Γ};
+  \node[arch lbl, below right=1pt]       at (B) {Β};
+  \node[arch lbl, right=2.5pt]           at (Z) {Ζ};
+  \node[arch lbl, left=2.5pt]            at (E) {Ε};
+  \node[arch lbl, above left=1pt]        at (K) {Κ};
+  \node[arch lbl, above right=1pt]       at (D) {Δ};
+  \node[arch lbl, above right=1pt]       at (H) {Η};
+  \node[arch lbl accent, left=3pt]       at (X) {Χ};
+
+  % Concise angle annotations in the open space to the right
+  \node[anchor=west, align=left, font=\scriptsize, text=archMuted] at (3.85, 4.95)
+    {正方形 \glet{ΖΓ}（\glet{ΕΚ} $=$ \glet{ΚΖ}）\\[2pt]
+     $\glet{ΓΒ} : \glet{ΒΗ} = 3 : 2\sqrt{2}$\\[2pt]
+     \textcolor{archCrimson}{$\anglegrc{ΓΧΒ} \approx 94.76^\circ$（钝角）}\\[1pt]
+     $\anglegrc{ΒΧΗ} \approx 85.24^\circ$（锐角）};
+\end{tikzpicture}

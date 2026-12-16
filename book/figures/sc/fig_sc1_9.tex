@@ -1,0 +1,44 @@
+% ============================================================================
+% fig_sc1_9.tex — De Sphaera et Cylindro I, Prop. 9 (Heiberg I, p. 31)
+% Exact Heiberg layout & Greek lettering:
+% Excess area Θ (rectangle) at top; cone apex Δ; base circle with chord AΓ,
+% arc midpoint B, sub-midpoints E (on AB), Z (on BΓ), chords and slant edges.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{1.45}
+  \coordinate (O) at (0, 1.5);
+  \coordinate (D) at (0, 4.3); % Cone apex Δ
+
+  % Excess area Θ above Δ (as in Heiberg I, p. 31)
+  \fill[arch fill light] (-0.65, 4.85) rectangle (0.65, 5.45);
+  \draw[arch main] (-0.65, 4.85) rectangle (0.65, 5.45);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (0, 5.15) {Θ};
+
+  % Points on base circle: B at 90 (top), A at 230, Γ at 310, E at 160, Z at 20
+  \coordinate (B) at ($(O)+(90:\R)$);
+  \coordinate (A) at ($(O)+(230:\R)$);
+  \coordinate (G) at ($(O)+(310:\R)$);
+  \coordinate (E) at ($(O)+(160:\R)$);
+  \coordinate (Z) at ($(O)+(20:\R)$);
+
+  % Base circle & chords
+  \draw[arch main] (O) circle (\R);
+  \draw[arch main] (A) -- (G);
+  \draw[arch aux]  (A) -- (B) -- (G);
+  \draw[arch aux]  (A) -- (E) -- (B) -- (Z) -- (G);
+
+  % Cone slant lines from apex Δ
+  \draw[arch main]   (D) -- (A);
+  \draw[arch main]   (D) -- (G);
+  \draw[arch accent] (D) -- (B);
+  \draw[arch aux]    (D) -- (E);
+  \draw[arch aux]    (D) -- (Z);
+
+  \foreach \pt in {D, A, B, G, E, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=1pt]             at (D) {Δ};
+  \node[arch lbl, below left=1pt]        at (A) {Α};
+  \node[arch lbl, below right=1pt]       at (G) {Γ};
+  \node[arch lbl accent, above right=0pt] at (B) {Β};
+  \node[arch lbl, left=2pt]              at (E) {Ε};
+  \node[arch lbl, right=2pt]             at (Z) {Ζ};
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+% ============================================================================
+% fig_sc1_37.tex — De Sphaera et Cylindro I, Prop. 37 (Heiberg I, p. 139)
+% Inner great circle ABEZ with vertical diameter ΘΛ, chord AB (intersecting ΘΛ
+% at K), 6-sided inscribed polyline AΓEΘZΔB, chords EZ, ΓΔ, ΘA, ΛE;
+% Outer concentric circle M of exact radius AΘ (> sphere radius).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\r{1.50}
+  % Segment ABΘ (< semicircle): A at 174°, B at 6° (arc = 168°, 6 equal 28° arcs)
+  % Exact chord length AΘ = 2 * r * sin(42°) ≈ 2.0074 > r
+  \pgfmathsetmacro{\RM}{2*\r*sin(42)}
+
+  % Outer circle M of radius AΘ
+  \fill[arch fill light] (0,0) circle (\RM);
+  \fill[white]           (0,0) circle (\r);
+  \draw[arch accent]     (0,0) circle (\RM);
+  \draw[arch main]       (0,0) circle (\r);
+
+  \coordinate (A)  at (174:\r);
+  \coordinate (G)  at (146:\r);
+  \coordinate (E)  at (118:\r);
+  \coordinate (Th) at ( 90:\r);
+  \coordinate (Z)  at ( 62:\r);
+  \coordinate (D)  at ( 34:\r);
+  \coordinate (B)  at (  6:\r);
+  \coordinate (La) at (270:\r);
+  \coordinate (K)  at (0, {\r*sin(6)});
+
+  % Inscribed 6-sided polyline & parallel chords
+  \draw[arch main]   (A) -- (G) -- (E) -- (Th) -- (Z) -- (D) -- (B);
+  \draw[arch main]   (A) -- (B);
+  \draw[arch aux]    (G) -- (D);
+  \draw[arch aux]    (E) -- (Z);
+  \draw[arch aux]    (Th) -- (La);
+
+  % Key comparison chords ΘA (radius of M) and ΛE (< ΛΘ)
+  \draw[arch accent] (Th) -- (A);
+  \draw[arch accent] (La) -- (E);
+
+  \foreach \pt in {A, G, E, Th, Z, D, B, La, K} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=1.5pt]       at (Th) {Θ};
+  \node[arch lbl, above left=0.5pt]  at (E)  {Ε};
+  \node[arch lbl, above right=0.5pt] at (Z)  {Ζ};
+  \node[arch lbl, left=1.5pt]        at (G)  {Γ};
+  \node[arch lbl, right=1.5pt]       at (D)  {Δ};
+  \node[arch lbl, left=1.5pt]        at (A)  {Α};
+  \node[arch lbl, right=1.5pt]       at (B)  {Β};
+  \node[arch lbl, below=1.5pt]       at (La) {Λ};
+  \node[arch lbl, above right=0.5pt] at (K)  {Κ};
+  \node[arch lbl accent, below=2pt]  at (270:\RM) {Μ};
+\end{tikzpicture}

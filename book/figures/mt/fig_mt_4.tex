@@ -1,0 +1,74 @@
+% ============================================================================
+% fig_mt_4.tex — Ad Eratosthenem Methodus, Prop. 4 (Heiberg II, p. 455)
+% Segment of right-angled conoid (paraboloid) BAΓ, axis AΔ, cylinder EBΓZ,
+% inscribed cone ABΓ, lever ΘAΔ (ΘA = AΔ, fulcrum A), cylinder centroid K,
+% arbitrary vertical slice MN cutting parabola at Ξ, O and axis at Σ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  % Parabola x = (3.2 / 2.2^2) * y^2, y in [-2.2, 2.2]
+  \coordinate (A)   at (0, 0);
+  \coordinate (K)   at (1.60, 0);
+  \coordinate (D)   at (3.20, 0);
+  \coordinate (Tht) at (-3.20, 0);
+  \coordinate (B)   at (3.20, -2.20);
+  \coordinate (G)   at (3.20, 2.20);
+  \coordinate (E)   at (0, -2.20);
+  \coordinate (Z)   at (0, 2.20);
+
+  % Vertical slice MN at x = 0.90: y = +/- 2.2 * sqrt(0.9/3.2) = +/- 1.1667
+  \coordinate (M)   at (0.90, -2.20);
+  \coordinate (N)   at (0.90, 2.20);
+  \coordinate (S)   at (0.90, 0);
+  \coordinate (Xi)  at (0.90, -1.1667);
+  \coordinate (O)   at (0.90, 1.1667);
+
+  % Subtle fill of paraboloid axial section
+  \fill[arch fill light]
+    plot[domain=-2.2:2.2, samples=70] ({3.2*(\x*\x)/4.84}, \x) -- cycle;
+
+  % Cylinder rectangle EBΓZ
+  \draw[arch main] (E) rectangle (G);
+
+  % Parabola BAΓ
+  \draw[arch main, line width=0.95pt]
+    plot[domain=-2.2:2.2, samples=70] ({3.2*(\x*\x)/4.84}, \x);
+
+  % Inscribed cone generators AB, AΓ
+  \draw[arch aux] (A) -- (B);
+  \draw[arch aux] (A) -- (G);
+
+  % Lever ΘAΔ
+  \draw[arch main, line width=0.9pt] (Tht) -- (D);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Vertical slice MN & highlighted paraboloid chord ΞO
+  \draw[arch aux] (M) -- (N);
+  \draw[arch accent, line width=1.15pt] (O) -- (Xi);
+
+  % Points
+  \foreach \pt in {A, K, D, Tht, B, G, E, Z, M, N, S, Xi, O} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (K) {};
+
+  % Exact Unicode Greek labels matching Heiberg II, p. 455
+  \node[arch lbl accent, above left=2pt] at (A)   {Α};
+  \node[arch lbl accent, above=2pt]      at (K)   {Κ};
+  \node[arch lbl, right=2pt]             at (D)   {Δ};
+  \node[arch lbl, above=3pt]             at (Tht) {Θ};
+  \node[arch lbl, below right=1pt]       at (B)   {Β};
+  \node[arch lbl, above right=1pt]       at (G)   {Γ};
+  \node[arch lbl, below=2pt]             at (E)   {Ε};
+  \node[arch lbl, above=2pt]             at (Z)   {Ζ};
+  \node[arch lbl, below=2pt]             at (M)   {Μ};
+  \node[arch lbl, above=2pt]             at (N)   {Ν};
+  \node[arch lbl, above left=1pt]        at (S)   {Σ};
+  \node[arch lbl accent, left=2pt]       at (Xi)  {Ξ};
+  \node[arch lbl accent, left=2pt]       at (O)   {Ο};
+
+  % Subtle balance annotation
+  \node[font=\scriptsize, text=archMuted] at (-1.65, 0.42) {天平横梁 \glet{ΘΑΔ}（\glet{ΘΑ} $=$ \glet{ΑΔ}）};
+  \node[font=\scriptsize, text=archMuted] at (-1.65, -0.45) {圆柱重心 \glet{Κ}（\glet{ΑΚ} $=$ \glet{ΚΔ}）};
+\end{tikzpicture}

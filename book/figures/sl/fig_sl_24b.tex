@@ -1,0 +1,60 @@
+% ============================================================================
+% fig_sl_24b.tex — 《论螺线》命题 24 第二分支（Heiberg II, p. 91）
+% 归谬分支（第一周螺线面积 > 1/3 第一圆 Ϙ）：八等分内接扇形群（最大 ΘΡΞ、最小 ΟΘΕ）与比较圆 Ϙ
+% ============================================================================
+\begin{tikzpicture}[scale=0.98]
+  \def\a{1.75} % 第一圆半径 = ΘΑ
+  \coordinate (Th) at (0, 0);
+  \coordinate (A)  at (\a, 0);
+  \coordinate (I)  at (0, \a);
+  \coordinate (H)  at (-\a, 0);
+  \coordinate (Z)  at (0, -\a);
+
+  % 第一圆 ΑΖΗΙ 与八等分射线
+  \draw[arch main, line width=0.88pt] (Th) circle (\a);
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+    \draw[arch aux] (Th) -- ({\a*cos(\ang)}, {\a*sin(\ang)});
+  }
+
+  % 第一周顺时针螺线 Θ–Ε–Δ–Γ–Β–Ρ–Α
+  \draw[arch accent, line width=1.08pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 七个内接扇形圆弧（k = 1..7，内接于第 k+1 个扇区 [-(k)*45, -(k+1)*45]，半径为 k*a/8）
+  \foreach \k in {1, 2, 3, 4, 5, 6, 7} {
+    \pgfmathsetmacro{\aStart}{-\k*45}
+    \pgfmathsetmacro{\aEnd}{-(\k+1)*45}
+    \pgfmathsetmacro{\rIn}{\a * \k / 8}
+    \draw[arch main, line width=0.8pt] ({\rIn*cos(\aStart)}, {\rIn*sin(\aStart)}) arc (\aStart:\aEnd:\rIn);
+  }
+
+  % 标点（严格对齐海伯格 p. 91：最大内接扇形 ΘΡΞ，最小 ΟΘΕ）
+  \coordinate (E)  at ({(\a*1/8)*cos(-45)},  {(\a*1/8)*sin(-45)});
+  \coordinate (O)  at (0, {-\a*1/8});
+  \coordinate (D)  at ({(\a*3/8)*cos(-135)}, {(\a*3/8)*sin(-135)});
+  \coordinate (G)  at ({-\a*4/8}, 0);
+  \coordinate (B)  at (0, {\a*6/8});
+  \coordinate (P)  at ({(\a*7/8)*cos(45)},   {(\a*7/8)*sin(45)});
+  \coordinate (Xi) at (\a*7/8, 0);
+
+  \foreach \p in {Th, A, Z, H, I, P, Xi} { \node[arch pt] at (\p) {}; }
+
+  \node[arch lbl, right=2pt] at (A) {Α};
+  \node[arch lbl, above right=1pt] at (B) {Β};
+  \node[arch lbl, above left=1pt] at (G) {Γ};
+  \node[arch lbl, below left=1pt] at (D) {Δ};
+  \node[arch lbl, right=2pt] at (E) {Ε};
+  \node[arch lbl, below=2pt] at (Z) {Ζ};
+  \node[arch lbl, left=2pt] at (H) {Η};
+  \node[arch lbl, above right=1pt] at (Th) {Θ};
+  \node[arch lbl, above=2pt] at (I) {Ι};
+  \node[arch lbl, below left=1pt] at (O) {Ο};
+  \node[arch lbl accent, below right=1pt] at (P) {Ρ};
+  \node[arch lbl accent, below=2pt] at (Xi) {Ξ};
+
+  % 右侧并排绘制比较圆 Ϙ（面积 = 第一圆之 1/3）
+  \begin{scope}[shift={(3.35, 0)}]
+    \draw[arch main, line width=0.9pt] (0, 0) circle (1.010);
+    \node[arch lbl accent] at (0, 0) {Ϙ};
+  \end{scope}
+\end{tikzpicture}

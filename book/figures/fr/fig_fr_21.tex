@@ -1,0 +1,52 @@
+\begin{tikzpicture}[scale=1.0]
+  % 地平面基准线
+  \coordinate (BaseL) at (0.0, 0.0);
+  \coordinate (BaseC) at (1.5, 0.0);
+  \coordinate (BaseR) at (3.0, 0.0);
+  \coordinate (Apex)  at (1.5, 3.6);
+  \coordinate (Tip)   at (8.7, 0.0); % 太阳光线斜率 -3.6 / 7.2 = -0.5
+
+  % 立杆位置（置于影中，使杆顶恰好落在 Apex--Tip 太阳光线上：x = 6.3 -> y = 1.2）
+  \coordinate (Foot)  at (6.3, 0.0);
+  \coordinate (Top)   at (6.3, 1.2);
+
+  % 金字塔截面浅填色与轮廓
+  \fill[arch fill light] (BaseL) -- (Apex) -- (BaseR) -- cycle;
+  \draw[arch main] (BaseL) -- (Apex) -- (BaseR) -- cycle;
+  % 塔高垂线
+  \draw[arch dash] (BaseC) -- (Apex);
+
+  % 地平线与阴影范围
+  \draw[arch main] (-0.4, 0.0) -- (9.5, 0.0);
+  % 阴影底边强调加粗（BaseC 到 Tip）
+  \draw[arch aux, line width=1.2pt, color=archSlate] (BaseC) -- (Tip);
+
+  % 太阳光线（自塔顶经杆顶至共同影端 Tip）
+  \draw[arch fulcrum, line width=0.9pt] ($(Apex)+(-0.9,0.45)$) -- (Apex) -- (Top) -- (Tip);
+  \draw[-{Stealth[length=5pt]}, arch fulcrum] ($(Apex)+(-0.9,0.45)$) -- ($(Apex)+(-0.2,0.10)$);
+
+  % 垂直立杆（强调红线）
+  \draw[arch accent, line width=1.2pt] (Foot) -- (Top);
+
+  % 两处直角记号
+  \draw[arch right angle] (1.5, 0.22) -- (1.72, 0.22) -- (1.72, 0.0);
+  \draw[arch right angle] (6.3, 0.22) -- (6.52, 0.22) -- (6.52, 0.0);
+
+  % 关键点
+  \node[arch pt] at (Apex) {};
+  \node[arch pt] at (BaseC) {};
+  \node[arch pt accent] at (Top) {};
+  \node[arch pt accent] at (Foot) {};
+  \node[arch pt accent] at (Tip) {};
+
+  % 清晰标注（零重叠）
+  \node[font=\footnotesize, text=archInk, above=3pt] at (Apex) {金字塔顶};
+  \node[font=\footnotesize, text=archSlate, right=3pt] at (1.52, 0.78) {塔高 $H$};
+  \node[font=\footnotesize, text=archCrimson, left=3pt] at (6.3, 0.62) {立杆 $h$};
+  \node[font=\footnotesize, text=archAmber, above right=2pt] at (3.6, 2.55) {太阳光线};
+  \node[font=\footnotesize, text=archCrimson, above right=3pt] at (Tip) {共同影端};
+
+  % 底部双括弧标注影长比例
+  \draw[arch thin, <->] (6.3, -0.35) -- (8.7, -0.35) node[midway, below=1pt, font=\footnotesize, text=archCrimson] {杆影 $s$};
+  \draw[arch thin, <->] (1.5, -0.88) -- (8.7, -0.88) node[midway, below=1pt, font=\footnotesize, text=archSlate] {金字塔影长 $S$（$s : h = S : H$）};
+\end{tikzpicture}

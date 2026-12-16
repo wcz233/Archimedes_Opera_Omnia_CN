@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=1.0]
+  % 容器几何坐标（左侧不透明容器壁，宽 4.6，高 2.9）
+  \coordinate (VL1) at (0.0, 2.9);
+  \coordinate (VL0) at (0.0, 0.0);
+  \coordinate (VR0) at (4.6, 0.0);
+  \coordinate (VR1) at (4.6, 2.9);
+
+  % 液面高度 y = 2.5
+  \fill[archSlate!10] (0.0, 0.0) rectangle (4.6, 2.5);
+  \draw[arch aux, color=archSlate] (0.0, 2.5) -- (4.6, 2.5);
+
+  % 不透明容器外壁（粗实线）
+  \draw[arch main, line width=1.2pt] (VL1) -- (VL0) -- (VR0) -- (VR1);
+
+  % 容器底部指环（δακτύλιος）
+  \coordinate (Ring) at (1.15, 0.14);
+  \draw[arch fulcrum, line width=1.3pt] (Ring) ellipse (0.36 and 0.12);
+  \node[arch pt accent] at (Ring) {};
+
+  % 观察者眼睛位置（右上方）
+  \coordinate (Eye) at (8.0, 4.6);
+
+  % 1. 无水时擦过容器右沿 VR1(4.6, 2.9) 的直线视线（斜率 = 1.7/3.4 = 0.50 -> 在 x=0 处 y = 0.60）
+  \coordinate (MissWall) at (0.0, 0.60);
+  \draw[arch dash] (Eye) -- (VR1) -- (MissWall);
+
+  % 2. 注水后折射视线：自 Eye(8.0, 4.6) 至液面折点 M(3.45, 2.5)
+  % 斜率 = 2.1/4.55 = 0.4615 -> 在 x=4.6 处 y = 3.03（安全越过器沿 y=2.9！）
+  % 折射至 Ring(1.15, 0.14)：dx = 2.30, dy = 2.36，入射角 65.2 度，折射角 44.3 度（sin i / sin r = 1.30）
+  \coordinate (M) at (3.45, 2.5);
+  % 水面法线（细虚线，仅向上短画与向下至 y=1.8，避免干扰下方文字）
+  \draw[arch thin, dashed] (3.45, 1.55) -- (3.45, 3.55);
+
+  % 折射光线（强调红线）
+  \draw[arch accent] (Eye) -- (M) -- (Ring);
+  \node[arch pt accent] at (M) {};
+
+  % 虚像延长线（眼睛沿直线回溯所见“浮升”虚像）
+  % 沿 Eye -> M 反向延伸至 x = 1.15：y = 2.5 - 0.4615*(3.45 - 1.15) = 1.44
+  \coordinate (Apparent) at (1.15, 1.44);
+  \draw[arch accent, densely dotted, line width=0.8pt] (M) -- (Apparent);
+  \draw[arch accent, dashed, line width=0.7pt] (Apparent) ellipse (0.36 and 0.12);
+
+  % 眼睛简绘符号
+  \draw[arch main] (Eye) ++(-0.32, 0.08) .. controls +(0.18,0.16) and +(-0.18,0.16) .. ++(0.64, 0);
+  \draw[arch main] (Eye) ++(-0.32, 0.08) .. controls +(0.18,-0.16) and +(-0.18,-0.16) .. ++(0.64, 0);
+  \fill[archInk] ($(Eye)+(0,0.08)$) circle (0.08);
+
+  % 零重叠清晰标注（全部落于开阔空白处或配短引线）
+  \node[font=\footnotesize, text=archInk, above=6pt] at (Eye) {眼（\grc{ὄμμα}）};
+  \node[font=\footnotesize, text=archSlate, left=4pt] at (0.0, 2.5) {注水水面};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (4.6, 2.75) {器沿遮挡};
+  \node[font=\footnotesize, text=archMuted, left=4pt] at (0.0, 0.60) {无水直线视线};
+  \node[font=\footnotesize, text=archCrimson, left=4pt] at (0.0, 1.44) {水下虚像（上浮显大）};
+  \draw[arch thin, color=archCrimson, ->] (0.04, 1.44) -- (0.74, 1.44);
+  \node[font=\footnotesize, text=archCrimson, right=4pt] at (2.82, 0.72) {折射光线};
+  \draw[arch thin, color=archCrimson, ->] (2.82, 0.72) -- (2.15, 1.05);
+  \node[font=\footnotesize, text=archAmber, below=6pt] at (1.15, 0.02) {器底指环（\grc{δακτύλιος}）};
+\end{tikzpicture}

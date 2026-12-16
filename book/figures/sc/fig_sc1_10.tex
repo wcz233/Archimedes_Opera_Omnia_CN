@@ -1,0 +1,96 @@
+% ============================================================================
+% fig_sc1_10.tex — De Sphaera et Cylindro I, Prop. 10 (Heiberg I, p. 37)
+% Exact Heiberg orthographic layout & Greek lettering:
+% Rectangle Θ at upper-left; tangents AΔ, ΓΔ meeting at Δ; base circle ABΓ
+% with horizontal chord AΓ, arc midpoint B, parallel tangent HBZ, refined
+% tangents MK-KN (at K), ΞΛ-ΛO (at Λ), and cone apex E drawn below chord AΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\R{1.55}
+  \coordinate (O) at (0, 0);
+
+  % Chord AΓ at y = 0 (diameter-like visual as in Heiberg p. 37, slight chord at 165/15 or 180/0?
+  % In Heiberg p. 37, tangents AΔ, ΓΔ meet at Δ above, so A and Γ are below horizontal!
+  % Specifically A at 155 deg, Γ at 25 deg => tangent intersection Δ at (0, R/sin(25))!
+  % Wait: let's choose A at 150 deg, Γ at 30 deg => Δ at (0, R/sin(30)) = (0, 2R) = (0, 3.10)!
+  % Wait: at 150 deg and 30 deg, tangents make 60 deg with horizontal, Δ = (0, 2R), B = (0, R)!
+  % Even nicer: A at 160 deg, Γ at 20 deg => Δ = (0, R/sin(20)) = (0, 4.53), sleek tall cone!
+  % Let's use A at 152 deg, Γ at 28 deg => Δ = (0, R/sin(28)) = (0, 3.30), super balanced!
+  \def\ang{28}
+  \pgfmathsetmacro{\yD}{\R/sin(\ang)}
+  \coordinate (A) at ({180-\ang}:\R);
+  \coordinate (G) at (\ang:\R);
+  \coordinate (B) at (90:\R);
+  \coordinate (D) at (0, \yD);
+  \coordinate (E) at (0, {-\R + 0.12}); % Cone apex E near bottom of circle (exact Heiberg p. 37 layout!)
+
+  % Tangent HBZ at B(90 deg) (horizontal y = R) intersects AΔ at H and ΓΔ at Z
+  % Line ΓΔ passes through (0, yD) and (R cos ang, R sin ang)
+  % At y = R: x_Z = R * (1 - sin(ang)) / cos(ang) = R * tan((90-ang)/2)
+  \pgfmathsetmacro{\xZ}{\R*tan((90-\ang)/2)}
+  \coordinate (H) at (-\xZ, \R);
+  \coordinate (Z) at (\xZ, \R);
+
+  % Midpoints of arcs AB (121 deg) and BΓ (59 deg): K and Λ
+  \def\aK{121}
+  \def\aL{59}
+  \coordinate (K) at (\aK:\R);
+  \coordinate (L) at (\aL:\R);
+
+  % Tangent at K(121) intersects AΔ at M and HB at N:
+  % Intersection of tangents at a1, a2 is at angle (a1+a2)/2, radius R/cos((a2-a1)/2)
+  \pgfmathsetmacro{\rM}{\R/cos((180-\ang-\aK)/2)}
+  \coordinate (M) at ({(180-\ang+\aK)/2}:\rM);
+  \pgfmathsetmacro{\rN}{\R/cos((\aK-90)/2)}
+  \coordinate (N) at ({(\aK+90)/2}:\rN);
+
+  % Tangent at Λ(59) intersects BZ at Ξ and ΓΔ at O
+  \pgfmathsetmacro{\rXi}{\R/cos((90-\aL)/2)}
+  \coordinate (Xi) at ({(90+\aL)/2}:\rXi);
+  \pgfmathsetmacro{\rO}{\R/cos((\aL-\ang)/2)}
+  \coordinate (Op) at ({(\aL+\ang)/2}:\rO);
+
+  % Excess area rectangle Θ at upper-left (as in Heiberg p. 37)
+  \fill[arch fill light] (-2.35, 1.85) rectangle (-1.65, 3.30);
+  \draw[arch main] (-2.35, 1.85) rectangle (-1.65, 3.30);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (-2.00, 2.58) {Θ};
+
+  % Base circle & chord AΓ
+  \draw[arch main] (O) circle (\R);
+  \draw[arch aux]  (A) -- (G);
+
+  % Outer tangents AΔ, ΓΔ and tangent HBZ
+  \draw[arch main]   (A) -- (D) -- (G);
+  \draw[arch accent] (H) -- (Z);
+
+  % Refined tangents MN (at K) and ΞO (at Λ)
+  \draw[arch accent, line width=0.8pt] (M) -- (N);
+  \draw[arch accent, line width=0.8pt] (Xi) -- (Op);
+
+  % Rays from cone apex E to key points (as in Heiberg p. 37)
+  \draw[arch main] (E) -- (A);
+  \draw[arch main] (E) -- (G);
+  \draw[arch aux]  (E) -- (D);
+  \draw[arch aux]  (E) -- (H);
+  \draw[arch aux]  (E) -- (Z);
+  \draw[arch thin] (E) -- (M);
+  \draw[arch thin] (E) -- (N);
+  \draw[arch thin] (E) -- (Xi);
+  \draw[arch thin] (E) -- (Op);
+
+  \foreach \pt in {D, A, G, B, H, Z, K, L, M, N, Xi, Op, E} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]                at (D)  {Δ};
+  \node[arch lbl, left=2pt]                 at (A)  {Α};
+  \node[arch lbl, right=2pt]                at (G)  {Γ};
+  \node[arch lbl, above=2pt]                at (B)  {Β};
+  \node[arch lbl accent, left=2pt]          at (H)  {Η};
+  \node[arch lbl accent, right=2pt]         at (Z)  {Ζ};
+  \node[arch lbl, below right=-1pt]         at (K)  {Κ};
+  \node[arch lbl, below left=-1pt]          at (L)  {Λ};
+  \node[arch lbl, left=2pt]                 at (M)  {Μ};
+  \node[arch lbl, above=2pt]                at (N)  {Ν};
+  \node[arch lbl, above=2pt]                at (Xi) {Ξ};
+  \node[arch lbl, right=2pt]                at (Op) {Ο};
+  \node[arch lbl, below=2pt]                at (E)  {Ε};
+\end{tikzpicture}

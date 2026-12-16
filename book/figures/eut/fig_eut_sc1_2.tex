@@ -1,0 +1,36 @@
+% ============================================================================
+% fig_eut_sc1_2.tex — Eutocius in De Sphaera et Cylindro I, Prop. 2 (Heiberg III, p. 16)
+% Four magnitudes AB, BΓ, ΔE, EZ with AB:BΓ > ΔE:EZ, and auxiliary ΘZ satisfying AB:BΓ = ΘZ:ZE.
+% Vertical layout faithfully matching Heiberg III, p. 16.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Left segmented bar A-B-Γ (AB = 1.65, BΓ = 1.15 -> AB:BΓ = 1.435)
+  \coordinate (A) at (0.0, 0.0);
+  \coordinate (B) at (0.0, 1.65);
+  \coordinate (G) at (0.0, 2.80);
+
+  % Right segmented bar Δ-E-Z-Θ (ΔE = 1.65, EZ = 1.45 -> ΔE:EZ = 1.138 < 1.435;
+  % ZΘ = EZ * (AB/BΓ) = 1.45 * 1.435 = 2.08 -> Θ at y = 3.10 + 2.08 = 5.18; scale down cleanly)
+  \coordinate (D)  at (1.55, 0.0);
+  \coordinate (E)  at (1.55, 1.40);
+  \coordinate (Z)  at (1.55, 2.65);
+  \coordinate (Th) at (1.55, 4.44); % ZΘ = 1.79 = 1.25 * (1.65/1.15) > 1.40 = ΔE
+
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (D) -- (Z);
+  \draw[arch accent] (Z) -- (Th);
+
+  % Horizontal tick marks at division points
+  \foreach \pt in {A, B, G, D, E, Z, Th} {
+    \draw[arch aux] ($(\pt)+(-0.10,0)$) -- ($(\pt)+(0.10,0)$);
+    \node[arch pt] at (\pt) {};
+  }
+
+  \node[arch lbl, left=4pt]  at (A)  {Α};
+  \node[arch lbl, left=4pt]  at (B)  {Β};
+  \node[arch lbl, left=4pt]  at (G)  {Γ};
+  \node[arch lbl, right=4pt] at (D)  {Δ};
+  \node[arch lbl, right=4pt] at (E)  {Ε};
+  \node[arch lbl, right=4pt] at (Z)  {Ζ};
+  \node[arch lbl accent, right=4pt] at (Th) {Θ};
+\end{tikzpicture}

@@ -1,0 +1,121 @@
+% ============================================================================
+% fig_eut_sc2a_prop1_height.tex — Eutocius in SC II Prop. 1 (Heiberg III, pp. 52-54)
+% Same-height 3/2-cylinder construction:
+% Left: Given cylinder (base ZH, height ΘK, square ZΛ, rectangle ZN = 3/2 ZΛ) -> base ΞO (ΞΠ = ZN).
+% Right: Given cone (base ZH, height ΘK) -> base ΞO (ΞΠ = 1/3 ZN = 1/2 ZΛ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.82]
+  % --- Left panel: Cylinder case (ΞΠ = ZN = 3/2 ZΛ) ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{0.82}
+    \pgfmathsetmacro{\rTwo}{\r * sqrt(1.5)}
+    \def\cylht{1.45}
+
+    \coordinate (T) at (0, 0);
+    \coordinate (Z) at (-\r, 0);
+    \coordinate (H) at ( \r, 0);
+    \coordinate (M) at (2*\r, 0);
+    \coordinate (K) at (0, \cylht);
+    \coordinate (L) at (\r, -2*\r);
+    \coordinate (N) at (2*\r, -2*\r);
+
+    \fill[arch fill light] (Z) rectangle (N);
+    \draw[arch main] (Z) rectangle (L);
+    \draw[arch main] (H) rectangle (N);
+    \draw[arch main] (T) circle (\r);
+    \draw[arch main] (Z) -- (M);
+    \draw[arch main] (T) -- (K);
+    \draw[arch main] (-0.14, \cylht) -- (0.14, \cylht);
+
+    \node[arch pt] at (T) {};
+    \node[arch lbl, above left=0.5pt]  at (Z) {Ζ};
+    \node[arch lbl, below=1.5pt]       at (T) {Θ};
+    \node[arch lbl, above right=0.5pt] at (H) {Η};
+    \node[arch lbl, above=1pt]         at (M) {Μ};
+    \node[arch lbl, right=2pt]         at (K) {Κ};
+    \node[arch lbl, below=1.5pt]       at (L) {Λ};
+    \node[arch lbl, below=1.5pt]       at (N) {Ν};
+
+    % Target circle ΞO and square ΞΠ (ΞO = sqrt(3/2)*ZH)
+    \begin{scope}[shift={(3.55, 0)}]
+      \coordinate (P)  at (0, 0);
+      \coordinate (Xi) at (-\rTwo, 0);
+      \coordinate (O)  at ( \rTwo, 0);
+      \coordinate (S)  at (0, \cylht);
+      \coordinate (Pi) at (\rTwo, -2*\rTwo);
+
+      \fill[arch fill accent] (Xi) rectangle (Pi);
+      \draw[arch accent] (Xi) rectangle (Pi);
+      \draw[arch accent] (P) circle (\rTwo);
+      \draw[arch accent] (Xi) -- (O);
+      \draw[arch accent] (P) -- (S);
+      \draw[arch accent] (-0.14, \cylht) -- (0.14, \cylht);
+
+      \node[arch pt accent] at (P) {};
+      \node[arch lbl accent, above left=0.5pt]  at (Xi) {Ξ};
+      \node[arch lbl accent, below=1.5pt]       at (P)  {Ρ};
+      \node[arch lbl accent, above right=0.5pt] at (O)  {Ο};
+      \node[arch lbl accent, right=2pt]         at (S)  {Σ};
+      \node[arch lbl accent, below=1.5pt]       at (Pi) {Π};
+    \end{scope}
+
+    \node[font=\footnotesize, text=archMuted] at (1.85, -2.75) {（一）给定圆柱情形：$\glet{ΞΠ} = \glet{ΖΝ} = \frac{3}{2}\glet{ΖΛ}$};
+  \end{scope}
+
+  % --- Right panel: Cone case (ΞΠ = 1/3 ZN = 1/2 ZΛ, Heiberg III, p. 54) ---
+  \begin{scope}[shift={(7.35, 0)}]
+    \def\r{0.82}
+    \pgfmathsetmacro{\rCone}{\r / sqrt(2)}
+    \def\cylht{1.45}
+
+    \coordinate (T2) at (0, 0);
+    \coordinate (Z2) at (-\r, 0);
+    \coordinate (H2) at ( \r, 0);
+    \coordinate (M2) at (2*\r, 0);
+    \coordinate (K2) at (0, \cylht);
+    \coordinate (L2) at (\r, -2*\r);
+    \coordinate (N2) at (2*\r, -2*\r);
+
+    \fill[arch fill light] (Z2) rectangle (N2);
+    \draw[arch main] (Z2) rectangle (L2);
+    \draw[arch main] (H2) rectangle (N2);
+    \draw[arch main] (T2) circle (\r);
+    \draw[arch main] (Z2) -- (M2);
+    \draw[arch main] (T2) -- (K2);
+    \draw[arch main] (-0.14, \cylht) -- (0.14, \cylht);
+
+    \node[arch pt] at (T2) {};
+    \node[arch lbl, above left=0.5pt]  at (Z2) {Ζ};
+    \node[arch lbl, below=1.5pt]       at (T2) {Θ};
+    \node[arch lbl, above right=0.5pt] at (H2) {Η};
+    \node[arch lbl, above=1pt]         at (M2) {Μ};
+    \node[arch lbl, right=2pt]         at (K2) {Κ};
+    \node[arch lbl, below=1.5pt]       at (L2) {Λ};
+    \node[arch lbl, below=1.5pt]       at (N2) {Ν};
+
+    % Target circle ΞO and square ΞΠ (ΞO = ZH / sqrt(2))
+    \begin{scope}[shift={(2.95, 0)}]
+      \coordinate (P2)  at (0, 0);
+      \coordinate (Xi2) at (-\rCone, 0);
+      \coordinate (O2)  at ( \rCone, 0);
+      \coordinate (S2)  at (0, \cylht);
+      \coordinate (Pi2) at (\rCone, -2*\rCone);
+
+      \fill[arch fill accent] (Xi2) rectangle (Pi2);
+      \draw[arch accent] (Xi2) rectangle (Pi2);
+      \draw[arch accent] (P2) circle (\rCone);
+      \draw[arch accent] (Xi2) -- (O2);
+      \draw[arch accent] (P2) -- (S2);
+      \draw[arch accent] (-0.14, \cylht) -- (0.14, \cylht);
+
+      \node[arch pt accent] at (P2) {};
+      \node[arch lbl accent, above left=0.5pt]  at (Xi2) {Ξ};
+      \node[arch lbl accent, below=1.5pt]       at (P2)  {Ρ};
+      \node[arch lbl accent, above right=0.5pt] at (O2)  {Ο};
+      \node[arch lbl accent, right=2pt]         at (S2)  {Σ};
+      \node[arch lbl accent, below=1.5pt]       at (Pi2) {Π};
+    \end{scope}
+
+    \node[font=\footnotesize, text=archMuted] at (1.55, -2.75) {（二）给定圆锥情形：$\glet{ΞΠ} = \frac{1}{3}\glet{ΖΝ} = \frac{1}{2}\glet{ΖΛ}$};
+  \end{scope}
+\end{tikzpicture}

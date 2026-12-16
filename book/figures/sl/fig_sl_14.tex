@@ -1,0 +1,44 @@
+% ============================================================================
+% fig_sl_14.tex — 《论螺线》命题 14（Heiberg II, p. 50）
+% 第一周螺线极径比等于第一圆前导弧长比（ΑΕ : ΑΔ = 弧 ΘΚΖ : 弧 ΘΚΗ）
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{1.75} % 第一圆半径 = ΑΘ
+  \coordinate (A) at (0,0);
+  \coordinate (Th) at (\a, 0);
+
+  % 第一圆 ΘΚΗΖ
+  \draw[arch main, line width=0.9pt] (A) circle (\a);
+  % 第一周顺时针螺线 Α–Β–Γ–Δ–Ε–Θ
+  \draw[arch accent, line width=1.05pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+  % 始线 ΑΘ
+  \draw[arch main] (A) -- (Th);
+
+  % 射线 ΑΔΗ (theta=250) 与 ΑΕΖ (theta=300)
+  \pgfmathsetmacro{\rD}{\a*250/360}
+  \pgfmathsetmacro{\rE}{\a*300/360}
+  \coordinate (D) at ({\rD*cos(-250)}, {\rD*sin(-250)});
+  \coordinate (H) at ({\a*cos(-250)},  {\a*sin(-250)});
+  \coordinate (E) at ({\rE*cos(-300)}, {\rE*sin(-300)});
+  \coordinate (Z) at ({\a*cos(-300)},  {\a*sin(-300)});
+  \coordinate (B) at ({(\a*110/360)*cos(-110)}, {(\a*110/360)*sin(-110)});
+  \coordinate (G) at ({(\a*190/360)*cos(-190)}, {(\a*190/360)*sin(-190)});
+  \coordinate (K) at ({\a*cos(-120)}, {\a*sin(-120)});
+
+  \draw[arch main] (A) -- (H);
+  \draw[arch main] (A) -- (Z);
+
+  \foreach \p in {A, Th, H, Z} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {D, E} { \node[arch pt accent] at (\p) {}; }
+
+  \node[arch lbl, left=2pt] at (A) {Α};
+  \node[arch lbl, below=2pt] at (B) {Β};
+  \node[arch lbl, left=2pt] at (G) {Γ};
+  \node[arch lbl accent, left=2pt] at (D) {Δ};
+  \node[arch lbl accent, above left=0pt] at (E) {Ε};
+  \node[arch lbl, right=2pt] at (Th) {Θ};
+  \node[arch lbl, above left=1pt] at (H) {Η};
+  \node[arch lbl, above right=1pt] at (Z) {Ζ};
+  \node[arch lbl, below left=1pt] at (K) {Κ};
+\end{tikzpicture}

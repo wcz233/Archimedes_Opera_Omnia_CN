@@ -1,0 +1,87 @@
+% ============================================================================
+% fig_mt_10.tex — Ad Eratosthenem Methodus, Prop. 10 (editorial schematic)
+% Centre of gravity of any segment of a spheroid cut perpendicular to its axis:
+% Axial ellipse ABΓΔ (axis AΓ, semi-axis = ΓΞ), cutting chord BΔ at H,
+% opposite segment axis HΓ, auxiliary cone AEZ (dashed, parallel to Prop. 9),
+% suspended cylinder MN at Θ, exact segment centroid Χ dividing AH in ratio
+% (AH + 4 HΓ) : (AH + 2 HΓ) and cone centroid Φ (AΦ = 3/4 AH).
+% ============================================================================
+\begin{tikzpicture}[scale=1.00]
+  % Prolate ellipse: a = 1.65, b = 1.15; A(0,0), center(1.65,0), Γ(3.30,0), Θ(-3.30,0), Ξ(4.95,0)
+  \coordinate (A)   at (0, 0);
+  \coordinate (G)   at (3.30, 0);
+  \coordinate (Tht) at (-3.30, 0);
+  \coordinate (Xi)  at (4.95, 0);
+
+  % Cutting plane at H(2.30, 0): HΓ = 1.00
+  % y_Δ = 1.15 * sqrt(1 - ((2.30-1.65)/1.65)^2) = 1.0570
+  \coordinate (H)   at (2.30, 0);
+  \coordinate (D)   at (2.30, 1.0570);
+  \coordinate (B)   at (2.30, -1.0570);
+
+  % Auxiliary cone AEZ (slope b/a = 1.15/1.65 => y_Z = 1.6030)
+  \coordinate (Z)   at (2.30, 1.6030);
+  \coordinate (E)   at (2.30, -1.6030);
+
+  % Exact centroids on AH (invariant under affine scaling!):
+  % Segment centroid Χ: AΧ = 1.3670; Cone centroid Φ: AΦ = 1.7250
+  \coordinate (Chi) at (1.3670, 0);
+  \coordinate (Phi) at (1.7250, 0);
+
+  % Subtle fill of spheroid segment BAΔ
+  \begin{scope}
+    \clip (-0.1, -1.4) rectangle (2.30, 1.4);
+    \fill[arch fill light] (1.65, 0) ellipse [x radius=1.65, y radius=1.15];
+  \end{scope}
+
+  % Suspended cylinder MN (dashed, parallel to Prop. 9)
+  \draw[arch dash] (-4.12, -1.15) rectangle (-3.14, 1.15);
+  \draw[arch dash] (-3.66, -1.15) -- (-3.66, 1.15);
+
+  % Axial ellipse ABΓΔ and cutting chord BΔ
+  \draw[arch main, line width=0.95pt] (1.65, 0) ellipse [x radius=1.65, y radius=1.15];
+  \draw[arch main] (D) -- (B);
+
+  % Auxiliary cone AEZ (dashed) and inscribed cone ABΔ (aux)
+  \draw[arch dash] (A) -- (Z) -- (E) -- cycle;
+  \draw[arch aux]  (A) -- (D);
+  \draw[arch aux]  (A) -- (B);
+
+  % Lever ΘAΓΞ
+  \draw[arch main, line width=0.9pt] (Tht) -- (Xi);
+  \draw[arch main] ($(Tht)+(0,-0.12)$) -- ($(Tht)+(0,0.12)$);
+  \draw[arch main] ($(Xi)+(0,-0.12)$) -- ($(Xi)+(0,0.12)$);
+  \draw[arch fulcrum] ($(A)+(-0.13,-0.17)$) -- (A) -- ($(A)+(0.13,-0.17)$) -- cycle;
+
+  % Highlight segment axis AΧ and opposite axis HΓ
+  \draw[arch accent, line width=1.15pt] (A) -- (Chi);
+
+  % Points
+  \foreach \pt in {A, G, Tht, Xi, H, D, B, Z, E, Chi, Phi} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (A) {};
+  \node[arch pt accent] at (Chi) {};
+  \node[arch pt accent] at (Phi) {};
+
+  % Exact Unicode Greek labels
+  \node[arch lbl accent, above left=2pt]  at (A)   {Α};
+  \node[arch lbl, below right=1.5pt]      at (G)   {Γ};
+  \node[arch lbl, above left=1.5pt]       at (Tht) {Θ};
+  \node[arch lbl, right=2pt]              at (Xi)  {Ξ};
+  \node[arch lbl, above right=1.5pt]      at (H)   {Η};
+  \node[arch lbl, above right=1.5pt]      at (D)   {Δ};
+  \node[arch lbl, below right=1.5pt]      at (B)   {Β};
+  \node[arch lbl, above=2pt]              at (Z)   {Ζ};
+  \node[arch lbl, below=2pt]              at (E)   {Ε};
+  \node[arch lbl accent, above=3pt]       at (Chi) {Χ};
+  \node[arch lbl accent, below=3pt]       at (Phi) {Φ};
+
+  \node[arch lbl, above=2pt] at (-3.89, 1.15) {Ν};
+  \node[arch lbl, above=2pt] at (-3.40, 1.15) {Μ};
+
+  % Annotations
+  \node[font=\scriptsize, text=archMuted]   at (-1.62, 0.40) {天平横梁 \glet{ΘΑΓ}};
+  \node[font=\scriptsize, text=archMuted]   at (4.12, -0.38) {\glet{ΓΞ} $=$ 半轴};
+  \node[font=\scriptsize, text=archCrimson] at (0.35, -2.25) {重心分轴比：\glet{ΑΧ}:\glet{ΧΗ} $= (\glet{ΑΗ}+4\,\glet{ΗΓ}):(\glet{ΑΗ}+2\,\glet{ΗΓ})$};
+\end{tikzpicture}

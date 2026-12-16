@@ -1,0 +1,145 @@
+% ============================================================================
+% fig_eut_sc2a_nicomedes_props.tex — Two Properties of the First Conchoid
+% (Heiberg III, pp. 101-102)
+% Left: Property 1 (Asymptotic approach to ruler ΑΒ: ΖΜ < ΘΝ).
+% Right: Property 2 (Any line ΖΗΘ or ΜΗΝ between ΑΒ and conchoid cuts the curve).
+% ============================================================================
+\begin{tikzpicture}[scale=0.84]
+  % --- Left panel: Property 1 (Heiberg III, p. 101) ---
+  \begin{scope}[shift={(0, 0)}]
+    \def\b{1.15}
+    \def\d{1.55}
+    \coordinate (G) at (0, -\b);
+
+    % Ruler ΑΒ
+    \draw[arch main] (-3.55, 0) -- (1.05, 0);
+
+    % Exact conchoid branch (from φ=82° to 144°; vertical ΓΗ at φ=90°)
+    \draw[arch accent, line width=1.0pt, samples=55, domain=82:144]
+      plot ({\b*cos(\x)/sin(\x) + \d*cos(\x)}, {\d*sin(\x)});
+
+    % Angles for Η (90°), Θ (106°), Ε (122°), Ζ (138°)
+    \pgfmathsetmacro{\xH}{0}
+    \pgfmathsetmacro{\yH}{\d}
+
+    \pgfmathsetmacro{\xK}{\b/tan(106)}
+    \pgfmathsetmacro{\xTh}{\xK + \d*cos(106)}
+    \pgfmathsetmacro{\yTh}{\d*sin(106)}
+
+    \pgfmathsetmacro{\xD}{\b/tan(120)}
+    \pgfmathsetmacro{\xE}{\xD + \d*cos(120)}
+    \pgfmathsetmacro{\yE}{\d*sin(120)}
+
+    \pgfmathsetmacro{\xL}{\b/tan(136)}
+    \pgfmathsetmacro{\xZ}{\xL + \d*cos(136)}
+    \pgfmathsetmacro{\yZ}{\d*sin(136)}
+
+    % Auxiliary angle ∠ΜΖΞ = ∠ΝΘΚ => MΞ / ZM = NK / ΘN = cot(106°_comp) = cot(74°)
+    % Actually tan(∠ΝΘΚ) = (xK - xTh)/yTh = |cos(106)|/sin(106) = cot(74°) = 0.2867
+    \pgfmathsetmacro{\xXi}{\xZ + \yZ * (-cos(106)/sin(106))}
+
+    \coordinate (H)  at (\xH, \yH);
+    \coordinate (K)  at (\xK, 0);
+    \coordinate (Th) at (\xTh, \yTh);
+    \coordinate (N)  at (\xTh, 0);
+    \coordinate (D)  at (\xD, 0);
+    \coordinate (E)  at (\xE, \yE);
+    \coordinate (L)  at (\xL, 0);
+    \coordinate (Z)  at (\xZ, \yZ);
+    \coordinate (M)  at (\xZ, 0);
+    \coordinate (Xi) at (\xXi, 0);
+
+    % Rays from pole Γ
+    \draw[arch aux]  (G) -- (H);
+    \draw[arch main] (G) -- (Th);
+    \draw[arch aux]  (G) -- (E);
+    \draw[arch main] (G) -- (Z);
+
+    % Perpendiculars ΘΝ, ΖΜ and auxiliary segment ΖΞ
+    \draw[arch accent] (Th) -- (N);
+    \draw[arch accent] (Z)  -- (M);
+    \draw[arch dash]   (Z)  -- (Xi);
+
+    \foreach \pt in {G, H, K, Th, N, D, E, L, Z, M, Xi} \node[arch pt] at (\pt) {};
+
+    \node[arch lbl, below=2pt]        at (-3.45, 0) {Α};
+    \node[arch lbl, below=2pt]        at ( 0.95, 0) {Β};
+    \node[arch lbl, below=2pt]        at (G)  {Γ};
+    \node[arch lbl, above=2pt]        at (H)  {Η};
+    \node[arch lbl, above=2pt]        at (Th) {Θ};
+    \node[arch lbl, above=2pt]        at (E)  {Ε};
+    \node[arch lbl, above=2pt]        at (Z)  {Ζ};
+    \node[arch lbl, below=2pt]        at (M)  {Μ};
+    \node[arch lbl, below=2pt]        at (Xi) {Ξ};
+    \node[arch lbl, below=2pt]        at (L)  {Λ};
+    \node[arch lbl, below=2pt]        at (N)  {Ν};
+    \node[arch lbl, above left=-0.5pt] at (D) {Δ};
+    \node[arch lbl, above right=-0.5pt] at (K){Κ};
+
+    \node[font=\footnotesize, text=archMuted] at (-1.25, -1.85) {（一）渐近性质：$\glet{ΖΜ} < \glet{ΘΝ}$（p.\,101）};
+  \end{scope}
+
+  % --- Right panel: Property 2 (Heiberg III, p. 102) ---
+  \begin{scope}[shift={(5.95, 0)}]
+    \def\b{1.05}
+    \def\d{1.55}
+    \def\h{0.92} % height ΔΗ of parallel line ΖΗΘ
+
+    \coordinate (G2) at (0, -\b);
+    \coordinate (D2) at (0, 0);
+    \coordinate (H2) at (0, \h);
+    \coordinate (E2) at (0, \d);
+
+    % Exact intersection Z of parallel y = h with conchoid:
+    % sin φ = h/d => φ = 180 - arcsin(h/d) = 143.59°
+    \pgfmathsetmacro{\sinP}{\h / \d}
+    \pgfmathsetmacro{\cosP}{-sqrt(1 - \sinP*\sinP)}
+    \pgfmathsetmacro{\xLtwo}{\b * \cosP / \sinP}
+    \pgfmathsetmacro{\xZtwo}{\xLtwo + \d * \cosP}
+    \pgfmathsetmacro{\radK}{(\b + \h) * \d / \h}
+
+    \coordinate (L2) at (\xLtwo, 0);
+    \coordinate (Z2) at (\xZtwo, \h);
+    \coordinate (Th2) at (1.85, \h);
+    \coordinate (M2) at (-1.55, 0.25);
+    \coordinate (N2) at (1.05, 1.38);
+
+    % Ruler ΑΒ and perpendicular ΓΔΗΕ
+    \draw[arch main] (-3.15, 0) -- (2.15, 0);
+    \draw[arch main] (G2) -- (E2);
+
+    % Exact conchoid curve passing through Ε and Ζ
+    \draw[arch accent, line width=1.0pt, samples=60, domain=38:148]
+      plot ({\b*cos(\x)/sin(\x) + \d*cos(\x)}, {\d*sin(\x)});
+
+    % Parallel line ΖΗΘ and oblique line ΜΗΝ
+    \draw[arch main] (Z2) -- (Th2);
+    \draw[arch aux]  (M2) -- (N2);
+
+    % Ray ΓΛΖ and circular arc (center Γ, radius K) meeting ΖΗ at Ζ
+    \draw[arch main] (G2) -- (Z2);
+    \pgfmathsetmacro{\angZ}{atan2(\h + \b, \xZtwo)}
+    \draw[arch dash] (G2) ++(\angZ-10:\radK) arc (\angZ-10:\angZ+10:\radK);
+
+    % Standalone vertical reference segment Κ = ΗΓ·ΔΕ / ΔΗ on the right
+    \draw[arch main] (2.45, -0.85) -- (2.45, 1.55);
+    \node[arch lbl, right=2pt] at (2.45, 0.35) {Κ};
+
+    \foreach \pt in {G2, D2, H2, E2, L2, M2, N2, Th2} \node[arch pt] at (\pt) {};
+    \node[arch pt accent] at (Z2) {};
+
+    \node[arch lbl, below=2pt]        at (-3.05, 0) {Α};
+    \node[arch lbl, below=2pt]        at ( 2.05, 0) {Β};
+    \node[arch lbl, below=2pt]        at (G2)  {Γ};
+    \node[arch lbl, below left=0.5pt] at (D2)  {Δ};
+    \node[arch lbl, above=2pt]        at (E2)  {Ε};
+    \node[arch lbl, below right=0.5pt] at (H2) {Η};
+    \node[arch lbl, right=2pt]        at (Th2) {Θ};
+    \node[arch lbl accent, above left=1pt] at (Z2) {Ζ};
+    \node[arch lbl, below=2pt]        at (L2)  {Λ};
+    \node[arch lbl, below left=1pt]   at (M2)  {Μ};
+    \node[arch lbl, above right=0.5pt] at (N2) {Ν};
+
+    \node[font=\footnotesize, text=archMuted] at (-0.25, -1.85) {（二）相交性质：$\glet{ΖΗΘ}$、$\glet{ΜΗΝ}$ 必截蚌线（p.\,102）};
+  \end{scope}
+\end{tikzpicture}

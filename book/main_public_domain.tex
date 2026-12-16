@@ -1,0 +1,94 @@
+% ============================================================================
+% main_public_domain.tex
+% 【人类公有/开放许可全本主控文件 —— 全十三编完整定本】
+% 严禁引入 copyrighted_chapters/ 下任何文件；所收文本 100% 源于公有领域原典
+% （Heiberg 1910–1915 原版、1544 巴塞尔首印本、Heath 1897/1912 参校）与
+% CC BY 3.0 规范署名之阿基米德羊皮纸重抄本（Codex C, Netz–Wilson 2011）释文。
+% ============================================================================
+\documentclass[11pt, a4paper, openany, UTF8, fontset=none]{ctexbook}
+
+\makeatletter
+\def\input@path{{macros/}{public_chapters/}{figures/}}
+\makeatother
+
+\usepackage{macros/archimedes_style}
+\usepackage{macros/archimedes_semantics}
+\usepackage{macros/archimedes_tikz}
+
+% 第三阶段开启 Lean 4 形式化锚点与核验注记时取消下行注释：
+% \showformaltrue
+
+\hypersetup{
+  pdftitle={阿基米德全集（暨欧托基乌斯古注与羊皮纸重抄本新释）——人类公有/开放许可全本},
+  pdfauthor={原典直译与结构化编纂工程},
+  pdfsubject={Archimedis Opera Omnia (Public Domain + CC BY 3.0 Palimpsest Edition)}
+}
+
+\begin{document}
+
+% ==================== 卷首：版权声明、凡例、目录与导读 ====================
+\input{public_chapters/00_frontmatter}
+
+% ==================== 第一编：《论球与圆柱》 ====================
+\part{论球与圆柱}
+\input{public_chapters/01_de_sphaera_et_cylindro_1}
+\input{public_chapters/01_de_sphaera_et_cylindro_2}
+
+% ==================== 第二编：《圆的度量》 ====================
+\part{圆的度量}
+\input{public_chapters/02_dimensio_circuli}
+
+% ==================== 第三编：《论劈锥曲面与球体》 ====================
+\part{论劈锥曲面与球体}
+\input{public_chapters/03_de_conoidibus_et_sphaeroidibus}
+
+% ==================== 第四编：《论螺线》 ====================
+\part{论螺线}
+\input{public_chapters/04_de_lineis_spiralibus}
+
+% ==================== 第五编：《论平面图形的平衡》 ====================
+\part{论平面图形的平衡}
+\input{public_chapters/05_de_planorum_aequilibriis_1}
+\input{public_chapters/05_de_planorum_aequilibriis_2}
+
+% ==================== 第六编：《数沙者》 ====================
+\part{数沙者}
+\input{public_chapters/06_arenarius}
+
+% ==================== 第七编：《抛物线求积》 ====================
+\part{抛物线求积}
+\input{public_chapters/07_quadratura_parabolae}
+
+% ==================== 第八编：《论浮体》 ====================
+\part{论浮体}
+\input{public_chapters/08_de_corporibus_fluitantibus_1}
+\input{public_chapters/08_de_corporibus_fluitantibus_2}
+
+% ==================== 第九编：《十四巧板》 ====================
+\part{十四巧板}
+\input{public_chapters/09_stomachion}
+
+% ==================== 第十编：《机械定理方法》 ====================
+\part{机械定理方法（致埃拉托色尼书）}
+\input{public_chapters/10_methodus}
+\input{public_chapters/10_methodus_2}
+
+% ==================== 第十一编：《引理集》、《群牛问题》与《残篇》 ====================
+\part{引理集、群牛问题与残篇}
+\input{public_chapters/11_liber_assumptorum}
+\input{public_chapters/11_problema_bovinum}
+\input{public_chapters/11_fragmenta}
+
+% ==================== 第十二编：欧托基乌斯古注全编 ====================
+\part{欧托基乌斯古注全编}
+\input{public_chapters/12_eutocius_sc_1}
+\input{public_chapters/12_eutocius_sc_2a}
+\input{public_chapters/12_eutocius_sc_2b}
+\input{public_chapters/12_eutocius_dc}
+\input{public_chapters/12_eutocius_pe}
+
+% ==================== 第十三编：历史互证与术语附录 ====================
+\part{历史互证与术语附录}
+\input{public_chapters/13_appendices}
+
+\end{document}

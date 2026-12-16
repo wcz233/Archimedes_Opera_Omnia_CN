@@ -1,0 +1,40 @@
+% ============================================================================
+% fig_eut_sc1_3_a.tex — Eutocius in De Sphaera et Cylindro I, Prop. 3 (Heiberg III, p. 19)
+% Constructing KM = Θ on perpendicular ΛM by extending KΛ to X (KX = Θ) and drawing arc XMN.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{3.65}
+  \def\KL{3.15}
+  \pgfmathsetmacro{\LM}{sqrt(\R*\R - \KL*\KL)}
+  \pgfmathsetmacro{\angM}{acos(\KL/\R)}
+
+  \coordinate (K) at (0.0, 0.0);
+  \coordinate (L) at (\KL, 0.0);
+  \coordinate (X) at (\R,  0.0);
+  \coordinate (M) at (\KL, \LM);
+
+  % Reference line Θ above triangle (matching Heiberg III, p. 19)
+  \coordinate (T1) at (0.0, {\LM + 0.96});
+  \coordinate (T2) at (\R,  {\LM + 0.96});
+  \draw[arch main] (T1) -- (T2);
+  \node[arch lbl, below=2pt] at ($(T1)!0.48!(T2)$) {Θ};
+
+  % Base KΛ extended to X, perpendicular ΛM, hypotenuse KM
+  \draw[arch main]   (K) -- (L) -- (M) -- cycle;
+  \draw[arch aux]    (L) -- (X);
+  \draw[arch accent] (K) -- (M);
+
+  % Right-angle mark at Λ
+  \draw[arch right angle] ($(L)+(-0.18,0)$) -- ($(L)+(-0.18,0.18)$) -- ($(L)+(0,0.18)$);
+
+  % Circular arc XMN centered at K with radius KX = Θ
+  \draw[arch aux] (X) arc[start angle=0, end angle={\angM + 15}, radius=\R];
+  \coordinate (N) at ({\angM + 11}:\R);
+
+  \foreach \pt in {K, L, X, M, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=2pt]       at (K) {Κ};
+  \node[arch lbl, below=2pt]       at (L) {Λ};
+  \node[arch lbl, below right=1pt] at (X) {Χ};
+  \node[arch lbl accent, right=2.5pt] at (M) {Μ};
+  \node[arch lbl, above right=1pt] at (N) {Ν};
+\end{tikzpicture}

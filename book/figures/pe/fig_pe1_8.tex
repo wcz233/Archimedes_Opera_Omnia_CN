@@ -1,0 +1,40 @@
+% ============================================================================
+% fig_pe1_8.tex — De Planorum Aequilibriis I, Prop. 8 (Heiberg II, p. 140)
+% Center of gravity of remainder ΔH after removing AΔ from whole AB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Whole rectangle AB (corners A top-left, H top-right, B bottom-right, split at Δ)
+  \fill[arch fill accent] (0, 0) rectangle (2.6, 2.25);
+  \fill[arch fill light] (2.6, 0) rectangle (6.5, 2.25);
+  \draw[arch main] (0, 0) rectangle (6.5, 2.25);
+  \draw[arch main] (2.6, 0) -- (2.6, 2.25);
+
+  % Horizontal line through centers E (of AΔ), Γ (of AB), Z (of ΔH), and assumed Θ
+  \coordinate (E) at (1.30, 1.125);
+  \coordinate (G) at (3.25, 1.125);
+  \coordinate (Z) at (4.55, 1.125);
+  \coordinate (T) at (5.55, 1.125);
+
+  \draw[arch main] (E) -- (T);
+
+  \foreach \pt in {E, T} {
+    \draw[arch aux] (\pt) ++(0, -0.09) -- ++(0, 0.09);
+    \node[arch pt] at (\pt) {};
+  }
+  \foreach \pt in {G, Z} {
+    \draw[arch fulcrum] (\pt) ++(0, -0.10) -- ++(0, 0.10);
+    \node[arch pt accent] at (\pt) {};
+  }
+
+  % Corner labels matching Heiberg II, p. 140
+  \node[arch lbl, above left=1.5pt]  at (0, 2.25)   {Α};
+  \node[arch lbl, above right=1.5pt] at (6.5, 2.25) {Η};
+  \node[arch lbl, below=2pt]         at (2.6, 0)    {Δ};
+  \node[arch lbl, below right=1.5pt] at (6.5, 0)    {Β};
+
+  % Interior point labels
+  \node[arch lbl, below=4pt]        at (E) {Ε};
+  \node[arch lbl accent, below=4pt] at (G) {Γ};
+  \node[arch lbl accent, below=4pt] at (Z) {Ζ};
+  \node[arch lbl, below=4pt]        at (T) {Θ};
+\end{tikzpicture}

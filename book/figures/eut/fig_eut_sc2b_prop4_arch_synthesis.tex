@@ -1,0 +1,78 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_arch_synthesis.tex — Archimedes' Lost Cubic Appendix:
+% Synthesis (Heiberg III, p. 139).
+% Given Δ·ΑΓ < ΒΕ^2·ΕΑ (with ΑΕ = (1/3)ΑΒ), parabola ΖΞΜ and hyperbola ΒΞΚ
+% intersect at Ξ, dropping perpendicular ΞΟΠ to find solution point Ο on ΑΒ.
+% Exact coordinates: a=ΓΖ=4.2, c=ΓΑ=1.25, x_E=1.40 => y_H=3.75, ΗΜ=2.42,
+% p=ΖΝ=1.5617, intersection Ξ=(2.3204, 2.2625).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{4.20}
+  \def\c{1.25}
+  \def\xE{1.40}
+  \def\yH{3.75}
+  \def\HM{2.42}
+  \pgfmathsetmacro{\xM}{\a - \HM}           % 1.78
+  \pgfmathsetmacro{\p}{\HM * \HM / \yH}     % 1.5617
+  \def\xXi{2.3204}
+  \pgfmathsetmacro{\yXi}{(\a * \c) / \xXi}  % 2.2625
+
+  \coordinate (G)  at (0, 0);
+  \coordinate (L)  at (\xE, 0);
+  \coordinate (Pi) at (\xXi, 0);
+  \coordinate (Z)  at (\a, 0);
+  \coordinate (A)  at (0, \c);
+  \coordinate (E)  at (\xE, \c);
+  \coordinate (O)  at (\xXi, \c);
+  \coordinate (B)  at (\a, \c);
+  \coordinate (N)  at (\a, \p);
+  \coordinate (R)  at (0, \yXi);
+  \coordinate (Xi) at (\xXi, \yXi);
+  \coordinate (S)  at (\a, \yXi);
+  \coordinate (T)  at (0, \yH);
+  \coordinate (K)  at (\xE, \yH);
+  \coordinate (M)  at (\xM, \yH);
+  \coordinate (H)  at (\a, \yH);
+
+  % Outer rectangle ΓΖΗΘ and internal grid lines
+  \draw[arch main] (G) rectangle (H);
+  \draw[arch aux]  (A) -- (B);
+  \draw[arch aux]  (R) -- (S);
+  \draw[arch aux]  (L) -- (K);
+  \draw[arch aux]  (Pi) -- (Xi);
+  \draw[arch aux]  (G) -- (H);
+  \draw[arch aux]  (G) -- (S);
+
+  % Separate given area Δ
+  \fill[arch fill light] (4.75, 0) rectangle (6.15, \yH);
+  \draw[arch main]       (4.75, 0) rectangle (6.15, \yH);
+  \node[arch lbl] at (5.45, 1.88) {Δ};
+
+  % Parabola ΖΞΜ: (a - x)^2 = p * y => x = a - sqrt(p * y), y in [0, yH]
+  \draw[arch main, line width=0.95pt, samples=70, domain=0:\yH]
+    plot ({\a - sqrt(\p * \x)}, \x);
+
+  % Hyperbola ΒΞΚ: x * y = a * c = 5.25, x in [xE, a]
+  \draw[arch accent, line width=0.95pt, samples=70, domain=\xE:\a]
+    plot (\x, {(\a * \c) / \x});
+
+  \foreach \pt in {G, L, Pi, Z, A, E, O, B, N, R, S, T, K, M, H} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (Xi) {};
+
+  \node[arch lbl, below left=1.5pt]  at (G)  {Γ};
+  \node[arch lbl, below=2pt]         at (L)  {Λ};
+  \node[arch lbl, below=2pt]         at (Pi) {Π};
+  \node[arch lbl, below right=1.5pt] at (Z)  {Ζ};
+  \node[arch lbl, left=2pt]          at (A)  {Α};
+  \node[arch lbl, above left=0.5pt]  at (E)  {Ε};
+  \node[arch lbl, below right=0.5pt] at (O)  {Ο};
+  \node[arch lbl, below left=1.5pt]  at (B)  {Β};
+  \node[arch lbl, right=2pt]         at (N)  {Ν};
+  \node[arch lbl, left=2pt]          at (R)  {Ρ};
+  \node[arch lbl accent, above right=1pt] at (Xi) {Ξ};
+  \node[arch lbl, right=2pt]         at (S)  {Σ};
+  \node[arch lbl, above left=1.5pt]  at (T)  {Θ};
+  \node[arch lbl, above=2pt]         at (K)  {Κ};
+  \node[arch lbl, above=2pt]         at (M)  {Μ};
+  \node[arch lbl, above right=1.5pt] at (H)  {Η};
+\end{tikzpicture}

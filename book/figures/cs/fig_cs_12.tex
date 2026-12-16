@@ -1,0 +1,76 @@
+% ============================================================================
+% fig_cs_12.tex — De Conoidibus et Sphaeroidibus, Prop. 12 (Heiberg I, p. 313)
+% Oblique elliptical section of right-angled conoid (paraboloid):
+% Exact parabola y = yB - c*x^2 (yB=2.40, c=0.55):
+%   B=(0, 2.40), horizontal chord EZ at y=0 (x=±2.089 => Δ=(0,0)).
+%   Oblique chord AΓ: A=(-1.00, 1.85), Γ=(2.30, -0.5095):
+%     slope m = (-0.5095 - 1.85)/3.30 = -0.7150.
+%   Parallel ΓΛ ∥ BΔ (x=2.30), perp AΛ ⊥ ΓΛ => Λ=(2.30, 1.85).
+%   Tangent MN ∥ AΓ: -2*c*xN = m => xN = 0.7150 / 1.10 = 0.65 => N=(0.65, 2.1676),
+%     P=(0, 2.1676), M=(0, 2.40 + 0.55*0.65^2) = (0, 2.6324) => BM = BP! EXACT!
+%   Tangent BT at B (y=2.40) meets MN at T: 2.40 = 2.6324 - 0.7150*xT => xT = 0.325 => T=(0.325, 2.40)!
+%   Check: T is exact midpoint of MN (MT = TN)!
+%   Intersection Θ of AΓ with EZ (y=0): 0 = 1.85 - 0.7150*(xΘ + 1.00) => xΘ = 1.5874 => Θ=(1.5874, 0).
+%   Elevated perpendicular ΘK going up-right.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\yB{2.40}
+  \def\c{0.55}
+
+  \coordinate (B)  at (0, \yB);
+  \coordinate (D)  at (0, 0);
+  \coordinate (E)  at (-2.0889, 0);
+  \coordinate (Z)  at ( 2.0889, 0);
+
+  \coordinate (A)  at (-1.00, 1.85);
+  \coordinate (G)  at ( 2.30, -0.5095);
+  \coordinate (L)  at ( 2.30, 1.85);
+  \coordinate (Th) at ( 1.5874, 0);
+
+  \coordinate (N)  at (0.65, 2.1676);
+  \coordinate (P)  at (0, 2.1676);
+  \coordinate (M)  at (0, 2.6324);
+  \coordinate (T)  at (0.325, 2.40);
+
+  % Elevated (μετέωρον) perpendicular ΘK
+  \coordinate (K)  at (2.95, 1.05);
+
+  % Light fill inside parabola above EZ
+  \fill[arch fill light] (E) -- plot[domain=-2.0889:2.0889, samples=60] (\x, {\yB - \c*\x*\x}) -- (Z) -- cycle;
+
+  % Parabola arc from x=-2.12 to x=2.32
+  \draw[arch main, domain=-2.12:2.32, samples=70] plot (\x, {\yB - \c*\x*\x});
+
+  % Axis M—B—Δ, horizontal EZ, chord AΓ, right triangle AΛΓ
+  \draw[arch main] (M) -- (D);
+  \draw[arch main] (E) -- (Z);
+  \draw[arch main] (A) -- (G);
+  \draw[arch aux]  (A) -- (L) -- (G);
+
+  % Tangents BT and MN (extended slightly past N), horizontal PN
+  \draw[arch aux]  (B) -- (0.85, \yB);
+  \draw[arch aux]  (M) -- (1.15, {2.6324 - 0.7150*1.15});
+  \draw[arch thin] (P) -- (N);
+
+  % Elevated perpendicular ΘK
+  \draw[arch accent] (Th) -- (K);
+
+  % Right angle mark at Λ
+  \draw[arch thin] (L) ++(-0.18, 0) -- ++(0, -0.18) -- ++(0.18, 0);
+
+  \foreach \pt in {B, D, E, Z, A, G, L, Th, N, P, M, T, K} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, above=2pt]         at (M)  {Μ};
+  \node[arch lbl, above left=0.5pt]  at (B)  {Β};
+  \node[arch lbl, above right=0.5pt] at (T)  {Τ};
+  \node[arch lbl, left=2pt]          at (A)  {Α};
+  \node[arch lbl, left=2pt]          at (P)  {Ρ};
+  \node[arch lbl, right=2pt]         at (N)  {Ν};
+  \node[arch lbl, above right=1pt]   at (L)  {Λ};
+  \node[arch lbl, below left=1pt]    at (E)  {Ε};
+  \node[arch lbl, below=2pt]         at (D)  {Δ};
+  \node[arch lbl, below=2pt]         at (Th) {Θ};
+  \node[arch lbl, below=2pt, xshift=-2pt] at (Z) {Ζ};
+  \node[arch lbl, below=2pt]         at (G)  {Γ};
+  \node[arch lbl accent, above right=1pt] at (K) {Κ};
+\end{tikzpicture}

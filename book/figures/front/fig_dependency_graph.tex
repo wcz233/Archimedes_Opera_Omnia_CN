@@ -1,0 +1,100 @@
+% ============================================================================
+% fig_dependency_graph.tex — Cross-Treatise Logical Dependency & Chronology
+% of Archimedes' Corpus & Eutocius's Commentaries
+% ============================================================================
+\begin{tikzpicture}[
+  x=1cm, y=1cm, scale=0.92, transform shape,
+  found/.style={
+    draw=archMuted, fill=archParchment, line width=0.6pt, rounded corners=2pt,
+    font=\scriptsize, text=archInk, align=center, inner sep=3.2pt
+  },
+  geom/.style={
+    draw=archSlate, fill=archSlateBg, line width=0.7pt, rounded corners=2pt,
+    font=\scriptsize\bfseries, text=archSlate, align=center, inner sep=3.4pt
+  },
+  mech/.style={
+    draw=archCrimson, fill=archCrimsonBg, line width=0.7pt, rounded corners=2pt,
+    font=\scriptsize\bfseries, text=archCrimson, align=center, inner sep=3.4pt
+  },
+  spec/.style={
+    draw=archAmber, fill=archAmberBg, line width=0.7pt, rounded corners=2pt,
+    font=\scriptsize\bfseries, text=archAmber, align=center, inner sep=3.4pt
+  },
+  eut/.style={
+    draw=archSage, fill=archSageBg, line width=0.65pt, rounded corners=2pt,
+    font=\scriptsize, text=archSage, align=center, inner sep=3pt
+  },
+  dep/.style={line width=0.6pt, color=archInk!75, -{Stealth[length=4pt, width=2.8pt]}},
+  eutarr/.style={line width=0.55pt, dashed, color=archSage, -{Stealth[length=3.8pt, width=2.6pt]}}
+]
+
+% Tier 0: Classical Predecessors
+\node[found, minimum width=4.6cm] (Euclid) at (0, 0)
+  {欧几里得《几何原本》（卷 I--XII）\\与阿里斯泰俄斯/欧几里得《圆锥曲线原本》};
+\node[found, minimum width=3.8cm] (LostMech) at (5.8, 0)
+  {失传早期力学著作\\《论天平》《论支承》《论重心》};
+
+% Tier 1: Foundational Treatises
+\node[mech, minimum width=2.9cm] (PE1) at (5.8, -1.55)
+  {《平面图形的平衡》I\\（PE1：杠杆七公设）};
+\node[geom, minimum width=2.7cm] (QP) at (2.1, -1.55)
+  {《抛物线求积》\\（QP：力学与几何双证）};
+\node[geom, minimum width=2.9cm] (SC) at (-1.8, -1.55)
+  {《论球与圆柱》I--II\\（SC1--2：穷竭法主干）};
+\node[geom, minimum width=2.4cm] (DC) at (-5.2, -1.55)
+  {《圆的度量》\\（DC：$\pi$ 上下界）};
+
+% Tier 2: High-order Curves, Surfaces & Hydrostatics
+\node[geom, minimum width=2.5cm] (SL) at (-2.3, -3.25)
+  {《论螺线》\\（SL：切线与面积）};
+\node[geom, minimum width=2.9cm] (CS) at (1.3, -3.25)
+  {《论劈锥曲面与球体》\\（CS：旋转二次曲面）};
+\node[mech, minimum width=2.9cm] (PE2) at (5.3, -3.25)
+  {《平面图形的平衡》II\\（PE2：抛物线弓形重心）};
+\node[spec, minimum width=2.5cm] (AR) at (-5.4, -3.25)
+  {《数沙者》\\（AR：大数阶与天文）};
+
+% Tier 3: Hydrostatics, Method & Combinatorics/Arithmetic
+\node[mech, minimum width=2.9cm] (FB) at (4.5, -5.00)
+  {《论浮体》I--II\\（FB1--2：浮力与稳定性）};
+\node[spec, minimum width=3.1cm] (MT) at (0.6, -5.00)
+  {《机械定理方法》\\（MT：力学启发与无穷集）};
+\node[spec, minimum width=3.3cm] (Misc) at (-4.0, -5.00)
+  {《十四巧板》《引理集》\\《群牛问题》《残篇》};
+
+% Tier 4: Eutocius Commentaries (6th c. AD)
+\node[eut, minimum width=3.1cm] (EutDC) at (-5.0, -6.65)
+  {欧托基乌斯《圆的度量注》\\（万位算术详算）};
+\node[eut, minimum width=3.6cm] (EutSC) at (-0.6, -6.65)
+  {欧托基乌斯《论球与圆柱注》I--II\\（十二种倍立方 + 三次方程附篇）};
+\node[eut, minimum width=3.5cm] (EutPE) at (4.2, -6.65)
+  {欧托基乌斯《平面平衡注》I--II\\（重心论 + II.9 级数补证）};
+
+% Dependencies
+\draw[dep] (Euclid.south) -- ++(0,-0.32) -| (DC.north);
+\draw[dep] (Euclid.south) -- ++(0,-0.32) -| (SC.north);
+\draw[dep] (Euclid.south) -- ++(0,-0.32) -| (QP.north);
+\draw[dep] (LostMech.south) -- (PE1.north);
+
+\draw[dep] (PE1.west) -- (QP.east);
+\draw[dep] (SC.west) -- (DC.east);
+\draw[dep] (SC.south) -- ++(0,-0.35) -| (SL.north);
+\draw[dep] (DC.south) -- (AR.north);
+\draw[dep] (SL.east) -- (CS.west);
+\draw[dep] (QP.south) -- ++(0,-0.35) -| (CS.north);
+\draw[dep] (QP.south) -- ++(0,-0.35) -| (PE2.north);
+\draw[dep] (PE1.south) -- ++(0,-0.35) -| (PE2.north);
+
+\draw[dep] (CS.south) -- ++(0,-0.35) -| (MT.north);
+\draw[dep] (PE2.south) -- ++(0,-0.35) -| (FB.north);
+\draw[dep] (CS.south) -- ++(0,-0.35) -| (FB.north);
+\draw[dep] (PE1.east) -- ++(0.35,0) |- (FB.east);
+\draw[dep] (SC.south) -- ++(0,-0.35) -- (-0.5,-2.35) -- (-0.5,-4.3) -| (MT.north west);
+
+% Eutocius Commentary links (dashed sage)
+\draw[eutarr] (EutDC.west) -- ++(-0.55,0) |- (DC.west);
+\draw[eutarr] (EutSC.north) -- (-0.6,-5.85) -- (-6.95,-5.85) -- (-6.95,-0.95) -| (SC.north west);
+\draw[eutarr] (EutPE.east) -- ++(1.15,0) |- (PE2.east);
+\draw[eutarr] (EutPE.east) -- ++(1.15,0) |- (PE1.east);
+
+\end{tikzpicture}

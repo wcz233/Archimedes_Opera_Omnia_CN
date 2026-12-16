@@ -1,0 +1,55 @@
+% ============================================================================
+% fig_eut_sc1_13.tex — Eutocius in De Sphaera et Cylindro I, Prop. 13 (Heiberg III, p. 31)
+% Two circles (centers K, Λ) with similar circumscribed regular pentagons,
+% showing right triangles KEM ~ ΛΘN so polygons are as KM^2 : ΛN^2.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Left circle (center K, inradius r1 = 1.55) and circumscribed regular pentagon
+  \def\rA{1.55}
+  \pgfmathsetmacro{\RA}{\rA/cos(36)}
+  \coordinate (K) at (0.0, 0.0);
+  \draw[arch main] (K) circle (\rA);
+
+  % Pentagon vertices at 90, 162, 234 (E), 306, 18 deg (bottom side horizontal, tangency M at 270 deg)
+  \coordinate (P1) at ($(K)+(90:\RA)$);
+  \coordinate (P2) at ($(K)+(162:\RA)$);
+  \coordinate (E)  at ($(K)+(234:\RA)$);
+  \coordinate (P4) at ($(K)+(306:\RA)$);
+  \coordinate (P5) at ($(K)+(18:\RA)$);
+  \coordinate (M)  at ($(K)+(270:\rA)$);
+
+  \fill[arch fill light] (K) -- (E) -- (M) -- cycle;
+  \draw[arch main]   (P1) -- (P2) -- (E) -- (P4) -- (P5) -- cycle;
+  \draw[arch accent] (K) -- (E);
+  \draw[arch accent] (K) -- (M);
+  \draw[arch right angle] ($(M)+(-0.17,0)$) -- ($(M)+(-0.17,0.17)$) -- ($(M)+(0,0.17)$);
+
+  \foreach \pt in {K, E, M} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]       at (K) {Κ};
+  \node[arch lbl accent, below left=1pt] at (E) {Ε};
+  \node[arch lbl accent, below=2pt] at (M) {Μ};
+
+  % Right circle (center Λ, inradius r2 = 1.05) and similar circumscribed regular pentagon
+  \def\rB{1.05}
+  \pgfmathsetmacro{\RB}{\rB/cos(36)}
+  \coordinate (La) at (4.35, -0.35);
+  \draw[arch main] (La) circle (\rB);
+
+  \coordinate (Q1) at ($(La)+(90:\RB)$);
+  \coordinate (Q2) at ($(La)+(162:\RB)$);
+  \coordinate (Th) at ($(La)+(234:\RB)$);
+  \coordinate (Q4) at ($(La)+(306:\RB)$);
+  \coordinate (Q5) at ($(La)+(18:\RB)$);
+  \coordinate (N)  at ($(La)+(270:\rB)$);
+
+  \fill[arch fill light] (La) -- (Th) -- (N) -- cycle;
+  \draw[arch main]   (Q1) -- (Q2) -- (Th) -- (Q4) -- (Q5) -- cycle;
+  \draw[arch accent] (La) -- (Th);
+  \draw[arch accent] (La) -- (N);
+  \draw[arch right angle] ($(N)+(-0.15,0)$) -- ($(N)+(-0.15,0.15)$) -- ($(N)+(0,0.15)$);
+
+  \foreach \pt in {La, Th, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (La) {Λ};
+  \node[arch lbl accent, below left=1pt] at (Th) {Θ};
+  \node[arch lbl accent, below=2pt] at (N)  {Ν};
+\end{tikzpicture}

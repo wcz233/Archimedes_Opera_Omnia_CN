@@ -1,0 +1,50 @@
+% ============================================================================
+% fig_pe2_9.tex — De Planorum Aequilibriis II, Prop. 9 (Heiberg II, p. 192)
+% Four lines AB, BΓ, BΔ, BE in continued proportion (ratio r = 0.72, AB = 5.4),
+% auxiliary point O on ΔE, and adjacent segments ZH + HΘ = ZΘ = (2/5) AB.
+% All coordinates computed to exact geometric proportion!
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Right vertical line: B=0, E=2.0155, O=2.3231, Δ=2.7994, Γ=3.8880, A=5.4000
+  % (Geometric progression with AB=5.4, r=0.72: BΓ=3.888, BΔ=2.79936, BE=2.01554)
+  % Check ΔO = (AB-BΔ)*(2*BΔ+BE)/(2*AB+4*BΓ+4*BΔ+2*BE) = 2.60064*7.61426/41.5805 = 0.47625
+  % => O = 2.79936 - 0.47625 = 2.32311 (cleanly between Δ and E!)
+  \coordinate (B) at (1.55, 0.000);
+  \coordinate (E) at (1.55, 2.016);
+  \coordinate (O) at (1.55, 2.323);
+  \coordinate (D) at (1.55, 2.799);
+  \coordinate (G) at (1.55, 3.888);
+  \coordinate (A) at (1.55, 5.400);
+
+  % Left vertical line: ZΘ = (2/5)*5.4 = 2.1600, centered nicely beside A..E
+  % Exact ZH = (3/5)*(AB-BΔ)*BE/(AB-BE) = 0.6*2.60064*2.01554/3.38446 = 0.9293
+  % Exact HΘ = 2.1600 - 0.9293 = 1.2307
+  % Placed with Z at y=2.10, H at y=3.029, Θ at y=4.260 (matching Heiberg II, p. 192 layout!)
+  \coordinate (Z)  at (0.0, 2.100);
+  \coordinate (H)  at (0.0, 3.029);
+  \coordinate (Th) at (0.0, 4.260);
+
+  \draw[arch main]   (B) -- (A);
+  \draw[arch accent] (Z) -- (Th);
+
+  % Horizontal tick marks faithfully matching Heiberg II, p. 192
+  \foreach \pt in {A, G, D, O, E, B} {
+    \draw[arch aux] (\pt) ++(-0.10, 0) -- ++(0.20, 0);
+    \node[arch pt] at (\pt) {};
+  }
+  \foreach \pt in {Th, H, Z} {
+    \draw[arch aux] (\pt) ++(-0.10, 0) -- ++(0.20, 0);
+    \node[arch pt accent] at (\pt) {};
+  }
+
+  \node[arch lbl, right=4pt] at (A) {Α};
+  \node[arch lbl, right=4pt] at (G) {Γ};
+  \node[arch lbl, right=4pt] at (D) {Δ};
+  \node[arch lbl, right=4pt] at (O) {Ο};
+  \node[arch lbl, right=4pt] at (E) {Ε};
+  \node[arch lbl, right=4pt] at (B) {Β};
+
+  \node[arch lbl accent, left=4pt] at (Th) {Θ};
+  \node[arch lbl accent, left=4pt] at (H)  {Η};
+  \node[arch lbl accent, left=4pt] at (Z)  {Ζ};
+\end{tikzpicture}

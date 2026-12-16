@@ -1,0 +1,77 @@
+% ============================================================================
+% fig_sc1_34.tex — De Sphaera et Cylindro I, Prop. 34 & Corollary (Heiberg I, p. 127)
+% Panel (a): Four arithmetic-progression segments K > I > Θ > H, great circle ABΓΔ
+% with inscribed & circumscribed regular 4n-gons, and cone Ξ (= 4 * radius-cone);
+% Panel (b): Famous Corollary (Archimedes' tomb figure) — circumscribed cylinder
+% around sphere showing V_cyl : V_sph = S_cyl : S_sph = 3 : 2.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Panel (a): Prop. 34 construction (Heiberg I, p. 127) ---
+  \begin{scope}[shift={(0,0)}]
+    % Four arithmetic-progression lines K, I, Θ, H
+    \draw[arch main]   (0.00, 0.25) -- (0.00, 2.55);
+    \draw[arch accent] (0.42, 0.25) -- (0.42, 2.25);
+    \draw[arch main]   (0.84, 0.25) -- (0.84, 1.95);
+    \draw[arch main]   (1.26, 0.25) -- (1.26, 1.65);
+    \foreach \x/\h in {0.00/2.55, 0.42/2.25, 0.84/1.95, 1.26/1.65} {
+      \draw[arch thin] (\x-0.05, 0.25) -- (\x+0.05, 0.25);
+      \draw[arch thin] (\x-0.05, \h)   -- (\x+0.05, \h);
+    }
+    \node[arch lbl, above=1.5pt]        at (0.00, 2.55) {Κ};
+    \node[arch lbl accent, above=1.5pt] at (0.42, 2.25) {Ι};
+    \node[arch lbl, above=1.5pt]        at (0.84, 1.95) {Θ};
+    \node[arch lbl, above=1.5pt]        at (1.26, 1.65) {Η};
+
+    % Great circle ABΓΔ with inscribed & circumscribed octagons
+    \begin{scope}[shift={(3.55, 1.40)}]
+      \def\r{1.35}
+      \pgfmathsetmacro{\R}{\r / cos(22.5)}
+      \draw[arch accent]
+        (0:\R) -- (45:\R) -- (90:\R) -- (135:\R) -- (180:\R) -- (225:\R) -- (270:\R) -- (315:\R) -- cycle;
+      \draw[arch main] (0,0) circle (\r);
+      \draw[arch main]
+        (0:\r) -- (45:\r) -- (90:\r) -- (135:\r) -- (180:\r) -- (225:\r) -- (270:\r) -- (315:\r) -- cycle;
+      \draw[arch aux] (180:\r) -- (0:\r);
+      \draw[arch aux] (90:\r)  -- (270:\r);
+      \node[arch lbl] at (172:1.10) {Α};
+      \node[arch lbl] at (100:1.10) {Β};
+      \node[arch lbl] at (  8:1.10) {Γ};
+      \node[arch lbl] at (280:1.10) {Δ};
+    \end{scope}
+
+    % Cone Ξ below (base = 4 * great circle, height = radius)
+    \coordinate (X1) at (0.45, -1.25);
+    \coordinate (X2) at (4.95, -1.25);
+    \coordinate (X3) at (2.70, -0.30);
+    \fill[arch fill accent] (X1) -- (X3) -- (X2) -- cycle;
+    \draw[arch main] (X1) -- (X3) -- (X2) -- cycle;
+    \draw[arch dash] (X3) -- (2.70, -1.25);
+    \node[arch lbl accent] at (2.70, -0.90) {Ξ};
+
+    \node[font=\scriptsize, text=archMuted] at (2.65, -1.78) {(a) 命题三十四海伯格原图（等差四线段与圆锥 \glet{Ξ}）};
+  \end{scope}
+
+  % --- Panel (b): Corollary — Circumscribed Cylinder & Sphere (3 : 2) ---
+  \begin{scope}[shift={(7.55, 0.65)}]
+    \def\rs{1.45}
+    % Cylinder outline (width 2*rs, height 2*rs)
+    \fill[arch fill light] (-\rs, -\rs) rectangle (\rs, \rs);
+    % Sphere shading
+    \fill[arch fill accent] (0, 0) circle (\rs);
+    \draw[arch accent, line width=1.0pt] (0, 0) circle (\rs);
+    % Equator ellipse of sphere
+    \draw[arch dash] (-\rs, 0) arc (180:360:{\rs} and {0.32*\rs});
+    \draw[arch thin, dashed] (\rs, 0) arc (0:180:{\rs} and {0.32*\rs});
+    % Cylinder walls & top/bottom ellipses
+    \draw[arch main] (-\rs, -\rs) -- (-\rs, \rs);
+    \draw[arch main] (\rs, -\rs)  -- (\rs, \rs);
+    \draw[arch main] (0, \rs) ellipse ({\rs} and {0.26*\rs});
+    \draw[arch main] (-\rs, -\rs) arc (180:360:{\rs} and {0.26*\rs});
+    \draw[arch dash] (\rs, -\rs)  arc (0:180:{\rs} and {0.26*\rs});
+    % Vertical axis
+    \draw[arch aux] (0, -\rs) -- (0, \rs);
+    \node[arch pt] at (0,0) {};
+
+    \node[font=\scriptsize, text=archMuted, align=center] at (0, -2.43) {(b) 推论：外切圆柱与球\\（体积与全表面积均为 $3:2$）};
+  \end{scope}
+\end{tikzpicture}

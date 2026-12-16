@@ -1,0 +1,57 @@
+% ============================================================================
+% fig_sc2_1.tex — De Sphaera et Cylindro II, Prop. 1 (Heiberg I, p. 171)
+% Top: Given cone/cylinder A and target equal sphere B (schematic circles);
+% Bottom: Base circle HΘ (center K, axis KΛ = HΘ) of 3/2-cylinder of B,
+%         vertical mean proportional MN, and base circle ΓΔ (center E, axis EZ)
+%         of 3/2-cylinder of A. Exact geometric progression: ΓΔ : HΘ : MN : EZ = 4 : 5 : 6.25 : 7.8125.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Top schematic circles A (given cone/cylinder) and B (sought sphere) ---
+  \draw[arch main]   (-0.85, 4.30) circle (0.80);
+  \node[arch lbl]    at (-0.32, 4.30) {Α};
+
+  \draw[arch accent] ( 1.45, 4.30) circle (0.80);
+  \node[arch lbl accent] at ( 1.98, 4.30) {Β};
+
+  % --- Bottom-left: Cylinder K (base diameter HΘ = 2.00, axis KΛ = 2.00) ---
+  \coordinate (K) at (-1.55, 0.00);
+  \coordinate (H) at (-2.55, 0.00);
+  \coordinate (T) at (-0.55, 0.00);
+  \coordinate (L) at (-1.55, 2.00);
+
+  \fill[arch fill accent] (K) circle (1.00);
+  \draw[arch accent]      (K) circle (1.00);
+  \draw[arch main]        (H) -- (T);
+  \draw[arch accent]      (K) -- (L);
+
+  \foreach \pt in {K, H, T, L} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]        at (H) {Η};
+  \node[arch lbl, right=2pt]       at (T) {Θ};
+  \node[arch lbl, above right=1pt] at (K) {Κ};
+  \node[arch lbl accent, right=2pt] at (L) {Λ};
+
+  % --- Middle: Second mean proportional MN = 2.50 ---
+  \coordinate (N) at (0.35, 0.00);
+  \coordinate (M) at (0.35, 2.50);
+  \draw[arch main] (N) -- (M);
+  \foreach \pt in {M, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, right=2pt] at (M) {Μ};
+  \node[arch lbl, right=2pt] at (N) {Ν};
+
+  % --- Bottom-right: Cylinder E (base diameter ΓΔ = 1.60, axis EZ = 3.125) ---
+  \coordinate (E) at (2.15, 0.00);
+  \coordinate (G) at (1.35, 0.00);
+  \coordinate (D) at (2.95, 0.00);
+  \coordinate (Z) at (2.15, 3.125);
+
+  \fill[arch fill light] (E) circle (0.80);
+  \draw[arch main]       (E) circle (0.80);
+  \draw[arch main]       (G) -- (D);
+  \draw[arch main]       (E) -- (Z);
+
+  \foreach \pt in {E, G, D, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2pt]  at (G) {Γ};
+  \node[arch lbl, right=2pt] at (D) {Δ};
+  \node[arch lbl, below=2pt] at (E) {Ε};
+  \node[arch lbl, left=2pt]  at (Z) {Ζ};
+\end{tikzpicture}

@@ -1,0 +1,67 @@
+% ============================================================================
+% fig_sc1_38.tex — De Sphaera et Cylindro I, Prop. 38 (Heiberg I, pp. 140-141)
+% Left: Great circle (center E, vertical diameter BΛ), segment ABΓ (< semicircle),
+% 6-sided inscribed polyline AZHBΘΔΓ, parallel chords HΘ, ZΔ, AΓ, and radial
+% cone generators from E to all vertices;
+% Right: Equivalent cone K (base = surface area of inscribed solid, height = apothem).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Sphere great circle with radial cones & solid rhombus ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.75}
+    \draw[arch main] (0,0) circle (\r);
+
+    % Segment ABΓ (< semicircle): A at 168°, Γ at 12° (arc = 156°, 6 equal 26° arcs)
+    \coordinate (E)  at (0,0);
+    \coordinate (A)  at (168:\r);
+    \coordinate (Z)  at (142:\r);
+    \coordinate (H)  at (116:\r);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (Th) at ( 64:\r);
+    \coordinate (D)  at ( 38:\r);
+    \coordinate (G)  at ( 12:\r);
+    \coordinate (La) at (270:\r);
+
+    % Subtle highlight of sector/inscribed solid + cone AEΓ
+    \fill[arch fill light] (E) -- (A) -- (Z) -- (H) -- (B) -- (Th) -- (D) -- (G) -- cycle;
+
+    % Parallel chords & vertical diameter
+    \draw[arch aux]  (H) -- (Th);
+    \draw[arch aux]  (Z) -- (D);
+    \draw[arch main] (A) -- (G);
+    \draw[arch aux]  (B) -- (La);
+
+    % Radial cone edges from E
+    \draw[arch main] (E) -- (A);
+    \draw[arch main] (E) -- (G);
+    \draw[arch aux]  (E) -- (Z);
+    \draw[arch aux]  (E) -- (D);
+    \draw[arch aux]  (E) -- (H);
+    \draw[arch aux]  (E) -- (Th);
+
+    % Inscribed polyline on top
+    \draw[arch accent] (A) -- (Z) -- (H) -- (B) -- (Th) -- (D) -- (G);
+
+    \foreach \pt in {E, A, Z, H, B, Th, D, G, La} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (B)  {Β};
+    \node[arch lbl, above left=1pt]  at (H)  {Η};
+    \node[arch lbl, above right=1pt] at (Th) {Θ};
+    \node[arch lbl, above left=1pt]  at (Z)  {Ζ};
+    \node[arch lbl, above right=1pt] at (D)  {Δ};
+    \node[arch lbl, left=2pt]        at (A)  {Α};
+    \node[arch lbl, right=2pt]       at (G)  {Γ};
+    \node[arch lbl, below=2pt]       at (La) {Λ};
+    \node[arch lbl, below left=1pt]  at (E)  {Ε};
+  \end{scope}
+
+  % --- Right: Equivalent cone K ---
+  \begin{scope}[shift={(4.85, -0.35)}]
+    \coordinate (KL) at (-1.55, -0.45);
+    \coordinate (KR) at ( 1.55, -0.45);
+    \coordinate (KT) at ( 0.00,  0.80);
+    \fill[arch fill accent] (KL) -- (KT) -- (KR) -- cycle;
+    \draw[arch main] (KL) -- (KT) -- (KR) -- cycle;
+    \draw[arch dash] (KT) -- (0, -0.45);
+    \node[arch lbl accent, fill=archCrimson!10, inner sep=1.2pt] at (0, 0.05) {Κ};
+  \end{scope}
+\end{tikzpicture}

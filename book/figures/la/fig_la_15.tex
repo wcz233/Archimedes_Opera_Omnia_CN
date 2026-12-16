@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_la_15.tex — Liber Assumptorum, Prop. 15 (Heiberg II, p. 524)
+% Regular pentagon chord AC in semicircle AB (center H), D midpoint of arc AC,
+% CD produced to E on BA produced, DB cutting CA at F, FG perp AB
+% => EG = radius (= DE = AH), and EC is divided in extreme and mean ratio at D!
+% Exact analytical geometry: R=2.6, C at 108 deg, D at 144 deg,
+% E = (-phi*R, 0), G = (x_E + R, 0), F = CA intersect DB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.18]
+  \def\R{2.6}
+  \pgfmathsetmacro{\phi}{(1 + sqrt(5))/2}
+  \pgfmathsetmacro{\xE}{-\phi*\R}
+  \pgfmathsetmacro{\xG}{\xE + \R}
+  % Exact y_F on CA: slope = tan(54 deg)
+  \pgfmathsetmacro{\yF}{(\xG + \R)*tan(54)}
+
+  \coordinate (H) at (0, 0);
+  \coordinate (A) at (-\R, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (C) at (108:\R);
+  \coordinate (D) at (144:\R);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (F) at (\xG, \yF);
+
+  % Semicircle AB and extended diameter EB
+  \draw[arch main] (B) arc (0:180:\R);
+  \draw[arch main] (G) -- (B);
+
+  % Target radius-length segments EG and DE highlighted in accent
+  \draw[arch accent, line width=1.15pt] (E) -- (G);
+  \draw[arch accent, line width=1.15pt] (E) -- (D);
+
+  % Pentagon chord AC, decagon chord DC, and secant lines
+  \draw[arch main] (C) -- (D);
+  \draw[arch aux]  (A) -- (C);
+  \draw[arch aux]  (C) -- (B);
+  \draw[arch aux]  (D) -- (B);
+  \draw[arch aux]  (F) -- (G);
+  \draw[arch aux]  (H) -- (D);
+  \draw[arch aux]  (D) -- (G);
+  \draw[arch aux]  (A) -- (D);
+
+  % Right-angle mark at G
+  \draw[arch right angle] ($(G)+(0,0.16)$) -- ($(G)+(0.16,0.16)$) -- ($(G)+(0.16,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 524 Latin labels
+  \node[font=\small, text=archCrimson, below left=1pt] at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archInk, below=2pt]         at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archCrimson, below=2pt]      at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, below=2pt]          at (H) {$\mathrm{H}$};
+  \node[font=\small, text=archInk, below right=1pt]    at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archInk, above=2pt]          at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above left=1pt]     at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, above=2.5pt, xshift=3pt] at (F) {$\mathrm{F}$};
+\end{tikzpicture}

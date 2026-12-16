@@ -1,0 +1,37 @@
+% ============================================================================
+% fig_sl_defs.tex — 《论螺线》界说一至七几何示意图（按海伯格全篇顺时针旋转惯例绘）
+% 展示螺线起点、旋转始线、第一/二周螺线、第一/二线段、第一/二圆及前导/后随两侧
+% ============================================================================
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \def\a{1.10} % 第一周半径 r(2pi) = a，第二周半径 r(4pi) = 2a
+
+  % 第一圆与第二圆（辅助线）
+  \draw[arch dash] (0,0) circle (\a);
+  \draw[arch thin] (0,0) circle (2*\a);
+
+  % 旋转始线（向右射线）
+  \draw[arch main, line width=0.9pt] (0,0) -- (2.55, 0);
+
+  % 第一周螺线（高亮，顺时针旋转：theta 从 0 到 360，极角为 -\x）
+  \draw[arch accent, line width=1.15pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 第二周螺线（主色，theta = 360..720 顺时针）
+  \draw[arch main, line width=0.95pt, domain=360:720, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 顺时针旋转方向弧箭（标示 προαγούμενα 前导侧 与 ἑπόμενα 后随侧）
+  \draw[arch accent, ->, line width=0.75pt] (1.68, -0.22) arc (-8:-44:1.70);
+  \node[font=\scriptsize, text=archCrimson, below right=0pt] at (1.30, -1.05) {前导侧（旋转方向）};
+  \node[font=\scriptsize, text=archMuted, above right=0pt] at (1.15, 0.58) {后随侧};
+
+  % 标注第一、二线段端点与圆
+  \node[arch pt accent] at (0,0) {};
+  \node[arch pt accent] at (\a, 0) {};
+  \node[arch pt] at (2*\a, 0) {};
+  \node[font=\scriptsize, text=archCrimson, above left=2pt] at (0,0) {起点};
+  \node[font=\scriptsize, text=archCrimson, above=2pt] at (0.52*\a, 0) {第一线段};
+  \node[font=\scriptsize, text=archInk, above=2pt] at (1.50*\a, 0) {第二线段};
+  \node[font=\scriptsize, text=archSlate, below left=1pt] at (-0.75*\a, -0.72*\a) {第一圆};
+  \node[font=\scriptsize, text=archMuted, above left=1pt] at (-1.42*\a, 1.42*\a) {第二圆};
+\end{tikzpicture}

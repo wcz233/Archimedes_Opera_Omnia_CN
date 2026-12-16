@@ -1,0 +1,65 @@
+% ============================================================================
+% fig_sl_9.tex — 《论螺线》命题 9（Heiberg II, p. 28）
+% 弦延长线切线截段比值插入（Ζ:Η > ΓΘ:ΘΚ）：外接圆 ΚΛΞ 上取 ΙΝ = ΓΜ，得 ΒΕ : ΓΙ = Ζ : Η
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\R{1.35}
+  \coordinate (K)  at (0, 0);
+  \coordinate (A)  at (-0.8485, 1.05);
+  \coordinate (G)  at ( 0.8485, 1.05);
+  \coordinate (Th) at (0, 1.05);
+  \coordinate (L)  at ( 2.1478, 0);
+  \coordinate (Xi) at ( 0.3938, 1.4175);
+  \coordinate (C)  at ( 1.0739, 0.4651);
+  \def\RC{1.1703}
+  \coordinate (M)  at ( 1.3033, 1.6127);
+  \coordinate (B)  at ( 1.2826, 0.4213);
+  \coordinate (I)  at ( 1.5271, 0.5017);
+  \coordinate (N)  at ( 2.2144, 0.7275);
+  \coordinate (E)  at ( 3.1963, 1.0500);
+  \coordinate (D)  at ( 0.25, 1.3266); % Δ 在内圆上弧（对齐海伯格原图）
+
+  % 内圆 ΑΒΓΔ 与辅助外接圆 ΚΛΞ
+  \draw[arch main, line width=0.95pt] (K) circle (\R);
+  \draw[arch aux,  line width=0.8pt]  (C) circle (\RC);
+
+  % 水平线（过 Κ 平行 ΑΓ）、延长弦 ΑΓΕ、垂线 ΚΘ、切线 ΞΓΙΛ、射线 ΚΓΜ
+  \draw[arch main] (-\R, 0) -- (L);
+  \draw[arch main] (A) -- (E);
+  \draw[arch aux]  (K) -- (Th);
+  \draw[arch main] (Xi) -- (L);
+  \draw[arch aux]  (K) -- (M);
+
+  % 关键插入射线 ΚΒΙΝΕ（突出 ΒΕ 与 ΙΝ = ΓΜ）
+  \draw[arch main] (K) -- (B);
+  \draw[arch accent, line width=1.1pt] (B) -- (E);
+  \draw[arch accent, line width=1.35pt] (I) -- (N);
+
+  % 给定量 Ζ, Η（比例 Ζ:Η = ΚΓ:ΓΞ ≈ 2.30）
+  \draw[arch main] (1.35, -0.88) -- (2.96, -0.88);
+  \draw[arch main] (1.35, -0.95) -- (1.35, -0.81);
+  \draw[arch main] (2.96, -0.95) -- (2.96, -0.81);
+  \node[arch lbl, above=1pt] at (2.15, -0.88) {Ζ};
+  \draw[arch main] (1.35, -1.30) -- (2.05, -1.30);
+  \draw[arch main] (1.35, -1.37) -- (1.35, -1.23);
+  \draw[arch main] (2.05, -1.37) -- (2.05, -1.23);
+  \node[arch lbl, above=1pt] at (1.70, -1.30) {Η};
+
+  % 关键点
+  \foreach \p in {A, G, K, L, Xi, M, Th} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {B, I, N, E} { \node[arch pt accent] at (\p) {}; }
+
+  % 标签
+  \node[arch lbl, left=2pt] at (A) {Α};
+  \node[arch lbl accent, below=3pt] at (B) {Β};
+  \node[arch lbl, above right=1pt] at (G) {Γ};
+  \node[arch lbl, left=2pt] at (D) {Δ};
+  \node[arch lbl accent, above=2pt] at (E) {Ε};
+  \node[arch lbl, below left=1pt] at (Th) {Θ};
+  \node[arch lbl accent, below right=1pt] at (I) {Ι};
+  \node[arch lbl, below=2pt] at (K) {Κ};
+  \node[arch lbl, below right=1pt] at (L) {Λ};
+  \node[arch lbl, above=2pt] at (M) {Μ};
+  \node[arch lbl accent, right=2pt] at (N) {Ν};
+  \node[arch lbl, above left=1pt] at (Xi) {Ξ};
+\end{tikzpicture}

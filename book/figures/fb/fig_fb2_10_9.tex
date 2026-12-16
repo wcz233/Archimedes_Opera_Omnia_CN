@@ -1,0 +1,55 @@
+% ============================================================================
+% fig_fb2_10_9.tex — Prop. 10, Case 6 Floating Paraboloid, Base Above Fluid (Heiberg II, p. 405)
+% Reductio: assuming axis angle ∠Λ >= ∠Φ forces ΗϠ > 2 ϠΘ, so paraboloid tilts flatter (< ∠Φ)
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  \coordinate (A)   at (-5.879, 0.034);
+  \coordinate (Lb)  at (-1.927, 5.554);
+  \coordinate (D)   at (-3.903, 2.794);
+  \coordinate (B)   at (0.000, 0.000);
+  \coordinate (K)   at (-2.602, 1.863);
+  \coordinate (R)   at (-1.626, 1.164);
+  \coordinate (G)   at (-0.952, 0.681);
+  \coordinate (H)   at (-1.928, -0.681);
+  \coordinate (T)   at (-2.632, -0.177);
+  \coordinate (E)   at (-5.110, -0.177);
+  \coordinate (Z)   at (-0.155, -0.177);
+  \coordinate (Smp) at (-2.602, -0.199);
+  \coordinate (Y)   at (-2.398, -0.345);
+  \coordinate (Lam) at (0.952, -0.681);
+  \coordinate (Om)  at (-2.796, 3.960);
+
+  \fill[arch fill light] (-5.110, -0.177) -- plot[smooth] coordinates { (-5.110, -0.177) (-4.891, -0.233) (-4.675, -0.286) (-4.465, -0.335) (-4.259, -0.381) (-4.057, -0.424) (-3.860, -0.463) (-3.668, -0.500) (-3.480, -0.533) (-3.297, -0.562) (-3.119, -0.589) (-2.945, -0.612) (-2.776, -0.632) (-2.611, -0.648) (-2.451, -0.661) (-2.296, -0.671) (-2.145, -0.678) (-1.999, -0.681) (-1.857, -0.681) (-1.720, -0.678) (-1.588, -0.671) (-1.460, -0.661) (-1.337, -0.648) (-1.218, -0.632) (-1.104, -0.612) (-0.995, -0.589) (-0.890, -0.562) (-0.790, -0.533) (-0.695, -0.500) (-0.604, -0.463) (-0.517, -0.424) (-0.435, -0.381) (-0.358, -0.335) (-0.286, -0.286) (-0.218, -0.233) (-0.155, -0.177) } -- (-0.155, -0.177) -- cycle;
+  \draw[arch main, line width=0.95pt] plot[smooth] coordinates { (-5.879, 0.034) (-5.557, -0.057) (-5.244, -0.142) (-4.940, -0.220) (-4.644, -0.293) (-4.357, -0.359) (-4.078, -0.420) (-3.809, -0.473) (-3.548, -0.521) (-3.295, -0.563) (-3.052, -0.598) (-2.817, -0.627) (-2.591, -0.650) (-2.373, -0.667) (-2.164, -0.677) (-1.964, -0.681) (-1.772, -0.679) (-1.589, -0.671) (-1.415, -0.657) (-1.249, -0.636) (-1.092, -0.609) (-0.944, -0.576) (-0.804, -0.537) (-0.674, -0.492) (-0.551, -0.440) (-0.438, -0.382) (-0.333, -0.318) (-0.237, -0.248) (-0.149, -0.172) (-0.070, -0.089) (0.000, 0.000) (0.062, 0.095) (0.114, 0.196) (0.159, 0.304) (0.194, 0.418) (0.221, 0.538) (0.239, 0.664) (0.249, 0.796) (0.249, 0.935) (0.241, 1.079) (0.225, 1.230) (0.200, 1.388) (0.166, 1.551) (0.123, 1.721) (0.072, 1.896) (0.012, 2.078) (-0.056, 2.267) (-0.134, 2.461) (-0.220, 2.662) (-0.314, 2.869) (-0.417, 3.082) (-0.529, 3.301) (-0.650, 3.526) (-0.779, 3.758) (-0.917, 3.996) (-1.064, 4.240) (-1.219, 4.491) (-1.383, 4.747) (-1.556, 5.010) (-1.737, 5.279) (-1.927, 5.554) };
+  \draw[arch main] (A) -- (Lb);
+  \draw[arch main, color=archSlate] (-5.360, -0.177) -- (0.295, -0.177);
+  \draw[arch main] (-4.960, -0.681) -- (1.202, -0.681);
+  \draw[arch aux] (D) -- (Lam);
+  \draw[arch aux] (H) -- (T);
+  \draw[arch aux] (H) -- (G);
+  \draw[arch aux] (R) -- (Smp);
+  \draw[arch main] (K) -- (Smp);
+  \draw[arch aux] (Y) -- (Om);
+  \draw[arch accent, ->, >=Stealth] (Y)  -- ++(0, 1.40);
+  \draw[arch accent, ->, >=Stealth] (Om) -- ++(0, -1.30);
+
+  \foreach \pt in {A,Lb,D,B,K,R,G,H,T,E,Z,Smp,Y,Lam,Om} {\node[arch pt] at (\pt) {};}
+  \node[arch pt accent] at (K)  {};
+  \node[arch pt accent] at (Y)  {};
+  \node[arch pt accent] at (Om) {};
+
+  \node[arch lbl, above left=1pt]         at (A)   {Α};
+  \node[arch lbl, above=2pt]              at (D)   {Δ};
+  \node[arch lbl, above right=0pt]        at (B)   {Β};
+  \node[arch lbl accent, above right=1pt] at (K)   {Κ};
+  \node[arch lbl, above right=0pt]        at (R)   {Ρ};
+  \node[arch lbl, above right=0pt]        at (G)   {Γ};
+  \node[arch lbl, below=2pt]              at (H)   {Η};
+  \node[arch lbl, above left=0pt]         at (T)   {Θ};
+  \node[arch lbl, left=2pt]               at (E)   {Ε};
+  \node[arch lbl, below right=0pt]        at (Z)   {Ζ};
+  \node[arch lbl, left=2pt]               at (Smp) {Ϡ};
+  \node[arch lbl accent, below right=0pt] at (Y)   {Υ};
+  \node[arch lbl, below right=1pt]        at (Lam) {Λ};
+  \node[arch lbl accent, above=2pt]       at (Om)  {Ω};
+\end{tikzpicture}

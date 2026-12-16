@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_pe2_2.tex — De Planorum Aequilibriis II, Prop. 2 (Heiberg II, p. 170)
+% Regularly inscribed rectilinear figure AEZHBΘIKΓ in oblique parabolic segment
+% ABΓ (base ΓA, oblique diameter BΔ). Parallel chords KE, IZ, ΘH divide BΔ in
+% the exact consecutive odd-number ratios 1 : 3 : 5 : 7 from vertex B to Δ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Oblique parabola: P(t) = Δ + t*(a,0) + (1 - t^2)*(sx, h) for t in [-1, 1]
+  % Matches Heiberg II, p. 170: Γ left (t=-1), A right (t=+1), B tilted left
+  \def\a{3.3}
+  \def\sx{-0.75}
+  \def\h{3.75}
+
+  \coordinate (G) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at (\a, 0);
+  \coordinate (B) at (\sx, \h);
+
+  % Vertices at t = ±1/4, ±2/4, ±3/4 (exact regularly inscribed 8-sided chain)
+  \coordinate (Th) at ({-0.25*\a + 0.9375*\sx}, {0.9375*\h}); % t = -1/4
+  \coordinate (H)  at ({ 0.25*\a + 0.9375*\sx}, {0.9375*\h}); % t = +1/4
+  \coordinate (N)  at ({           0.9375*\sx}, {0.9375*\h}); % B N = 1/16 BΔ
+
+  \coordinate (I)  at ({-0.50*\a + 0.7500*\sx}, {0.7500*\h}); % t = -2/4
+  \coordinate (Z)  at ({ 0.50*\a + 0.7500*\sx}, {0.7500*\h}); % t = +2/4
+  \coordinate (M)  at ({           0.7500*\sx}, {0.7500*\h}); % N M = 3/16 BΔ
+
+  \coordinate (K)  at ({-0.75*\a + 0.4375*\sx}, {0.4375*\h}); % t = -3/4
+  \coordinate (E)  at ({ 0.75*\a + 0.4375*\sx}, {0.4375*\h}); % t = +3/4
+  \coordinate (L)  at ({           0.4375*\sx}, {0.4375*\h}); % M Λ = 5/16 BΔ, ΛΔ = 7/16
+
+  % Lightly fill parabolic segment
+  \fill[arch fill light] (G) -- plot[domain=-1:1, samples=70] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (A) -- cycle;
+
+  % Parabola arc & base & oblique diameter BΔ
+  \draw[arch main, domain=-1:1, samples=70] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (G) -- (A);
+  \draw[arch accent] (B) -- (D);
+
+  % Regularly inscribed polygon AEZHBΘIKΓ
+  \draw[arch main] (A) -- (E) -- (Z) -- (H) -- (B) -- (Th) -- (I) -- (K) -- (G);
+
+  % Stage 1 (triangle ABΓ) and Stage 2 (pentagon AZBIΓ) diagonals as in Heiberg p. 170
+  \draw[arch aux] (G) -- (B) -- (A);
+  \draw[arch aux] (G) -- (I) -- (B) -- (Z) -- (A);
+
+  % Parallel chords ΘH, IZ, KE
+  \draw[arch aux] (Th) -- (H);
+  \draw[arch aux] (I)  -- (Z);
+  \draw[arch aux] (K)  -- (E);
+
+  \foreach \pt in {A, B, G, D, E, Z, H, Th, I, K} \node[arch pt] at (\pt) {};
+  \foreach \pt in {N, M, L} \node[arch pt accent] at (\pt) {};
+
+  % Labels matching Heiberg II, p. 170
+  \node[arch lbl, below left=1pt]   at (G)  {Γ};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below right=1pt]  at (A)  {Α};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+
+  \node[arch lbl, right=2.5pt]      at (E)  {Ε};
+  \node[arch lbl, above right=1.5pt] at (Z) {Ζ};
+  \node[arch lbl, above right=1.5pt] at (H) {Η};
+  \node[arch lbl, above left=1.5pt] at (Th) {Θ};
+  \node[arch lbl, above left=1.5pt] at (I)  {Ι};
+  \node[arch lbl, left=2.5pt]       at (K)  {Κ};
+
+  \node[arch lbl accent, below left=1pt]  at (N) {Ν};
+  \node[arch lbl accent, below right=1pt] at (M) {Μ};
+  \node[arch lbl accent, below right=1pt] at (L) {Λ};
+\end{tikzpicture}

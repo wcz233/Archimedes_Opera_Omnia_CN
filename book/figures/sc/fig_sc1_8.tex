@@ -1,0 +1,64 @@
+% ============================================================================
+% fig_sc1_8.tex — De Sphaera et Cylindro I, Prop. 8 (Heiberg I, p. 28)
+% Exact Heiberg layout & Greek lettering:
+% Left: Triangle ΘKΛ with base ΘK (= perimeter of ΔEZ) and altitude ΛM (= HA);
+% Right: Cone apex H, base circle ABΓ, circumscribed triangle ΔEZ (tangent at
+% A on ΔE, B on ΔZ, Γ on EZ), slant generators HA, HB, HΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Reference triangle ΘKΛ with altitude ΛM ---
+  \coordinate (Tht) at (0, 4.5);
+  \coordinate (K)   at (0, 0.0);
+  \coordinate (M)   at (0, 4.0);
+  \coordinate (L)   at (2.15, 4.0);
+
+  \fill[arch fill light] (Tht) -- (K) -- (L) -- cycle;
+  \draw[arch main] (Tht) -- (K) -- (L) -- cycle;
+  \draw[arch accent] (L) -- (M);
+  \draw[arch right angle] ($(M)+(0,-0.2)$) -- ($(M)+(0.2,-0.2)$) -- ($(M)+(0.2,0)$);
+
+  \foreach \pt in {Tht, K, M, L} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (Tht) {Θ};
+  \node[arch lbl, below=2pt]        at (K)   {Κ};
+  \node[arch lbl, left=3pt]         at (M)   {Μ};
+  \node[arch lbl accent, right=2pt] at (L)   {Λ};
+
+  % --- Right: Circumscribed pyramid H-ΔEZ around cone base circle ABΓ ---
+  \def\r{0.85}
+  \coordinate (O) at (4.6, 0.95);
+  \coordinate (H) at (4.6, 3.85); % Cone apex H
+
+  % Base circle ABΓ (center O, radius r)
+  % Tangency points: Γ at bottom (270), A at 150, B at 30
+  \coordinate (G) at ($(O)+(270:\r)$);
+  \coordinate (A) at ($(O)+(150:\r)$);
+  \coordinate (B) at ($(O)+(30:\r)$);
+
+  % Circumscribed equilateral triangle ΔEZ:
+  % Δ at top (90, radius 2r), E at 210 (radius 2r), Z at 330 (radius 2r)
+  \coordinate (D) at ($(O)+(90:{2*\r})$);
+  \coordinate (E) at ($(O)+(210:{2*\r})$);
+  \coordinate (Z) at ($(O)+(330:{2*\r})$);
+
+  \draw[arch main] (O) circle (\r);
+  \draw[arch main] (D) -- (E) -- (Z) -- cycle;
+
+  % Pyramid lateral edges HΔ, HE, HZ
+  \draw[arch main] (H) -- (E);
+  \draw[arch main] (H) -- (Z);
+  \draw[arch aux]  (H) -- (D);
+
+  % Cone slant sides to tangency points HA, HB, HΓ
+  \draw[arch accent] (H) -- (A);
+  \draw[arch accent] (H) -- (B);
+  \draw[arch accent] (H) -- (G);
+
+  \foreach \pt in {H, D, E, Z, A, B, G} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]              at (H) {Η};
+  \node[arch lbl, right=2pt, yshift=2pt]  at (D) {Δ};
+  \node[arch lbl, below left=1pt]         at (E) {Ε};
+  \node[arch lbl, below right=1pt]        at (Z) {Ζ};
+  \node[arch lbl accent, below right=1pt]   at (A) {Α};
+  \node[arch lbl accent, below left=1pt]    at (B) {Β};
+  \node[arch lbl accent, below=2pt]       at (G) {Γ};
+\end{tikzpicture}

@@ -1,0 +1,57 @@
+% ============================================================================
+% fig_eut_sc2a_apollonius.tex — Apollonius's Method (Heiberg III, p. 64)
+% Right angle ΒΑΓ (ΑΓ = 2.20, ΑΒ = 1.10), circular arcs ΚΘΛ (center Β, radius ΑΓ)
+% and ΜΘΝ (center Γ, radius ΑΒ) intersecting at Θ, diagonal ΘΑ with midpoint Ξ,
+% circle centered at Ξ cutting extended ΑΒ, ΑΓ at Δ, Ε with Δ-Θ-Ε collinear.
+% Exact progression: ΑΓ : ΓΕ = ΓΕ : ΒΔ = ΒΔ : ΑΒ = 2 : 2^(2/3) : 2^(1/3) : 1.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{2.20}
+  \def\b{1.10}
+  \def\yBD{1.74614} % 1.10 * 2^(2/3)
+  \def\xGE{1.38591} % 1.10 * 2^(1/3)
+
+  \coordinate (A)  at (0, 0);
+  \coordinate (B)  at (0, \b);
+  \coordinate (G)  at (\a, 0);
+  \coordinate (T)  at (\a, \b);
+  \coordinate (Xi) at (\a/2, \b/2);
+  \coordinate (D)  at (0, \b+\yBD);
+  \coordinate (E)  at (\a+\xGE, 0);
+
+  % Light fill of rectangle ΑΒΘΓ
+  \fill[arch fill light] (A) rectangle (T);
+
+  % Outer circular arc centered at Ξ through Δ and Ε (R = 2.54603)
+  \draw[arch accent] (Xi) ++(-12.475:2.54603) arc (-12.475:115.597:2.54603);
+
+  % Intersecting construction arcs ΚΘΛ (center B, R=2.20) & ΜΘΝ (center Γ, R=1.10)
+  \draw[arch aux] (B) ++(-26:2.20) arc (-26:22:2.20);
+  \draw[arch aux] (G) ++(35:1.10)  arc (35:152:1.10);
+
+  % Rectangle and extended sides ΑΔ, ΑΕ
+  \draw[arch main] (D) -- (A) -- (E);
+  \draw[arch main] (B) -- (T) -- (G);
+
+  % Diagonal ΘΑ and collinear line ΔΘΕ
+  \draw[arch main]   (A) -- (T);
+  \draw[arch accent] (D) -- (E);
+
+  % Right-angle mark at Α
+  \draw[arch right angle] (0.18, 0) -- (0.18, 0.18) -- (0, 0.18);
+
+  \foreach \pt in {A, B, G, T, Xi, D, E} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]   at (A)  {Α};
+  \node[arch lbl, left=2pt]         at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (G)  {Γ};
+  \node[arch lbl, above right=1.5pt] at (T) {Θ};
+  \node[arch lbl, above left=0.5pt] at (Xi) {Ξ};
+  \node[arch lbl accent, left=2pt]  at (D)  {Δ};
+  \node[arch lbl accent, below=2pt] at (E)  {Ε};
+
+  % Arc endpoint labels Κ, Λ, Μ, Ν (matching Heiberg III, p. 64)
+  \node[arch lbl, above left=0.5pt]  at ($(B)+(20:2.20)$)  {Κ};
+  \node[arch lbl, below left=0.5pt]  at ($(B)+(-24:2.20)$) {Λ};
+  \node[arch lbl, below left=0.5pt]  at ($(G)+(148:1.10)$) {Μ};
+  \node[arch lbl, above right=0.5pt] at ($(G)+(38:1.10)$)  {Ν};
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_eut_sc2a_menaechmus2.tex — Menaechmus's Second Method (Heiberg III, p. 83)
+% Intersection of two orthogonal parabolas at Ζ = (ΒΔ, ΒΕ):
+%   Parabola 1 (axis ΒΕ, latus rectum ΒΓ): x^2 = ΒΓ·y
+%   Parabola 2 (axis ΒΔ, latus rectum ΑΒ): y^2 = ΑΒ·x
+% Exact progression: ΓΒ : ΒΔ = ΒΔ : ΒΕ = ΒΕ : ΒΑ = 1 : 2^(1/3) : 2^(2/3) : 2.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\u{1.15}
+  \pgfmathsetmacro{\lenBG}{\u}             % 1.15
+  \pgfmathsetmacro{\lenBD}{\u * (2^(1/3))} % 1.4489
+  \pgfmathsetmacro{\lenBE}{\u * (2^(2/3))} % 1.8255
+  \pgfmathsetmacro{\lenBA}{2 * \u}         % 2.30
+
+  \coordinate (B) at (0, 0);
+  \coordinate (A) at (-\lenBA, 0);
+  \coordinate (G) at (0, -\lenBG);
+  \coordinate (D) at (\lenBD, 0);
+  \coordinate (E) at (0, \lenBE);
+  \coordinate (Z) at (\lenBD, \lenBE);
+
+  % Perpendicular axes ΑΒΔ and ΓΒΕ
+  \draw[arch main] (-2.65, 0) -- (2.10, 0);
+  \draw[arch main] (0, -1.65) -- (0, 2.35);
+
+  % Perpendiculars ΖΔ and ΖΕ
+  \draw[arch aux] (D) -- (Z) -- (E);
+  \draw[arch right angle] (\lenBD-0.16, 0) -- (\lenBD-0.16, 0.16) -- (\lenBD, 0.16);
+
+  % Parabola 1 (axis ΒΕ, latus rectum ΒΓ): y = x^2 / ΒΓ
+  \draw[arch main, line width=0.95pt, samples=60, domain=-1.60:1.68]
+    plot (\x, {(\x * \x) / \lenBG});
+
+  % Parabola 2 (axis ΒΔ, latus rectum ΑΒ): x = y^2 / ΑΒ
+  \draw[arch accent, line width=0.95pt, samples=60, domain=-1.65:2.05]
+    plot ({(\x * \x) / \lenBA}, \x);
+
+  \foreach \pt in {A, B, G, D, E} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (Z) {};
+
+  \node[arch lbl, below=2pt]        at (A) {Α};
+  \node[arch lbl, below left=1pt]   at (B) {Β};
+  \node[arch lbl, left=2pt]         at (G) {Γ};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, left=2pt]         at (E) {Ε};
+  \node[arch lbl accent, above left=1.5pt] at (Z) {Ζ};
+\end{tikzpicture}

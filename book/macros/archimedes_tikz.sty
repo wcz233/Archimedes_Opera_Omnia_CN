@@ -1,0 +1,67 @@
+% ============================================================================
+% archimedes_tikz.sty
+% Standardized TikZ vector geometry drawing styles & figure wrappers
+% faithfully reproducing Heiberg (1910-1915) / Codex C topology & Greek letters
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros/archimedes_tikz}[2026/12/14 Archimedes TikZ Vector Diagram Standards]
+
+\RequirePackage{tikz}
+\RequirePackage{caption}
+\usetikzlibrary{
+  calc,
+  intersections,
+  angles,
+  quotes,
+  arrows.meta,
+  decorations.markings,
+  patterns
+}
+
+% --- Standardized Archimedes Vector Styles ---
+\tikzset{
+  arch main/.style={line width=0.85pt, color=archInk, line join=round, line cap=round},
+  arch aux/.style={line width=0.55pt, color=archInk!78, line join=round, line cap=round},
+  arch thin/.style={line width=0.42pt, color=archMuted, line join=round},
+  arch dash/.style={line width=0.55pt, dashed, dash pattern=on 3pt off 2pt, color=archSlate!85},
+  arch accent/.style={line width=0.95pt, color=archCrimson, line join=round, line cap=round},
+  arch fulcrum/.style={line width=0.85pt, color=archAmber, line join=round},
+  arch fill light/.style={fill=archSlate!9},
+  arch fill accent/.style={fill=archCrimson!10},
+  arch pt/.style={circle, fill=archInk, inner sep=1.05pt, outer sep=0pt},
+  arch pt accent/.style={circle, fill=archCrimson, inner sep=1.25pt, outer sep=0pt},
+  arch lbl/.style={font=\small\greekfont, text=archInk, inner sep=1.8pt},
+  arch lbl accent/.style={font=\small\greekfont, text=archCrimson, inner sep=1.8pt},
+  arch right angle/.style={line width=0.45pt, color=archMuted}
+}
+
+% --- Standardized Caption Styling ---
+\captionsetup[figure]{
+  font=small,
+  labelfont={bf, color=archInk},
+  textfont={color=archMuted},
+  skip=6pt
+}
+
+% --- Standardized Centered Figure Wrapper ---
+% Usage: \archfigure{<relative tikz file path>}{<caption text>}{<label>}
+\newcommand{\archfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{tcolorbox}[
+      enhanced,
+      colback=white,
+      colframe=archRule!75,
+      boxrule=0.45pt,
+      arc=2pt,
+      left=6pt, right=6pt, top=8pt, bottom=6pt,
+      hbox
+    ]
+      \input{#1}
+    \end{tcolorbox}
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+\endinput

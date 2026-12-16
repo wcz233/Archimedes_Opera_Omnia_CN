@@ -1,0 +1,84 @@
+% ============================================================================
+% fig_pe2_10.tex — De Planorum Aequilibriis II, Prop. 10 (Heiberg II, p. 207)
+% Center of gravity I of parabolic frustum AΔEΓ bounded by parallel chords AΓ, ΔE.
+% Exact geometry with r = ΔH/AZ = 0.66, BZ = 4.5, BH = r^2*BZ = 1.9602, HZ = 2.5398:
+% Top auxiliary continued proportionals MN(4.5), NΞ(2.97), NO(1.9602), NT(1.2937).
+% Diameter BZ from B(4.50) to Z(0.00): X(3.324), H(2.540), P(1.800), Θ(1.524),
+% I(1.191), K(1.016), tick(0.508), Z(0.000).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  \def\a{3.25}
+  \def\h{4.50}
+  \def\r{0.66}
+  \pgfmathsetmacro{\yH}{\h*(1 - \r*\r)} % 2.5398
+  \pgfmathsetmacro{\HZ}{\yH}            % 2.5398
+
+  % Top auxiliary line M—Ξ—O—T—N (exact continued proportion MN=h=4.5, ratio r=0.66)
+  % Place N at x = +2.25, M at x = -2.25, y = 5.30
+  \def\yTop{5.25}
+  \coordinate (M)  at (-2.25, \yTop);
+  \coordinate (Xi) at ({2.25 - \h*\r}, \yTop);             % -0.720
+  \coordinate (O)  at ({2.25 - \h*\r*\r}, \yTop);          % +0.290
+  \coordinate (T)  at ({2.25 - \h*\r*\r*\r}, \yTop);       % +0.956
+  \coordinate (N)  at ( 2.25, \yTop);
+
+  \draw[arch main] (M) -- (N);
+  \foreach \pt in {M, Xi, O, T, N} {
+    \draw[arch aux] (\pt) ++(0, -0.09) -- ++(0, 0.09);
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch lbl, above=3pt] at (M)  {Μ};
+  \node[arch lbl, above=3pt] at (Xi) {Ξ};
+  \node[arch lbl, above=3pt] at (O)  {Ο};
+  \node[arch lbl, above=3pt] at (T)  {Τ};
+  \node[arch lbl, above=3pt] at (N)  {Ν};
+
+  % Parabolic segment ABΓ and frustum AΔEΓ
+  \coordinate (A) at (-\a, 0);
+  \coordinate (Z) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (0, \h);
+  \coordinate (D) at (-\r*\a, \yH);
+  \coordinate (H) at (0, \yH);
+  \coordinate (E) at ( \r*\a, \yH);
+
+  % Exact points along diameter BZ
+  \coordinate (X)  at (0, {\h - 0.6*\h*\r*\r});  % 3.324 (centroid of ΔBE)
+  \coordinate (R)  at (0, {0.4*\h});             % 1.800 (centroid of ABΓ)
+  \coordinate (f1) at (0, {0.8*\HZ});            % 2.032 (1st fifth mark from H)
+  \coordinate (Th) at (0, {0.6*\HZ});            % 1.524 (Θ: top of middle fifth)
+  \coordinate (I)  at (0, {0.6*\HZ - 0.6548*0.2*\HZ}); % 1.191 (TRUE frustum centroid I!)
+  \coordinate (K)  at (0, {0.4*\HZ});            % 1.016 (K: bottom of middle fifth)
+  \coordinate (f4) at (0, {0.2*\HZ});            % 0.508 (4th fifth mark from H)
+
+  % Light fill for frustum AΔEΓ and faint fill for cap ΔBE
+  \fill[arch fill light] (A) -- plot[domain=-1:-\r, samples=30] (\x*\a, {(1 - \x*\x)*\h}) -- (E) -- plot[domain=\r:1, samples=30] (\x*\a, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+
+  \draw[arch main, domain=-1:1, samples=70] plot (\x*\a, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (D) -- (E);
+  \draw[arch main] (B) -- (Z);
+  % Highlight middle fifth ΘK
+  \draw[arch accent, line width=1.25pt] (Th) -- (K);
+
+  % Fifth-division ticks on HZ (f1, Θ, K, f4) and centroid ticks (X, P, I)
+  \foreach \pt in {f1, f4} {
+    \draw[arch thin] (\pt) ++(-0.09, 0) -- ++(0.09, 0);
+  }
+  \foreach \pt in {A, B, G, Z, D, H, E} \node[arch pt] at (\pt) {};
+  \foreach \pt in {X, R, Th, I, K} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]   at (A) {Α};
+  \node[arch lbl, below=2pt]        at (Z) {Ζ};
+  \node[arch lbl, below right=1pt]  at (G) {Γ};
+  \node[arch lbl, above=2pt]        at (B) {Β};
+  \node[arch lbl, left=2.5pt]       at (D) {Δ};
+  \node[arch lbl, above right=1pt]  at (H) {Η};
+  \node[arch lbl, right=2.5pt]      at (E) {Ε};
+
+  \node[arch lbl accent, right=3pt]        at (X)  {Χ};
+  \node[arch lbl accent, right=3pt]        at (R)  {Ρ};
+  \node[arch lbl accent, left=3pt]         at (Th) {Θ};
+  \node[arch lbl accent, right=3pt]        at (I)  {Ι};
+  \node[arch lbl accent, left=3pt]         at (K)  {Κ};
+\end{tikzpicture}

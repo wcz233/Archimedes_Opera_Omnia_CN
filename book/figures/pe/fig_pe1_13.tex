@@ -1,0 +1,102 @@
+% ============================================================================
+% fig_pe1_13.tex — De Planorum Aequilibriis I, Prop. 13 (Heiberg II, p. 152)
+% Center of gravity of triangle ABΓ lies on median AΔ. Inscribed parallelograms
+% MN, KΞ, ZO with combined centroid P on AΔ; assumed centroid Θ off AΔ with
+% ΘI ∥ BΓ and ΔΩ < ΘI forces residual-triangle centroid X outside ΓΦ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Triangle ABΓ with median AΔ; BΔ and ΔΓ each divided into 4 equal parts (dx=0.8)
+  \coordinate (B)  at (-3.2, 0);
+  \coordinate (O)  at (-2.4, 0);
+  \coordinate (b2) at (-1.6, 0);
+  \coordinate (b3) at (-0.8, 0);
+  \coordinate (D)  at ( 0.0, 0);
+  \coordinate (Om) at ( 0.8, 0);
+  \coordinate (g2) at ( 1.6, 0);
+  \coordinate (Ps) at ( 2.4, 0);
+  \coordinate (G)  at ( 3.2, 0);
+  \coordinate (A)  at ( 0.0, 4.8);
+
+  % Points on AB and AΓ and median AΔ
+  \coordinate (L)  at (-0.8, 3.6);
+  \coordinate (S)  at ( 0.0, 3.6);
+  \coordinate (M)  at ( 0.8, 3.6);
+
+  \coordinate (H)  at (-1.6, 2.4);
+  \coordinate (N)  at (-0.8, 2.4);
+  \coordinate (Y)  at ( 0.0, 2.4);
+  \coordinate (K)  at ( 1.6, 2.4);
+
+  \coordinate (E)  at (-2.4, 1.2);
+  \coordinate (Xi) at (-1.6, 1.2);
+  \coordinate (T)  at ( 0.0, 1.2);
+  \coordinate (Z)  at ( 2.4, 1.2);
+
+  % Lightly shade the 3 inscribed parallelograms MN, KΞ, ZO
+  \fill[arch fill light] (-0.8, 2.4) rectangle (0.8, 3.6);
+  \fill[arch fill light] (-1.6, 1.2) rectangle (1.6, 2.4);
+  \fill[arch fill light] (-2.4, 0.0) rectangle (2.4, 1.2);
+
+  % Triangle & median AΔ
+  \draw[arch main] (A) -- (B) -- (G) -- cycle;
+  \draw[arch main] (A) -- (D);
+
+  % Internal horizontal chords ΛM, HK, EZ
+  \draw[arch aux] (L) -- (M);
+  \draw[arch aux] (H) -- (K);
+  \draw[arch aux] (E) -- (Z);
+
+  % Internal verticals parallel to AΔ
+  \draw[arch aux] (O)  -- (E);
+  \draw[arch aux] (b2) -- (H);
+  \draw[arch aux] (b3) -- (L);
+  \draw[arch aux] (Om) -- (M);
+  \draw[arch aux] (g2) -- (K);
+  \draw[arch aux] (Ps) -- (Z);
+
+  % Centroid P of parallelograms, assumed centroid Θ, horizontal ΘI, ray PΠΘΦX
+  % Exact 3:1 leverage ratio XΘ : ΘP = 3 : 1 (since parallelograms:triangles = 12:4 = 3:1)
+  \coordinate (R)  at (0.0, 1.48);
+  \coordinate (Th) at (1.15, 1.96);
+  \coordinate (I)  at (0.0, 1.96);
+  \coordinate (Pi) at (0.8, 1.8139);
+  \coordinate (Ph) at (3.2, 2.8157);
+  \coordinate (X)  at (4.6, 3.4000);
+
+  \draw[arch main]   (G) -- (Ph);
+  \draw[arch aux]    (I) -- (Th);
+  \draw[arch accent] (R) -- (X);
+
+  \foreach \pt in {A, B, G, D, O, Om, Ps, L, S, M, H, N, Y, K, E, Xi, T, Z, I, Pi, Ph} \node[arch pt] at (\pt) {};
+  \foreach \pt in {R, Th, X} \node[arch pt accent] at (\pt) {};
+
+  % Labels faithfully matching Heiberg II, p. 152
+  \node[arch lbl, above=2pt]        at (A)  {Α};
+  \node[arch lbl, below left=1pt]   at (B)  {Β};
+  \node[arch lbl, below=2pt]        at (O)  {Ο};
+  \node[arch lbl, below=2pt]        at (D)  {Δ};
+  \node[arch lbl, below=2pt]        at (Om) {Ω};
+  \node[arch lbl, below=2pt]        at (Ps) {Ψ};
+  \node[arch lbl, below right=1pt]  at (G)  {Γ};
+
+  \node[arch lbl, left=2pt]         at (L)  {Λ};
+  \node[arch lbl, above right=0.5pt] at (S) {Σ};
+  \node[arch lbl, right=2pt]        at (M)  {Μ};
+
+  \node[arch lbl, left=2pt]         at (H)  {Η};
+  \node[arch lbl, above left=0.5pt] at (N)  {Ν};
+  \node[arch lbl, above left=0.5pt] at (Y)  {Υ};
+  \node[arch lbl, above right=1.5pt] at (K) {Κ};
+
+  \node[arch lbl, left=2pt]         at (E)  {Ε};
+  \node[arch lbl, above right=0.5pt] at (Xi) {Ξ};
+  \node[arch lbl, below left=0.5pt] at (T)  {Τ};
+  \node[arch lbl, right=2pt]        at (Z)  {Ζ};
+
+  \node[arch lbl, left=2pt]         at (I)  {Ι};
+  \node[arch lbl accent, left=2pt]  at (R)  {Ρ};
+  \node[arch lbl, below left=0.5pt] at (Pi) {Π};
+  \node[arch lbl accent, below right=1pt] at (Th) {Θ};
+  \node[arch lbl, above=2pt]        at (Ph) {Φ};
+  \node[arch lbl accent, above right=1pt] at (X)  {Χ};
+\end{tikzpicture}

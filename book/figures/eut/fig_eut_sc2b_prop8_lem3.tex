@@ -1,0 +1,20 @@
+% ============================================================================
+% fig_eut_sc2b_prop8_lem3.tex — Eutocius on SC II.8, Lemma 3 (Heiberg III, p. 194)
+% Four terms Α, Β, Γ, ΔΕ with Α·ΔΕ < Β·Γ => Α : Β < Γ : ΔΕ.
+% Construct ΖΕ > ΔΕ such that Α·ΖΕ = Β·Γ.
+% Exact lengths: Α=2.60, Β=2.15, Γ=1.80, ΖΕ=1.488, ΔΕ=1.02.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x/\h/\lbl in {0.0/2.60/Α, 0.75/2.15/Β, 1.50/1.80/Γ} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch aux]  (\x-0.07, 0) -- (\x+0.07, 0);
+    \draw[arch aux]  (\x-0.07, \h) -- (\x+0.07, \h);
+    \node[arch lbl, left=2.5pt] at (\x, 1.05) {\lbl};
+  }
+  % Fourth segment Ζ-Δ-Ε (bottom Ε=0, Δ=1.02, Ζ=1.49)
+  \draw[arch accent] (2.35, 0) -- (2.35, 1.49);
+  \foreach \y in {0, 1.02, 1.49} \draw[arch aux] (2.27, \y) -- (2.43, \y);
+  \node[arch lbl accent, right=3pt] at (2.35, 1.49) {Ζ};
+  \node[arch lbl, right=3pt]        at (2.35, 1.02) {Δ};
+  \node[arch lbl, right=3pt]        at (2.35, 0.00) {Ε};
+\end{tikzpicture}

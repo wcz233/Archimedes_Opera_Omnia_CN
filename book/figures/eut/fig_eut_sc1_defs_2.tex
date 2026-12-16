@@ -1,0 +1,39 @@
+% ============================================================================
+% fig_eut_sc1_defs_2.tex — Eutocius in De Sphaera et Cylindro I, Post. 1 (Heiberg III, p. 7)
+% Straight line AB vs. curve AΔΓEB with inscribed chords AΓ, ΓB and refined AΔ, ΔΓ, ΓE, EB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (6.0, 0);
+
+  % Smooth convex arch above AB using elliptic arc
+  % Center at (3.0, -0.35), x-radius 3.04, y-radius 2.35
+  \coordinate (C) at (3.0, -0.35);
+  \pgfmathsetmacro{\rx}{3.0203}
+  \pgfmathsetmacro{\ry}{2.35}
+  % Compute start/end angles where y = 0: sin(t) = 0.35/2.35 -> t = 8.565 deg
+  \def\tstart{171.435}
+  \def\tend{8.565}
+
+  \draw[arch main] (A) -- (B);
+  \draw[arch main]
+    plot[domain=\tstart:\tend, samples=80]
+    ({3.0 + \rx*cos(\x)}, {-0.35 + \ry*sin(\x)});
+
+  % Points Δ (125 deg), Γ (68 deg), E (32 deg) along the curve
+  \coordinate (D) at ({3.0 + \rx*cos(125)}, {-0.35 + \ry*sin(125)});
+  \coordinate (G) at ({3.0 + \rx*cos(68)},  {-0.35 + \ry*sin(68)});
+  \coordinate (E) at ({3.0 + \rx*cos(32)},  {-0.35 + \ry*sin(32)});
+
+  % First-stage chords AΓ, ΓB
+  \draw[arch aux] (A) -- (G) -- (B);
+  % Second-stage refined polygonal path AΔ, ΔΓ, ΓE, EB
+  \draw[arch accent] (A) -- (D) -- (G) -- (E) -- (B);
+
+  \foreach \pt in {A, B, G, D, E} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]  at (A) {Α};
+  \node[arch lbl, below right=1pt] at (B) {Β};
+  \node[arch lbl, above=2pt]       at (D) {Δ};
+  \node[arch lbl, above=2pt]       at (G) {Γ};
+  \node[arch lbl, right=2pt]       at (E) {Ε};
+\end{tikzpicture}

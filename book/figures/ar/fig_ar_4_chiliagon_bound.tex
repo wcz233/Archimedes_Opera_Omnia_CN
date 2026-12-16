@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_ar_4_chiliagon_bound.tex — Arenarius Ch. II (II.1-4, Heiberg II, pp. 232-237)
+% Left: Universe great circle with inscribed regular hexagon (perimeter = 3 d_U)
+%       enclosed by inscribed regular n-gon representing 1000-gon (P_1000 > 3 d_U).
+% Right: Smooth ruler experiment (II.4) with 25 touching poppy-seeds exceeding
+%        1 finger-breadth (δάκτυλος), yielding conservative bound d_p >= 1/40 δάκτυλος.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % ==================== Left panel: Hexagon vs 1000-gon perimeter bound ====================
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\scriptsize\sffamily\bfseries, text=archInk] at (0, 2.75)
+      {（甲）内接正六边形与正一千边形周长夹逼（\textnormal{II.1--2}）};
+
+    \def\Rc{2.15}
+    \coordinate (O) at (0, 0);
+
+    % Great circle of universe + inscribed regular 24-gon (visual proxy for 1000-gon)
+    \draw[arch main] (O) circle (\Rc);
+    \draw[arch accent, line width=0.85pt]
+      (0:\Rc) \foreach \k in {1,...,24} { -- ({\k*15}:\Rc) };
+
+    % Inscribed regular hexagon (perimeter = 3 d_U) in slate/ink
+    \draw[arch main, arch fill light, line width=0.85pt]
+      (0:\Rc) -- (60:\Rc) -- (120:\Rc) -- (180:\Rc) -- (240:\Rc) -- (300:\Rc) -- cycle;
+
+    % Diameter line (drawn after fill so clearly visible)
+    \draw[arch dash] (-\Rc, 0) -- (\Rc, 0);
+    \node[arch pt] at (O) {};
+    \node[font=\scriptsize, text=archSlate, below=3pt] at (0.0, -0.05) {宇宙直径 $d_{\text{宇}}$};
+
+    % Radii showing equilateral triangle side = radius
+    \draw[arch thin] (O) -- (60:\Rc);
+    \draw[arch thin] (O) -- (120:\Rc);
+    \node[font=\scriptsize, text=archMuted] at (90:1.15) {$r$};
+    \node[font=\scriptsize, text=archInk, above=1pt] at (90:1.86) {正六边形边 $= r$};
+
+    % Legend / inequality chain below
+    \node[font=\scriptsize, text=archSlate, align=center] at (0, -2.65)
+      {$3 d_{\text{宇}} = P_6 < P_{1000} < 1000\,d_{\odot} < 30{,}000\,d_{\oplus}$\\[1pt]
+       $\implies d_{\text{宇}} < 10{,}000\,d_{\oplus} < 10^{10}$ 斯塔迪昂};
+  \end{scope}
+
+  % ==================== Right panel: Poppy-seed ruler experiment ====================
+  \begin{scope}[shift={(3.5, 0)}]
+    \node[font=\scriptsize\sffamily\bfseries, text=archInk, anchor=west] at (0.2, 2.75)
+      {（乙）光滑直尺排列 25 粒罂粟籽实验（\textnormal{II.4}）};
+
+    % Smooth ruler (κανών λεῖος)
+    \draw[arch main, arch fill light] (0.3, 0.25) rectangle (7.4, 0.90);
+    \node[font=\scriptsize, text=archMuted] at (3.85, 0.56) {光滑直尺（\grc{κανὼν λεῖος}）};
+
+    % 1 finger-breadth (δάκτυλος) bracket: x = 0.7 to x = 6.2 (length 5.5 cm)
+    \draw[arch main, line width=0.9pt] (0.7, 0.25) -- (0.7, 0.90);
+    \draw[arch accent, line width=0.9pt] (6.2, 0.25) -- (6.2, 0.90);
+    \draw[arch accent, <->, line width=0.7pt] (0.7, -0.15) -- (6.2, -0.15);
+    \node[font=\scriptsize, text=archCrimson, below=2pt] at (3.45, -0.15)
+      {1 指宽（\grc{δάκτυλος}）};
+
+    % 25 touching poppy-seeds resting on ruler from x=0.70 to x=6.70 (each diam = 0.24 cm -> 25*0.24 = 6.00 cm > 5.50 cm!)
+    \foreach \i in {0,...,24} {
+      \filldraw[fill=archAmber!35, draw=archAmber, line width=0.55pt]
+        ({0.70 + 0.12 + \i*0.24}, 1.02) circle (0.12);
+    }
+
+    % Bracket over the 25 poppy-seeds
+    \draw[arch fulcrum, <->, line width=0.7pt] (0.70, 1.48) -- (6.70, 1.48);
+    \node[font=\scriptsize, text=archAmber, above=2pt] at (3.70, 1.48)
+      {25 粒紧邻罂粟籽（\gnum{κε}\,\grc{μάκωνες}）长度 $> 1$ 指宽};
+
+    % Vertical dashed marker showing excess past 1 finger-breadth
+    \draw[arch dash] (6.20, 0.90) -- (6.20, 1.48);
+    \draw[arch dash] (6.70, 0.90) -- (6.70, 1.48);
+
+    % Conservative assumption callout box
+    \node[
+      draw=archRule, fill=archParchment, rounded corners=1.5pt,
+      font=\scriptsize, text=archInk, align=left, inner sep=5pt, anchor=north west
+    ] at (0.3, -1.05) {
+      \textbf{保守下界（假设五）：}\\
+      实测：$d_{\text{罂粟籽}} > \tfrac{1}{25}$ 指宽；\\
+      取保守下界：$d_{\text{罂粟籽}} \ge \tfrac{1}{40}$ 指宽（\grc{τετρωκοστομόριον}），\\
+      且 1 粒罂粟籽所含沙粒 $\le 10{,}000$（一万）粒。
+    };
+  \end{scope}
+\end{tikzpicture}

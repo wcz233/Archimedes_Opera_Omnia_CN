@@ -1,0 +1,42 @@
+% ============================================================================
+% fig_sc1_def_post.tex — Conceptual illustration for SC I Def. 2 & Post. 2
+% (Concave in the same direction / Convex enclosure of lines with shared ends)
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left panel: Def. 2 ("concave in the same direction") ---
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4.4,0);
+    \draw[arch dash] (A) -- (B);
+    % Outer concave-same-side curve
+    \draw[arch main] (A) .. controls (0.6,1.9) and (3.8,1.9) .. (B);
+    % Chord between two arbitrary points P, Q on the curve
+    \coordinate (P) at (0.85, 0.99);
+    \coordinate (Q) at (3.35, 1.12);
+    \draw[arch accent] (P) -- (Q);
+    \foreach \p in {A,B,P,Q} \node[arch pt] at (\p) {};
+    \node[arch lbl, below left] at (A) {Α};
+    \node[arch lbl, below right] at (B) {Β};
+    \node[arch lbl accent, above left] at (P) {Π};
+    \node[arch lbl accent, above right] at (Q) {Ρ};
+    \node[font=\scriptsize, text=archMuted] at (2.2, -0.58) {(a) 定义二：任意两点连弦都落于同侧};
+  \end{scope}
+
+  % --- Right panel: Post. 2 (Convex enclosure inequality) ---
+  \begin{scope}[shift={(6.0,0)}]
+    \coordinate (A2) at (0,0);
+    \coordinate (B2) at (4.4,0);
+    % Straight baseline
+    \draw[arch main] (A2) -- (B2);
+    % Inner concave-same-side curve (enclosed)
+    \draw[arch accent] (A2) .. controls (0.8,1.25) and (3.6,1.25) .. (B2);
+    % Outer concave-same-side polygonal chain (enclosing)
+    \draw[arch main] (A2) -- (0.65,1.35) -- (2.2,1.95) -- (3.85,1.25) -- (B2);
+    \foreach \p in {A2,B2} \node[arch pt] at (\p) {};
+    \node[arch lbl, below left] at (A2) {Α};
+    \node[arch lbl, below right] at (B2) {Β};
+    \node[font=\scriptsize, text=archInk] at (2.2, 2.2) {外包折线（较长）};
+    \node[font=\scriptsize, text=archCrimson] at (2.2, 0.65) {被包曲线（较短）};
+    \node[font=\scriptsize, text=archMuted] at (2.2, -0.58) {(b) 假设一与假设二：直线最短、被包者较短};
+  \end{scope}
+\end{tikzpicture}

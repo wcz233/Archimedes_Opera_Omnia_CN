@@ -1,0 +1,72 @@
+% ============================================================================
+% fig_sc1_32.tex — De Sphaera et Cylindro I, Prop. 32 (Heiberg I, p. 119)
+% Top: Circle ABΓΔ with similar inscribed (side AK) & circumscribed (side EΛ)
+% regular 4n-gons inside outer circle EZHΘ;
+% Bottom: Concentric equivalent-area circles (M, N) and cone-base circles (Ξ, O).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % --- Left: Similar inscribed & circumscribed regular 8-gons ---
+  \begin{scope}[shift={(0, 0)}]
+    \def\r{1.75}
+    \pgfmathsetmacro{\R}{\r / cos(22.5)}
+
+    \draw[arch main] (0,0) circle (\R);
+    \draw[arch main] (0,0) circle (\r);
+
+    % Circumscribed 8-gon (vertices E, Λ, Z, ..., H, ..., Θ at multiples of 45°)
+    \draw[arch accent]
+      (0:\R) -- (45:\R) -- (90:\R) -- (135:\R) -- (180:\R) -- (225:\R) -- (270:\R) -- (315:\R) -- cycle;
+    % Inscribed 8-gon (similar, vertices A, K, B, ..., Γ, ..., Δ at multiples of 45°)
+    \draw[arch main]
+      (0:\r) -- (45:\r) -- (90:\r) -- (135:\r) -- (180:\r) -- (225:\r) -- (270:\r) -- (315:\r) -- cycle;
+
+    \coordinate (E)  at (180:\R);
+    \coordinate (La) at (135:\R);
+    \coordinate (Z)  at ( 90:\R);
+    \coordinate (H)  at (  0:\R);
+    \coordinate (Th) at (270:\R);
+    \coordinate (A)  at (180:\r);
+    \coordinate (K)  at (135:\r);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (G)  at (  0:\r);
+    \coordinate (D)  at (270:\r);
+
+    \draw[arch aux] (E) -- (H);
+    \draw[arch aux] (Z) -- (Th);
+
+    \foreach \pt in {E, La, Z, H, Th, A, K, B, G, D} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (E)  {Ε};
+    \node[arch lbl accent, above left=1pt] at (La) {Λ};
+    \node[arch lbl, above=2pt]       at (Z)  {Ζ};
+    \node[arch lbl, right=2pt]       at (H)  {Η};
+    \node[arch lbl, below=2pt]       at (Th) {Θ};
+    \node[arch lbl, above right=0pt] at (A)  {Α};
+    \node[arch lbl, below right=0pt] at (K)  {Κ};
+    \node[arch lbl, below right=0pt] at (B)  {Β};
+    \node[arch lbl, below left=0pt]  at (G)  {Γ};
+    \node[arch lbl, above right=0pt] at (D)  {Δ};
+    \node[font=\scriptsize, text=archMuted] at (0, -2.42) {(a) 相似内接与外切多边形};
+  \end{scope}
+
+  % --- Middle: Surface-equivalent concentric circles M > N ---
+  \begin{scope}[shift={(4.15, 0)}]
+    \fill[arch fill accent] (0,0) circle (1.35);
+    \fill[white]            (0,0) circle (1.02);
+    \draw[arch accent] (0,0) circle (1.35);
+    \draw[arch main]   (0,0) circle (1.02);
+    \node[arch lbl accent] at (90:1.18) {Μ};
+    \node[arch lbl]        at (90:0.82) {Ν};
+    \node[font=\scriptsize, text=archMuted] at (0, -2.42) {(b) 表面积等积圆 \glet{Μ, Ν}};
+  \end{scope}
+
+  % --- Right: Cone-base concentric circles Ξ > O ---
+  \begin{scope}[shift={(7.45, 0)}]
+    \fill[arch fill light] (0,0) circle (1.35);
+    \fill[white]           (0,0) circle (1.02);
+    \draw[arch main] (0,0) circle (1.35);
+    \draw[arch main] (0,0) circle (1.02);
+    \node[arch lbl] at (270:1.18) {Ξ};
+    \node[arch lbl] at (270:0.82) {Ο};
+    \node[font=\scriptsize, text=archMuted] at (0, -2.42) {(c) 相似圆锥底圆 \glet{Ξ, Ο}};
+  \end{scope}
+\end{tikzpicture}

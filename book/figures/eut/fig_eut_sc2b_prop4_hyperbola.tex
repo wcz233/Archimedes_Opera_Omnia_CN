@@ -1,0 +1,48 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_hyperbola.tex — Eutocius's Construction of a Hyperbola
+% through a Given Point Δ with Given Asymptotes ΓΑ, ΑΒ (Heiberg III, p. 177).
+% Exact oblique hyperbola: Α=(0,2.20), Δ=(0,1.15), Ε=(0,3.25) (ΑΕ=ΔΑ=1.05).
+% Asymptote ΑΓ: u = -0.48*v; Asymptote ΑΒ: u = +0.36*v (where v = 2.20 - y).
+% ΔΖ ∥ ΑΒ meets ΑΓ at Ζ=(-0.216,1.75); ΓΖ=ΖΑ => Γ=(-0.432,1.30);
+% ΓΔ extended meets ΑΒ at Β=(0.432,1.00) with ΓΔ=ΔΒ.
+% Exact branch: u(k)=0.216*(k - 1/k), y(k)=2.20 - (0.60*k + 0.45/k).
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0, 2.20);
+  \coordinate (E) at (0, 3.25);
+  \coordinate (D) at (0, 1.15);
+  \coordinate (Z) at (-0.216, 1.75);
+  \coordinate (G) at (-0.432, 1.30);
+  \coordinate (B) at (0.432, 1.00);
+
+  % Asymptotes ΑΓ and ΑΒ extended downward (v up to 3.70 => y = -1.50)
+  \draw[arch main] (A) -- ({-0.48*3.70}, {2.20 - 3.70});
+  \draw[arch main] (A) -- ({ 0.36*3.70}, {2.20 - 3.70});
+
+  % Oblique transverse axis Ε-Α-Δ extended downward
+  \draw[arch aux] (E) -- (0, -1.50);
+
+  % Auxiliary parallel ΔΖ and tangent chord ΓΔΒ
+  \draw[arch aux] (D) -- (Z);
+  \draw[arch aux] (G) -- (B);
+
+  % Exact oblique hyperbola branch through Δ: k in [0.16, 5.80]
+  \draw[arch accent, line width=0.95pt, samples=90, domain=0.17:5.60]
+    plot ({0.216*(\x - 1/\x)}, {2.20 - (0.60*\x + 0.45/\x)});
+
+  % Parameter segment Η (exact length ΓΒ^2 / ΔΕ ≈ 0.398, shown clearly to right of Α)
+  \draw[arch main] (0.95, 1.62) -- (0.95, 2.22);
+  \draw[arch main] (0.87, 1.62) -- (1.03, 1.62);
+  \draw[arch main] (0.87, 2.22) -- (1.03, 2.22);
+  \node[arch lbl, right=2pt] at (0.95, 1.92) {Η};
+
+  \foreach \pt in {A, E, Z, G, B} \node[arch pt] at (\pt) {};
+  \node[arch pt accent] at (D) {};
+
+  \node[arch lbl, above=2pt]         at (E) {Ε};
+  \node[arch lbl, above right=1.5pt] at (A) {Α};
+  \node[arch lbl, left=2pt]          at (Z) {Ζ};
+  \node[arch lbl, left=2pt]          at (G) {Γ};
+  \node[arch lbl accent, above right=1.5pt] at (D) {Δ};
+  \node[arch lbl, right=2pt]         at (B) {Β};
+\end{tikzpicture}

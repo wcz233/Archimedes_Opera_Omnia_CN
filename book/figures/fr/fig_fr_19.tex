@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=1.15]
+  % 精确复原 Heiberg Vol. II, p. 550 (FR.19) 原图拓扑与字母布局
+  \coordinate (Mtop) at (0, 2.1);
+  \coordinate (Mbot) at (0, -2.1);
+  \coordinate (O)    at (0, 0);
+  \coordinate (B)    at (2.8, 1.45);
+  \coordinate (D)    at (2.8, -1.45);
+
+  % 镜面背面极细斜线（仅示意镜面，保持左竖直镜线完全忠于海伯格原图）
+  \foreach \y in {-1.9,-1.65,...,1.9}{
+    \draw[arch thin, opacity=0.45] (0, \y) -- (-0.18, \y - 0.16);
+  }
+
+  % 镜面竖直线
+  \draw[arch main, line width=1.05pt] (Mbot) -- (Mtop);
+
+  % 极细法线虚线（辅助示意反射对称轴）
+  \draw[arch dash] (O) -- (2.95, 0);
+
+  % 入射与反射光线（OB 与 OD）
+  \draw[arch main] (O) -- (B);
+  \draw[arch main] (O) -- (D);
+
+  % 两掠射角弧标（Z 在上镜面与 OB 之间；E 在下镜面与 OD 之间）
+  % OB 方位角 atan2(1.45, 2.8) = 27.38 deg -> 与上竖线(90 deg)之间
+  \draw[arch accent, line width=0.7pt] (0, 0.62) arc (90:27.38:0.62);
+  \draw[arch accent, line width=0.7pt] (0, -0.62) arc (-90:-27.38:0.62);
+
+  % 顶点圆点
+  \node[arch pt] at (O) {};
+  \node[arch pt accent] at (B) {};
+  \node[arch pt accent] at (D) {};
+
+  % 纯正 Unicode 大写希腊字母标注（与海伯格 II, p. 550 原图完全一致）
+  \node[arch lbl, above right=2pt] at (B) {Β};
+  \node[arch lbl, below right=2pt] at (D) {Δ};
+  \node[arch lbl accent] at (0.36, 0.84) {Ζ};
+  \node[arch lbl accent] at (0.36, -0.84) {Ε};
+
+  % 辅助释义（不干扰原图字母）
+  \node[font=\footnotesize, text=archMuted, above=3pt] at (Mtop) {平面镜};
+  \node[font=\footnotesize, text=archMuted, right=4pt] at (2.95, 0) {法线};
+  \node[font=\footnotesize, text=archInk, right=14pt] at (B) {（情形一：眼 / 情形二：物）};
+  \node[font=\footnotesize, text=archInk, right=14pt] at (D) {（情形一：物 / 情形二：眼）};
+\end{tikzpicture}

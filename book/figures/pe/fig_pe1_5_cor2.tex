@@ -1,0 +1,25 @@
+% ============================================================================
+% fig_pe1_5_cor2.tex — De Planorum Aequilibriis I, Prop. 5 Cor. II (Heiberg II, p. 133)
+% Even number (6) of symmetric equal-weight magnitudes along a straight line;
+% center of gravity at the midpoint of the line joining the middle centers.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % 6 vertical strips spaced symmetrically: centers at -3.75, -2.25, -0.75, 0.75, 2.25, 3.75
+  \foreach \cx in {-3.75, -2.25, -0.75, 0.75, 2.25, 3.75} {
+    \fill[arch fill light] (\cx-0.36, -1.05) rectangle (\cx+0.36, 1.05);
+    \draw[arch main] (\cx-0.36, -1.05) rectangle (\cx+0.36, 1.05);
+  }
+
+  % Line joining centers
+  \draw[arch main] (-3.75, 0) -- (3.75, 0);
+
+  % Center ticks
+  \foreach \cx in {-3.75, -2.25, -0.75, 0.75, 2.25, 3.75} {
+    \draw[arch aux] (\cx, -0.10) -- (\cx, 0.10);
+    \node[arch pt] at (\cx, 0) {};
+  }
+
+  % Midpoint (overall center of gravity)
+  \draw[arch fulcrum] (0, -0.16) -- (0, 0.16);
+  \node[arch pt accent] at (0, 0) {};
+\end{tikzpicture}

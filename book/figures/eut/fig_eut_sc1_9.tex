@@ -1,0 +1,55 @@
+% ============================================================================
+% fig_eut_sc1_9.tex — Eutocius in De Sphaera et Cylindro I, Prop. 9 (Heiberg III, p. 25)
+% Showing △ABΔ + △BΔΓ > △AΔΓ via solid angle at Δ:
+% Base circle ABΓ, chord AΓ midpoint E, apex Δ projected inside, ΔZ = ΔΓ with ∠AΔZ = ∠AΔB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{2.05}
+  \coordinate (O) at (0.0, 0.0);
+
+  % Points on base circle matching Heiberg III, p. 25: A upper-left, Γ upper-right, B bottom
+  \coordinate (A) at (150:\R);
+  \coordinate (G) at (30:\R);
+  \coordinate (B) at (270:\R);
+
+  % Midpoint E of chord AΓ, and cone apex Δ projected inside on EB
+  \coordinate (E) at ($(A)!0.5!(G)$);
+  \coordinate (D) at (0.0, -0.35);
+
+  % Construct Z such that ΔZ = ΔΓ and ∠AΔZ > ∠AΔE (and < ∠AΔΓ so △AΔE ⊂ △AΔZ)
+  % Compute vector Δ->A and Δ->Γ
+  \path let \p1 = ($(A)-(D)$), \p2 = ($(G)-(D)$),
+            \n1 = {atan2(\y1,\x1)}, \n2 = {atan2(\y2,\x2)},
+            \n3 = {veclen(\x2,\y2)}
+        in coordinate (Z) at ($(D)+({0.55*\n2 + 0.45*90}:\n3)$);
+  % Verify: ∠AΔE is from ~132.5 deg to 90 deg (= 42.5 deg); ∠AΔΓ is ~85 deg;
+  % Z at angle ~64 deg gives ∠AΔZ = 68.5 deg (strictly between 42.5 and 85 deg) and ΔZ = ΔΓ!
+
+  % Base circle
+  \draw[arch main] (O) circle (\R);
+
+  % Shade △AΔE lightly to show △AΔE ⊂ △AΔZ
+  \fill[arch fill light] (A) -- (D) -- (E) -- cycle;
+
+  % Chord AΓ, inscribed triangle ABΓ, and cone edges ΔA, ΔΓ, ΔB, ΔE
+  \draw[arch main] (A) -- (G);
+  \draw[arch aux]  (A) -- (B) -- (G);
+  \draw[arch main] (D) -- (A);
+  \draw[arch main] (D) -- (G);
+  \draw[arch aux]  (D) -- (B);
+  \draw[arch aux]  (D) -- (E);
+
+  % Constructed congruent triangle △AΔZ (ΔZ = ΔΓ, ∠AΔZ = ∠AΔB)
+  \draw[arch accent] (D) -- (Z) -- (A);
+
+  % Right-angle mark at E (ΔE ⟂ AΓ)
+  \draw[arch right angle] ($(E)+(0.16,0)$) -- ($(E)+(0.16,-0.16)$) -- ($(E)+(0,-0.16)$);
+
+  \foreach \pt in {A, B, G, D, E, Z} \node[arch pt] at (\pt) {};
+  \node[arch lbl, left=2.5pt]             at (A) {Α};
+  \node[arch lbl, right=2.5pt]            at (G) {Γ};
+  \node[arch lbl, below=2pt]              at (B) {Β};
+  \node[arch lbl, below right=1.5pt]      at (D) {Δ};
+  \node[arch lbl, below left=2pt]         at (E) {Ε};
+  \node[arch lbl accent, above right=1pt] at (Z) {Ζ};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% ============================================================================
+% fig_qp_23.tex — Quadratura Parabolae, Prop. 23 (Heiberg II, p. 311)
+% Geometric progression magnitudes A, B, Γ, Δ, E (each 4x the next) and
+% auxiliary third-parts Z = 1/3 B, H = 1/3 Γ, Θ = 1/3 Δ, I = 1/3 E.
+% Faithful vertical bar layout matching Heiberg II, p. 311 (schematically scaled
+% so all 9 bars remain clearly visible).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Left group: A, B, Γ, Δ, E
+  \foreach \x/\h/\lbl in {0.00/3.20/Α, 0.62/2.35/Β, 1.24/1.65/Γ, 1.86/1.10/Δ, 2.48/0.70/Ε} {
+    \draw[arch main] (\x, 0) -- (\x, -\h);
+    \draw[arch thin] (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch thin] (\x-0.06, -\h) -- (\x+0.06, -\h);
+    \node[arch lbl, above=3pt] at (\x, 0) {\lbl};
+  }
+
+  % Right group: Z (= 1/3 B), H (= 1/3 Γ), Θ (= 1/3 Δ), I (= 1/3 E)
+  \foreach \x/\h/\lbl in {3.70/1.25/Ζ, 4.32/0.88/Η, 4.94/0.58/Θ, 5.56/0.35/Ι} {
+    \draw[arch accent] (\x, 0) -- (\x, -\h);
+    \draw[arch thin] (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch thin] (\x-0.06, -\h) -- (\x+0.06, -\h);
+    \node[arch lbl accent, above=3pt] at (\x, 0) {\lbl};
+  }
+\end{tikzpicture}

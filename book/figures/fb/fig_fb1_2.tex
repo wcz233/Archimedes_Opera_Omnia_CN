@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_fb1_2.tex — De Corporibus Fluitantibus I, Prop. 2
+% Heiberg II, p. 320 / Codex C Arch04r (49v1), Fig. 1.2.1
+% Earth center Κ, circle arc ΖΒΕΗ, non-circular fluid surface ΑΒΛΓΔ,
+% equal angles ∠ΖΚΒ = ∠ΒΚΛ, inner concentric arc ΞΟΠ
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\R{3.2}      % radius of reference circle ΖΒΕΗ
+  \def\rIn{1.55}   % radius of inner arc ΞΟΠ
+  \def\angB{138}   % angle of ray ΚΒ
+  \def\angL{96}    % angle of ray ΚΕΛ (so ∠ΖΚΒ = 42° = ∠ΒΚΛ!)
+
+  \coordinate (K)  at (0,0);
+  \coordinate (Z)  at (180:\R);
+  \coordinate (H)  at (0:\R);
+  \coordinate (B)  at (\angB:\R);
+  \coordinate (E)  at (\angL:\R);
+  \coordinate (G)  at (34:\R);
+
+  % Points on non-circular fluid surface ΑΒΛΓΔ
+  \coordinate (A)  at (180:2.72);
+  \coordinate (L)  at (\angL:3.58);
+  \coordinate (D)  at (0:2.78);
+
+  % Inner concentric arc ΞΟΠ points
+  \coordinate (Xi) at (180:\rIn);
+  \coordinate (O)  at (\angB:\rIn);
+  \coordinate (Pi) at (\angL:\rIn);
+
+  % Shaded fluid columns over arcs ΞΟ (lighter press) and ΟΠ (heavier press)
+  \fill[arch fill light]
+    (Xi) -- (A)
+    .. controls (164:2.82) and (150:3.04) .. (B)
+    -- (O)
+    arc (\angB:180:\rIn) -- cycle;
+
+  \fill[arch fill accent]
+    (O) -- (B)
+    .. controls (124:3.44) and (110:3.58) .. (L)
+    -- (Pi)
+    arc (\angL:\angB:\rIn) -- cycle;
+
+  % Baseline diameter ΖΗ
+  \draw[arch main] (Z) -- (H);
+
+  % Reference circle ΖΒΕΗ (centered at Κ)
+  \draw[arch dash] (H) arc (0:180:\R);
+
+  % Non-circular supposed fluid surface ΑΒΛΓΔ
+  \draw[arch main]
+    (A) .. controls (164:2.82) and (150:3.04) .. (B)
+        .. controls (124:3.44) and (110:3.58) .. (L)
+        .. controls (72:3.54) and (52:3.38) .. (G)
+        .. controls (20:3.02) and (10:2.88) .. (D);
+
+  % Inner concentric arc ΞΟΠ
+  \draw[arch accent] (Pi) arc (\angL:180:\rIn);
+
+  % Rays ΚΒ and ΚΕΛ
+  \draw[arch aux] (K) -- (B);
+  \draw[arch aux] (K) -- (L);
+
+  % Equal angle arcs at Κ (∠ΖΚΒ = ∠ΒΚΛ = 42°)
+  \draw[arch thin] (180:0.55) arc (180:\angB:0.55);
+  \draw[arch thin] (\angB:0.62) arc (\angB:\angL:0.62);
+
+  % Points
+  \foreach \pt in {K, Z, A, Xi, O, Pi, B, E, L, G, D, H} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Unicode Greek labels matching Codex C & Heiberg II, p. 320
+  \node[arch lbl, below=3pt]       at (K)  {Κ};
+  \node[arch lbl, below left=2pt]  at (Z)  {Ζ};
+  \node[arch lbl, below=3pt]       at (A)  {Α};
+  \node[arch lbl, below=3pt]       at (Xi) {Ξ};
+  \node[arch lbl, below right=2pt] at (O)  {Ο};
+  \node[arch lbl, right=2pt]       at (Pi) {Π};
+  \node[arch lbl, above left=2pt]  at (B)  {Β};
+  \node[arch lbl, below left=1pt]  at (E)  {Ε};
+  \node[arch lbl, above=2pt]       at (L)  {Λ};
+  \node[arch lbl, above right=2pt] at (G)  {Γ};
+  \node[arch lbl, below=3pt]       at (D)  {Δ};
+  \node[arch lbl, below right=2pt] at (H)  {Η};
+\end{tikzpicture}

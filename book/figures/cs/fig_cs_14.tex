@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_cs_14.tex — De Conoidibus et Sphaeroidibus, Prop. 14 (Heiberg I, p. 316)
+% Oblique elliptical section of prolate spheroid:
+% Axial ellipse ABΓΔ (major axis BΔ horizontal, minor axis ΠP vertical, center X);
+% oblique chord AΓ, parallel central diameter MΛ ∥ AΓ, vertical tangent BT at B,
+% oblique tangent HTN ∥ AΓ touching at N and meeting ΔB produced at H.
+% Exact ellipse: (x/a)^2 + (y/b)^2 = 1, a = 2.65, b = 1.45:
+%   Tangent point N at angle 132 deg => xN = a*cos132 = -1.7732, yN = b*sin132 = 1.0776
+%   Tangent line: (x*xN)/a^2 + (y*yN)/b^2 = 1 => slope m = -(b^2/a^2)*(xN/yN) = +0.4926!
+%   H (y=0 on tangent): xH = a^2 / xN = 7.0225 / (-1.7732) = -3.9604!
+%   T (x=-a on tangent): yT = b^2*(1 - (-a*xN)/a^2)/yN = 2.1025*(1 - 1.7732/2.65)/1.0776 = 0.6453!
+%   Central diameter MΛ ∥ tangent (slope m = 0.4926):
+%     x^2*(1/a^2 + m^2/b^2) = 1 => 1/7.0225 + 0.2427/2.1025 = 0.1424 + 0.1154 = 0.2578
+%     => xΛ = 1 / sqrt(0.2578) = 1.9694, yΛ = 0.9701! M = (-1.9694, -0.9701)!
+%   Parallel chord AΓ (slope m = 0.4926, shifted up by dy = 0.56):
+%     y = 0.4926*x + 0.56 meets ellipse at A=(-2.501, -0.672) and Γ=(1.391, 1.245)!
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{2.65}
+  \def\b{1.45}
+
+  \coordinate (X)  at (0, 0);
+  \coordinate (B)  at (-\a, 0);
+  \coordinate (D)  at ( \a, 0);
+  \coordinate (Pi) at (0,  \b);
+  \coordinate (Rh) at (0, -\b);
+
+  \coordinate (N)  at (-1.7732,  1.0776);
+  \coordinate (H)  at (-3.9604,  0);
+  \coordinate (T)  at (-\a,      0.6453);
+
+  \coordinate (L)  at ( 1.9694,  0.9701);
+  \coordinate (M)  at (-1.9694, -0.9701);
+
+  % Chord AΓ: y = 0.4926*x + 0.56 on (x/2.65)^2 + (y/1.45)^2 = 1
+  % 0.2578*x^2 + (2*0.4926*0.56/2.1025)*x + (0.3136/2.1025 - 1) = 0
+  % 0.2578*x^2 + 0.2624*x - 0.8508 = 0 => x = (-0.2624 ± sqrt(0.0689 + 0.8774))/0.5156 = (-0.2624 ± 0.9728)/0.5156
+  % => xΓ = +1.3778, yΓ = 1.2387; xA = -2.3957, yA = -0.6201! EXACT!
+  \coordinate (A)  at (-2.3957, -0.6201);
+  \coordinate (G)  at ( 1.3778,  1.2387);
+
+  \fill[arch fill light] (0,0) ellipse (\a cm and \b cm);
+  \draw[arch main] (0,0) ellipse (\a cm and \b cm);
+
+  % Axes H—B—X—Δ and Π—X—P
+  \draw[arch main] (H) -- (D);
+  \draw[arch main] (Pi) -- (Rh);
+
+  % Tangents BT and HTN (extended past N)
+  \draw[arch accent] (B) -- (T);
+  \draw[arch accent] (H) -- (-0.90, {0.4926*(-0.90 + 3.9604)});
+
+  % Parallel chord AΓ and parallel central diameter MΛ
+  \draw[arch main] (A) -- (G);
+  \draw[arch aux]  (M) -- (L);
+
+  \foreach \pt in {X, B, D, Pi, Rh, N, H, T, L, M, A, G} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]          at (H)  {Η};
+  \node[arch lbl, below left=1pt]    at (B)  {Β};
+  \node[arch lbl, right=2pt]         at (D)  {Δ};
+  \node[arch lbl, above=2pt]         at (Pi) {Π};
+  \node[arch lbl, below=2pt]         at (Rh) {Ρ};
+  \node[arch lbl, below right=1pt]   at (X)  {Χ};
+  \node[arch lbl accent, above left=1pt] at (T) {Τ};
+  \node[arch lbl accent, above left=1pt] at (N) {Ν};
+  \node[arch lbl, above right=1pt]   at (G)  {Γ};
+  \node[arch lbl, above right=1pt]   at (L)  {Λ};
+  \node[arch lbl, below left=1pt]    at (A)  {Α};
+  \node[arch lbl, below left=1pt]    at (M)  {Μ};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+% ============================================================================
+% fig_sc1_12.tex — De Sphaera et Cylindro I, Prop. 12 (Heiberg I, p. 49)
+% Exact Heiberg base-plane diagram & Greek lettering:
+% Base circle ABΓ, chord AΓ, tangents AH, ΓH meeting at H, tangent EBZ at
+% midpoint B (with arc markers Δ, Θ on arcs AB, BΓ), excess area rectangle K.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\R{1.45}
+  \coordinate (O) at (0, 0);
+
+  \def\ang{28}
+  \pgfmathsetmacro{\yH}{\R/sin(\ang)}
+  \pgfmathsetmacro{\xZ}{\R*tan((90-\ang)/2)}
+
+  \coordinate (A) at ({180-\ang}:\R);
+  \coordinate (G) at (\ang:\R);
+  \coordinate (B) at (90:\R);
+  \coordinate (H) at (0, \yH);
+  \coordinate (E) at (-\xZ, \R);
+  \coordinate (Z) at (\xZ, \R);
+
+  % Arc markers Δ (on arc AB) and Θ (on arc BΓ)
+  \coordinate (D)  at (130:\R);
+  \coordinate (Th) at (50:\R);
+
+  % Excess area K (rectangle at upper-left, matching Heiberg p. 49)
+  \fill[arch fill light] (-2.55, 1.55) rectangle (-1.30, 2.85);
+  \draw[arch main] (-2.55, 1.55) rectangle (-1.30, 2.85);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (-1.925, 2.20) {Κ};
+
+  % Subtle fill of corner remnants AEB and BZΓ
+  \fill[arch fill accent] (A) -- (E) -- (B) arc (90:{180-\ang}:\R) -- cycle;
+  \fill[arch fill accent] (B) -- (Z) -- (G) arc (\ang:90:\R) -- cycle;
+
+  % Base circle & chord AΓ
+  \draw[arch main] (O) circle (\R);
+  \draw[arch main] (A) -- (G);
+
+  % Tangents AH, ΓH and EBZ
+  \draw[arch main]   (A) -- (H) -- (G);
+  \draw[arch accent] (E) -- (Z);
+
+  \foreach \pt in {A, G, B, H, E, Z, D, Th} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]         at (A)  {Α};
+  \node[arch lbl, right=2pt]        at (G)  {Γ};
+  \node[arch lbl, above=2pt]        at (B)  {Β};
+  \node[arch lbl, above=2pt]        at (H)  {Η};
+  \node[arch lbl accent, left=2pt]  at (E)  {Ε};
+  \node[arch lbl accent, right=2pt] at (Z)  {Ζ};
+  \node[arch lbl, below right=0pt]  at (D)  {Δ};
+  \node[arch lbl, below left=0pt]   at (Th) {Θ};
+\end{tikzpicture}

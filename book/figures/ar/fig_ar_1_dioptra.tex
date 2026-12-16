@@ -1,0 +1,134 @@
+% ============================================================================
+% fig_ar_1_dioptra.tex — Arenarius Ch. I (I.12-15, Heiberg II, pp. 222-227)
+% Textual reconstruction of Archimedes' solar sighting dioptra (κανών):
+% (a) Upper-bound sighting (vertex at end-point, cylinder fully eclipses Sun)
+% (b) Lower-bound sighting with pupil-width correction disc (common tangents)
+% (c) Two thin equal-thickness cylinders (dark near eye, white far) to gauge
+%     effective width of the eye/pupil.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % ==================== Panel (a): Upper-bound sighting ====================
+  \begin{scope}[shift={(0, 4.1)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=archInk] at (-0.2, 1.55)
+      {（甲）上界角测法：小圆柱恰好完全遮蔽日轮（顶点在测杆端点 \grc{ἐν στίγῳ}）};
+
+    % Ground & horizon
+    \draw[arch thin] (-0.1, -1.05) -- (11.8, -1.05);
+    \node[anchor=east, font=\scriptsize, text=archMuted] at (11.8, -0.85) {地平线};
+
+    % Vertical stand (πούς)
+    \draw[arch fulcrum, line width=1.1pt] (2.8, -1.05) -- (2.8, 0.0);
+    \draw[arch fulcrum, line width=0.8pt] (2.4, -1.05) -- (3.2, -1.05);
+    \node[font=\scriptsize, text=archAmber, below=1pt] at (2.8, -1.05) {直立支架};
+
+    % Long ruler (κανών) slightly tilted toward rising sun
+    \coordinate (O1) at (0.4, 0.0);
+    \coordinate (R1) at (6.0, 0.0);
+    \draw[arch main, line width=1.2pt] (O1) -- (R1);
+    \node[font=\scriptsize, text=archInk, below=5pt] at (4.8, -0.20) {长测杆（\grc{κανών}）};
+
+    % Eye / sighting point at end of ruler
+    \node[arch pt accent] at (O1) {};
+    \node[font=\scriptsize, text=archCrimson, left=2pt] at (O1) {眼端定点};
+
+    % Small cylinder on ruler (closer position -> fully covers Sun)
+    \coordinate (C1) at (3.6, 0.0);
+    \draw[arch main, arch fill light] (3.46, 0.0) rectangle (3.74, 0.72);
+    \node[font=\scriptsize, text=archInk, above=2pt] at (3.6, 0.72) {小圆柱（遮全轮）};
+
+    % Rising Sun near horizon (center at (10.6, 0.36), radius 0.62)
+    \coordinate (S1) at (10.6, 0.36);
+    \draw[arch accent, arch fill accent] (S1) circle (0.62);
+    \node[font=\scriptsize, text=archCrimson] at (S1) {日轮};
+
+    % Tangent rays from point O1 grazing top and bottom of cylinder -> angle > solar angular diameter
+    \draw[arch accent, line width=0.75pt] (O1) -- (11.5, 1.32);
+    \draw[arch accent, line width=0.75pt] (O1) -- (11.5, -0.60);
+    \draw[arch thin, arch dash] (O1) -- (S1);
+
+    % Angle arc label cleanly placed above upper ray
+    \draw[arch accent] (O1) ++(-5.2:1.55) arc (-5.2:6.7:1.55);
+    \draw[arch thin, ->] (1.75, 0.78) -- (1.92, 0.14);
+    \node[font=\scriptsize, text=archCrimson, above=0pt] at (1.70, 0.78) {$< \tfrac{1}{164}$ 直角};
+  \end{scope}
+
+  % ==================== Panel (b): Lower-bound sighting (top view) ====================
+  \begin{scope}[shift={(0, 0.6)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=archInk] at (-0.2, 1.55)
+      {（乙）下界角测法（俯视截面）：眼端置不小于瞳孔之圆盘，远移小圆柱至日轮两侧微露};
+
+    % Ruler centerline
+    \coordinate (O2) at (0.6, 0.0);
+    \coordinate (R2) at (6.6, 0.0);
+    \draw[arch main, line width=1.1pt] (O2) -- (R2);
+    \draw[arch dash] (R2) -- (11.2, 0.0);
+
+    % Pupil-size round magnitude at ruler end (centered at O2, radius 0.22)
+    \draw[arch main, arch fill light] (O2) circle (0.22);
+    \node[font=\scriptsize, text=archInk, below=4pt] at (0.6, -0.22) {瞳孔等宽圆盘};
+
+    % Small cylinder moved farther away on ruler (centered at (5.3, 0), radius 0.38)
+    \coordinate (C2) at (5.3, 0.0);
+    \draw[arch main, arch fill light] (C2) circle (0.38);
+    \node[font=\scriptsize, text=archInk, below=4pt] at (5.3, -0.38) {远移后小圆柱};
+
+    % Sun disk on right (centered at (10.7, 0), radius 0.72 -> edges visible beyond outer tangents!)
+    \coordinate (S2) at (10.7, 0.0);
+    \draw[arch accent, arch fill accent] (S2) circle (0.72);
+    \node[font=\scriptsize, text=archCrimson] at (S2) {日轮};
+
+    % Common outer tangents of circle(O2, r=0.22) and circle(C2, R=0.38):
+    % sin(theta) = (0.38 - 0.22)/4.7 = 0.16/4.7 = 0.034 -> apex at x = 0.6 - 0.22/0.034 = -5.87 (use schematic apex behind ruler!)
+    % For clear visual diagram: use r1=0.20, r2=0.40 at x=0.6 and x=5.0 -> apex at x=-3.8? Better: draw outer tangents converging gently to left!
+    % Exact outer tangents for circles (0.6,0,r=0.22) and (5.3,0,r=0.38): slope = +/- 0.03406 -> let's use slightly larger slope visually (r1=0.18 at x=0.6, r2=0.42 at x=5.3 -> slope = 0.0511, apex at x=-2.9)
+    % Let's redraw exact tangents to O2(r=0.22) and C2(r=0.38) with exact slope +/- 0.03406, Wait: at x=10.7, y = 0.22 + (10.1)*0.03406 = 0.564 < 0.72 (Sun edges clearly peek out!)
+    \draw[arch accent, line width=0.75pt] (-0.1, 0.196) -- (11.5, 0.591);
+    \draw[arch accent, line width=0.75pt] (-0.1, -0.196) -- (11.5, -0.591);
+
+    % Indicate Sun slivers peeking out on both sides
+    \node[font=\scriptsize, text=archCrimson, above=2pt] at (9.6, 0.55) {微露日缘};
+    \node[font=\scriptsize, text=archCrimson, below=2pt] at (9.6, -0.55) {微露日缘};
+
+    % Label lower bound angle
+    \draw[arch thin, ->] (2.6, 0.72) -- (2.9, 0.30);
+    \node[font=\scriptsize, text=archSlate, above=0pt] at (2.8, 0.72) {公切线夹角（$> \tfrac{1}{200}$ 直角，顶点在端外）};
+  \end{scope}
+
+  % ==================== Panel (c): Two-cylinder pupil gauge ====================
+  \begin{scope}[shift={(0, -2.55)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=archInk] at (-0.2, 1.35)
+      {（丙）双等粗细圆柱测瞳孔宽法（\textnormal{I.14}）：近眼暗柱贴面、远白柱对齐};
+
+    % Left sub-case: too thin -> white cylinder seen on both sides
+    \begin{scope}[shift={(0.2, 0)}]
+      \node[font=\scriptsize, text=archMuted, anchor=west] at (0, 0.85) {情形一：细圆柱过细（白柱两侧可见）};
+      \draw[arch main] (0.5, 0) circle (0.30);
+      \node[font=\scriptsize, text=archInk] at (0.5, 0) {眼};
+      % Near dark cylinder (radius 0.13)
+      \filldraw[archInk] (1.35, 0) circle (0.13);
+      \node[font=\scriptsize, text=archInk, below=2pt] at (1.35, -0.15) {暗柱};
+      % Far white cylinder (radius 0.13)
+      \filldraw[fill=white, draw=archInk, line width=0.75pt] (4.4, 0) circle (0.13);
+      \node[font=\scriptsize, text=archInk, below=2pt] at (4.4, -0.15) {白柱};
+      % Rays from edges of eye passing around dark cylinder and hitting white cylinder
+      \draw[arch dash] (0.5, 0.30) -- (4.4, 0.10);
+      \draw[arch dash] (0.5, -0.30) -- (4.4, -0.10);
+    \end{scope}
+
+    % Right sub-case: matching thickness -> exact eclipse
+    \begin{scope}[shift={(6.3, 0)}]
+      \node[font=\scriptsize, text=archCrimson, anchor=west] at (0, 0.85) {情形二：柱径合宜（恰好全遮白柱而不溢出）};
+      \draw[arch main] (0.5, 0) circle (0.28);
+      \node[font=\scriptsize, text=archInk] at (0.5, 0) {眼};
+      % Near dark cylinder (radius 0.28 = eye width)
+      \filldraw[archInk] (1.45, 0) circle (0.28);
+      \node[font=\scriptsize, text=archInk, below=2pt] at (1.45, -0.28) {暗柱（贴面）};
+      % Far white cylinder (radius 0.28)
+      \filldraw[fill=white, draw=archInk, line width=0.75pt] (4.5, 0) circle (0.28);
+      \node[font=\scriptsize, text=archInk, below=2pt] at (4.5, -0.28) {白柱（远置）};
+      % Parallel tangents showing exact occlusion
+      \draw[arch accent] (0.5, 0.28) -- (4.7, 0.28);
+      \draw[arch accent] (0.5, -0.28) -- (4.7, -0.28);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

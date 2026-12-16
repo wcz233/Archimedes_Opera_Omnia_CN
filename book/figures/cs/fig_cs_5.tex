@@ -1,0 +1,40 @@
+% ============================================================================
+% fig_cs_5.tex — De Conoidibus et Sphaeroidibus, Prop. 5 (Heiberg I, p. 283)
+% Ellipse X (axes AΓ, BΔ) inside circumscribed circle on AΓ, and arbitrary circle Ψ (diam EZ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{1.85}
+  \def\b{1.05}
+  \def\rPsi{1.22}
+
+  % Left: Ellipse X + circumscribed circle
+  \begin{scope}[shift={(-2.20, 0)}]
+    \fill[arch fill light] (0,0) ellipse (\a cm and \b cm);
+    \draw[arch main]   (0,0) circle (\a cm);
+    \draw[arch accent] (0,0) ellipse (\a cm and \b cm);
+    \draw[arch main] (-\a, 0) -- (\a, 0);
+    \draw[arch main] (0, -\b) -- (0, \b);
+
+    \node[arch pt] at (-\a, 0) {};
+    \node[arch pt] at ( \a, 0) {};
+    \node[arch pt] at (0,  \b) {};
+    \node[arch pt] at (0, -\b) {};
+    \node[arch lbl, left=2pt]    at (-\a, 0) {Α};
+    \node[arch lbl, right=2pt]   at ( \a, 0) {Γ};
+    \node[arch lbl, above=1.5pt] at (0,  \b) {Β};
+    \node[arch lbl, below=1.5pt] at (0, -\b) {Δ};
+    \node[arch lbl accent] at (0.68, 0.42) {Χ};
+  \end{scope}
+
+  % Right: Circle Ψ with diameter EZ
+  \begin{scope}[shift={(2.10, 0)}]
+    \fill[arch fill light] (0,0) circle (\rPsi cm);
+    \draw[arch main] (0,0) circle (\rPsi cm);
+    \draw[arch main] (0, -\rPsi) -- (0, \rPsi);
+    \node[arch pt] at (0, \rPsi) {};
+    \node[arch pt] at (0, -\rPsi) {};
+    \node[arch lbl, above=2pt] at (0, \rPsi) {Ε};
+    \node[arch lbl, below=2pt] at (0, -\rPsi) {Ζ};
+    \node[arch lbl accent] at (-0.42, 0.10) {Ψ};
+  \end{scope}
+\end{tikzpicture}

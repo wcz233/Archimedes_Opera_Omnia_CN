@@ -1,0 +1,37 @@
+% ============================================================================
+% fig_sc1_5.tex — De Sphaera et Cylindro I, Prop. 5 (Heiberg I, p. 21)
+% Exact Heiberg layout & Greek lettering:
+% Circle A, vertical magnitudes Z < E to its right, horizontal lines Γ > H > Δ below
+% (where H is the mean proportional between Γ and Δ, and Γ : Δ < E : Z).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Circle A
+  \def\R{1.45}
+  \coordinate (C) at (0, 2.1);
+  \draw[arch main] (C) circle (\R);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (C) {Α};
+
+  % Vertical magnitudes Z (shorter) and E (longer) to the right
+  \coordinate (Zt) at (2.25, 2.65); \coordinate (Zb) at (2.25, 0.65); % len 2.0
+  \coordinate (Et) at (3.15, 3.65); \coordinate (Eb) at (3.15, 0.65); % len 3.0 (E/Z = 1.5)
+  \draw[arch main] (Zt) -- (Zb);
+  \draw[arch main] (Et) -- (Eb);
+  \foreach \pt in {Zt, Zb, Et, Eb} \node[arch pt] at (\pt) {};
+  \node[arch lbl, right=2pt] at ($(Zt)!0.5!(Zb)$) {Ζ};
+  \node[arch lbl, right=2pt] at ($(Et)!0.5!(Eb)$) {Ε};
+
+  % Horizontal lines below: Γ (3.0), Δ (2.15), H (sqrt(3.0*2.15) = 2.54)
+  % Check: Γ/Δ = 1.395 < E/Z = 1.500, and Γ : H = H : Δ
+  \coordinate (Gl) at (-1.45, 0.10); \coordinate (Gr) at (1.55, 0.10);
+  \coordinate (Dl) at (-1.45, -0.45); \coordinate (Dr) at (0.70, -0.45);
+  \coordinate (Hl) at (-1.45, -1.00); \coordinate (Hr) at (1.09, -1.00);
+
+  \draw[arch main] (Gl) -- (Gr);
+  \draw[arch main] (Dl) -- (Dr);
+  \draw[arch accent] (Hl) -- (Hr);
+  \foreach \pt in {Gl, Gr, Dl, Dr, Hl, Hr} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=3pt]        at (Gl) {Γ};
+  \node[arch lbl, right=3pt]       at (Dr) {Δ};
+  \node[arch lbl accent, right=3pt] at (Hr) {Η};
+\end{tikzpicture}

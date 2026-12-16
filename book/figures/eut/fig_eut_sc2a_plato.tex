@@ -1,0 +1,100 @@
+% ============================================================================
+% fig_eut_sc2a_plato.tex — Plato's Mechanical Method (Heiberg III, pp. 56-57)
+% Left: Sliding right-angle frame ZHΘM with dovetail channels (πελεκινοειδεῖς
+%       σωλῆνες) and sliding ruler KΛ, plus dovetail cross-section inset (p. 57).
+% Right: Working geometric configuration with exact cube-doubling progression
+%        ΓB : BΔ = ΔB : BE = EB : BA = 1 : 2^(1/3) : 2^(2/3) : 2.
+% ============================================================================
+\begin{tikzpicture}[scale=0.86]
+  % --- Left panel: Plato's mechanical sliding frame (Heiberg III, p. 56) ---
+  \begin{scope}[shift={(0, 0)}]
+    \def\dx{0.42}
+    \def\dy{0.42}
+    \def\w{0.48}
+    \def\frameH{2.85}
+    \def\frameW{2.35}
+
+    % Base bar HΘ (bottom 3D slab)
+    \fill[arch fill light] (0, 0) -- (\frameW+\w, 0) -- (\frameW+\w+\dx, \dy) -- (\dx, \dy) -- cycle;
+    \draw[arch main] (0, 0) -- (\frameW+\w, 0) -- (\frameW+\w, 0.22) -- (0, 0.22) -- cycle;
+    \draw[arch main] (\frameW+\w, 0) -- (\frameW+\w+\dx, \dy) -- (\frameW+\w+\dx, \dy+0.22) -- (\frameW+\w, 0.22);
+    \draw[arch main] (\w, 0.22) -- (\frameW, 0.22);
+    \draw[arch aux]  (\w+\dx, \dy+0.22) -- (\frameW+\dx, \dy+0.22);
+
+    % Left post ZH (3D upright with vertical dovetail groove)
+    \fill[arch fill light] (0, 0.22) rectangle (\w, \frameH);
+    \draw[arch main] (0, 0.22) rectangle (\w, \frameH);
+    \draw[arch main] (0, \frameH) -- (\dx, \frameH+\dy) -- (\w+\dx, \frameH+\dy) -- (\w, \frameH);
+    \draw[arch main] (\w, 0.22) -- (\w+\dx, 0.22+\dy) -- (\w+\dx, \frameH+\dy);
+    % Groove on left post
+    \draw[arch aux] (0.16, 0.22) -- (0.16, \frameH-0.42) -- (0.32, \frameH-0.42) -- (0.32, 0.22);
+
+    % Right post ΘM (3D upright parallel to ZH with dovetail groove)
+    \fill[arch fill light] (\frameW, 0.22) rectangle (\frameW+\w, \frameH);
+    \draw[arch main] (\frameW, 0.22) rectangle (\frameW+\w, \frameH);
+    \draw[arch main] (\frameW, \frameH) -- (\frameW+\dx, \frameH+\dy) -- (\frameW+\w+\dx, \frameH+\dy) -- (\frameW+\w, \frameH);
+    \draw[arch main] (\frameW+\w, 0.22) -- (\frameW+\w+\dx, 0.22+\dy) -- (\frameW+\w+\dx, \frameH+\dy);
+    % Groove on right post
+    \draw[arch aux] (\frameW+0.16, 0.22) -- (\frameW+0.16, \frameH-0.42) -- (\frameW+0.32, \frameH-0.42) -- (\frameW+0.32, 0.22);
+
+    % Sliding bar KΛ (accented cross-bar with pegs in both grooves)
+    \def\ybar{1.48}
+    \def\barH{0.42}
+    \fill[arch fill accent] (-0.15, \ybar) rectangle (\frameW+\w+0.35, \ybar+\barH);
+    \draw[arch accent] (-0.15, \ybar) rectangle (\frameW+\w+0.35, \ybar+\barH);
+    \draw[arch accent] (-0.15, \ybar+\barH) -- (-0.15+0.16, \ybar+\barH+0.16) -- (\frameW+\w+0.35+0.16, \ybar+\barH+0.16) -- (\frameW+\w+0.35, \ybar+\barH);
+    \draw[arch accent] (\frameW+\w+0.35, \ybar) -- (\frameW+\w+0.35+0.16, \ybar+0.16) -- (\frameW+\w+0.35+0.16, \ybar+\barH+0.16);
+    % Circular pegs (τύλοι)
+    \draw[arch accent, fill=white] (0.24, \ybar+\barH/2) circle (0.09);
+    \draw[arch accent, fill=white] (\frameW+0.24, \ybar+\barH/2) circle (0.09);
+
+    % Labels matching Heiberg III, p. 56
+    \node[arch lbl]        at (0.24, \frameH-0.22)         {Ζ};
+    \node[arch lbl]        at (\frameW+0.24, \frameH-0.22)   {Μ};
+    \node[arch lbl]        at (0.88, 0.42)            {Η};
+    \node[arch lbl]        at (\frameW-0.30, 0.42)      {Θ};
+    \node[arch lbl accent] at (0.76, \ybar+\barH/2)   {Κ};
+    \node[arch lbl accent] at (\frameW-0.24, \ybar+\barH/2) {Λ};
+
+    % Inset: Dovetail cross-section (πελεκινοειδὴς σωλήν, Heiberg III, p. 57 n. 2)
+    \begin{scope}[shift={(3.72, 0.10)}]
+      \draw[arch main] (0,0) rectangle (0.95, 0.90);
+      \fill[arch fill accent] (0.34, 0) -- (0.20, 0.42) -- (0.75, 0.42) -- (0.61, 0) -- cycle;
+      \draw[arch accent] (0.34, 0) -- (0.20, 0.42) -- (0.75, 0.42) -- (0.61, 0);
+      \node[font=\scriptsize, text=archMuted, align=center] at (0.48, -0.32) {燕尾槽截面};
+    \end{scope}
+
+    \node[font=\footnotesize, text=archMuted] at (1.95, -0.78) {（一）柏拉图滑动直角框（p.\,56）};
+  \end{scope}
+
+  % --- Right panel: Geometric proof configuration (Heiberg III, p. 57) ---
+  % Exact progression: ΓB = 1.10, BΔ = 1.10*2^(1/3) = 1.3859, BE = 1.10*2^(2/3) = 1.7461, BA = 2.20
+  \begin{scope}[shift={(8.30, 1.35)}]
+    \coordinate (B) at (0, 0);
+    \coordinate (G) at ( 1.10,  0);
+    \coordinate (D) at ( 0,    -1.3859);
+    \coordinate (E) at (-1.7461, 0);
+    \coordinate (A) at ( 0,     2.20);
+
+    % Perpendicular axes ΑΒΔ and ΕΒΓ
+    \draw[arch main] (A) -- (D);
+    \draw[arch main] (E) -- (G);
+
+    % Frame position: Γ-Δ-Ε-Α (right angles at Δ and Ε)
+    \draw[arch accent] (G) -- (D) -- (E) -- (A);
+
+    % Right-angle marks at Δ, Ε, and Β
+    \draw[arch right angle] ($(D)!0.22cm!(G)$) -- ($($(D)!0.22cm!(G)$)+($(D)!0.22cm!(E)$)-(D)$) -- ($(D)!0.22cm!(E)$);
+    \draw[arch right angle] ($(E)!0.22cm!(D)$) -- ($($(E)!0.22cm!(D)$)+($(E)!0.22cm!(A)$)-(E)$) -- ($(E)!0.22cm!(A)$);
+    \draw[arch right angle] (0.18, 0) -- (0.18, 0.18) -- (0, 0.18);
+
+    \foreach \pt in {A, B, G, D, E} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (A) {Α};
+    \node[arch lbl, below left=1pt]   at (B) {Β};
+    \node[arch lbl, right=2pt]        at (G) {Γ};
+    \node[arch lbl accent, below=2pt] at (D) {Δ};
+    \node[arch lbl accent, left=2pt]  at (E) {Ε};
+
+    \node[font=\footnotesize, text=archMuted] at (-0.25, -2.13) {（二）倍立方工作构型（p.\,57）};
+  \end{scope}
+\end{tikzpicture}

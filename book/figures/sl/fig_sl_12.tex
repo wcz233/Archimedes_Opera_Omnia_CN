@@ -1,0 +1,35 @@
+% ============================================================================
+% fig_sl_12.tex — 《论螺线》命题 12（Heiberg II, p. 48）
+% 等夹角极径 ΑΒ, ΑΓ, ΑΔ, ΑΕ, ΑΖ 成等差递增序列（顺时针第一周螺线至终点 Η）
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{2.15} % r(360) = 2.15，顺时针极角 -\theta
+
+  % 第一周螺线 Α -> ... -> Β -> Γ -> Δ -> Ε -> Ζ -> Η
+  \draw[arch main, line width=0.95pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(-\x)}, {(\a*\x/360)*sin(-\x)});
+
+  % 始线 ΑΗ（极角 0°）
+  \draw[arch main] (0,0) -- (\a, 0);
+
+  % 五条等夹角射线（顺时针：theta = 210, 240, 270, 300, 330，即每步 30°）
+  \foreach \th/\lbl/\pos in {
+    210/Β/above left,
+    240/Γ/above left,
+    270/Δ/above,
+    300/Ε/above right,
+    330/Ζ/above right%
+  } {
+    \pgfmathsetmacro{\r}{\a * \th / 360}
+    \pgfmathsetmacro{\px}{\r * cos(-\th)}
+    \pgfmathsetmacro{\py}{\r * sin(-\th)}
+    \draw[arch accent, line width=0.8pt] (0,0) -- (\px, \py);
+    \node[arch pt accent] at (\px, \py) {};
+    \node[arch lbl, \pos=2pt] at (\px, \py) {\lbl};
+  }
+
+  \node[arch pt] at (0,0) {};
+  \node[arch pt] at (\a, 0) {};
+  \node[arch lbl, left=3pt] at (0,0) {Α};
+  \node[arch lbl, right=2pt] at (\a, 0) {Η};
+\end{tikzpicture}

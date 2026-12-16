@@ -1,0 +1,71 @@
+% ============================================================================
+% fig_sc1_44.tex — De Sphaera et Cylindro I, Prop. 44 (Heiberg I, p. 163)
+% Left: Great circle ABΔ (center Γ, sector ABΓΔ) with inscribed & circumscribed
+% 4-sided polylines;
+% Middle: Four arithmetic-progression segments Δ > Z > H > E (equal steps);
+% Right: Target cone Θ (base = cap surface area, height = sphere radius BΓ).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Great circle ABΔ & spherical sector ABΓΔ ---
+  \begin{scope}[shift={(0,0)}]
+    \def\r{1.60}
+    \pgfmathsetmacro{\R}{\r / cos(16)}
+
+    \coordinate (G)  at (0,0);
+    \coordinate (B)  at ( 90:\r);
+    \coordinate (A)  at (154:\r);
+    \coordinate (D)  at ( 26:\r);
+
+    \coordinate (P1) at (122:\r);
+    \coordinate (P2) at ( 58:\r);
+
+    \coordinate (Q0) at (154:\R);
+    \coordinate (Q1) at (122:\R);
+    \coordinate (Q2) at ( 90:\R);
+    \coordinate (Q3) at ( 58:\R);
+    \coordinate (Q4) at ( 26:\R);
+
+    \fill[arch fill light] (G) -- (A) arc (154:26:\r) -- cycle;
+
+    \draw[arch main]   (0,0) circle (\r);
+    \draw[arch aux]    (G)  -- (Q2);
+    \draw[arch aux]    (G)  -- (Q0);
+    \draw[arch aux]    (G)  -- (Q4);
+    \draw[arch main]   (A)  -- (D);
+    \draw[arch main]   (A)  -- (P1) -- (B)  -- (P2) -- (D);
+    \draw[arch accent] (Q0) -- (Q1) -- (Q2) -- (Q3) -- (Q4);
+
+    \foreach \pt in {G, B, A, D} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Q2) {Β};
+    \node[arch lbl, left=2pt]         at (Q0) {Α};
+    \node[arch lbl, right=2pt]        at (Q4) {Δ};
+    \node[arch lbl, below=2pt]        at (G)  {Γ};
+  \end{scope}
+
+  % --- Middle: Four arithmetic-progression segments Δ, Z, H, E ---
+  \begin{scope}[shift={(3.10, -1.30)}]
+    \draw[arch main]   (0.00, 0.00) -- (0.00, 2.60);
+    \draw[arch accent] (0.42, 0.00) -- (0.42, 2.25);
+    \draw[arch main]   (0.84, 0.00) -- (0.84, 1.90);
+    \draw[arch main]   (1.26, 0.00) -- (1.26, 1.55);
+    \foreach \x/\h in {0.00/2.60, 0.42/2.25, 0.84/1.90, 1.26/1.55} {
+      \draw[arch thin] (\x-0.05, 0)  -- (\x+0.05, 0);
+      \draw[arch thin] (\x-0.05, \h) -- (\x+0.05, \h);
+    }
+    \node[arch lbl, below=2pt]        at (0.00, 0) {Δ};
+    \node[arch lbl accent, below=2pt] at (0.42, 0) {Ζ};
+    \node[arch lbl, below=2pt]        at (0.84, 0) {Η};
+    \node[arch lbl, below=2pt]        at (1.26, 0) {Ε};
+  \end{scope}
+
+  % --- Right: Target cone Θ ---
+  \begin{scope}[shift={(6.85, -0.35)}]
+    \coordinate (TL) at (-1.50, -0.85);
+    \coordinate (TR) at ( 1.50, -0.85);
+    \coordinate (TT) at ( 0.00,  0.80);
+    \fill[arch fill accent] (TL) -- (TT) -- (TR) -- cycle;
+    \draw[arch main]        (TL) -- (TT) -- (TR) -- cycle;
+    \draw[arch dash]        (TT) -- (0, -0.85);
+    \node[arch lbl accent, fill=archCrimson!10, inner sep=1.2pt]  at (0, -0.25) {Θ};
+  \end{scope}
+\end{tikzpicture}

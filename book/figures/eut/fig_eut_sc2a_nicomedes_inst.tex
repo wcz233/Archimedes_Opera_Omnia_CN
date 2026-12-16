@@ -1,0 +1,77 @@
+% ============================================================================
+% fig_eut_sc2a_nicomedes_inst.tex — Nicomedes' Conchoid Instrument (Heiberg III, p. 99)
+% Perpendicular T-rulers ΑΒ (with dovetail groove) and ΓΔ (with fixed pin Δ),
+% slotted rotating ruler ΕΖ (slot ΗΘ riding on pin Δ, hole Ε on slider peg in ΑΒ),
+% stylus Κ tracing exact First Conchoid ΛΜΝ: x = b cot(t) + d cos(t), y = d sin(t).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\b{1.25} % pole distance below ruler AB
+  \def\d{1.60} % constant interval EK = d
+
+  % Exact First Conchoid ΛΜΝ: t in [32, 148]
+  \draw[arch accent, line width=1.1pt, samples=70, domain=32:148]
+    plot ({\b*cos(\x)/sin(\x) + \d*cos(\x)}, {\d*sin(\x)});
+
+  % Vertical fixed ruler ΓΔ (x in [-0.22, 0.22], y from -0.22 down to -2.75)
+  \fill[arch fill light] (-0.22, -2.75) rectangle (0.22, -0.22);
+  \draw[arch main] (-0.22, -2.75) -- (-0.22, -0.22);
+  \draw[arch main] ( 0.22, -2.75) -- ( 0.22, -0.22);
+  \draw[arch thin] (0, -2.75) -- (0, -0.22); % midline of ΓΔ
+
+  % Horizontal fixed ruler ΑΒ (3D bar, y in [-0.22, 0.22], x in [-2.60, 2.60])
+  \fill[arch fill light] (-2.60, -0.22) rectangle (2.60, 0.22);
+  \draw[arch main] (-2.60, -0.22) rectangle (2.60, 0.22);
+  % 3D top bevel & right end
+  \draw[arch aux] (-2.60, 0.22) -- (-2.48, 0.32) -- (2.72, 0.32) -- (2.60, 0.22);
+  \draw[arch aux] ( 2.60, -0.22) -- (2.72, -0.12) -- (2.72, 0.32);
+  % Dovetail groove (πελεκινοειδὴς σωλήν) inside ΑΒ
+  \fill[white] (-2.30, -0.07) rectangle (2.30, 0.07);
+  \draw[arch aux] (-2.30, -0.07) rectangle (2.30, 0.07);
+
+  % Rotating slotted ruler ΕΖ along ray φ = 122 deg through Δ=(0,-1.25) and E=(-0.781,0)
+  % Unit direction up-left: u = (cos 122, sin 122) = (-0.5299, 0.8480)
+  % Normal right-up: n = (0.8480, 0.5299)
+  % Distance from Δ to E is b/sin(122) = 1.474; E to K is d = 1.60 => Δ to K = 3.074
+  \begin{scope}[shift={(0, -\b)}, rotate=122]
+    % Ruler strip from s = -1.15 (Z end) to s = 3.074 (pointed stylus K)
+    \fill[archParchment, opacity=0.92]
+      (-1.15, -0.19) -- (2.75, -0.19) -- (3.074, 0) -- (2.75, 0.19) -- (-1.15, 0.19) -- cycle;
+    \draw[arch main]
+      (-1.15, -0.19) -- (2.75, -0.19) -- (3.074, 0) -- (2.75, 0.19) -- (-1.15, 0.19) -- cycle;
+
+    % Elongated slot ΗΘ from s = -0.92 (Η near Ζ) to s = 1.15 (Θ below Ε)
+    \fill[white] (-0.92, -0.065) rectangle (1.15, 0.065);
+    \draw[arch main] (-0.92, -0.065) rectangle (1.15, 0.065);
+
+    % Fixed cylindrical pin at Δ (s = 0) inside slot ΗΘ
+    \fill[archCrimson!25] (0, 0) circle (0.085);
+    \draw[arch accent]    (0, 0) circle (0.085);
+
+    % Circular pivot hole at Ε (s = 1.474) on slider peg inside ΑΒ
+    \fill[white]       (1.474, 0) circle (0.08);
+    \draw[arch accent] (1.474, 0) circle (0.08);
+
+    % Coordinates in rotated frame for clean labeling
+    \coordinate (PinD)  at (0, 0);
+    \coordinate (HoleE) at (1.474, 0);
+    \coordinate (TipK)  at (3.074, 0);
+    \coordinate (EndZ)  at (-1.15, 0);
+    \coordinate (SlotH) at (-0.92, 0);
+    \coordinate (SlotT) at (1.15, 0);
+  \end{scope}
+
+  % Curve & frame labels (faithful to Heiberg III, p. 99)
+  \node[arch pt accent] at (TipK) {};
+  \node[arch lbl, below left=1pt]        at (-2.60, -0.22) {Α};
+  \node[arch lbl, below right=1pt]       at ( 2.60, -0.22) {Β};
+  \node[arch lbl, below right=1.5pt]     at ( 0.22, -0.22) {Γ};
+  \node[arch lbl accent, left=5pt]       at (PinD)         {Δ};
+  \node[arch lbl accent, above right=2.5pt] at (HoleE)     {Ε};
+  \node[arch lbl, below right=2pt]       at (EndZ)         {Ζ};
+  \node[arch lbl, above right=2pt]       at (SlotH)        {Η};
+  \node[arch lbl, below left=2pt]        at (SlotT)        {Θ};
+  \node[arch lbl accent, above=2.5pt]    at (TipK)         {Κ};
+  \node[arch lbl accent, left=2pt]       at ({\b*cos(148)/sin(148)+\d*cos(148)}, {\d*sin(148)}) {Λ};
+  \node[arch lbl accent, above=2pt]      at (0, \d) {Μ};
+  \node[arch lbl accent, right=2pt]      at ({\b*cos(32)/sin(32)+\d*cos(32)}, {\d*sin(32)}) {Ν};
+\end{tikzpicture}

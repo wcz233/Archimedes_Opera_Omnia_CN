@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_sc1_39.tex — De Sphaera et Cylindro I, Prop. 39 (Heiberg I, p. 145)
+% Inner circle ABΓ (center Δ, sector AΓBΔ < semicircle) with circumscribed
+% 4-sided equilateral polygon ZΘEΛH and outer circumcircle (vertical axis EK);
+% Tangents AM ⊥ ΔA and BN ⊥ ΔB show ZM > MA and NH > NB.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\r{1.90}
+  % Sector half-angle 80° (strictly < 90°), 4 equal tangent sides (half-angle 20°)
+  \pgfmathsetmacro{\R}{\r / cos(20)}     % outer circumradius ≈ 2.0219
+  \pgfmathsetmacro{\rM}{\r / cos(10)}    % radius to tangent intersection M, N ≈ 1.9293
+
+  \coordinate (D)  at (0,0);
+  \coordinate (G)  at ( 90:\r);
+  \coordinate (A)  at (170:\r);
+  \coordinate (B)  at ( 10:\r);
+  \coordinate (E)  at ( 90:\R);
+  \coordinate (Th) at (130:\R);
+  \coordinate (La) at ( 50:\R);
+  \coordinate (Z)  at (170:\R);
+  \coordinate (H)  at ( 10:\R);
+  \coordinate (K)  at (270:\R);
+  \coordinate (M)  at (160:\rM);
+  \coordinate (N)  at ( 20:\rM);
+
+  % Outer & inner circles
+  \draw[arch main] (0,0) circle (\R);
+  \draw[arch main] (0,0) circle (\r);
+
+  % Radii ΔZ, ΔH (through A, B) and vertical diameter EK
+  \draw[arch aux]  (D) -- (Z);
+  \draw[arch aux]  (D) -- (H);
+  \draw[arch aux]  (E) -- (K);
+
+  % Parallel chords ZH and AB
+  \draw[arch aux]  (Z) -- (H);
+  \draw[arch main] (A) -- (B);
+
+  % Circumscribed polygon Z-Θ-E-Λ-H
+  \draw[arch accent] (Z) -- (Th) -- (E) -- (La) -- (H);
+
+  % Auxiliary tangents AM and BN (forming right triangles ZAM, HBN)
+  \draw[arch main, line width=0.95pt] (A) -- (M);
+  \draw[arch main, line width=0.95pt] (B) -- (N);
+
+  \foreach \pt in {D, G, A, B, E, Th, La, Z, H, K, M, N} \node[arch pt] at (\pt) {};
+  \node[arch lbl, above=2pt]        at (E)  {Ε};
+  \node[arch lbl, below right=0.5pt] at (G) {Γ};
+  \node[arch lbl, above left=1pt]   at (Th) {Θ};
+  \node[arch lbl, above right=1pt]  at (La) {Λ};
+  \node[arch lbl, above left=1pt]   at (M)  {Μ};
+  \node[arch lbl, above right=1pt]  at (N)  {Ν};
+  \node[arch lbl, left=2.5pt]       at (Z)  {Ζ};
+  \node[arch lbl, right=2.5pt]      at (H)  {Η};
+  \node[arch lbl, below right=0.5pt] at (A) {Α};
+  \node[arch lbl, below left=0.5pt] at (B)  {Β};
+  \node[arch lbl, below right=1pt]  at (D)  {Δ};
+  \node[arch lbl, below=2pt]        at (K)  {Κ};
+\end{tikzpicture}

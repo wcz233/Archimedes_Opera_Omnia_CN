@@ -1,0 +1,104 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_arch_max1.tex — Archimedes' Lost Cubic Appendix:
+% Proof of Maximum (Diorismos), Case 1: Tangency at Κ (ΒΕ = 2 ΕΑ) and Σ ∈ (Ε, Β)
+% (Heiberg III, p. 143).
+% Exact geometry: a=ΓΗ=3.60, c=ΓΑ=0.80, x_E=1.20 => y_Z=2.40, p_M=ΗΜ=2.40.
+% Outer parabola (a-x)^2 = 2.40·y (ΗΨΚΝ) and hyperbola x·y = 2.88 (ΒΤΚΡ)
+% are EXACTLY TANGENT at Κ=(1.20, 2.40), common tangent ΟΚΠΞ with slope -2,
+% Ο=(0,4.80), Π=(2.40,0), Ξ=(3.60,-2.40), Ν=(0,5.40).
+% Point Σ=(1.90,0.80) => Τ=(1.90,1.5158), Ψ=(1.6927,1.5158), p_Ω=ΗΩ=1.9066,
+% inner parabola ΗΤΡ intersects hyperbola again at Ρ=(0.6254, 4.605).
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  \def\a{3.60}
+  \def\c{0.80}
+  \def\xE{1.20}
+  \def\yZ{2.40}
+  \def\pM{2.40}
+  \def\xS{1.90}
+  \pgfmathsetmacro{\yT}{(\a * \c) / \xS}               % 1.5158
+  \pgfmathsetmacro{\xPsi}{\a - sqrt(\pM * \yT)}        % 1.6927
+  \pgfmathsetmacro{\pW}{(\a - \xS)*(\a - \xS) / \yT}   % 1.9066
+  \def\xP{0.6254}
+  \pgfmathsetmacro{\yP}{(\a * \c) / \xP}               % 4.6050
+
+  \coordinate (G)   at (0, 0);
+  \coordinate (L)   at (\xE, 0);
+  \coordinate (Up)  at (\xS, 0);
+  \coordinate (Pi)  at (2.40, 0);
+  \coordinate (H)   at (\a, 0);
+  \coordinate (W)   at ({\a + \pW}, 0);
+  \coordinate (M)   at ({\a + \pM}, 0);
+  \coordinate (A)   at (0, \c);
+  \coordinate (E)   at (\xE, \c);
+  \coordinate (S)   at (\xS, \c);
+  \coordinate (B)   at (\a, \c);
+  \coordinate (Ph)  at (0, \yT);
+  \coordinate (Psi) at (\xPsi, \yT);
+  \coordinate (T)   at (\xS, \yT);
+  \coordinate (Ch)  at (\a, \yT);
+  \coordinate (Th)  at (0, \yZ);
+  \coordinate (K)   at (\xE, \yZ);
+  \coordinate (Z)   at (\a, \yZ);
+  \coordinate (P)   at (\xP, \yP);
+  \coordinate (O)   at (0, 4.80);
+  \coordinate (N)   at (0, 5.40);
+  \coordinate (Xi)  at (\a, -\yZ);
+
+  % Main asymptotes & axes
+  \draw[arch main] (N) -- (G) -- (M);
+  \draw[arch main] (Z) -- (Xi);
+  \draw[arch aux]  (Th) -- (Z);
+  \draw[arch aux]  (Ph) -- (Ch);
+  \draw[arch aux]  (A) -- (B);
+  \draw[arch aux]  (L) -- (K);
+  \draw[arch aux]  (Up) -- (T);
+  \draw[arch aux]  (G) -- (Z);
+  \draw[arch aux]  (G) -- (Ch);
+
+  % Common tangent line Ο-Κ-Π-Ξ
+  \draw[arch dash, color=archAmber!90!black, line width=0.7pt] (O) -- (Xi);
+
+  % Outer parabola ΗΨΚΝ (tangent to hyperbola at Κ): x = a - sqrt(pM * y)
+  \draw[arch main, line width=0.95pt, samples=80, domain=0:5.40]
+    plot ({\a - sqrt(\pM * \x)}, \x);
+
+  % Inner parabola ΗΤΡ (smaller parameter p_Ω): x = a - sqrt(pW * y)
+  \draw[arch aux, color=archSlate, line width=0.75pt, samples=80, domain=0:5.15]
+    plot ({\a - sqrt(\pW * \x)}, \x);
+
+  % Hyperbola ΒΤΚΡ: y = 2.88 / x, x in [0.54, a]
+  \draw[arch accent, line width=0.95pt, samples=80, domain=0.54:\a]
+    plot (\x, {(\a * \c) / \x});
+
+  % Ticks at Ω and Μ
+  \draw[arch main] ({\a+\pW}, -0.09) -- ({\a+\pW}, 0.09);
+  \draw[arch main] ({\a+\pM}, -0.09) -- ({\a+\pM}, 0.09);
+
+  \foreach \pt in {G, L, Up, Pi, H, A, E, S, B, Ph, Psi, Ch, Th, Z, O, N, Xi}
+    \node[arch pt] at (\pt) {};
+  \foreach \pt in {K, T, P} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1.5pt]  at (G)   {Γ};
+  \node[arch lbl, below=2pt]         at (L)   {Λ};
+  \node[arch lbl, below=2pt, xshift=-1pt]  at (Up)  {Υ};
+  \node[arch lbl, below=2pt, xshift=1pt]   at (Pi)  {Π};
+  \node[arch lbl, below left=1.5pt]  at (H)   {Η};
+  \node[arch lbl, above=3pt]         at (W)   {Ω};
+  \node[arch lbl, above=3pt]         at (M)   {Μ};
+  \node[arch lbl, left=2pt]          at (A)   {Α};
+  \node[arch lbl, above left=0.5pt]  at (E)   {Ε};
+  \node[arch lbl, below left=0.5pt]  at (S)   {Σ};
+  \node[arch lbl, right=2pt]         at (B)   {Β};
+  \node[arch lbl, left=2pt]          at (Ph)  {Φ};
+  \node[arch lbl, below left=0.5pt]  at (Psi) {Ψ};
+  \node[arch lbl accent, above right=1pt] at (T) {Τ};
+  \node[arch lbl, right=2pt]         at (Ch)  {Χ};
+  \node[arch lbl, left=2pt]          at (Th)  {Θ};
+  \node[arch lbl accent, above right=2pt, xshift=1pt] at (K) {Κ};
+  \node[arch lbl, right=2pt]         at (Z)   {Ζ};
+  \node[arch lbl accent, right=2pt]  at (P)   {Ρ};
+  \node[arch lbl, left=2pt]          at (O)   {Ο};
+  \node[arch lbl, left=2pt]          at (N)   {Ν};
+  \node[arch lbl, right=2pt]         at (Xi)  {Ξ};
+\end{tikzpicture}

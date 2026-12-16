@@ -1,0 +1,13 @@
+% ============================================================================
+% fig_eut_sc2b_prop4_comp2.tex — Eutocius on SC II.4 (Heiberg III, p. 127)
+% Compound ratio with multiple intermediate terms:
+% Α:Β = (Α:Γ) ∘ (Γ:Δ) ∘ (Δ:Β).
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x/\h/\lbl in {0.0/3.00/Α, 0.95/2.50/Γ, 1.90/2.00/Δ, 2.85/1.50/Β} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch aux] (\x-0.08, 0) -- (\x+0.08, 0);
+    \draw[arch aux] (\x-0.08, \h) -- (\x+0.08, \h);
+    \node[arch lbl, left=3pt] at (\x, 0.85) {\lbl};
+  }
+\end{tikzpicture}

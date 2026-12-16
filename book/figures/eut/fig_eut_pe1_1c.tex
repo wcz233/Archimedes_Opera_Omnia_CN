@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_eut_pe1_1c.tex — Eutocius Comm. in PE I, Prop. 1 (Heiberg III, p. 268)
+% Contrast between geometric center of a figure and its center of gravity
+% (Postulate 7): semicircle ΑΒΓ has geometric center Η on its perimeter;
+% hyperbola branch ΔΕΖ has geometric center Θ outside the figure where its
+% diameters intersect, yet both figures' centers of gravity lie strictly inside.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % --- Left: Semicircle ΑΒΓ with geometric center Η on diameter ΑΓ ---
+  \coordinate (H) at (0, 2.2);
+  \coordinate (A) at (-1.75, 2.2);
+  \coordinate (G) at ( 1.75, 2.2);
+  \coordinate (B) at (0, 3.95);
+
+  \fill[arch fill light] (A) -- (G) arc[start angle=0, end angle=180, radius=1.75] -- cycle;
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (G) arc[start angle=0, end angle=180, radius=1.75];
+  % Small tick at geometric center Η matching Heiberg III, p. 268
+  \draw[arch aux] ($(H)+(0,-0.12)$) -- ($(H)+(0,0.12)$);
+
+  \node[arch pt]        at (A) {};
+  \node[arch pt]        at (G) {};
+  \node[arch pt]        at (B) {};
+  \node[arch pt accent] at (H) {};
+
+  \node[arch lbl, below left=1pt]  at (A) {Α};
+  \node[arch lbl, below=2pt]       at (B) {Β};
+  \node[arch lbl, below right=1pt] at (G) {Γ};
+  \node[arch lbl accent, below=3pt] at (H) {Η};
+
+  % --- Right: Hyperbola branch ΔΕΖ with exterior geometric center Θ ---
+  % Faithful to Heiberg III, p. 268: vertical transverse axis through Θ and Ε,
+  % horizontal conjugate line through Θ, downward-opening hyperbola ΔΕΖ below Θ.
+  \coordinate (Th) at (5.4, 2.45);
+  \coordinate (E)  at (5.4, 1.35);
+
+  % Exact hyperbola branch: (y_Th - y)^2 / a^2 - (x - x_Th)^2 / b^2 = 1
+  % with a = 1.1, b = 1.45, parameter x = x_Th + b*sinh(u), y = y_Th - a*cosh(u)
+  \fill[arch fill light]
+    plot[domain=-1.15:1.15, samples=60] ({5.4 + 1.45*sinh(\x)}, {2.45 - 1.1*cosh(\x)})
+    -- cycle;
+  \draw[arch main, domain=-1.15:1.15, samples=60]
+    plot ({5.4 + 1.45*sinh(\x)}, {2.45 - 1.1*cosh(\x)});
+
+  % Transverse and conjugate axes intersecting at exterior center Θ
+  \draw[arch aux] (5.4, 3.85) -- (5.4, -0.35);
+  \draw[arch aux] (3.25, 2.45) -- (7.55, 2.45);
+
+  \coordinate (D) at ({5.4 - 1.45*sinh(1.0)}, {2.45 - 1.1*cosh(1.0)});
+  \coordinate (Z) at ({5.4 + 1.45*sinh(1.0)}, {2.45 - 1.1*cosh(1.0)});
+
+  \node[arch pt accent] at (Th) {};
+  \node[arch pt]        at (E)  {};
+  \node[arch pt]        at (D)  {};
+  \node[arch pt]        at (Z)  {};
+
+  \node[arch lbl accent, above right=2pt] at (Th) {Θ};
+  \node[arch lbl, above left=2pt]         at (E)  {Ε};
+  \node[arch lbl, above left=2.5pt]       at (D)  {Δ};
+  \node[arch lbl, above right=2.5pt]      at (Z)  {Ζ};
+\end{tikzpicture}

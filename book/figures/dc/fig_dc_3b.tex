@@ -1,0 +1,59 @@
+% ============================================================================
+% fig_dc_3b.tex — Dimensio Circuli, Prop. 3, Part 2 (Heiberg I, p. 241)
+% Inscribed 96-gon lower bound: Semicircle on diameter AΓ (center E),
+% angle BAΓ = 30 deg, successive bisections AH (meeting BΓ at Z), AΘ, AK, AΛ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.08]
+  \def\R{3.2}
+  \coordinate (E) at (0,0);
+  \coordinate (G) at (-\R, 0);
+  \coordinate (A) at (\R, 0);
+
+  % Points on upper semicircle:
+  % Angle BAΓ = 30 deg => central angle ΓEB = 60 deg => B at 120 deg
+  % Angle HAΓ = 15 deg => central angle ΓEH = 30 deg => H at 150 deg
+  % Successive points Θ, K, Λ visually spaced for label clarity (as in Heiberg p. 241)
+  \coordinate (B) at (120:\R);
+  \coordinate (H) at (150:\R);
+  \coordinate (T) at (163:\R); % Θ
+  \coordinate (K) at (170.5:\R); % Κ
+  \coordinate (L) at (175.8:\R); % Λ
+
+  % Intersection Z of AH and BΓ
+  \path[name path=chordBG] (B) -- (G);
+  \path[name path=chordAH] (A) -- (H);
+  \path[name intersections={of=chordBG and chordAH, by=Z}];
+
+  % Semicircle and diameter AΓ
+  \draw[arch main] (A) arc (0:180:\R);
+  \draw[arch main] (G) -- (A);
+
+  % Chords from A and from Γ
+  \draw[arch main] (A) -- (B) -- (G);
+  \draw[arch aux]  (A) -- (H) -- (G);
+  \draw[arch aux]  (A) -- (T);
+  \draw[arch aux]  (A) -- (K);
+  \draw[arch accent] (A) -- (L);
+  \draw[arch accent, line width=1.2pt] (G) -- (L);
+
+  % Right-angle mark at H (∠AHΓ = 90 deg, Thales)
+  \path (H) -- ($(H)!0.2cm!(A)$) coordinate (rh1);
+  \path (H) -- ($(H)!0.2cm!(G)$) coordinate (rh2);
+  \draw[arch right angle] (rh1) -- ($(rh1)+(rh2)-(H)$) -- (rh2);
+
+  % Points
+  \foreach \pt in {E, G, A, B, H, T, K, L, Z} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Labels (exact Greek capitals matching Heiberg I, p. 241)
+  \node[arch lbl, below=2pt]        at (E) {Ε};
+  \node[arch lbl, below left=1pt]   at (G) {Γ};
+  \node[arch lbl, below right=1pt]  at (A) {Α};
+  \node[arch lbl, above left]       at (B) {Β};
+  \node[arch lbl, above left]       at (H) {Η};
+  \node[arch lbl, left=2pt]         at (T) {Θ};
+  \node[arch lbl, left=2pt]         at (K) {Κ};
+  \node[arch lbl accent, left=2pt]  at (L) {Λ};
+  \node[arch lbl, right=3pt, yshift=2pt] at (Z) {Ζ};
+\end{tikzpicture}

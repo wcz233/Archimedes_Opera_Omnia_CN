@@ -1,0 +1,216 @@
+% ============================================================================
+% 02_dimensio_circuli.tex
+% 第二编：《圆的度量》（Dimensio circuli / Κύκλου μέτρησις）全 3 题
+% 主底本：Heiberg Vol. I (1910), pp. 232-243
+% 重抄本校勘：Codex C (Arch68r-Arch69r), Netz & Wilson 2011 (CC BY 3.0)
+% 文风标准：现代学术书面语 + GB/T 15834-2011 + grc-to-zh-agent-qa-manual
+% ============================================================================
+
+\treatiseheader
+  {圆的度量}
+  {Ἀρχιμήδους Κύκλου Μέτρησις}
+  {Archimedis Dimensio Circuli}
+  {\textbf{收题范围：}全篇 3 道命题（完整译出）。\quad
+   \textbf{法理主底本：}Heiberg Vol.\,I (1910), pp.\,232--243。\quad
+   \textbf{重抄本校勘：}Codex~C（\palimpsestref{Arch68r--Arch69r}，Netz--Wilson 2011，CC BY 3.0）。\quad
+   \textbf{古注挂接：}欧托基乌斯《圆的度量注》（\eutociusref{Eut.DC.Pref}{总序与各题古注}）。}
+
+\section{命题一至命题三}
+
+% ----------------------------------------------------------------------------
+% 命题 1 (DC.1)
+% ----------------------------------------------------------------------------
+\begin{archprop}{DC.1}{I, 232.1--234.17}[Arch68r / 171v1]{命题一（圆等于以半径和周长为两直角边的直角三角形）}
+\leanref{Archimedes.DC.prop1}
+
+\protasis
+任何圆都等于这样一个直角三角形：圆的半径（自圆心引出的线段）等于该三角形夹直角的一条边，圆的周长等于它的底边（即另一条直角边——译者注）。\eutociusref{Eut.DC.1}{注命题一}
+
+\ekthesis
+设圆 \glet{ΑΒΓΔ} 与三角形 \glet{Ε} 具有上述关系。
+
+\diorismos
+我断言：这个圆等于三角形 \glet{Ε}。
+
+\archfigure{figures/dc/fig_dc_1}
+  {《圆的度量》命题一原图重建（据 Heiberg I, pp.\,232--233）：圆 \glet{ΑΒΓΔ}（圆心 \glet{Ν}）、内接与外切正方形及正八边形、垂线 \glet{ΝΞ}、切线 \glet{ΠΑΡ}，以及直角三角形 \glet{Ε}。}
+  {fig:dc1}
+
+\apodeixis
+\branchgt{设圆 \glet{ΑΒΓΔ} 大于三角形 \glet{Ε}}
+如果可能，设圆 \glet{ΑΒΓΔ} 大于三角形 \glet{Ε}。在圆内作内接正方形 \glet{ΑΓ}，并二等分各段圆弧\edadd{，依次连接各弦}，如此不断进行，直到剩下的各弓形之和小于圆超出三角形的差。于是，所得的内接直线形仍然大于三角形 \glet{Ε}。取圆心 \glet{Ν}，并\edadd{作}垂线 \glet{ΝΞ}（垂足 \glet{Ξ} 落在内接多边形的一边上——译者注）。那么 \glet{ΝΞ} 小于三角形 \glet{Ε} 的一条直角边（半径）；同时，这个内接直线形的周长也小于三角形的另一条直角边，因为它小于圆的周长（参见 \archref[《论球与圆柱》卷一前推论]{SC1.Cor0}）。由此可见，这个内接直线形小于三角形 \glet{Ε}，这是荒谬的。
+
+\branchlt{设圆 \glet{ΑΒΓΔ} 小于三角形 \glet{Ε}}
+再者，如果可能，设这个圆小于三角形 \glet{Ε}。绕圆作外切正方形，将各段圆弧二等分，并过各分点作圆的切线。于是角 \anglegrc{ΟΑΡ} 是直角；因此 \glet{ΟΡ} 大于 \glet{ΜΡ}，因为 \glet{ΡΜ} 等于 \glet{ΡΑ}。由此可知，三角形 \glet{ΡΟΠ} 大于曲边图形 \glet{ΟΖΑΜ} 的一半。如此不断进行，直到留下的与曲边角形 \glet{ΠΖΑ} 相似的各部分之和小于三角形 \glet{Ε} 超出圆 \glet{ΑΒΓΔ} 的差。那么所得的外切直线形仍然小于三角形 \glet{Ε}。这同样荒谬：因为这个外切直线形实际上大于三角形 \glet{Ε}——它的边心距 \glet{ΝΑ}（即圆半径）等于三角形的垂边（高），而它的周长大于三角形的底边（圆的周长，参见 \archref[《论球与圆柱》卷一命题一]{SC1.1}）。
+
+\symperasma
+因此，圆 \glet{ΑΒΓΔ} 等于三角形 \glet{Ε}。
+
+\palimpsestnote[Arch68r / 171v1, ll.\,1--11]{
+  Codex~C 现存《圆的度量》始于命题一第二归谬分支 \grc{[καὶ περιγεγράφθω] τὸ τ[ετ]ρ[ά]γ[ωνον]}（Heiberg I, 234.6），残存至 \grc{[ὑπερέχει τὸ Ε] το[ῦ ΑΒΓΔ] κύκλου}（234.13，其中第 9--11 行多处漫漶拟补）；其残缺字距与海伯格据抄本 A 所校 \grc{Π[ΖΑ τομεῖ]}（此处指切线与圆弧所围的曲边角形，而非圆心扇形）相合。
+}
+
+\begin{modernnote}[面积公式与穷竭法夹逼规格]
+  记半径为 $r$、圆周长为 $C$、圆面积为 $A_{\circ}$，则命题一断言
+  \[
+    A_{\circ} = \tfrac{1}{2} r C.
+  \]
+  证明采用标准的欧多克索斯–阿基米德穷竭法双重归谬：构造一列内接正 $2^k$-边形面积 $I_k = \tfrac{1}{2} h_k P_k$（其中边心距 $h_k = \glet{ΝΞ} < r$、周长 $P_k < C$，因此 $I_k < \tfrac{1}{2} r C$）与外切正 $2^k$-边形面积 $O_k = \tfrac{1}{2} r Q_k$（其中 $Q_k > C$，因此 $O_k > \tfrac{1}{2} r C$），并借助《几何原本》X.1 与 XII.2 证得 $A_{\circ} - I_k \to 0$ 及 $O_k - A_{\circ} \to 0$。
+\end{modernnote}
+
+\erratanote{
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{圆周长可直化假设}：正如欧托基乌斯在 \eutociusref{Eut.DC.1}{注命题一} 中所辨析，此处假定了“存在与圆周长相等的线段”；在第三阶段 Lean~4 形式化中，可将圆周长建模为内接/外切多边形周长集合的公共上/下确界（或实数测度模型中的 $2\pi r$）。
+    \item \textbf{原文极简略缩}：海伯格指出，传世本《圆的度量》行文异常简略（如省略“连接各弦”的步骤，且直接称外切曲边角形 \glet{ΠΖΑ} 为 \grc{τομεύς}“扇形”），带有明显的古代节录本特征；命题中隐含使用了《论球与圆柱》卷一的周长单调性（\archref{SC1.Cor0}、\archref{SC1.1}）及正多边形面积等于“半周长乘边心距”引理。
+  \end{enumerate}
+}
+
+\begin{formalcomment}
+  Lean 4 目标：在 `ArchimedeanMagnitude` 与 `ConvexEnclosure` 公理体系下，由 `SC1.Cor0`、`SC1.1` 及 `Euclid.X.1` 归谬证得 `circle_area_eq_right_triangle`。
+\end{formalcomment}
+\end{archprop}
+
+% ----------------------------------------------------------------------------
+% 命题 2 (DC.2)
+% ----------------------------------------------------------------------------
+\begin{archprop}{DC.2}{I, 234.18--236.6}[Arch68r / 171v2]{命题二（圆对直径上正方形之比近似为 11 对 14）}
+\leanref{Archimedes.DC.prop2}
+
+\protasis
+圆对以直径为边所作正方形之比，等于 11（\gnum{ια}）对 14（\gnum{ιδ}）之比。
+
+\ekthesis
+设有一个圆，它的直径为 \glet{ΑΒ}。
+
+\kataskeue
+绕这个圆作外切正方形 \glet{ΓΗ}，延长 \glet{ΓΔ} 使 \glet{ΔΕ} 为 \glet{ΓΔ} 的两倍，再延长使 \glet{ΕΖ} 为 \glet{ΓΔ} 的七分之一（并连接 \glet{ΑΔ}、\glet{ΑΕ}、\glet{ΑΖ}——译者注）。
+
+\archfigure{figures/dc/fig_dc_2}
+  {《圆的度量》命题二原图重建（据 Heiberg I, p.\,236）：直径 \glet{ΑΒ}、外切正方形 \glet{ΓΗ}、延长线 \glet{ΔΕ} $= 2\,\glet{ΓΔ}$ 及 \glet{ΕΖ} $= \tfrac{1}{7}\glet{ΓΔ}$。}
+  {fig:dc2}
+
+\apodeixis
+因为三角形 \glet{ΑΓΕ} 对三角形 \glet{ΑΓΔ} 之比等于 21（\gnum{κα}）对 7（\gnum{ζ}）之比，而三角形 \glet{ΑΓΔ} 对三角形 \glet{ΑΕΖ} 之比等于 7 对 1 之比，所以三角形 \glet{ΑΓΖ} 对三角形 \glet{ΑΓΔ} 之比等于 22（\gnum{κβ}）对 7（\gnum{ζ}）之比。但正方形 \glet{ΓΗ} 是三角形 \glet{ΑΓΔ} 的四倍，而三角形 \glet{ΑΓΔΖ}（即三角形 \glet{ΑΓΖ}——译者注）等于圆 \glet{ΑΒ}\eddel{，因为垂线 \glet{ΑΓ} 等于半径，而底边随后将证明大约是直径的三倍并多出七分之一（\grc{ζ′}）}。
+
+\symperasma
+因此，这个圆对正方形 \glet{ΓΗ} 之比，等于 11（\gnum{ια}）对 14（\gnum{ιδ}）之比。
+
+\palimpsestnote[Arch68r / 171v2, ll.\,1--9]{
+  Codex~C 完整保存本命题自 \grc{πρὸς ἕν, τὸ ΑΓΖ πρὸς τὸ ΑΓΔ} 至末尾的文句，并且同样载有海伯格加方括号的句子（\grc{ἐπεὶ ἡ μὲν ΑΓ κάθετος ... δειχθήσεται}）；其在第 2 行将属格 \grc{τοῦ ΑΓΔ} 写作 \grc{τὸ ΑΓΔ}，第 7 行将 \grc{τῷ ζ′} 写作 \grc{τοῦ Ζ}（与抄本 A 同），第 6 行 \grc{τριπλ[α]σίων} 末字母以常规缩写符省写；文末附图一（Figure 1）。
+}
+
+\begin{modernnote}[面积比 $\pi/4 \approx 11/14$ 的比例推导]
+  设直径 $d = \glet{ΑΒ} = \glet{ΓΔ}$，则高 $\glet{ΑΓ} = \tfrac{1}{2} d = r$，底边 $\glet{ΓΖ} = \glet{ΓΔ} + 2\glet{ΓΔ} + \tfrac{1}{7}\glet{ΓΔ} = \tfrac{22}{7} d$。由等高三角形面积比等于底边比（《几何原本》VI.1）：
+  \[
+    \frac{\triangle\glet{ΑΓΖ}}{\triangle\glet{ΑΓΔ}} = \frac{21 + 1}{7} = \frac{22}{7}, \qquad
+    \square\glet{ΓΗ} = 4\,\triangle\glet{ΑΓΔ} \implies
+    \frac{\triangle\glet{ΑΓΖ}}{\square\glet{ΓΗ}} = \frac{22}{28} = \frac{11}{14}.
+  \]
+  结合命题一（\archref{DC.1}）与近似值 $C \approx \tfrac{22}{7} d$，即可得到 $A_{\circ} : d^2 \approx 11 : 14$。
+\end{modernnote}
+
+\erratanote{
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{篇序倒置与严格不等号缺失}：命题二提前引用了命题三（\archref{DC.3}）才证明的 $\tfrac{22}{7}$ 界，而且命题三证明的是严格上界 $C < (3 + \tfrac{1}{7})d$ 而非精确等式，因此严格数学表述应为 $A_{\circ} : d^2 < 11 : 14$（结合下界则有 $\tfrac{223}{284} < A_{\circ}/d^2 < \tfrac{11}{14}$）。海伯格指出，传世本将命题二置于命题三之前，且略去“近似（\grc{ἔγγιστα}）”与不等号，显然是晚期抄本编次失序或节录所致。
+    \item \textbf{字母笔误}：抄本 A、B、C 在末句均写作“三角形 \glet{ΑΓΔΖ}”（多出一个 \glet{Δ} 字，指底边经过点 \glet{Δ} 的三角形 \glet{ΑΓΖ}）。
+  \end{enumerate}
+}
+
+\begin{formalcomment}
+  Lean 4 目标：将严格化版本形式化为 `circle_area_div_diam_sq_lt : circleArea r / (2*r)^2 < 11/14`（及对应下界 `223/284 < circleArea r / (2*r)^2`），并注明古本原文的近似性质。
+\end{formalcomment}
+\end{archprop}
+
+% ----------------------------------------------------------------------------
+% 命题 3 (DC.3)
+% ----------------------------------------------------------------------------
+\begin{archprop}{DC.3}{I, 236.7--242.21}[Arch68v--Arch69r / 171r1--171r2, 177r1, 172v1, 177r2]{命题三（圆周率的 96 边形上下界：\texorpdfstring{$3\frac{10}{71} < \pi < 3\frac{1}{7}$}{3 10/71 < π < 3 1/7}）}
+\leanref{Archimedes.DC.prop3}
+
+\protasis
+任何圆的周长都是其直径的三倍，并且所超出的部分小于直径的七分之一，而大于直径的七十一分之十。\eutociusref{Eut.DC.3}{注命题三与开方详算}
+
+% --- Part 1: Upper bound via circumscribed 96-gon ---
+\branchub{借外切正 96 边形证圆周小于直径的三又七分之一倍}
+
+\ekthesis
+设有一个圆，直径为 \glet{ΑΓ}，圆心为 \glet{Ε}，\glet{ΓΛΖ} 是圆的切线，且角 \anglegrc{ΖΕΓ} 等于一个直角的三分之一。
+
+\archfigure{figures/dc/fig_dc_3a}
+  {《圆的度量》命题三第一部分原图重建（据 Heiberg I, p.\,238）：圆心 \glet{Ε}、直径 \glet{ΑΓ}、切线 \glet{ΜΓΛΚΘΗΖ}，从 $\anglegrc{ΖΕΓ} = 30^\circ$ 四次二等分得到外切正 96 边形的半边 \glet{ΓΛ} 与全边 \glet{ΛΜ}（靠近 \glet{Γ} 的各小角依海伯格原图略作视觉展开，以便清晰辨认字母）。}
+  {fig:dc3a}
+
+\apodeixis
+于是，\glet{ΕΖ} 对 \glet{ΖΓ} 之比等于 306（\gnum{τϛ}）对 153（\gnum{ρνγ}）之比；而 \glet{ΕΓ} 对 \glet{ΓΖ} 之比\edadd{大于} 265（\gnum{σξε}）对 153（\gnum{ρνγ}）之比。
+
+\textbf{第一次二等分（正 6 边形 → 正 12 边形半边）：}现在用 \glet{ΕΗ} 二等分角 \anglegrc{ΖΕΓ}。那么 \glet{ΖΕ} 对 \glet{ΕΓ} 之比，等于 \glet{ΖΗ} 对 \glet{ΗΓ} 之比\eddel{，既按更比又按合比}；于是，两线段之和 \glet{ΖΕ} 与 \glet{ΕΓ} 对 \glet{ΖΓ} 之比，等于 \glet{ΕΓ} 对 \glet{ΓΗ} 之比。因此 \glet{ΓΕ} 对 \glet{ΓΗ} 之比大于 571（\gnum{φοα}）对 153（\gnum{ρνγ}）之比。从而，\glet{ΕΗ} 对 \glet{ΗΓ} 的\textbf{平方比}（\grc{δυνάμει}）\edadd{大于} 349\,450（\myriad{λδ}{,θυν}）对 23\,409（\myriad{β}{,γυθ}）之比；于是它们的\textbf{长度比}（\grc{μήκει}）\edadd{大于} $591\frac{1}{8}$（\gnum{φϟα}\,\grc{η′}）对 153（\gnum{ρνγ}）之比。
+
+\textbf{第二次二等分（正 24 边形半边）：}再用 \glet{ΕΘ} 二等分角 \anglegrc{ΗΕΓ}。同理，\glet{ΕΓ} 对 \glet{ΓΘ} 之比大于 $1162\frac{1}{8}$（\gnum{,αρξβ}\,\grc{η′}）对 153（\gnum{ρνγ}）之比；从而 \glet{ΘΕ} 对 \glet{ΘΓ} 之比大于 $1172\frac{1}{8}$（\gnum{,αροβ}\,\grc{η′}）对 153（\gnum{ρνγ}）之比。
+
+\textbf{第三次二等分（正 48 边形半边）：}再用 \glet{ΕΚ} 二等分角 \anglegrc{ΘΕΓ}。那么 \glet{ΕΓ} 对 \glet{ΓΚ} 之比大于 $2334\frac{1}{4}$（\gnum{,βτλδ}\,\grc{δ′}）对 153（\gnum{ρνγ}）之比；从而 \glet{ΕΚ} 对 \glet{ΓΚ} 之比大于 $2339\frac{1}{4}$（\gnum{,βτλθ}\,\grc{δ′}）对 153（\gnum{ρνγ}）之比。
+
+\textbf{第四次二等分（正 96 边形半边）：}再用 \glet{ΛΕ} 二等分角 \anglegrc{ΚΕΓ}。那么 \glet{ΕΓ} 对 \glet{ΛΓ} 的\eddel{长度}比大于 $4673\frac{1}{2}$（\gnum{,δχογ}\,\halfgrc）对 153（\gnum{ρνγ}）之比。
+
+因为角 \anglegrc{ΖΕΓ} 等于一个直角的三分之一，现在经过了四次二等分，所以角 \anglegrc{ΛΕΓ} 等于一个直角的四十八分之一（\grc{μη′}）。在点 \glet{Ε} 处作角 \anglegrc{ΓΕΜ} 等于角 \anglegrc{ΛΕΓ}，则角 \anglegrc{ΛΕΜ} 等于一个直角的二十四分之一（\grc{κδ′}）；于是，线段 \glet{ΛΜ} 就是这个圆外切正 96（\gnum{ϟϛ}）边形的一条边。
+
+既然已经证明 \glet{ΕΓ} 对 \glet{ΓΛ} 之比大于 $4673\frac{1}{2}$（\gnum{,δχογ}\,\halfgrc）对 153（\gnum{ρνγ}）之比，而 \glet{ΑΓ} 是 \glet{ΕΓ} 的两倍、\glet{ΛΜ} 是 \glet{ΓΛ} 的两倍，因此直径 \glet{ΑΓ} 对外切正 96 边形周长之比，大于 $4673\frac{1}{2}$（\gnum{,δχογ}\,\halfgrc）对 14\,688（\myriad{α}{,δχπη}）之比。然而 14\,688 是 $4673\frac{1}{2}$ 的三倍，还余 $667\frac{1}{2}$（\gnum{χξζ}\,\halfgrc），而 $667\frac{1}{2}$ 小于 $4673\frac{1}{2}$ 的七分之一。于是，外切正 96 边形的周长是直径的三倍，所超出的部分小于直径的七分之一（即小于直径的三又七分之一倍）；从而，圆的周长就更小于直径的三又七分之一倍。
+
+% --- Part 2: Lower bound via inscribed 96-gon ---
+\branchlb{借内接正 96 边形证圆周大于直径的三又七十一分之十倍}
+
+\ekthesis
+再设有一个圆，直径为 \glet{ΑΓ}，角 \anglegrc{ΒΑΓ} 等于一个直角的三分之一。
+
+\archfigure{figures/dc/fig_dc_3b}
+  {《圆的度量》命题三第二部分原图重建（据 Heiberg I, p.\,241）：直径 \glet{ΑΓ}（圆心 \glet{Ε}）的半圆、弦 \glet{ΑΒ}（$\anglegrc{ΒΑΓ} = 30^\circ$），四次角平分线 \glet{ΑΗ}、\glet{ΑΘ}、\glet{ΑΚ}、\glet{ΑΛ} 得到内接正 96 边形的一边 \glet{ΓΛ}。}
+  {fig:dc3b}
+
+\apodeixis
+于是，\glet{ΑΒ} 对 \glet{ΒΓ} 之比小于 1351（\gnum{,ατνα}）对 780（\gnum{ψπ}）之比\eddel{，而 \glet{ΑΓ} 对 \glet{ΓΒ} 之比等于 1560（\gnum{,αφξ}）对 780（\gnum{ψπ}）之比}。
+
+\textbf{第一次二等分（正 12 边形边）：}用 \glet{ΑΗ} 二等分角 \anglegrc{ΒΑΓ}（设 \glet{ΑΗ} 交 \glet{ΒΓ} 于 \glet{Ζ}——译者注）。因为角 \anglegrc{ΒΑΗ} 等于角 \anglegrc{ΗΓΒ}，又等于角 \anglegrc{ΗΑΓ}，所以角 \anglegrc{ΗΓΒ} 等于角 \anglegrc{ΗΑΓ}；并且两三角形共用直角 \anglegrc{ΑΗΓ}，因此第三个角 \anglegrc{ΗΖΓ} 也等于第三个角 \anglegrc{ΑΓΗ}。由此，三角形 \glet{ΑΗΓ} 与三角形 \glet{ΓΗΖ} 对应角相等（相似）；所以 \glet{ΑΗ} 对 \glet{ΗΓ} 之比，等于 \glet{ΓΗ} 对 \glet{ΗΖ} 之比，也等于 \glet{ΑΓ} 对 \glet{ΓΖ} 之比。但 \glet{ΑΓ} 对 \glet{ΓΖ} 之比，等于两线段之和 \glet{ΓΑ} 与 \glet{ΑΒ} 对 \glet{ΒΓ} 之比；因此 \glet{ΒΑ} 与 \glet{ΑΓ} 之和对 \glet{ΒΓ} 之比，等于 \glet{ΑΗ} 对 \glet{ΗΓ} 之比。由此可见，\glet{ΑΗ} 对 \glet{ΗΓ} 之比小于 2911（\gnum{,βϡια}）对 780（\gnum{ψπ}）之比，而 \glet{ΑΓ} 对 \glet{ΓΗ} 之比小于 $3013\frac{1}{2}\frac{1}{4}$（\gnum{,γιγ}\,\halfgrc\,\grc{δ′}，即 $3013\frac{3}{4}$）对 780（\gnum{ψπ}）之比。
+
+\textbf{第二次二等分（正 24 边形边）：}用 \glet{ΑΘ} 二等分角 \anglegrc{ΓΑΗ}。同理，\glet{ΑΘ} 对 \glet{ΘΓ} 之比小于 $5924\frac{1}{2}\frac{1}{4}$（\gnum{,εϡκδ}\,\halfgrc\,\grc{δ′}，即 $5924\frac{3}{4}$）对 780（\gnum{ψπ}）之比，也就是小于 1823（\gnum{,αωκγ}）对 240（\gnum{σμ}）之比——因为后一组的两项分别是前一组对应项的十三分之四（\grc{δ ιγ′}）。于是，\glet{ΑΓ} 对 \glet{ΓΘ} 之比小于 $1838\frac{9}{11}$（\gnum{,αωλη}\,\grc{θ ια′}）对 240（\gnum{σμ}）之比。
+
+\textbf{第三次二等分（正 48 边形边）：}再用 \glet{ΚΑ} 二等分角 \anglegrc{ΘΑΓ}。于是，\glet{ΑΚ} 对 \glet{ΚΓ} 之比小于 1007（\gnum{,αζ}）对 66（\gnum{ξϛ}）之比——因为后一组的两项分别是前一步两前项之和与后项（即 $3661\frac{9}{11}$ 与 $240$——译者注）的四十分之十一（\grc{ια μ′}）。于是，\glet{ΑΓ} 对 \glet{ΚΓ} 之比小于 $1009\frac{1}{6}$（\gnum{,αθ}\,\grc{ϛ′}）对 66（\gnum{ξϛ}）之比。
+
+\textbf{第四次二等分（正 96 边形边）：}再用 \glet{ΛΑ} 二等分角 \anglegrc{ΚΑΓ}。于是，\glet{ΑΛ} 对 \glet{ΛΓ} 之比小于 $2016\frac{1}{6}$（\gnum{,βιϛ}\,\grc{ϛ′}）对 66（\gnum{ξϛ}）之比，而 \glet{ΑΓ} 对 \glet{ΓΛ} 之比小于 $2017\frac{1}{4}$（\gnum{,βιζ}\,\grc{δ′}）对 66（\gnum{ξϛ}）之比。
+
+取反比（\grc{ἀνάπαλιν}）\edadd{，则 \glet{ΓΛ} 对 \glet{ΑΓ} 之比大于 66 对 $2017\frac{1}{4}$ 之比；而 \glet{ΓΛ} 是内接正 96 边形的一条边，因此}这个内接多边形的周长对直径之比，大于 6336（\gnum{,ϛτλϛ}）对 $2017\frac{1}{4}$（\gnum{,βιζ}\,\grc{δ′}）之比；而 6336 大于 $2017\frac{1}{4}$ 的三倍再加上它的七十一分之十（\grc{δέκα οα′}）。由此，圆内接正 96 边形的周长大于直径的三又七十一分之十倍；从而，圆的周长就更大于直径的三又七十一分之十倍。
+
+\symperasma
+因此，圆的周长是其直径的三倍，所超出的部分小于直径的七分之一，而大于直径的七十一分之十。
+
+\palimpsestnote[Arch68v--Arch69r / 171r1--171r2, 177r1, 172v1, 177r2]{
+  Codex~C 残存命题三第一部分自 \grc{[ἡ ΘΕ] ἄρα πρὸς ΘΓ μείζονα [λό]γον ἔχει} 至 \grc{ἡ ἄρα ὑπὸ ΛΕΜ [ὀρθῆ]ς [ἐστι ΚΔ]}（Heiberg I, 238.5--14；次栏 171r2 另存图二及第二部分首句 \grc{Ἔ[στ]ω κύ[κ]λ[ος]}），以及第二部分自 \grc{ΗΑΓ, καὶ ἡ ὑπὸ [ΗΓΒ]} 至篇末（240.17--242.21，文末附图三）。据 Netz--Wilson 2011 多光谱释读，Codex~C 留存若干典型抄写讹误（如 242.1 将 $3013\tfrac{1}{2}\tfrac{1}{4}$ 误抄为 \grc{ΓΙΓ Γ Δ}；242.3 将 $5924\tfrac{1}{2}\tfrac{1}{4}$ 误抄为 \grc{ΕΤΚΔ Ε Δ}；242.13 将 6336 误抄为 \grc{ϚΤΑ Ϛ}；242.14 将 $2017\tfrac{1}{4}$ 误抄为 \grc{ΖΙΖ Δ}），均可借助欧托基乌斯古注与算术逆推完全校正；同时 Codex~C 确证了 \grc{ΞϚ}（66）与 \grc{ϘϚγώνου}（96 边形）的古写法。
+}
+
+\begin{modernnote}[半角递推公式与有理平方根夹逼链（Lean 4 Level A 铁证规格）]
+  记 $\theta_k = \frac{\pi}{6 \cdot 2^k}$（$k = 0,1,2,3,4$，对应 $30^\circ, 15^\circ, 7.5^\circ, 3.75^\circ, 1.875^\circ$）。两段推导分别使用半角余切递推恒等式
+  \[
+    \cot\frac{\theta}{2} = \cot\theta + \csc\theta, \qquad \csc\frac{\theta}{2} = \sqrt{1 + \cot^2\frac{\theta}{2}}.
+  \]
+  \begin{itemize}[leftmargin=1.8em]
+    \item \textbf{上界链（外切正 $6\cdot 2^k$-边形）}：全程保持\textbf{严格下界} $a_k < \cot\theta_k$、$b_k < \csc\theta_k$（起步于 $\sqrt{3} > \tfrac{265}{153}$，因为 $265^2 = 70\,225 < 70\,227 = 3\cdot 153^2$），经四步得到 $\cot(1.875^\circ) > \tfrac{4673.5}{153}$，因此
+    \[
+      \pi < 96 \tan(1.875^\circ) < \frac{96 \times 153}{4673.5} = \frac{14\,688}{4673.5} = 3 + \frac{667.5}{4673.5} < 3 + \frac{1}{7} = \frac{22}{7}.
+    \]
+    \item \textbf{下界链（内接正 $6\cdot 2^k$-边形）}：全程保持\textbf{严格上界} $u_k > \cot\theta_k$、$v_k > \csc\theta_k$（起步于 $\sqrt{3} < \tfrac{1351}{780}$，因为 $1351^2 = 1\,825\,201 > 1\,825\,200 = 3\cdot 780^2$），并在第 2、3 步巧妙地乘以精确约简因子 $\tfrac{4}{13}$ 与 $\tfrac{11}{40}$ 以抑制分母膨胀，最终得到 $\csc(1.875^\circ) < \tfrac{2017.25}{66}$，因此
+    \[
+      \pi > 96 \sin(1.875^\circ) > \frac{96 \times 66}{2017.25} = \frac{6336}{2017.25} = 3 + \frac{284.25}{2017.25} > 3 + \frac{10}{71} = \frac{223}{71}.
+    \]
+  \end{itemize}
+  全部 9 组有理开方不等式在第三阶段 Lean~4（Level~A）中可由 \texttt{norm\_num} 与 \texttt{nlinarith} 零 \texttt{sorry} 机械核验。
+\end{modernnote}
+
+\erratanote{
+  \begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{传世本多处省略“大于”与“周长”}：例如 236.15 处传世本大多写作 \grc{λόγον ἔχει, ὃν}（仅抄本 A 作 \grc{ἢ ὃν}，B$^2$ 旁注补入 \textit{maiorem}），海伯格正文仍依抄本 B、G 及欧托基乌斯保留原式，238.1（\grc{δυνάμει λόγον ἔχει, ὃν}）与 238.2（\grc{μήκει ἄρα, ὃν}）同样省略了“大于（\grc{μείζονα}）”；此外，240.8 直接写作“外切多边形”而省略“周长”，242.17 直接写作“圆”而省略“周长”。
+    \item \textbf{隐含单调性前提}：最终由外切/内接正 96 边形周长过渡至圆周长，分别依赖《论球与圆柱》卷一命题一（\archref{SC1.1}）及卷一前推论（\archref{SC1.Cor0}）。
+  \end{enumerate}
+}
+
+\begin{formalcomment}
+  Lean 4 Level A 目标：`pi_gt_223_div_71` 与 `pi_lt_22_div_7`，直接复现阿基米德全部 9 步有理近似（含 $\tfrac{265}{153}, \tfrac{1351}{780}$ 及精确约简因子 $\tfrac{4}{13}, \tfrac{11}{40}$）。
+\end{formalcomment}
+\end{archprop}

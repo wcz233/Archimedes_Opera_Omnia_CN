@@ -1,0 +1,43 @@
+% ============================================================================
+% fig_cs_1.tex — De Conoidibus et Sphaeroidibus, Prop. 1 (Heiberg I, pp. 264-265)
+% Four proportional 6-term magnitude series:
+%   Top:    A,B,Γ,Δ,E,Z  and  H,Θ,I,K,Λ,M
+%   Bottom: N,Ξ,O,Π,P,Σ  and  T,Υ,Φ,X,Ψ,Ω
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % Top-left: A, B, Γ, Δ, E, Z
+  \foreach \x/\h/\lbl in {0.0/2.05/Α, 0.42/1.75/Β, 0.84/1.45/Γ, 1.26/1.18/Δ, 1.68/0.92/Ε, 2.10/0.68/Ζ} {
+    \draw[arch main] (\x, 0) -- (\x, \h);
+    \draw[arch main] (\x-0.06, 0) -- (\x+0.06, 0);
+    \draw[arch main] (\x-0.06, \h) -- (\x+0.06, \h);
+    \node[arch lbl, below=2pt] at (\x, 0) {\lbl};
+  }
+  % Top-right: H, Θ, I, K, Λ, M (proportionally scaled)
+  \begin{scope}[shift={(3.25, 0)}]
+    \foreach \x/\h/\lbl in {0.0/2.25/Η, 0.42/2.00/Θ, 0.84/1.76/Ι, 1.26/1.54/Κ, 1.68/1.34/Λ, 2.10/1.16/Μ} {
+      \draw[arch accent] (\x, 0) -- (\x, \h);
+      \draw[arch accent] (\x-0.06, 0) -- (\x+0.06, 0);
+      \draw[arch accent] (\x-0.06, \h) -- (\x+0.06, \h);
+      \node[arch lbl accent, below=2pt] at (\x, 0) {\lbl};
+    }
+  \end{scope}
+
+  % Bottom-left: N, Ξ, O, Π, P, Σ
+  \begin{scope}[shift={(0, -2.85)}]
+    \foreach \x/\h/\lbl in {0.0/1.90/Ν, 0.42/1.62/Ξ, 0.84/1.35/Ο, 1.26/1.10/Π, 1.68/0.86/Ρ, 2.10/0.64/Σ} {
+      \draw[arch main] (\x, 0) -- (\x, \h);
+      \draw[arch main] (\x-0.06, 0) -- (\x+0.06, 0);
+      \draw[arch main] (\x-0.06, \h) -- (\x+0.06, \h);
+      \node[arch lbl, below=2pt] at (\x, 0) {\lbl};
+    }
+  \end{scope}
+  % Bottom-right: T, Υ, Φ, X, Ψ, Ω
+  \begin{scope}[shift={(3.25, -2.85)}]
+    \foreach \x/\h/\lbl in {0.0/1.75/Τ, 0.42/1.56/Υ, 0.84/1.38/Φ, 1.26/1.20/Χ, 1.68/1.04/Ψ, 2.10/0.90/Ω} {
+      \draw[arch accent] (\x, 0) -- (\x, \h);
+      \draw[arch accent] (\x-0.06, 0) -- (\x+0.06, 0);
+      \draw[arch accent] (\x-0.06, \h) -- (\x+0.06, \h);
+      \node[arch lbl accent, below=2pt] at (\x, 0) {\lbl};
+    }
+  \end{scope}
+\end{tikzpicture}

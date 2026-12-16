@@ -1,0 +1,168 @@
+% ============================================================================
+% fig_mt_15.tex — Ad Eratosthenem Methodus, Prop. 15
+% Paired exhaustion step-figures (Heiberg II, p. 503 + Codex C Arch28v NW 2011):
+% Left: Semicircle ΕΖΗ with inscribed & circumscribed prism-base steps
+%       (division lines ΜΛ, ΠΡ, ΣΤ cutting arc ΕΖ at Ν, Ξ, Ο; single excess
+%       strip on ΚΜ highlighted).
+% Right: Auxiliary parabola ΕΖΗ inside rectangle ΔΗ with corresponding
+%        inscribed & circumscribed rectangle steps.
+% ============================================================================
+\begin{tikzpicture}[scale=1.00]
+  \def\R{2.4}
+  % 4 equal strips per half (step dy = 0.6): y = 0, ±0.6, ±1.2, ±1.8, ±2.4
+  % Semicircle x(y) = sqrt(2.4^2 - y^2):
+  %   y=0.0 -> 2.4000
+  %   y=0.6 -> 2.3238
+  %   y=1.2 -> 2.0785
+  %   y=1.8 -> 1.5875
+  %   y=2.4 -> 0.0000
+
+  % ==================== LEFT PANEL: Semicircle Prism-Stack Projections ====================
+  \coordinate (E) at (0.0, -\R);
+  \coordinate (K) at (0.0,  0.0);
+  \coordinate (H) at (0.0,  \R);
+  \coordinate (Z) at (\R,   0.0);
+
+  % Highlight telescoping excess strip adjacent to KZ (bottom half: y in [-0.6, 0])
+  \fill[arch fill accent] (0.0, -0.6) rectangle (2.4, 0.0);
+
+  % Inscribed rectangles (light slate fill) in both halves
+  % Bottom half (y in [-2.4, 0]): 3 non-zero inscribed strips
+  \fill[arch fill light] (0.0, -0.6) rectangle (2.3238,  0.0);
+  \fill[arch fill light] (0.0, -1.2) rectangle (2.0785, -0.6);
+  \fill[arch fill light] (0.0, -1.8) rectangle (1.5875, -1.2);
+  % Top half (y in [0, 2.4]): 3 non-zero inscribed strips
+  \fill[arch fill light] (0.0,  0.0) rectangle (2.3238,  0.6);
+  \fill[arch fill light] (0.0,  0.6) rectangle (2.0785,  1.2);
+  \fill[arch fill light] (0.0,  1.2) rectangle (1.5875,  1.8);
+
+  % Re-highlight excess difference between circumscribed and inscribed in strip 1 (bottom)
+  \fill[arch fill accent] (2.3238, -0.6) rectangle (2.4000, 0.0);
+  \fill[arch fill accent] (2.0785, -1.2) rectangle (2.3238, -0.6);
+  \fill[arch fill accent] (1.5875, -1.8) rectangle (2.0785, -1.2);
+  \fill[arch fill accent] (0.0000, -2.4) rectangle (1.5875, -1.8);
+
+  % Outer reference rectangle ΔΗ (width R, height 2R)
+  \draw[arch thin] (0.0, -\R) rectangle (\R, \R);
+
+  % Inscribed rectangle outlines (aux)
+  \draw[arch aux] (0.0, -0.6) rectangle (2.3238,  0.0);
+  \draw[arch aux] (0.0, -1.2) rectangle (2.0785, -0.6);
+  \draw[arch aux] (0.0, -1.8) rectangle (1.5875, -1.2);
+  \draw[arch aux] (0.0,  0.0) rectangle (2.3238,  0.6);
+  \draw[arch aux] (0.0,  0.6) rectangle (2.0785,  1.2);
+  \draw[arch aux] (0.0,  1.2) rectangle (1.5875,  1.8);
+
+  % Circumscribed step outlines (accent)
+  \draw[arch accent, line width=0.8pt]
+    (0.0, 2.4) -- (1.5875, 2.4) -- (1.5875, 1.8) -- (2.0785, 1.8) -- (2.0785, 1.2)
+    -- (2.3238, 1.2) -- (2.3238, 0.6) -- (2.4000, 0.6) -- (2.4000, -0.6)
+    -- (2.3238, -0.6) -- (2.3238, -1.2) -- (2.0785, -1.2) -- (2.0785, -1.8)
+    -- (1.5875, -1.8) -- (1.5875, -2.4) -- (0.0, -2.4);
+
+  % Diameter ΕΗ, axis ΚΖ, and semicircle ΕΖΗ
+  \draw[arch main] (E) -- (H);
+  \draw[arch aux]  (K) -- (Z);
+  \draw[arch main, line width=1.05pt] (E) arc[start angle=-90, end angle=90, radius=\R];
+
+  % Codex C Arch28v recovered points on lower quadrant ΕΖ:
+  % M(0,-0.6), Π(0,-1.2), Σ(0,-1.8) on ΚΕ; arc cuts Ν, Ξ, Ο; right side Λ, Ρ, Τ
+  \coordinate (M)  at (0.0, -0.6);
+  \coordinate (Pi) at (0.0, -1.2);
+  \coordinate (Si) at (0.0, -1.8);
+  \coordinate (N)  at (2.3238, -0.6);
+  \coordinate (Xi) at (2.0785, -1.2);
+  \coordinate (O)  at (1.5875, -1.8);
+  \coordinate (La) at (\R, -0.6);
+  \coordinate (Rh) at (\R, -1.2);
+  \coordinate (Ta) at (\R, -1.8);
+
+  \foreach \pt in {E, K, H, Z, M, Pi, Si, N, Xi, O, La} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  \node[arch lbl, left=2pt]        at (E)  {Ε};
+  \node[arch lbl, left=2pt]        at (K)  {Κ};
+  \node[arch lbl, left=2pt]        at (H)  {Η};
+  \node[arch lbl, right=2pt]       at (Z)  {Ζ};
+  \node[arch lbl, left=2pt]        at (M)  {Μ};
+  \node[arch lbl, left=2pt]        at (Pi) {Π};
+  \node[arch lbl, left=2pt]        at (Si) {Σ};
+  \node[arch lbl, right=2pt]       at (La) {Λ};
+  \node[arch lbl accent, above left=1pt]   at (N)  {Ν};
+  \node[arch lbl accent, above left=1pt]   at (Xi) {Ξ};
+  \node[arch lbl accent, above left=1pt]   at (O)  {Ο};
+
+  \node[font=\scriptsize, text=archMuted] at (1.2, -2.95)
+    {（一）柱蹄内接与外切棱柱叠层};
+
+  % ==================== RIGHT PANEL: Parabola Rectangle-Stack ====================
+  \begin{scope}[shift={(6.1, 0.0)}]
+    % Parabola x(y) = R - y^2/R = 2.4 - y^2/2.4:
+    %   y=0.0 -> 2.4000
+    %   y=0.6 -> 2.2500
+    %   y=1.2 -> 1.8000
+    %   y=1.8 -> 1.0500
+    %   y=2.4 -> 0.0000
+    \coordinate (pE) at (0.0, -\R);
+    \coordinate (pK) at (0.0,  0.0);
+    \coordinate (pH) at (0.0,  \R);
+    \coordinate (pZ) at (\R,   0.0);
+    \coordinate (pD) at (\R,  -\R);
+    \coordinate (pG) at (\R,   \R);
+
+    % Inscribed rectangles in parabolic segment
+    \fill[arch fill light] (0.0, -0.6) rectangle (2.25,  0.0);
+    \fill[arch fill light] (0.0, -1.2) rectangle (1.80, -0.6);
+    \fill[arch fill light] (0.0, -1.8) rectangle (1.05, -1.2);
+    \fill[arch fill light] (0.0,  0.0) rectangle (2.25,  0.6);
+    \fill[arch fill light] (0.0,  0.6) rectangle (1.80,  1.2);
+    \fill[arch fill light] (0.0,  1.2) rectangle (1.05,  1.8);
+
+    % Excess difference in lower half (telescopes to single strip on KZ!)
+    \fill[arch fill accent] (2.25, -0.6) rectangle (2.40,  0.0);
+    \fill[arch fill accent] (1.80, -1.2) rectangle (2.25, -0.6);
+    \fill[arch fill accent] (1.05, -1.8) rectangle (1.80, -1.2);
+    \fill[arch fill accent] (0.00, -2.4) rectangle (1.05, -1.8);
+
+    % Outer rectangle ΔΗ
+    \draw[arch main] (pE) rectangle (pG);
+
+    % Horizontal grid lines of rectangle ΔΗ
+    \foreach \yy in {-1.8, -1.2, -0.6, 0.0, 0.6, 1.2, 1.8} {
+      \draw[arch thin] (0.0, \yy) -- (\R, \yy);
+    }
+
+    % Inscribed rectangle vertical steps
+    \draw[arch aux] (2.25, -0.6) -- (2.25,  0.6);
+    \draw[arch aux] (1.80, -1.2) -- (1.80, -0.6);
+    \draw[arch aux] (1.80,  0.6) -- (1.80,  1.2);
+    \draw[arch aux] (1.05, -1.8) -- (1.05, -1.2);
+    \draw[arch aux] (1.05,  1.2) -- (1.05,  1.8);
+
+    % Circumscribed step outlines (accent)
+    \draw[arch accent, line width=0.8pt]
+      (0.0, 2.4) -- (1.05, 2.4) -- (1.05, 1.8) -- (1.80, 1.8) -- (1.80, 1.2)
+      -- (2.25, 1.2) -- (2.25, 0.6) -- (2.40, 0.6) -- (2.40, -0.6)
+      -- (2.25, -0.6) -- (2.25, -1.2) -- (1.80, -1.2) -- (1.80, -1.8)
+      -- (1.05, -1.8) -- (1.05, -2.4) -- (0.0, -2.4);
+
+    % Auxiliary parabola ΕΖΗ
+    \draw[arch main, line width=1.05pt]
+      plot[domain=-\R:\R, samples=70] ({\R - (\x*\x)/\R}, \x);
+
+    \foreach \pt in {pE, pK, pH, pZ, pD, pG} {
+      \node[arch pt] at (\pt) {};
+    }
+
+    \node[arch lbl, left=2pt]        at (pE) {Ε};
+    \node[arch lbl, left=2pt]        at (pK) {Κ};
+    \node[arch lbl, left=2pt]        at (pH) {Η};
+    \node[arch lbl, right=2pt]       at (pZ) {Ζ};
+    \node[arch lbl, below right=1pt] at (pD) {Δ};
+    \node[arch lbl, above right=1pt] at (pG) {Γ};
+
+    \node[font=\scriptsize, text=archMuted] at (1.2, -2.95)
+      {（二）矩形 \glet{ΔΗ} 与辅助抛物线矩形叠层};
+  \end{scope}
+\end{tikzpicture}

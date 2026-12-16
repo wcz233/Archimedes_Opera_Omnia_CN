@@ -1,0 +1,63 @@
+% ============================================================================
+% fig_qp_24.tex — Quadratura Parabolae, Prop. 24 (Heiberg II, pp. 312–313)
+% Left: Parabolic segment AΔBEΓ with inscribed main triangle ABΓ and secondary
+%       triangles AΔB, BEΓ;
+% Right: Target area K (= 4/3 ΔABΓ) above geometric progression areas Z, H, Θ, I.
+% ============================================================================
+\begin{tikzpicture}[scale=0.92]
+  % --- Left: Parabolic segment AΔBEΓ (symmetric layout matching Heiberg II, p. 312) ---
+  \begin{scope}[shift={(-2.45, -0.95)}]
+    \def\a{2.10}
+    \def\h{2.30}
+
+    \coordinate (A) at (-\a, 0);
+    \coordinate (G) at ( \a, 0);
+    \coordinate (B) at (  0, \h);
+    \coordinate (D) at (-0.5*\a, 0.75*\h);
+    \coordinate (E) at ( 0.5*\a, 0.75*\h);
+
+    \fill[arch fill light]  (A) -- (B) -- (G) -- cycle;
+    \fill[arch fill accent] (A) -- (D) -- (B) -- cycle;
+    \fill[arch fill accent] (B) -- (E) -- (G) -- cycle;
+
+    \draw[arch main, domain=-\a:\a, samples=60] plot (\x, {\h*(1 - (\x/\a)^2)});
+    \draw[arch main]   (A) -- (G);
+    \draw[arch main]   (A) -- (B) -- (G);
+    \draw[arch aux]    (0, 0) -- (B);
+    \draw[arch accent] (A) -- (D) -- (B) -- (E) -- (G);
+
+    \foreach \pt in {A, G, B, D, E} \node[arch pt] at (\pt) {};
+    \node[arch lbl, below left=1pt]   at (A) {Α};
+    \node[arch lbl, below right=1pt]  at (G) {Γ};
+    \node[arch lbl, above=2pt]        at (B) {Β};
+    \node[arch lbl accent, above left=1pt]  at (D) {Δ};
+    \node[arch lbl accent, above right=1pt] at (E) {Ε};
+  \end{scope}
+
+  % --- Right: Target area K (= 4/3 Z) above Z, H, Θ, I (matching Heiberg II, p. 313) ---
+  \begin{scope}[shift={(0.55, -0.95)}]
+    % K = 4/3 * Z
+    \fill[arch fill accent] (0.00, 1.48) rectangle (3.85, 2.38);
+    \draw[arch accent]      (0.00, 1.48) rectangle (3.85, 2.38);
+    \node[arch lbl accent] at (1.925, 1.93) {Κ};
+
+    % Z below left
+    \fill[arch fill light] (0.00, 0.00) rectangle (2.35, 1.25);
+    \draw[arch main]       (0.00, 0.00) rectangle (2.35, 1.25);
+    \node[arch lbl] at (1.175, 0.625) {Ζ};
+
+    % H below right top
+    \fill[arch fill light] (2.60, 0.70) rectangle (3.85, 1.25);
+    \draw[arch main]       (2.60, 0.70) rectangle (3.85, 1.25);
+    \node[arch lbl] at (3.225, 0.975) {Η};
+
+    % Θ and I below H
+    \fill[arch fill light] (2.60, 0.00) rectangle (3.22, 0.52);
+    \draw[arch main]       (2.60, 0.00) rectangle (3.22, 0.52);
+    \node[arch lbl] at (2.91, 0.26) {Θ};
+
+    \fill[arch fill light] (3.40, 0.00) rectangle (3.85, 0.42);
+    \draw[arch main]       (3.40, 0.00) rectangle (3.85, 0.42);
+    \node[arch lbl] at (3.625, 0.21) {Ι};
+  \end{scope}
+\end{tikzpicture}

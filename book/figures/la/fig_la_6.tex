@@ -1,0 +1,85 @@
+% ============================================================================
+% fig_la_6.tex — Liber Assumptorum, Prop. 6 (Heiberg II, p. 516)
+% Circle inscribed in the Arbelos with AD : DC = 3 : 2 (sesquialtera),
+% proving AC : EF = 19 : 6 (AO : OP : PC = 9 : 6 : 4).
+% Exact rational coordinates (unit = 0.4 cm, scaled by 1.24):
+%   A=(0,0), O=(3.6,0), D=(4.56,0), P=(6.0,0), C=(7.6,0)
+%   Inscribed circle center (4.8, 2.4), radius rho = 1.2 (EF = 2.4).
+% ============================================================================
+\begin{tikzpicture}[scale=1.24]
+  \def\R{3.80}
+  \def\rOne{2.28}
+  \def\rTwo{1.52}
+  \def\rho{1.20}
+
+  \coordinate (A)  at (0, 0);
+  \coordinate (O)  at (3.60, 0);
+  \coordinate (D)  at (4.56, 0);
+  \coordinate (P)  at (6.00, 0);
+  \coordinate (C)  at (7.60, 0);
+
+  \coordinate (Oc) at (4.80, 2.40);
+  \coordinate (E)  at (3.60, 2.40);
+  \coordinate (F)  at (6.00, 2.40);
+
+  % Exact rational tangency & intersection coordinates
+  \coordinate (B)  at ({68.4/13}, {45.6/13});     % (5.2615, 3.5077)
+  \coordinate (G)  at ({114/29},  {45.6/29});     % (3.9310, 1.5724)
+  \coordinate (H)  at ({91.2/17}, {22.8/17});     % (5.3647, 1.3412)
+  \coordinate (I)  at ({41.04/13},{27.36/13});    % (3.1569, 2.1046)
+  \coordinate (L)  at ({86.64/13},{18.24/13});    % (6.6646, 1.4031)
+  \coordinate (M)  at (3.60, 1.44);
+  \coordinate (N)  at (6.00, 0.96);
+
+  % Shade inscribed circle lightly
+  \fill[arch fill accent, fill opacity=0.6] (Oc) circle (\rho);
+
+  % Three semicircles and diameter AC
+  \draw[arch main] (A) arc (180:0:\R);
+  \draw[arch main] (A) arc (180:0:\rOne);
+  \draw[arch main] (D) arc (180:0:\rTwo);
+  \draw[arch main] (A) -- (C);
+
+  % Inscribed circle and horizontal diameter EF
+  \draw[arch accent] (Oc) circle (\rho);
+  \draw[arch accent, line width=0.75pt] (E) -- (F);
+
+  % Collinear chords and orthocenter altitudes
+  \draw[arch aux] (A) -- (B);  % passes through I, E
+  \draw[arch aux] (C) -- (B);  % passes through L, F
+  \draw[arch aux] (A) -- (F);  % passes through M, G
+  \draw[arch aux] (C) -- (E);  % passes through N, H
+  \draw[arch aux] (D) -- (E);  % passes through G
+  \draw[arch aux] (D) -- (F);  % passes through H
+  \draw[arch aux] (D) -- (I);  % passes through M
+  \draw[arch aux] (D) -- (L);  % passes through N
+
+  % Vertical perpendiculars EMO and FNP
+  \draw[arch aux] (E) -- (O);
+  \draw[arch aux] (F) -- (P);
+
+  % Right-angle marks at O and P
+  \draw[arch right angle] ($(O)+(0,0.16)$) -- ($(O)+(-0.16,0.16)$) -- ($(O)+(-0.16,0)$);
+  \draw[arch right angle] ($(P)+(0,0.16)$) -- ($(P)+(0.16,0.16)$) -- ($(P)+(0.16,0)$);
+
+  % Points
+  \foreach \pt in {A, B, C, D, E, F, G, H, I, L, M, N, O, P} {
+    \node[arch pt] at (\pt) {};
+  }
+
+  % Exact Heiberg II, p. 516 Latin labels (spaced cleanly with zero overlap)
+  \node[font=\small, text=archInk, below left=1pt]          at (A) {$\mathrm{A}$};
+  \node[font=\small, text=archInk, below=2pt]               at (O) {$\mathrm{O}$};
+  \node[font=\small, text=archInk, below=2pt]               at (D) {$\mathrm{D}$};
+  \node[font=\small, text=archInk, below=2pt]               at (P) {$\mathrm{P}$};
+  \node[font=\small, text=archInk, below right=1pt]         at (C) {$\mathrm{C}$};
+  \node[font=\small, text=archInk, above right=1pt]         at (B) {$\mathrm{B}$};
+  \node[font=\small, text=archCrimson, above left=1.5pt]    at (E) {$\mathrm{E}$};
+  \node[font=\small, text=archCrimson, above right=1.5pt]   at (F) {$\mathrm{F}$};
+  \node[font=\small, text=archInk, above left=1pt]          at (I) {$\mathrm{I}$};
+  \node[font=\small, text=archInk, above right=1pt]         at (L) {$\mathrm{L}$};
+  \node[font=\small, text=archInk, above right=0.5pt, xshift=1pt] at (G) {$\mathrm{G}$};
+  \node[font=\small, text=archInk, above=3pt, xshift=-1.5pt] at (H) {$\mathrm{H}$};
+  \node[font=\small, text=archInk, below left=1pt]          at (M) {$\mathrm{M}$};
+  \node[font=\small, text=archInk, below right=1.5pt, xshift=0.5pt] at (N) {$\mathrm{N}$};
+\end{tikzpicture}

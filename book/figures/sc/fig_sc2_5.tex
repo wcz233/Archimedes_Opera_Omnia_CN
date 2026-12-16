@@ -1,0 +1,120 @@
+% ============================================================================
+% fig_sc2_5.tex — De Sphaera et Cylindro II, Prop. 5 (Heiberg I, p. 197)
+% Faithful reproduction of Heiberg's layout with exact volume & similarity ratios:
+%   - Far left: vertical auxiliary segments ϛ (second mean proportional) and Δ
+%   - Lower-left: Sphere/circle EHZO (center Σ, diameter HO, chord EZ at Φ, cone ΩEZ)
+%   - Upper-middle: Sought sphere/circle ΘΞKΛ (center P, inverted diameter ΞΛ,
+%                   chord KΘ at Y, cone ΨΘK similar to ΩEZ and equal to XAB)
+%   - Lower-right: Sphere/circle ANBΓ (center Π, diameter ΓN, chord AB at T, cone XAB)
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  % --- Far left: Auxiliary segments ϛ (3.335) and Δ (4.530) ---
+  \coordinate (Sbot) at (-4.80, -1.55);
+  \coordinate (Stop) at (-4.80,  1.785);
+  \coordinate (Dbot) at (-4.30, -1.55);
+  \coordinate (Dtop) at (-4.30,  2.98);
+  \draw[arch main] (Sbot) -- (Stop);
+  \draw[arch accent] (Dbot) -- (Dtop);
+  \foreach \p in {Sbot, Stop, Dbot, Dtop} \draw[arch thin] (\p) ++(-0.06,0) -- ++(0.12,0);
+  \node[arch lbl, below=2pt]        at (Sbot) {ϛ};
+  \node[arch lbl accent, below=2pt] at (Dbot) {Δ};
+
+  % --- Lower-left: Given similarity segment EHZ (R3 = 0.95, half-angle 75°) ---
+  \begin{scope}[shift={(-2.65, -0.58)}]
+    \def\rC{0.95}
+    \pgfmathsetmacro{\yF}{\rC * cos(75)}
+    \pgfmathsetmacro{\xE}{\rC * sin(75)}
+    \pgfmathsetmacro{\yOm}{\yF + 1.3300 * \rC}
+
+    \coordinate (Sg) at (0, 0);
+    \coordinate (H)  at (0,  \rC);
+    \coordinate (O)  at (0, -\rC);
+    \coordinate (Ph) at (0,  \yF);
+    \coordinate (E)  at (-\xE, \yF);
+    \coordinate (Z)  at ( \xE, \yF);
+    \coordinate (Om) at (0,  \yOm);
+
+    \fill[arch fill light] (Z) arc (15:165:\rC) -- cycle;
+    \draw[arch main] (Sg) circle (\rC);
+    \draw[arch main] (O) -- (Om);
+    \draw[arch main] (E) -- (Z);
+    \draw[arch main] (Om) -- (E);
+    \draw[arch main] (Om) -- (Z);
+    \draw[arch thin] (Sg) ++(-0.08, 0) -- ++(0.16, 0);
+
+    \foreach \pt in {Sg, H, O, Ph, E, Z, Om} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]       at (Om) {Ω};
+    \node[arch lbl, below left=0.5pt] at (H)  {Η};
+    \node[arch lbl, left=2pt]        at (E)  {Ε};
+    \node[arch lbl, right=2pt]       at (Z)  {Ζ};
+    \node[arch lbl, below left=1pt]  at (Ph) {Φ};
+    \node[arch lbl, right=2pt]       at (Sg) {Σ};
+    \node[arch lbl, below=2pt]       at (O)  {Ο};
+  \end{scope}
+
+  % --- Upper-middle: Sought segment ΘKΛ (R2 = 1.271, inverted, half-angle 75°) ---
+  \begin{scope}[shift={(0.05, 1.55)}]
+    \def\rB{1.271}
+    \pgfmathsetmacro{\yU}{-\rB * cos(75)}
+    \pgfmathsetmacro{\xK}{\rB * sin(75)}
+    \pgfmathsetmacro{\yPs}{\yU - 1.3300 * \rB}
+
+    \coordinate (R)  at (0, 0);
+    \coordinate (Xi) at (0,  \rB);
+    \coordinate (Lm) at (0, -\rB);
+    \coordinate (Up) at (0,  \yU);
+    \coordinate (Kp) at (-\xK, \yU);
+    \coordinate (Th) at ( \xK, \yU);
+    \coordinate (Ps) at (0,  \yPs);
+
+    \fill[arch fill accent] (Kp) arc (195:345:\rB) -- cycle;
+    \draw[arch accent] (R) circle (\rB);
+    \draw[arch main]   (Xi) -- (Ps);
+    \draw[arch accent] (Kp) -- (Th);
+    \draw[arch accent] (Ps) -- (Kp);
+    \draw[arch accent] (Ps) -- (Th);
+    \draw[arch thin]   (R) ++(-0.08, 0) -- ++(0.16, 0);
+
+    \foreach \pt in {R, Xi, Lm, Up, Kp, Th, Ps} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Xi) {Ξ};
+    \node[arch lbl, above left=1pt]   at (R)  {Ρ};
+    \node[arch lbl, below right=1pt]  at (Up) {Υ};
+    \node[arch lbl, left=2pt]         at (Kp) {Κ};
+    \node[arch lbl, right=2pt]        at (Th) {Θ};
+    \node[arch lbl, above right=0.5pt] at (Lm) {Λ};
+    \node[arch lbl accent, below=2pt] at (Ps) {Ψ};
+  \end{scope}
+
+  % --- Lower-right: Given equal-volume segment ABΓ (R1 = 0.95, major segment) ---
+  \begin{scope}[shift={(2.65, -0.58)}]
+    \def\rA{0.95}
+    \pgfmathsetmacro{\yT}{-\rA * cos(72)}
+    \pgfmathsetmacro{\xA}{\rA * sin(72)}
+    \pgfmathsetmacro{\yCh}{\yT + 3.283 * \rA}
+
+    \coordinate (Pi) at (0, 0);
+    \coordinate (Gm) at (0,  \rA);
+    \coordinate (Nu) at (0, -\rA);
+    \coordinate (Ta) at (0,  \yT);
+    \coordinate (Al) at (-\xA, \yT);
+    \coordinate (Be) at ( \xA, \yT);
+    \coordinate (Ch) at (0,  \yCh);
+
+    \fill[arch fill light] (Be) arc (-18:198:\rA) -- cycle;
+    \draw[arch main] (Pi) circle (\rA);
+    \draw[arch main] (Nu) -- (Ch);
+    \draw[arch main] (Al) -- (Be);
+    \draw[arch main] (Ch) -- (Al);
+    \draw[arch main] (Ch) -- (Be);
+    \draw[arch thin] (Pi) ++(-0.08, 0) -- ++(0.16, 0);
+
+    \foreach \pt in {Pi, Gm, Nu, Ta, Al, Be, Ch} \node[arch pt] at (\pt) {};
+    \node[arch lbl, above=2pt]        at (Ch) {Χ};
+    \node[arch lbl, above right=0.5pt] at (Gm) {Γ};
+    \node[arch lbl, right=2pt]        at (Pi) {Π};
+    \node[arch lbl, below right=1pt]  at (Ta) {Τ};
+    \node[arch lbl, left=2pt]         at (Al) {Α};
+    \node[arch lbl, right=2pt]        at (Be) {Β};
+    \node[arch lbl, below=2pt]        at (Nu) {Ν};
+  \end{scope}
+\end{tikzpicture}

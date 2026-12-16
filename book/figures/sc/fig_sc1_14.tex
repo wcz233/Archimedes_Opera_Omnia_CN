@@ -1,0 +1,31 @@
+% ============================================================================
+% fig_sc1_14.tex — De Sphaera et Cylindro I, Prop. 14 (Heiberg I, p. 63)
+% Exact Heiberg layout & Greek lettering:
+% Circle A (base radius Γ), Circle B (radius E = mean proportional of Γ and Δ),
+% and vertical segments Γ < E < Δ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  % Circle A (radius 0.65)
+  \coordinate (cA) at (0, 2.35);
+  \draw[arch main] (cA) circle (0.65);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cA) {Α};
+
+  % Vertical segments Γ (= 0.85), E (= 1.25), Δ (= 1.84)
+  \coordinate (Gt) at (-0.50, 1.15); \coordinate (Gb) at (-0.50, 0.30);
+  \coordinate (Et) at ( 0.00, 1.15); \coordinate (Eb) at ( 0.00, -0.10);
+  \coordinate (Dt) at ( 0.50, 1.15); \coordinate (Db) at ( 0.50, -0.69);
+
+  \draw[arch main]   (Gt) -- (Gb);
+  \draw[arch accent] (Et) -- (Eb);
+  \draw[arch main]   (Dt) -- (Db);
+  \foreach \pt in {Gt, Gb, Et, Eb, Dt, Db} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, below=2pt]        at (Gb) {Γ};
+  \node[arch lbl accent, below=2pt] at (Eb) {Ε};
+  \node[arch lbl, below=2pt]        at (Db) {Δ};
+
+  % Circle B (radius 1.15) to the right
+  \coordinate (cB) at (2.45, 0.45);
+  \draw[arch main] (cB) circle (1.15);
+  \node[arch lbl, font=\normalsize\bfseries\greekfont] at (cB) {Β};
+\end{tikzpicture}

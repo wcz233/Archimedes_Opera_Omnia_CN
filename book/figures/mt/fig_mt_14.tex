@@ -1,0 +1,161 @@
+% ============================================================================
+% fig_mt_14.tex — Ad Eratosthenem Methodus, Prop. 14
+% Left: Base square ΑΒΓΔ, inscribed circle ΕΖΗΘ (center Κ), auxiliary parabola
+%       ΕΖΗ (vertex Ζ, axis/latus rectum ΖΚ), arbitrary parallel line ΜΝ
+%       following Codex C / Netz-Wilson 2011 authentic lettering:
+%       Ν on ΕΗ, Λ on parabola, Σ on semicircle, Μ on ΓΔ (ΜΝ·ΝΛ = ΝΣ^2).
+% Right: 3D schematic of the quarter-prism over ΔΗ, the cylindrical hoof inside,
+%        and the two similar right-angled triangular slices on ΝΜ and ΝΣ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.00]
+  % ==================== LEFT PANEL: Base & Auxiliary Parabola ====================
+  \def\R{2.25}
+  % Choose y = 1.45:
+  % x_La = R - y^2/R = 2.25 - 2.1025/2.25 = 1.3156
+  % x_Si = sqrt(R^2 - y^2) = sqrt(5.0625 - 2.1025) = sqrt(2.96) = 1.7205
+  \def\yslice{1.45}
+  \def\xLa{1.3156}
+  \def\xSi{1.7205}
+
+  \coordinate (A)  at (-\R, -\R); % Α
+  \coordinate (B)  at (-\R,  \R); % Β
+  \coordinate (G)  at ( \R,  \R); % Γ
+  \coordinate (D)  at ( \R, -\R); % Δ
+
+  \coordinate (K)  at ( 0.0,  0.0); % Κ
+  \coordinate (E)  at ( 0.0, -\R);  % Ε
+  \coordinate (Z)  at ( \R,   0.0); % Ζ
+  \coordinate (H)  at ( 0.0,  \R);  % Η
+  \coordinate (Th) at (-\R,   0.0); % Θ
+
+  \coordinate (N)  at ( 0.0,  \yslice); % Ν (on ΕΗ)
+  \coordinate (La) at (\xLa,  \yslice); % Λ (on parabola)
+  \coordinate (Si) at (\xSi,  \yslice); % Σ (on semicircle)
+  \coordinate (M)  at ( \R,   \yslice); % Μ (on ΓΔ)
+
+  % Light fill of parabolic segment ΕΖΗ
+  \fill[arch fill accent]
+    (E) -- plot[domain=-\R:\R, samples=60] ({\R - (\x*\x)/\R}, \x) -- (H) -- cycle;
+
+  % Square ΑΒΓΔ and inscribed circle ΕΖΗΘ
+  \draw[arch main] (A) rectangle (G);
+  \draw[arch main, line width=0.95pt] (K) circle[radius=\R];
+
+  % Diameters ΕΗ and ΘΖ
+  \draw[arch main] (E) -- (H);
+  \draw[arch aux]  (Th) -- (Z);
+
+  % Auxiliary parabola ΕΖΗ: x = R - y^2/R
+  \draw[arch accent, line width=1.0pt]
+    plot[domain=-\R:\R, samples=70] ({\R - (\x*\x)/\R}, \x);
+
+  % Arbitrary parallel line ΜΝ with highlighted parabolic segment ΝΛ and circle chord ΝΣ
+  \draw[arch aux] (N) -- (M);
+  \draw[arch main, line width=1.15pt] (N) -- (Si);
+  \draw[arch accent, line width=1.35pt] (N) -- (La);
+
+  % Points
+  \foreach \pt in {A, B, G, D, K, E, Z, H, Th, N, La, Si, M} {
+    \node[arch pt] at (\pt) {};
+  }
+  \node[arch pt accent] at (La) {};
+  \node[arch pt accent] at (Si) {};
+
+  % Labels (exact Codex C / Netz-Wilson 2011 Greek capitals)
+  \node[arch lbl, below left=1pt]          at (A)  {Α};
+  \node[arch lbl, above left=1pt]          at (B)  {Β};
+  \node[arch lbl, above right=1pt]         at (G)  {Γ};
+  \node[arch lbl, below right=1pt]         at (D)  {Δ};
+  \node[arch lbl, below left=1pt]          at (K)  {Κ};
+  \node[arch lbl, below=2pt]               at (E)  {Ε};
+  \node[arch lbl, right=2pt]               at (Z)  {Ζ};
+  \node[arch lbl, above=2pt]               at (H)  {Η};
+  \node[arch lbl, left=2pt]                at (Th) {Θ};
+
+  \node[arch lbl, left=2pt]                at (N)  {Ν};
+  \node[arch lbl accent, below left=0pt]   at (La) {Λ};
+  \node[arch lbl, above right=0pt]         at (Si) {Σ};
+  \node[arch lbl, right=2pt]               at (M)  {Μ};
+
+  \node[font=\scriptsize, text=archMuted] at (0.0, -2.90)
+    {（一）底面 \glet{ΑΒΓΔ} 与辅助抛物线 \glet{ΕΖΗ}（\glet{ΜΝ}·\glet{ΝΛ} $= \glet{ΝΣ}^2$）};
+
+  % ==================== RIGHT PANEL: 3D Similar Triangular Slices ====================
+  \begin{scope}[shift={(5.35, -1.35)}]
+    % Clean cabinet-style 3D projection avoiding collinearity with oblique roof:
+    %   x_3d (along ΚΖ, 0..2.3)     -> (1.0,  0.0)
+    %   y_3d (along ΕΗ, -1.7..1.7)  -> (0.58, 0.24)
+    %   z_3d (vertical, 0..2.2)     -> (0.0,  1.0)
+    \coordinate (pE)  at (-0.986, -0.408);
+    \coordinate (pH)  at ( 0.986,  0.408);
+    \coordinate (pD)  at ( 1.314, -0.408);
+    \coordinate (pG)  at ( 3.286,  0.408);
+    \coordinate (pK)  at ( 0.0,    0.0);
+    \coordinate (pZ)  at ( 2.3,    0.0);
+    \coordinate (pDt) at ( 1.314,  1.792);
+    \coordinate (pGt) at ( 3.286,  2.608);
+
+    % Slice parameter t = 0.25 along ΚΗ (y_3d = 0.25 * 1.7 = 0.425) -> well separated from Γ and Ζ:
+    % Wait: at t=0.25, sqrt(1-0.25^2)=0.9682 (close to 1). Use t = 0.58 with reversed sign? No, t = -0.52 (front half!):
+    %   y_3d = -0.52 * 1.7 = -0.884
+    %   x_Si_3d = 2.3 * sqrt(1 - 0.52^2) = 2.3 * 0.8542 = 1.9646
+    %   z_Si_3d = 2.2 * 0.8542 = 1.8792
+    %   pN   = (0.58*(-0.884), 0.24*(-0.884)) = (-0.5127, -0.2122)
+    %   pM   = pN + (2.3, 0) = (1.7873, -0.2122)
+    %   pMt  = pM + (0, 2.2) = (1.7873,  1.9878)
+    %   pSi  = pN + (1.9646, 0) = (1.4519, -0.2122)
+    %   pSit = pSi + (0, 1.8792) = (1.4519, 1.6670)
+    \coordinate (pN)   at (-0.5127, -0.2122);
+    \coordinate (pM)   at ( 1.7873, -0.2122);
+    \coordinate (pMt)  at ( 1.7873,  1.9878);
+    \coordinate (pSi)  at ( 1.4519, -0.2122);
+    \coordinate (pSit) at ( 1.4519,  1.6670);
+
+    % Base semicircle ΕΖΗ in 3D projection: x=2.3*cos(u), y=1.7*sin(u)
+    \draw[arch aux]
+      plot[domain=-90:90, samples=60]
+        ({2.3*cos(\x) + 0.58*1.7*sin(\x)}, {0.24*1.7*sin(\x)});
+
+    % Top curved ellipse of cylindrical hoof on oblique plane: z = 2.2*cos(u)
+    \draw[arch main, line width=0.95pt]
+      plot[domain=-90:90, samples=60]
+        ({2.3*cos(\x) + 0.58*1.7*sin(\x)}, {0.24*1.7*sin(\x) + 2.2*cos(\x)});
+
+    % Shaded prism triangle on NM (light slate) and hoof triangle on NΣ (crimson)
+    \fill[arch fill light]  (pN) -- (pM) -- (pMt) -- cycle;
+    \fill[arch fill accent] (pN) -- (pSi) -- (pSit) -- cycle;
+
+    % Quarter-prism edges
+    \draw[arch dash] (pE) -- (pH) -- (pG);
+    \draw[arch main] (pE) -- (pD) -- (pG);
+    \draw[arch main] (pD) -- (pDt) -- (pGt) -- (pG);
+    \draw[arch main] (pE) -- (pDt);
+    \draw[arch aux]  (pH) -- (pGt);
+    % Generator of cylinder at Z
+    \draw[arch aux]  (pZ) -- ($(pZ)+(0,2.2)$);
+
+    % Similar right-angled triangular sections
+    \draw[arch main, line width=0.85pt] (pN) -- (pM) -- (pMt) -- cycle;
+    \draw[arch accent, line width=1.15pt] (pN) -- (pSi) -- (pSit) -- cycle;
+
+    % Points
+    \foreach \pt in {pE, pH, pD, pG, pZ, pN, pM, pSi} {
+      \node[arch pt] at (\pt) {};
+    }
+    \node[arch pt accent] at (pSi) {};
+    \node[arch pt accent] at (pSit) {};
+
+    % Labels (spread cleanly with zero collisions)
+    \node[arch lbl, below left=1pt]          at (pE)  {Ε};
+    \node[arch lbl, above left=1pt]          at (pH)  {Η};
+    \node[arch lbl, below=2pt]               at (pD)  {Δ};
+    \node[arch lbl, right=2pt]               at (pG)  {Γ};
+    \node[arch lbl, below right=1.5pt]       at (pZ)  {Ζ};
+    \node[arch lbl, above left=0.5pt]        at (pN)  {Ν};
+    \node[arch lbl, below right=1pt]         at (pM)  {Μ};
+    \node[arch lbl accent, above left=1pt]   at (pSi) {Σ};
+
+    \node[font=\scriptsize, text=archMuted] at (1.15, -1.55)
+      {（二）四分棱柱与柱蹄内相似直角三角形截面};
+  \end{scope}
+\end{tikzpicture}

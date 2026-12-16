@@ -1,0 +1,169 @@
+% ============================================================================
+% archimedes_style.sty
+% Typography, color palette, page geometry, headers, and multilingual fonts
+% for《阿基米德全集（暨欧托基乌斯古注与羊皮纸重抄本新释）》
+% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros/archimedes_style}[2026/12/14 Archimedes Opera Omnia Typography & Layout]
+
+% --- Page Geometry ---
+\RequirePackage[
+  a4paper,
+  inner=26mm,
+  outer=28mm,
+  top=25mm,
+  bottom=26mm,
+  headheight=24pt,
+  headsep=8mm,
+  footskip=12mm
+]{geometry}
+
+% --- Math & Multilingual Fonts (XeLaTeX) ---
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{unicode-math}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{footnote}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=archSlate,
+  citecolor=archSage,
+  urlcolor=archSlate,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfencoding=auto
+]{hyperref}
+
+% --- Classical Academic Color Palette ---
+\definecolor{archInk}{HTML}{1E232B}
+\definecolor{archMuted}{HTML}{5A6370}
+\definecolor{archRule}{HTML}{C9C3B8}
+\definecolor{archCrimson}{HTML}{8B2E2E}
+\definecolor{archCrimsonBg}{HTML}{FBF5F4}
+\definecolor{archSlate}{HTML}{2E4A62}
+\definecolor{archSlateBg}{HTML}{F3F7FA}
+\definecolor{archAmber}{HTML}{7D531E}
+\definecolor{archAmberBg}{HTML}{FDF8EE}
+\definecolor{archSage}{HTML}{2B594B}
+\definecolor{archSageBg}{HTML}{F2F8F5}
+\definecolor{archWarn}{HTML}{994624}
+\definecolor{archWarnBg}{HTML}{FCF4F0}
+\definecolor{archParchment}{HTML}{FAF8F3}
+
+% --- Font Configuration (TeX Live 2024 + Windows) ---
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{Libertinus Mono}[Scale=0.86]
+\setmathfont{Libertinus Math}
+
+% Polytonic Greek & Papyrological Underdots / Archaic Greek Numerals
+\newfontfamily\greekfont{Gentium Plus}[
+  Script=Greek,
+  Scale=MatchLowercase
+]
+
+% CJK Typography (Windows static TrueType family — embeds as CIDFontType2 +
+% Adobe-Identity-0 + ToUnicode CMap so every PDF viewer, including PDF.js /
+% VS Code / Acrobat without Asian Font Pack, renders Chinese cleanly)
+\setCJKmainfont{SimSun}[
+  BoldFont={SimHei},
+  ItalicFont={KaiTi},
+  BoldItalicFont={KaiTi}
+]
+\setCJKsansfont{Microsoft YaHei}[
+  BoldFont={Microsoft YaHei Bold}
+]
+\setCJKmonofont{FangSong}
+
+% --- Paragraph & Line Spacing ---
+\linespread{1.32}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0.22\baselineskip}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\sloppy
+
+% --- List Styling ---
+\setlist{itemsep=0.2em, parsep=0.1em, topsep=0.35em}
+
+% --- Headers and Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{archRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[LE]{\small\color{archMuted}\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\color{archMuted}\nouppercase{\rightmark}}
+\fancyfoot[LE,RO]{\small\color{archInk}\thepage}
+\fancyfoot[RE,LO]{\scriptsize\color{archMuted}阿基米德全集 · 公有原典直译与结构化校注}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\small\color{archInk}\thepage}
+}
+
+% --- Chapter & Section Styling ---
+\ctexset{
+  part = {
+    name = {第,编},
+    number = \chinese{part},
+    format = \centering\Huge\bfseries\color{archInk},
+    nameformat = \Large\sffamily\color{archCrimson},
+    titleformat = \Huge\bfseries\color{archInk}
+  },
+  chapter = {
+    name = {},
+    number = {},
+    format = \raggedright\LARGE\bfseries\color{archInk},
+    beforeskip = 18pt,
+    afterskip = 16pt,
+    aftername = {},
+    aftertitle = {\par\vspace{5pt}\noindent{\color{archCrimson}\rule{\linewidth}{1.1pt}}}
+  },
+  section = {
+    format = \raggedright\Large\bfseries\color{archCrimson},
+    beforeskip = 16pt,
+    afterskip = 8pt
+  },
+  subsection = {
+    format = \raggedright\large\bfseries\color{archInk},
+    beforeskip = 12pt,
+    afterskip = 5pt
+  }
+}
+
+% Clean treatise title helper (Greek + Latin + Chinese subtitle)
+\newcommand{\treatiseheader}[4]{%
+  % #1 = Chinese Title, #2 = Original Greek Title, #3 = Latin Title, #4 = Editorial scope/source summary
+  \chapter{#1}%
+  \markboth{#1}{#1}%
+  \vspace{-8pt}%
+  \noindent{\large\greekfont\color{archInk}#2}\quad{\normalsize\itshape\color{archMuted}（#3）}\par
+  \vspace{4pt}%
+  \noindent\begin{tcolorbox}[
+    enhanced,
+    colback=archParchment,
+    colframe=archRule,
+    boxrule=0.5pt,
+    borderline west={2.5pt}{0pt}{archCrimson},
+    arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt
+  ]
+  \small\color{archInk}#4
+  \end{tcolorbox}
+  \vspace{4pt}%
+}
+
+\endinput

@@ -1,0 +1,36 @@
+% ============================================================================
+% fig_pe1_7.tex — De Planorum Aequilibriis I, Prop. 7 (Heiberg II, p. 139)
+% Law of the Lever for incommensurable magnitudes AB : Γ = EΔ : EZ.
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % Lever bar ΔEZ on top (ΔE > EZ corresponding to AB > Γ)
+  \coordinate (D) at (0, 2.25);
+  \coordinate (E) at (3.6, 2.25);
+  \coordinate (Z) at (6.2, 2.25);
+
+  \draw[arch main] (D) -- (Z);
+  \foreach \pt in {D, Z} {
+    \draw[arch aux] (\pt) ++(0, -0.10) -- ++(0, 0.10);
+    \node[arch pt] at (\pt) {};
+  }
+  \draw[arch fulcrum] (E) ++(0, -0.14) -- ++(0, 0.14);
+  \node[arch pt accent] at (E) {};
+
+  \node[arch lbl, above=3pt] at (D) {Δ};
+  \node[arch lbl accent, above=4pt] at (E) {Ε};
+  \node[arch lbl, above=3pt] at (Z) {Ζ};
+
+  % Magnitude Γ on left
+  \fill[arch fill light] (0, 0) rectangle (1.55, 1.85);
+  \draw[arch main] (0, 0) rectangle (1.55, 1.85);
+  \node[arch lbl] at (0.775, 0.925) {Γ};
+
+  % Magnitude AB on right, split into B (subtracted part) and A (commensurable remainder)
+  \fill[arch fill accent] (3.45, 0) rectangle (4.35, 1.85);
+  \fill[arch fill light] (4.35, 0) rectangle (6.2, 1.85);
+  \draw[arch main] (3.45, 0) rectangle (6.2, 1.85);
+  \draw[arch main] (4.35, 0) -- (4.35, 1.85);
+
+  \node[arch lbl] at (3.90, 0.925) {Β};
+  \node[arch lbl] at (5.275, 0.925) {Α};
+\end{tikzpicture}

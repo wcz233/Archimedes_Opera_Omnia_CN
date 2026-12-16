@@ -1,0 +1,61 @@
+% ============================================================================
+% fig_cs_22.tex — De Conoidibus et Sphaeroidibus, Prop. 22 (Heiberg I, p. 357)
+% Oblique paraboloid segment ABΓ (tangent ΦBΥ ∥ AΓ, axis BΔ, 5 sheared slices,
+% inscribed triangle ABΓ cutting EΞ on E-slice) and comparison cone Ψ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.90]
+  \def\R{2.25}
+  \def\H{3.25}
+  \def\s{-0.38}
+
+  \coordinate (A)  at (-\R, { \s*(-\R)});
+  \coordinate (G)  at ( \R, { \s*( \R)});
+  \coordinate (D)  at (  0, 0);
+  \coordinate (B)  at (  0, \H);
+  \coordinate (Ph) at (-\R, {\H + \s*(-\R)});
+  \coordinate (Up) at ( \R, {\H + \s*( \R)});
+  \coordinate (E)  at (  0, 0.65);
+
+  \fill[arch fill light] (A) -- plot[domain=-\R:\R, samples=60] (\x, {\H*(1 - (\x/\R)^2) + \s*\x}) -- (G) -- cycle;
+
+  % Outer oblique cylinder slice ΦΥΓA, axis BΔ, inscribed triangle ABΓ
+  \draw[arch main] (A) -- (G) -- (Up) -- (Ph) -- cycle;
+  \draw[arch main] (D) -- (B);
+  \draw[arch aux]  (A) -- (B) -- (G);
+
+  % 4 sheared parallel planes and inscribed/circumscribed vertical sides
+  \foreach \k in {1,2,3,4} {
+    \pgfmathsetmacro{\yk}{\k*0.65}
+    \pgfmathsetmacro{\rk}{\R*sqrt(1 - \k/5)}
+    \draw[arch aux] (-\R, {\yk + \s*(-\R)}) -- (\R, {\yk + \s*\R});
+    \draw[arch accent, line width=0.65pt] (-\rk, {\yk-0.65 + \s*(-\rk)}) -- (-\rk, {\yk+0.65 + \s*(-\rk)});
+    \draw[arch accent, line width=0.65pt] ( \rk, {\yk-0.65 + \s*( \rk)}) -- ( \rk, {\yk+0.65 + \s*( \rk)});
+  }
+  \draw[arch main, line width=0.95pt, domain=-\R:\R, samples=70] plot (\x, {\H*(1 - (\x/\R)^2) + \s*\x});
+
+  % Points K (on parabola at E-slice, left) and Ξ (on AB at E-slice)
+  \pgfmathsetmacro{\rOne}{\R*sqrt(4/5)}
+  \pgfmathsetmacro{\xXi}{-\R*4/5}
+  \coordinate (K)  at (-\rOne, {0.65 + \s*(-\rOne)});
+  \coordinate (Xi) at (\xXi,   {0.65 + \s*\xXi});
+
+  \foreach \pt in {A, G, D, B, Ph, Up, E, K, Xi} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]        at (A)  {Α};
+  \node[arch lbl, below right=1pt] at (G)  {Γ};
+  \node[arch lbl, below=2pt]       at (D)  {Δ};
+  \node[arch lbl, above=2pt]       at (B)  {Β};
+  \node[arch lbl, above=2pt]       at (Ph) {Φ};
+  \node[arch lbl, right=2pt]       at (Up) {Υ};
+  \node[arch lbl, below left=0.5pt] at (E) {Ε};
+  \draw[arch thin] (K) -- (-\R - 0.14, 1.62);
+  \node[arch lbl accent, left=1pt] at (-\R - 0.14, 1.62) {Κ};
+  \node[arch lbl, below right=0.5pt] at (Xi) {Ξ};
+
+  % Comparison cone Ψ on the right
+  \begin{scope}[shift={(3.95, -0.35)}]
+    \fill[arch fill light] (-1.00, 0) -- (0, 2.20) -- (1.00, 0) -- cycle;
+    \draw[arch main]       (-1.00, 0) -- (0, 2.20) -- (1.00, 0) -- cycle;
+    \node[arch lbl accent] at (0, 0.76) {Ψ};
+  \end{scope}
+\end{tikzpicture}

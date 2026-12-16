@@ -1,0 +1,67 @@
+% ============================================================================
+% fig_sl_18b.tex — 《论螺线》命题 18 第二分支（Heiberg II, p. 67）
+% 归谬分支（ΖΑ < 第一圆周长）：Λ 在 Ζ 外侧，作圆切线 ΘΠΜ ∥ ΑΖ，引 ΑΧΝΡΠ 导出矛盾
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  \def\a{1.05} % 第一圆半径 = ΑΘ
+  \coordinate (A)  at (0, 0);
+  \coordinate (Th) at (0, \a);
+  \coordinate (Z)  at (-3.45, 0);
+  \coordinate (L)  at (-4.65, 0);
+  \coordinate (M)  at (-4.65, \a);
+
+  % 第一圆 ΘΚΗ
+  \draw[arch main, line width=0.88pt] (A) circle (\a);
+  % 第一周顺时针螺线 Α–Β–Γ–Δ–Χ–Θ（始线 ΑΘ 向上）
+  \draw[arch accent, line width=1.05pt, domain=0:360, samples=160, smooth]
+    plot ({(\a*\x/360)*cos(90-\x)}, {(\a*\x/360)*sin(90-\x)});
+
+  % 始线 ΑΘ、水平垂线 ΑΖΛ 与平行圆切线 ΘΠΜ
+  \draw[arch main] (A) -- (Th);
+  \draw[arch main] (A) -- (L);
+  \draw[arch main] (Th) -- (M);
+
+  % 螺线切线 ΖΗΘ（斜率 m = a / 3.45 = 0.3043）
+  \pgfmathsetmacro{\m}{\a / 3.45}
+  \pgfmathsetmacro{\xH}{-2*\a*\m / (1 + \m*\m)}
+  \pgfmathsetmacro{\yH}{\a + \m*\xH}
+  \coordinate (H) at (\xH, \yH);
+  \draw[arch accent, line width=0.95pt] (Z) -- (Th);
+
+  % 射线 ΑΧΝΡΠ（极角 112°，即顺时针转过 338°；切于第一周内点 Χ，交弦 ΘΗ 于 Ν，交圆于 Ρ，交切线 ΘΜ 于 Π）
+  \def\angP{112}
+  \pgfmathsetmacro{\rX}{\a * 338 / 360}
+  \coordinate (X)  at ({\rX*cos(\angP)}, {\rX*sin(\angP)});
+  \coordinate (P)  at ({\a*cos(\angP)},  {\a*sin(\angP)});
+  \pgfmathsetmacro{\xPi}{\a / tan(\angP)}
+  \coordinate (Pi) at (\xPi, \a);
+  % 交弦 ΖΘ 于 Ν：tan(112)*x = a + m*x => x_N = a / (tan(112) - m)
+  \pgfmathsetmacro{\xN}{\a / (tan(\angP) - \m)}
+  \pgfmathsetmacro{\yN}{\xN * tan(\angP)}
+  \coordinate (N)  at (\xN, \yN);
+
+  \draw[arch main] (A) -- (Pi);
+
+  \coordinate (B) at ({(\a*150/360)*cos(90-150)}, {(\a*150/360)*sin(90-150)});
+  \coordinate (G) at ({(\a*215/360)*cos(90-215)}, {(\a*215/360)*sin(90-215)});
+  \coordinate (D) at ({(\a*270/360)*cos(90-270)}, {(\a*270/360)*sin(90-270)});
+  \coordinate (K) at (\a, 0);
+
+  \foreach \p in {A, Th, Z, L, M, H, P, Pi} { \node[arch pt] at (\p) {}; }
+  \foreach \p in {X, N} { \node[arch pt accent] at (\p) {}; }
+
+  \node[arch lbl, below=2pt] at (A) {Α};
+  \node[arch lbl, below=2pt] at (B) {Β};
+  \node[arch lbl, below left=1pt] at (G) {Γ};
+  \node[arch lbl, below=2pt] at (D) {Δ};
+  \node[arch lbl, below=2pt] at (Z) {Ζ};
+  \node[arch lbl, left=2pt] at (H) {Η};
+  \node[arch lbl, below right=1pt] at (Th) {Θ};
+  \node[arch lbl, right=2pt] at (K) {Κ};
+  \node[arch lbl, below=2pt] at (L) {Λ};
+  \node[arch lbl, below=2pt] at (M) {Μ};
+  \node[arch lbl accent, left=1pt] at (N) {Ν};
+  \node[arch lbl, above=2pt] at (Pi) {Π};
+  \node[arch lbl, above left=0pt] at (P) {Ρ};
+  \node[arch lbl accent, right=2pt] at (X) {Χ};
+\end{tikzpicture}

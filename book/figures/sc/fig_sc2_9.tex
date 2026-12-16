@@ -1,0 +1,128 @@
+% ============================================================================
+% fig_sc2_9.tex — De Sphaera et Cylindro II, Prop. 9 (Heiberg I, pp. 224–225)
+% Three spherical segments with EXACTLY EQUAL surface area (BA = EZ = 1.697):
+%   - Top-left: Hemisphere ZEΘ (circle EZHΘ, center Λ, radius R0 = 1.20, cone NZΘ with EN = EΛ)
+%   - Top-right: Greater-than-hemisphere segment BAΔ (Heiberg p. 225, R1 = 1.08,
+%                R1 < AP < AK, extension ΓΞ = R1, equivalent cone MBΔ)
+%   - Bottom-center: Less-than-hemisphere segment BAΔ (Heiberg p. 224, R2 = 1.44,
+%                AK < AP < R2, extension ΓΞ = R2, equivalent cone MBΔ)
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  % Common chord length c = sqrt(2) * 1.20 = 1.69706, so AP = R0 = 1.20 in all cases!
+
+  % --- Top-left: Hemisphere ZEΘ (R0 = 1.20) ---
+  \begin{scope}[shift={(-3.15, 1.55)}]
+    \def\rZ{1.20}
+    \coordinate (L) at (0, 0);
+    \coordinate (H) at (-\rZ, 0);
+    \coordinate (E) at ( \rZ, 0);
+    \coordinate (Z) at (0,  \rZ);
+    \coordinate (T) at (0, -\rZ);
+    \coordinate (N) at (2*\rZ, 0);
+
+    \fill[arch fill accent] (Z) arc (90:-90:\rZ) -- cycle;
+    \draw[arch accent] (L) circle (\rZ);
+    \draw[arch main]   (H) -- (N);
+    \draw[arch main]   (Z) -- (T);
+    \draw[arch main]   (E) -- (Z);
+    \draw[arch accent] (N) -- (Z);
+    \draw[arch accent] (N) -- (T);
+
+    \foreach \pt in {L, H, E, Z, T, N} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (H) {Η};
+    \node[arch lbl, below left=1pt]  at (L) {Λ};
+    \node[arch lbl, below right=1pt] at (E) {Ε};
+    \node[arch lbl accent, right=2pt] at (N) {Ν};
+    \node[arch lbl, above=2pt]       at (Z) {Ζ};
+    \node[arch lbl, below=2pt]       at (T) {Θ};
+    \node[font=\footnotesize\sffamily, text=archCrimson] at (0.55, -1.85) {（基准半球 \glet{ΖΕΘ}）};
+  \end{scope}
+
+  % --- Top-right: Greater-than-hemisphere segment BAΔ (Heiberg p. 225, R1 = 1.08) ---
+  % AK = c^2 / (2*R1) = 2.88 / 2.16 = 1.3333 (> R1 = 1.08), ΓK = 0.8267
+  % AP = 1.20 (strictly between center 1.08 and K 1.3333!)
+  % MA = AK * (R1 / ΓK) = 1.3333 * (1.08 / 0.8267) = 1.7419
+  \begin{scope}[shift={(2.05, 1.55)}, rotate=16]
+    \def\rOne{1.08}
+    \pgfmathsetmacro{\xK}{ \rOne - 1.3333}     % -0.2533
+    \pgfmathsetmacro{\xP}{ \rOne - 1.2000}     % -0.1200
+    \pgfmathsetmacro{\yB}{ sqrt(\rOne*\rOne - \xK*\xK)}
+    \pgfmathsetmacro{\xXi}{-2*\rOne}           % -2.1600
+    \pgfmathsetmacro{\xM}{ \rOne + 1.7419}     %  2.8219
+
+    \coordinate (O1) at (0, 0);
+    \coordinate (G1) at (-\rOne, 0);
+    \coordinate (A1) at ( \rOne, 0);
+    \coordinate (K1) at (\xK, 0);
+    \coordinate (P1) at (\xP, 0);
+    \coordinate (B1) at (\xK,  \yB);
+    \coordinate (D1) at (\xK, -\yB);
+    \coordinate (X1) at (\xXi, 0);
+    \coordinate (M1) at (\xM, 0);
+
+    \fill[arch fill light] (B1) arc (103.56:-103.56:\rOne) -- cycle;
+    \draw[arch main]   (O1) circle (\rOne);
+    \draw[arch main]   (X1) -- (M1);
+    \draw[arch main]   (B1) -- (D1);
+    \draw[arch aux]    (B1) -- (A1);
+    \draw[arch accent] (M1) -- (B1);
+    \draw[arch accent] (M1) -- (D1);
+    \draw[arch thin]   (P1) ++(0, -0.09) -- ++(0, 0.18);
+    \draw[arch thin]   (X1) ++(0, -0.08) -- ++(0, 0.16);
+
+    \foreach \pt in {G1, A1, K1, P1, B1, D1, X1, M1} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (X1) {Ξ};
+    \node[arch lbl, above left=1pt]  at (G1) {Γ};
+    \node[arch lbl, below left=1pt]  at (K1) {Κ};
+    \node[arch lbl accent, above right=0.5pt] at (P1) {Ρ};
+    \node[arch lbl, below right=1pt] at (A1) {Α};
+    \node[arch lbl accent, right=2pt] at (M1) {Μ};
+    \node[arch lbl, above=2pt]       at (B1) {Β};
+    \node[arch lbl, below=2pt]       at (D1) {Δ};
+  \end{scope}
+  \node[font=\footnotesize\sffamily, text=archMuted] at (2.15, -0.30) {（大于半球情形：$\glet{ΑΡ} < \glet{ΑΚ}$，海伯格 p.\,225）};
+
+  % --- Bottom-center: Less-than-hemisphere segment BAΔ (Heiberg p. 224, R2 = 1.44) ---
+  % AK = 2.88 / 2.88 = 1.0000 (< R2 = 1.44), ΓK = 1.8800
+  % AP = 1.20 (strictly between K 1.00 and center 1.44!)
+  % MA = 1.00 * (1.44 / 1.88) = 0.7660
+  \begin{scope}[shift={(0.20, -2.65)}, rotate=16]
+    \def\rTwo{1.44}
+    \pgfmathsetmacro{\xK}{ \rTwo - 1.0000}     %  0.4400
+    \pgfmathsetmacro{\xP}{ \rTwo - 1.2000}     %  0.2400
+    \pgfmathsetmacro{\yB}{ sqrt(\rTwo*\rTwo - \xK*\xK)}
+    \pgfmathsetmacro{\xXi}{-2*\rTwo}           % -2.8800
+    \pgfmathsetmacro{\xM}{ \rTwo + 0.7660}     %  2.2060
+
+    \coordinate (O2) at (0, 0);
+    \coordinate (G2) at (-\rTwo, 0);
+    \coordinate (A2) at ( \rTwo, 0);
+    \coordinate (K2) at (\xK, 0);
+    \coordinate (P2) at (\xP, 0);
+    \coordinate (B2) at (\xK,  \yB);
+    \coordinate (D2) at (\xK, -\yB);
+    \coordinate (X2) at (\xXi, 0);
+    \coordinate (M2) at (\xM, 0);
+
+    \fill[arch fill light] (B2) arc (72.21:-72.21:\rTwo) -- cycle;
+    \draw[arch main]   (O2) circle (\rTwo);
+    \draw[arch main]   (X2) -- (M2);
+    \draw[arch main]   (B2) -- (D2);
+    \draw[arch aux]    (B2) -- (A2);
+    \draw[arch accent] (M2) -- (B2);
+    \draw[arch accent] (M2) -- (D2);
+    \draw[arch thin]   (P2) ++(0, -0.09) -- ++(0, 0.18);
+    \draw[arch thin]   (X2) ++(0, -0.08) -- ++(0, 0.16);
+
+    \foreach \pt in {G2, A2, K2, P2, B2, D2, X2, M2} \node[arch pt] at (\pt) {};
+    \node[arch lbl, left=2pt]        at (X2) {Ξ};
+    \node[arch lbl, above left=1pt]  at (G2) {Γ};
+    \node[arch lbl accent, below left=1pt] at (P2) {Ρ};
+    \node[arch lbl, below right=1pt] at (K2) {Κ};
+    \node[arch lbl, below right=1pt] at (A2) {Α};
+    \node[arch lbl accent, right=2pt] at (M2) {Μ};
+    \node[arch lbl, above=2pt]       at (B2) {Β};
+    \node[arch lbl, below=2pt]       at (D2) {Δ};
+  \end{scope}
+  \node[font=\footnotesize\sffamily, text=archMuted] at (0.20, -4.55) {（小于半球情形：$\glet{ΑΚ} < \glet{ΑΡ}$，海伯格 p.\,224）};
+\end{tikzpicture}

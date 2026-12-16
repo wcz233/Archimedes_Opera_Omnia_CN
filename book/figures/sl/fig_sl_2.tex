@@ -1,0 +1,38 @@
+% ============================================================================
+% fig_sl_2.tex — 《论螺线》命题 2（Heiberg II, p. 17）
+% 两匀速动点在等时间内所经路程成比例（Α–Γ–Δ–Ε–Β, Λ–Ζ–Η–Θ–Κ, 时间 Μ–Ν–Ξ）
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % 第一条路程线 Α–Γ–Δ–Ε–Β
+  \draw[arch main] (0, 1.50) -- (4.80, 1.50);
+  \foreach \x in {0.80, 2.40, 4.00} {
+    \draw[arch main] (\x, 1.42) -- (\x, 1.58);
+  }
+  \draw[arch accent, line width=1.1pt] (0.80, 1.50) -- (4.00, 1.50);
+  \node[arch lbl, above=2pt] at (0.10, 1.50) {Α};
+  \node[arch lbl, above=2pt] at (0.80, 1.50) {Γ};
+  \node[arch lbl accent, above=2pt] at (2.40, 1.50) {Δ};
+  \node[arch lbl, above=2pt] at (4.00, 1.50) {Ε};
+  \node[arch lbl, above=2pt] at (4.70, 1.50) {Β};
+
+  % 第二条路程线 Λ–Ζ–Η–Θ–Κ（与原图字母顺序 Λ-Ζ-Η-Θ-Κ 一致）
+  \draw[arch main] (0, 0.75) -- (4.80, 0.75);
+  \foreach \x in {0.70, 2.45, 4.20} {
+    \draw[arch main] (\x, 0.67) -- (\x, 0.83);
+  }
+  \draw[arch accent, line width=1.1pt] (0.70, 0.75) -- (4.20, 0.75);
+  \node[arch lbl, above=2pt] at (0.10, 0.75) {Λ};
+  \node[arch lbl, above=2pt] at (0.70, 0.75) {Ζ};
+  \node[arch lbl accent, above=2pt] at (2.45, 0.75) {Η};
+  \node[arch lbl, above=2pt] at (4.20, 0.75) {Θ};
+  \node[arch lbl, above=2pt] at (4.70, 0.75) {Κ};
+
+  % 共同时间线 Μ–Ν–Ξ
+  \draw[arch main] (0, 0) -- (3.40, 0);
+  \foreach \x in {0, 1.70, 3.40} {
+    \draw[arch main] (\x, -0.08) -- (\x, 0.08);
+  }
+  \node[arch lbl, above=2pt] at (0.10, 0) {Μ};
+  \node[arch lbl, above=2pt] at (1.70, 0) {Ν};
+  \node[arch lbl, above=2pt] at (3.30, 0) {Ξ};
+\end{tikzpicture}

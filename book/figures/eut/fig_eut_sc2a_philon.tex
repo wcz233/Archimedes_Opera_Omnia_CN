@@ -1,0 +1,54 @@
+% ============================================================================
+% fig_eut_sc2a_philon.tex — Philon of Byzantium's Method (Heiberg III, p. 63)
+% Right angle ΑΒΓ (ΒΓ = 2.40, ΑΒ = 1.20), rectangle ΑΒΓΘ, semicircle ΑΒΕΓ on
+% diameter ΑΓ (center Κ), pivoting ruler ΔΒΕΖ with exact equality ΔΒ = ΕΖ,
+% plus Eutocius's comparison rays ΚΔ = ΚΖ.
+% Progression: ΒΓ : ΓΖ = ΓΖ : ΔΑ = ΔΑ : ΑΒ = 2 : 2^(2/3) : 2^(1/3) : 1.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{2.40}
+  \def\b{1.20}
+  \def\dAD{1.5119} % 1.2 * 2^(1/3)
+  \def\dGZ{1.9049} % 1.2 * 2^(2/3)
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (0, \b);
+  \coordinate (G) at (\a, \b);
+  \coordinate (T) at (\a, 0);
+  \coordinate (K) at (\a/2, \b/2);
+  \coordinate (D) at (-\dAD, 0);
+  \coordinate (Z) at (\a, \b+\dGZ);
+  % Exact intersection E of line ΔΒΖ with semicircle on ΑΓ:
+  \coordinate (E) at (0.8881, 1.9049);
+
+  % Light shading of rectangle ΑΒΓΘ
+  \fill[arch fill light] (A) rectangle (G);
+
+  % Semicircle ΑΒΕΓ on diameter ΑΓ (center K=(1.2,0.6), R=sqrt(1.8)=1.34164)
+  % Angle of Γ from K: atan2(0.6, 1.2) = 26.565 deg; Angle of Α from K: 206.565 deg
+  \draw[arch main] (G) arc (26.565:206.565:1.34164);
+  % Dashed lower completion through Θ (for proof: circle passes through Θ)
+  \draw[arch dash] (A) arc (206.565:386.565:1.34164);
+
+  % Rectangle and perpendiculars ΑΔ, ΓΖ
+  \draw[arch main] (D) -- (T) -- (Z);
+  \draw[arch main] (A) -- (B) -- (G);
+
+  % Diameter ΑΓ and comparison rays ΚΔ, ΚΖ
+  \draw[arch aux]  (A) -- (G);
+  \draw[arch thin] (K) -- (D);
+  \draw[arch thin] (K) -- (Z);
+
+  % Pivoting ruler ΔΒΕΖ (with ΔΒ = ΕΖ highlighted)
+  \draw[arch accent] (D) -- (Z);
+
+  \foreach \pt in {A, B, G, T, K, D, Z, E} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below=2pt]        at (A) {Α};
+  \node[arch lbl, above left=1pt]   at (B) {Β};
+  \node[arch lbl, right=2pt]        at (G) {Γ};
+  \node[arch lbl, below right=1pt]  at (T) {Θ};
+  \node[arch lbl, below=2.5pt]      at (K) {Κ};
+  \node[arch lbl accent, left=2pt]  at (D) {Δ};
+  \node[arch lbl accent, above=2pt] at (E) {Ε};
+  \node[arch lbl accent, right=2pt] at (Z) {Ζ};
+\end{tikzpicture}

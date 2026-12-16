@@ -1,0 +1,72 @@
+% ============================================================================
+% fig_sc2_4.tex — De Sphaera et Cylindro II, Prop. 4 (Heiberg I, pp. 188, 193)
+% Great circle ABΓΔ (center K, diameter ΔB, cutting chord AΓ ⊥ ΔB at X),
+% equivalent cones AΛΓ (segment AΔΓ) and APΓ (segment ABΓ),
+% extension BZ = KB, division point Θ on BZ with ΘZ : ΘB = Π : Σ,
+% and given ratio segments Π (top left) and Σ (bottom left).
+% Exact collinear order: Λ — Δ — K — X — B — Θ — P — Z.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\r{1.32}
+  % Choose X at 0.36*r (so ΔX = 1.36*r, XB = 0.64*r)
+  \pgfmathsetmacro{\xX}{0.36 * \r}
+  \pgfmathsetmacro{\yA}{sqrt(\r*\r - \xX*\xX)}
+  \pgfmathsetmacro{\xZ}{2.0 * \r}
+  \pgfmathsetmacro{\xP}{(1.0 + 0.64/1.36) * \r}      % 1.4706 * r
+  \pgfmathsetmacro{\xL}{-(1.0 + 1.36/0.64) * \r}     % -3.125 * r
+  % Ratio Π : Σ = ΛX : XP = 3.485 / 1.1106 = 3.1380 => BΘ = r / 4.1380
+  \pgfmathsetmacro{\xT}{(1.0 + 1.0/4.1380) * \r}     % 1.2417 * r
+
+  \coordinate (K) at (0, 0);
+  \coordinate (D) at (-\r, 0);
+  \coordinate (B) at ( \r, 0);
+  \coordinate (X) at (\xX, 0);
+  \coordinate (A) at (\xX,  \yA);
+  \coordinate (G) at (\xX, -\yA);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (P) at (\xP, 0);
+  \coordinate (T) at (\xT, 0);
+  \coordinate (L) at (\xL, 0);
+
+  % Light shading of minor segment ABΓ
+  \fill[arch fill light] (A) arc (68.9:-68.9:\r) -- cycle;
+
+  % Great circle and main axis ΛZ
+  \draw[arch main]   (K) circle (\r);
+  \draw[arch main]   (L) -- (Z);
+  \draw[arch main]   (A) -- (G);
+
+  % Cone generatrices AΛ, ΓΛ and AP, ΓP
+  \draw[arch main]   (L) -- (A);
+  \draw[arch main]   (L) -- (G);
+  \draw[arch accent] (P) -- (A);
+  \draw[arch accent] (P) -- (G);
+
+  % Ticks at K, Θ, Z
+  \draw[arch thin] (K) ++(0, -0.09) -- ++(0, 0.18);
+  \draw[arch thin] (T) ++(0, -0.09) -- ++(0, 0.18);
+  \draw[arch thin] (Z) ++(0, -0.09) -- ++(0, 0.18);
+
+  \foreach \pt in {K, D, B, X, A, G, Z, P, T, L} \node[arch pt] at (\pt) {};
+
+  \node[arch lbl, left=2pt]        at (L) {Λ};
+  \node[arch lbl, below left=1pt]  at (D) {Δ};
+  \node[arch lbl, below=2pt]       at (K) {Κ};
+  \node[arch lbl, below right=1pt] at (X) {Χ};
+  \node[arch lbl, above left=1pt]  at (B) {Β};
+  \node[arch lbl accent, below=3pt, fill=white, inner sep=0.8pt] at (T) {Θ};
+  \node[arch lbl accent, above right=1pt] at (P) {Ρ};
+  \node[arch lbl, below=2.5pt]     at (Z) {Ζ};
+  \node[arch lbl, above=2pt]       at (A) {Α};
+  \node[arch lbl, below=2pt]       at (G) {Γ};
+
+  % Given ratio segments Π (top left) and Σ (bottom left), exact ratio 3.138 : 1
+  \draw[arch accent] (-4.12,  1.25) -- (-1.30,  1.25);
+  \draw[arch main]   (-4.12, -1.25) -- (-3.22, -1.25);
+  \draw[arch thin]   (-4.12,  1.19) -- (-4.12,  1.31);
+  \draw[arch thin]   (-1.30,  1.19) -- (-1.30,  1.31);
+  \draw[arch thin]   (-4.12, -1.31) -- (-4.12, -1.19);
+  \draw[arch thin]   (-3.22, -1.31) -- (-3.22, -1.19);
+  \node[arch lbl accent, left=2pt] at (-4.12,  1.25) {Π};
+  \node[arch lbl, left=2pt]        at (-4.12, -1.25) {Σ};
+\end{tikzpicture}

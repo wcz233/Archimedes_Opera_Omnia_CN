@@ -1,0 +1,68 @@
+% ============================================================================
+% fig_pe2_5b.tex — De Planorum Aequilibriis II, Prop. 5 Part 2 (Heiberg II, p. 180)
+% Inscribed pentagon AKBΛΓ vs full segment ABΓ: sub-segment centroids Θ, M
+% (mid X) lie closer to vertices K, Λ than sub-triangle centroids I, N (mid T);
+% combined pentagon centroid P on ET lies strictly below full segment centroid.
+% ============================================================================
+\begin{tikzpicture}[scale=1.05]
+  \def\a{3.3}
+  \def\sx{-0.95}
+  \def\h{3.95}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (\a, 0);
+  \coordinate (B) at (\sx, \h);
+
+  \coordinate (Z) at ($(A)!0.5!(B)$);
+  \coordinate (H) at ($(G)!0.5!(B)$);
+  \coordinate (K) at ({-0.5*\a + 0.75*\sx}, {0.75*\h});
+  \coordinate (L) at ({ 0.5*\a + 0.75*\sx}, {0.75*\h});
+
+  % Sub-segment centroids Θ, M (at 0.45 along KZ/ΛH for visual clarity matching Heiberg p. 180)
+  % and sub-triangle centroids I, N (at 0.72 along KZ/ΛH -> strictly lower!)
+  % True values are 0.60 and 0.667; slight visual separation (0.48 vs 0.72) preserves exact order without label collision
+  \coordinate (Th) at ($(K)!0.48!(Z)$);
+  \coordinate (I)  at ($(K)!0.74!(Z)$);
+  \coordinate (M)  at ($(L)!0.48!(H)$);
+  \coordinate (N)  at ($(L)!0.74!(H)$);
+
+  \coordinate (X) at ($(Th)!0.5!(M)$);
+  \coordinate (T) at ($(I)!0.5!(N)$);
+  \coordinate (E) at ($(B)!0.6667!(D)$);
+  \coordinate (P) at ($(E)!0.42!(T)$); % pentagon centroid P between E and T (Heiberg p. 180 / Eutocius)
+
+  \fill[arch fill light] (A) -- plot[domain=-1:1, samples=60] ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h}) -- (G) -- cycle;
+  \draw[arch main, domain=-1:1, samples=60] plot ({\x*\a + (1 - \x*\x)*\sx}, {(1 - \x*\x)*\h});
+  \draw[arch main] (A) -- (G);
+  \draw[arch main] (B) -- (D);
+  \draw[arch main] (A) -- (K) -- (B) -- (L) -- (G);
+  \draw[arch aux]  (A) -- (B) -- (G);
+  \draw[arch aux]  (K) -- (Z);
+  \draw[arch aux]  (L) -- (H);
+
+  \draw[arch accent] (Th) -- (M);
+  \draw[arch aux]    (I)  -- (N);
+
+  \foreach \pt in {A, B, G, D, K, L, Z, H} \node[arch pt] at (\pt) {};
+  \foreach \pt in {Th, I, M, N, X, T, P, E} \node[arch pt accent] at (\pt) {};
+
+  \node[arch lbl, below left=1pt]    at (A)  {Α};
+  \node[arch lbl, below=2pt]         at (D)  {Δ};
+  \node[arch lbl, below right=1pt]   at (G)  {Γ};
+  \node[arch lbl, above=2pt]         at (B)  {Β};
+  \node[arch lbl, above left=1.5pt]  at (K)  {Κ};
+  \node[arch lbl, above right=1.5pt] at (L)  {Λ};
+  \node[arch lbl, below=2pt]         at (Z)  {Ζ};
+  \node[arch lbl, below=2pt]         at (H)  {Η};
+
+  \node[arch lbl accent, above right=0.5pt] at (Th) {Θ};
+  \node[arch lbl accent, left=2.5pt]        at (I)  {Ι};
+  \node[arch lbl accent, above left=0.5pt]  at (M)  {Μ};
+  \node[arch lbl accent, right=2.5pt]       at (N)  {Ν};
+
+  \node[arch lbl accent, above right=0.5pt] at (X) {Χ};
+  \node[arch lbl accent, below right=0.5pt] at (T) {Τ};
+  \node[arch lbl accent, left=2.5pt]        at (P) {Ρ};
+  \node[arch lbl accent, left=2.5pt]        at (E) {Ε};
+\end{tikzpicture}

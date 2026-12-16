@@ -1,0 +1,31 @@
+% ============================================================================
+% fig_sl_1.tex — 《论螺线》命题 1（Heiberg II, p. 15）
+% 匀速运动路程与时间之 Eudoxus 比例构造（ΑΔ=4·ΓΔ, ΔΒ=2·ΔΕ; ΛΗ=4·ΖΗ, ΚΗ=2·ΗΘ）
+% ============================================================================
+\begin{tikzpicture}[scale=1.0]
+  % 路程直线 Α–Γ–Δ–Ε–Β（令 ΓΔ = 1.05, ΔΕ = 0.70, ΑΔ = 4*1.05 = 4.20, ΔΒ = 2*0.70 = 1.40）
+  \draw[arch main] (0, 0.85) -- (5.60, 0.85);
+  \foreach \x in {0, 1.05, 2.10, 3.15, 4.20, 4.90, 5.60} {
+    \draw[arch main] (\x, 0.77) -- (\x, 0.93);
+  }
+  \draw[arch accent, line width=1.15pt] (3.15, 0.85) -- (4.20, 0.85);
+  \draw[arch accent, line width=1.15pt] (4.20, 0.85) -- (4.90, 0.85);
+  \node[arch lbl, below=3pt] at (0, 0.85) {Α};
+  \node[arch lbl, below=3pt] at (3.15, 0.85) {Γ};
+  \node[arch lbl accent, below=3pt] at (4.20, 0.85) {Δ};
+  \node[arch lbl, below=3pt] at (4.90, 0.85) {Ε};
+  \node[arch lbl, below=3pt] at (5.60, 0.85) {Β};
+
+  % 时间直线 Λ–Ζ–Η–Θ–Κ（令 ΖΗ = 0.78, ΗΘ = 0.52, ΛΗ = 4*0.78 = 3.12, ΗΚ = 2*0.52 = 1.04）
+  \draw[arch main] (0, 0) -- (4.16, 0);
+  \foreach \x in {0, 0.78, 1.56, 2.34, 3.12, 3.64, 4.16} {
+    \draw[arch main] (\x, -0.08) -- (\x, 0.08);
+  }
+  \draw[arch accent, line width=1.15pt] (2.34, 0) -- (3.12, 0);
+  \draw[arch accent, line width=1.15pt] (3.12, 0) -- (3.64, 0);
+  \node[arch lbl, below=3pt] at (0, 0) {Λ};
+  \node[arch lbl, below=3pt] at (2.34, 0) {Ζ};
+  \node[arch lbl accent, below=3pt] at (3.12, 0) {Η};
+  \node[arch lbl, below=3pt] at (3.64, 0) {Θ};
+  \node[arch lbl, below=3pt] at (4.16, 0) {Κ};
+\end{tikzpicture}

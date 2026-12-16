@@ -1,0 +1,60 @@
+% ============================================================================
+% fig_pe2_1.tex — De Planorum Aequilibriis II, Prop. 1 (Heiberg II, p. 164)
+% Two parabolic segments AB (centroid E), ΓΔ (centroid Z) with AB:ΓΔ = ZΘ:ΘE.
+% Applied equal-area rectangles MN (centered at E on ΛH) and NΞ (centered at Z
+% on HK) combine into rectangle MΠ centered at Θ (midpoint of ΛK).
+% Exact ratio ZΘ:ΘE = 1:2.2 -> Λ=-1, E=0, H=1, Θ=2.2, Z=3.2, K=5.4 (ΛΘ=ΘK=3.2).
+% ============================================================================
+\begin{tikzpicture}[scale=1.02]
+  % Horizontal midline Λ—E—H—Θ—Z—K (units in cm)
+  % Let ZΘ = 1.0, ΘE = 2.2 => E=0, H=1.0, Θ=2.2, Z=3.2, Λ=-1.0, K=5.4
+  % Check: ΛE=EH=1.0 (E mid ΛH), HZ=ZK=2.2 (Z mid HK), ΛΘ=ΘK=3.2 (Θ mid ΛK)!
+  \coordinate (L)  at (-1.0, 0);
+  \coordinate (E)  at ( 0.0, 0);
+  \coordinate (H)  at ( 1.0, 0);
+  \coordinate (Th) at ( 2.2, 0);
+  \coordinate (Z)  at ( 3.2, 0);
+  \coordinate (K)  at ( 5.4, 0);
+
+  \def\ry{0.58} % half-height of applied rectangles MN and NΞ
+
+  % Shaded parabolic segment AB on left (chord vertical at x=-0.22, vertex right at x=0.33, centroid at x=0!)
+  % For parabola x = x0 + d*(1 - (y/b)^2), centroid is at x0 + (2/5)*d.
+  % With x0 = -0.24, d = 0.60 => centroid at x = 0.00 = E!
+  \fill[arch fill light] (-0.24, -1.65) -- plot[domain=-1.65:1.65, samples=50] ({-0.24 + 0.60*(1 - (\x/1.65)^2)}, \x) -- (-0.24, 1.65) -- cycle;
+  \draw[arch main] (-0.24, -1.65) -- (-0.24, 1.65);
+  \draw[arch main, domain=-1.65:1.65, samples=50] plot ({-0.24 + 0.60*(1 - (\x/1.65)^2)}, \x);
+
+  % Shaded parabolic segment ΓΔ on right (larger, chord vertical at x=3.60, vertex left at x=2.60)
+  % Centroid at x = 3.60 - (2/5)*1.00 = 3.20 = Z!
+  \fill[arch fill light] (3.60, -1.65) -- plot[domain=-1.65:1.65, samples=50] ({3.60 - 1.00*(1 - (\x/1.65)^2)}, \x) -- (3.60, 1.65) -- cycle;
+  \draw[arch main] (3.60, -1.65) -- (3.60, 1.65);
+  \draw[arch main, domain=-1.65:1.65, samples=50] plot ({3.60 - 1.00*(1 - (\x/1.65)^2)}, \x);
+
+  % Applied rectangles MN (x=-1..1) and NΞ (x=1..5.4), combined MΠ
+  \draw[arch main] (-1.0, -\ry) rectangle (5.4, \ry);
+  \draw[arch main] (1.0, -\ry) -- (1.0, \ry);
+  \draw[arch main] (L) -- (K);
+
+  % Ticks and points
+  \foreach \pt in {L, E, H, Z, K} \node[arch pt] at (\pt) {};
+  \draw[arch fulcrum] (Th) ++(0, -0.14) -- ++(0, 0.14);
+  \node[arch pt accent] at (Th) {};
+
+  % Labels matching Heiberg II, p. 164
+  \node[arch lbl, above=1.5pt] at (-0.02, 0.72)  {Α};
+  \node[arch lbl, below=1.5pt] at (-0.02, -0.72) {Β};
+  \node[arch lbl, above=1.5pt] at (3.34, 0.72)   {Γ};
+  \node[arch lbl, below=1.5pt] at (3.34, -0.72)  {Δ};
+
+  \node[arch lbl, above left=1pt]  at (-1.0, \ry)  {Μ};
+  \node[arch lbl, left=2.5pt]      at (L)          {Λ};
+  \node[arch lbl, above=3pt]       at (E)          {Ε};
+  \node[arch lbl, below left=1pt]  at (H)          {Η};
+  \node[arch lbl, below=2pt]       at (1.0, -\ry)  {Ν};
+  \node[arch lbl accent, above=4pt] at (Th)        {Θ};
+  \node[arch lbl, above=3pt]       at (Z)          {Ζ};
+  \node[arch lbl, above right=1pt] at (5.4, \ry)   {Ξ};
+  \node[arch lbl, right=2.5pt]     at (K)          {Κ};
+  \node[arch lbl, below right=1pt] at (5.4, -\ry)  {Π};
+\end{tikzpicture}

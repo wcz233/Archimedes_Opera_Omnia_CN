@@ -1,0 +1,47 @@
+% ============================================================================
+% fig_qp_21.tex — Quadratura Parabolae, Prop. 21 (Heiberg II, p. 306)
+% Oblique parabolic segment ABΓ: Δ midpoint of AΓ, E midpoint of AΔ, K midpoint of ΔΓ;
+% parallel diameters BΔ, EZ (cutting AB at Θ with EΘ = 2·ΘZ), KH;
+% exact area ratio: ΔABΓ = 8·ΔAZB = 8·ΔBHΓ.
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  \def\a{2.20}
+  \def\h{2.15}
+  \def\s{0.78}
+
+  \coordinate (A) at (-\a, 0);
+  \coordinate (E) at (-0.5*\a, 0);
+  \coordinate (D) at (  0, 0);
+  \coordinate (K) at ( 0.5*\a, 0);
+  \coordinate (G) at ( \a, 0);
+
+  \coordinate (B) at ( \s, \h);
+  \coordinate (Z) at ({-0.5*\a + 0.75*\s}, {0.75*\h});
+  \coordinate (H) at ({ 0.5*\a + 0.75*\s}, {0.75*\h});
+  % Midpoint Θ of AB = (-0.5*a + 0.5*s, 0.5*h), which lies on EZ at 2/3 from E!
+  \coordinate (T) at ({-0.5*\a + 0.50*\s}, {0.50*\h});
+
+  \fill[arch fill light]  (A) -- (B) -- (G) -- cycle;
+  \fill[arch fill accent] (A) -- (Z) -- (B) -- cycle;
+  \fill[arch fill accent] (B) -- (H) -- (G) -- cycle;
+
+  \draw[arch main, domain=-1:1, samples=60] plot ({\a*\x + \s*(1-\x*\x)}, {\h*(1-\x*\x)});
+  \draw[arch main]   (A) -- (G);
+  \draw[arch main]   (A) -- (B) -- (G);
+  \draw[arch aux]    (D) -- (B);
+  \draw[arch aux]    (E) -- (B);
+  \draw[arch aux]    (K) -- (H);
+  \draw[arch accent] (E) -- (Z);
+  \draw[arch accent] (A) -- (Z) -- (B) -- (H) -- (G);
+
+  \foreach \pt in {A, E, D, K, G, B, Z, H, T} \node[arch pt] at (\pt) {};
+  \node[arch lbl, below left=1pt]   at (A) {Α};
+  \node[arch lbl, below=2pt]        at (E) {Ε};
+  \node[arch lbl, below=2pt]        at (D) {Δ};
+  \node[arch lbl, below=2pt]        at (K) {Κ};
+  \node[arch lbl, below right=1pt]  at (G) {Γ};
+  \node[arch lbl, above=2pt]        at (B) {Β};
+  \node[arch lbl accent, above left=1pt]  at (Z) {Ζ};
+  \node[arch lbl accent, above right=1pt] at (H) {Η};
+  \node[arch lbl accent, below right=0.5pt] at (T) {Θ};
+\end{tikzpicture}

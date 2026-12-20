@@ -15,6 +15,7 @@
 
 # 白名单跟踪文件
 !.gitignore
+!/LICENSE
 !README.md
 !ROADMAP.md
 !/Archimedes_Opera_Omnia_PublicDomain.pdf

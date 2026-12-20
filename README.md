@@ -1,5 +1,7 @@
 # 《阿基米德全集》（暨欧托基乌斯古注与羊皮纸重抄本新释）中文全译注本
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 > **Archimedis Opera Omnia** — Archimedes of Syracuse（约前 287–前 212 年），人类公有 / CC BY 3.0 开放许可全本
 
 ## 项目说明
@@ -33,3 +35,7 @@
 ```
 
 或进入 `book/` 目录手动运行两轮 `xelatex -interaction=nonstopmode main_public_domain.tex`。详见 [`book/README.md`](./book/README.md)。
+
+## 许可证
+
+本仓库中的中文译注、LaTeX 源码、TikZ 矢量图及脚本等原创内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）许可协议。历史原典底本属公有领域，上文所述 *The Archimedes Palimpsest Digital Edition* 引用部分的 **CC BY 3.0 Unported** 署名与许可声明保持不变。

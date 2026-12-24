@@ -28,6 +28,14 @@
    - **The Walters Art Museum** (Baltimore, MD) & **OPenn / Archimedes Palimpsest Imaging Project**
 3. **版权纯度声明**：本仓库已彻底物理隔离所有受现代版权保护的参考文献与私人研读笔记，全部几何插图均由自主 TikZ 源码重绘。详见 [`ROADMAP.md`](./ROADMAP.md)。
 
+## 英文字母点标版
+
+[阅读补丁版 PDF](Archimedes_Opera_Omnia_PublicDomain_LatinLabels.pdf)　·　[生成脚本](latin_labels.py)
+
+正文、图题、公式下标和插图使用同一套点标。常规点标按希腊字母次序对应 A 到 Y，跳过 J。另以 J、Z 表示 Ϙ、Ϡ，小写分别用 j、z。ϛ 及《论浮体》卷二用于标点的 ς 记作 s。保留原有的撇号、左下撇和下标。详见卷首表一。
+
+在本书仓库根目录运行 `python latin_labels.py`，使用 XeLaTeX 生成独立的补丁版。原稿和原版 PDF 保持不变。`--check` 可单独检查改写，`--source 新目录` 可导出排版用的 TeX 文件。
+
 ## 本地编译
 
 在仓库根目录（Windows PowerShell）执行：

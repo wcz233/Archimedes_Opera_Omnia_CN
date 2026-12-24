@@ -26,3 +26,7 @@
 !/book/macros/*.tex
 !/book/figures/**/*.tex
 !/book/public_chapters/*.tex
+
+# 独立的英文字母点标版
+!/latin_labels.py
+!/Archimedes_Opera_Omnia_PublicDomain_LatinLabels.pdf

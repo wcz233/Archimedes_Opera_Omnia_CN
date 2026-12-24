@@ -21,7 +21,6 @@
 \section{假设一与流体静力学基础（命题一至七）}
 
 \begin{archpostulate}{FB1.Post1}{II, 318.1--8}[Arch03r / 88v2, ll.\,15--25]{假设一（流体静压传递与铅垂受压律）}
-\leanref{Archimedes.FB1.post1}
 假设流体（\grc{τὸ ὑγρόν}）具有如下本性：在其处于同等位置（\grc{ἐξ ἴσου κειμένων}）且彼此连续的各部分中，受压较小的部分会被受压较大的部分排挤出去；并且，它的每一个部分都受到位于其正上方沿铅垂方向（\grc{κατὰ κάθετον}）的流体的压迫，除非流体被封闭在某物（如密闭容器——译者注）之中并受到其他某物的压迫。
 \end{archpostulate}
 
@@ -41,15 +40,10 @@
   \end{enumerate}
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 目标：将 `FB1.Post1` 形式化为静态不可压缩均质流体公理 `FluidModel.equilibrium_iff_equal_radial_weight`（同一地心球壳上相邻微元压强相等当且仅当流体静止）。
-\end{formalcomment}
-
 % ----------------------------------------------------------------------------
 % 命题 1 (FB1.1)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.1}{II, 318.9--319.5}[Arch03r--Arch03v / 88v2, ll.\,25--27;\; 81v1, ll.\,1--21;\; 88r1, ll.\,22--24]{命题一（经定点各平面截线都是同心圆的曲面必为球面）}
-\leanref{Archimedes.FB1.prop1}
 
 \protasis
 如果有一个曲面，被恒过某一定点的平面所截，且其截线恒为以该定点（即截平面所经过的点）为圆心的圆周，那么这个曲面就是球面。
@@ -80,23 +74,19 @@
   设 $S \subset \mathbb{R}^3$ 为非空曲面，$K \in \mathbb{R}^3$ 为定点。若对任意过 $K$ 的平面 $\Pi$，截集 $S \cap \Pi$ 都落于以 $K$ 为圆心的圆周上（且各圆半径未先验假定相等），则对任意 $A, B \in S$，必存在过 $K, A, B$ 的平面 $\Pi$；于是在 $\Pi$ 内 $A, B$ 都位于同一圆心为 $K$ 的圆周上，立即得到 $\|A - K\| = \|B - K\|$。因此 $\|X - K\| \equiv R$ 为常数，即 $S$ 为以 $K$ 为球心的球面（或其非空子集，正好契合 Codex~C 所载“球面的一部分”）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{局部圆弧与完整圆周}：命题陈述中称截线为“圆周（\grc{κύκλου περιφέρειαν}）”，若 $S$ 仅是球面的一部分（如有限水域表面），则截线实际上是以 \glet{Κ} 为圆心的圆弧；阿基米德在命题一结语（Codex~C 新读 \grc{[σ]φ[αίρας] [τ]ι̣ ... [ἐπι]φάνεια μέρ̣(ος)}）已经敏锐地意识到这一点。
-    \item \textbf{半径隐含一致}：对任意两不同平面 $\Pi_1, \Pi_2$，其截圆半径之所以相等，正是任取 $A \in S \cap \Pi_1$、$B \in S \cap \Pi_2$ 后作第三平面 $\Pi(K, A, B)$ 桥接而得；若 $K, A, B$ 共线，只需再任选一个不共线点 $C \in S$ 过渡即可（第三阶段 Lean~4 形式化须显式处理共线情形）。
+    \item \textbf{半径隐含一致}：对任意两不同平面 $\Pi_1, \Pi_2$，其截圆半径之所以相等，正是任取 $A \in S \cap \Pi_1$、$B \in S \cap \Pi_2$ 后作第三平面 $\Pi(K, A, B)$ 桥接而得；若 $K, A, B$ 共线，只需再任选一个不共线点 $C \in S$ 过渡即可。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在欧氏空间 `EuclideanSpace ℝ (Fin 3)` 上零 `sorry` 证得 `surface_subset_sphere_of_planar_sections_circles`（处理 $K, A, B$ 共线与非共线两种情形）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 2 (FB1.2)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.2}{II, 319.6--320.30}[Arch03v--Arch04r / 88r1, ll.\,24--39;\; 81v2--88r2;\; 56r1--49v1, ll.\,1--24]{命题二（静止流体的自由表面必为与地球同心的球面）}
-\leanref{Archimedes.FB1.prop2}
 
 \protasis
 任何处于静止不动状态的流体，其表面必具有一个球面的形状，且该球面与地球同心。
@@ -140,23 +130,19 @@
   由\archref[假设一]{FB1.Post1}，弧 \arc{ΞΟ} 与 \arc{ΟΠ} 处受压不等而失衡，矛盾。因此 $r(\theta) \equiv R$，再由\archref[命题一]{FB1.1} 即可得知自由表面必为以地心 $K$ 为球心的球面（现代流体力学中对应引力势 $\Phi(r) = -GM/r$ 的等势面）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{连续性与单调跨交假设}：证明假定了非圆截线 \glet{ΑΒΓΔ} 连续，使得介值半径圆 \arc{ΖΒΗ} 必于某点 \glet{Β} 穿过曲线，且在 \glet{Β} 两侧足够小的等角邻域内曲线严格位于圆弧的异侧（一侧在内、一侧在外）。
     \item \textbf{二维截面积与三维角锥体积}：命题二直接在平面截面上比较二维扇环流体区 \glet{ΞΟΒΑ} 与 \glet{ΠΟΒΛ} 的压迫，而自命题三起阿基米德转为构造以地心 \glet{Κ} 为顶点的三维球面角锥（\grc{πυραμοειδές}），空间表述更为严谨。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在连续径向自由面 $r : S^2 \to \mathbb{R}_{>0}$ 与 `FB1.Post1` 下，借介值定理与邻域保号性证得 `resting_fluid_surface_is_sphere`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 3 (FB1.3)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.3}{II, 320.31--324.24}[Arch04r--Arch04v / 49v1, ll.\,25--31;\; 56r2--49r1, ll.\,1--37]{命题三（与流体等重的立体必完全浸没而不突出，也不再下沉）}
-\leanref{Archimedes.FB1.prop3}
 
 \protasis
 在各种立体量中，凡是与流体等重（即等体积重量相等，\grc{ἰσοβαρέοντα τῷ ὑγρῷ}）的，投入流体中后都将下沉到不突出于流体表面任何一点，并且不再继续向下运动。
@@ -205,23 +191,19 @@
   若 $V_{\text{em}} > 0$，则 $W_1 > W_2$，违背\archref[假设一]{FB1.Post1}，因此必有 $V_{\text{em}} = 0$（完全浸没）。完全浸没后，无论立体处于流体中何种深度，都有 $W_1 = \rho V + \rho(V_P - V) = \rho V_P = W_2$，各等势面处处压强平衡，从而呈现中性悬浮，不再下沉。亚历山大里亚的希罗（Heron，《气体力学》I, p.\,24.11）曾直接引述本命题。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{“曲边平行四边形”与球面角锥}：阿基米德称包围立体的球面角锥底面为“流体表面上的平行四边形（\grc{τὸ παραλληλόγραμμον τὸ ἐν τᾷ ἐπιφανείᾳ τοῦ ὑγροῦ}）”，实指由两对大圆弧围成的球面四边形（球面投影柱的顶面）。
     \item \textbf{图符字母对应}：莫尔贝克 $\mathfrak{B}$ 的附图中用 $T$ 转写希腊字母 \glet{Θ}，因此将流体块 \glet{ΡΣΤΥ} 标作 $R, S, C, Y$（以 $C$ 代 \glet{Τ}）；本书统一还原为阿基米德原始希腊大写字母。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在球面角锥权重可加性与 `FB1.Post1` 下证得 `equal_density_fully_submerged_and_neutral`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 4 (FB1.4)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.4}{II, 324.25--328.16}[Arch04v--Arch05r / 56v2--49r2;\; 55r1--50v1]{命题四（比流体轻的立体不会全部浸没，必有部分露出液面）}
-\leanref{Archimedes.FB1.prop4}
 
 \protasis
 在各种立体量中，凡是比流体轻（即等体积重量更小）的，投入流体中后都不会全部浸没，而是必有一部分位于流体表面之外。
@@ -260,22 +242,18 @@
   因 $W_1 < W_2$，较重一侧必将排挤较轻一侧，打破静止平衡，因此物体不可能完全浸没，必有正体积浮出液面。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{静态排除与动态上浮}：与命题三一致，本命题严格证明的是“全浸状态不可能静止平衡”，并未涉及流体黏性或上浮过程的动力学方程；上浮的静力大小随即由命题六精确量化。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：由 $\rho_s < \rho_f$ 与 `FB1.Post1` 归谬证得 `lighter_solid_not_fully_submerged`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 5 (FB1.5)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.5}{II, 328.17--330.9}[Arch05r / 55r2, ll.\,1--19;\; 50v2, ll.\,20--27]{命题五（阿基米德漂浮定律：浮体排开流体的重量等于浮体总重）}
-\leanref{Archimedes.FB1.prop5}
 
 \protasis
 在各种立体量中，凡是比流体轻的，投入流体中后将下沉到这样的深度：与该立体浸没部分体积（\grc{ὄγκος}）相等的流体，其重量等于整个立体的重量。
@@ -303,7 +281,7 @@
   \end{enumerate}
 }
 
-\begin{modernnote}[阿基米德漂浮定律规格]
+\begin{modernnote}[阿基米德漂浮定律]
   这是流体静力学史上的核心基石——漂浮定律（也就是阿基米德原理的浮体形态）。设均质立体密度 $\rho_s < \rho_f$、总体积 $V$、平衡时浸没体积 $V_{\text{sub}}$，两全等球面截锥内球面截弧 \arc{ΞΟ} 与 \arc{ΟΠ} 处受压相等，因此
   \[
     W_{\text{总}} + \rho_f (V_P - V_{\text{sub}}) = \rho_f V_{\text{sub}} + \rho_f (V_P - V_{\text{sub}})
@@ -312,22 +290,18 @@
   即浸没体积占比精确满足 $V_{\text{sub}} / V = \rho_s / \rho_f$（阿基米德将在卷二命题一中专门将其表述为比重比例定理）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{平衡存在性前提}：命题四证明较轻立体不会全浸，本命题直接假设浮体在流体中已达到静止平衡态（“设流体静止不动”），从而推出排开流体的重量等于浮体总重；在现代分析中，结合单调连续函数 $V_{\text{sub}}(z)$ 的介值定理即可补证该平衡深度的存在性与唯一性。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在 `FB1.Post1` 与等角锥加性权重模型下零 `sorry` 证得 `archimedes_buoyancy_floating : solidWeight = fluidWeightOfVolume submergedVol`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 6 (FB1.6)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.6}{II, 330.10--332.19}[Arch05r--Arch05v / 50v2, ll.\,28--38;\; 55v1--55v2, ll.\,1--7]{命题六（强压入流体的较轻立体所受向上浮力的量化）}
-\leanref{Archimedes.FB1.prop6}
 
 \protasis
 凡是比流体轻的立体，若被强力压入流体之中，它们向上浮升的力（\grc{βία}），等于与该立体体积相等的流体超出该立体自身重量的那部分重量。
@@ -371,23 +345,19 @@
   \]
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{字母复用提醒}：阿基米德在本命题中既用 \glet{Α}、\glet{Δ} 指代两个立体量、用 \glet{Β}、\glet{Γ} 指代两个重量，同时又按本卷前几题惯例将流体表面截弧记作 \arc{ΑΒΓΔ}。图 \ref{fig:fb1_6} 忠实保留古本双重标号（莫尔贝克 $\mathfrak{B}$ 图也是如此），阅读时请按语境区分弧上四点与立体/重量量。
     \item \textbf{接触面面积趋零的几何理想化}：证明要求 \glet{Α} 全部位于液面下而 \glet{Δ} 全部位于液面上，且二者相互施压平衡；古本沙漏形附图正是将接触处缩至液面上的一个点，以避免 \glet{Δ} 浸水改变排液量。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：由 `FB1.prop5` 及静力平衡反作用公理证得 `buoyant_upward_force_eq_weight_diff : upwardForce A = fluidWeight A - solidWeight A`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 7 (FB1.7)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.7}{II, 332.20--336.13}[Arch05v--Arch06r / 55v2, ll.\,8--12;\; 50r2--82r2, l.\,1]{命题七（阿基米德沉体减重定律：重于流体的立体在流体中减轻的重量等于排开流体的重量）}
-\leanref{Archimedes.FB1.prop7}
 
 \protasis
 凡是比流体重的立体，投入流体中后都将向下运动，直到沉至底部（\grc{ἔστ’ ἂν καταβᾶντι}）；并且它们在流体中所减轻的重量，等于与该立体量体积相等的流体的重量。
@@ -442,15 +412,12 @@
   \]
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{辅助轻体 \glet{Δ} 的存在性假设}：证明中取辅助立体 \glet{Δ} 使其比重满足 $\rho_\Delta / \rho_f = B / (B + \Gamma) = \rho_f / \rho_A \in (0, 1)$，即隐含假定了对任意小于流体的给定正比重与给定重量，都可以构想存在相应质地的均质立体量。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：结合 `FB1.prop3` 与 `FB1.prop6` 零 `sorry` 证得 `heavier_solid_apparent_weight : apparentWeight A = solidWeight A - fluidWeight A`（只需存在一个满足 $W_\Delta = B$ 且 $W_f(V_\Delta) = B + \Gamma$ 的轻体量即可）。
-\end{formalcomment}
 \end{archprop}
 
 % ============================================================================
@@ -459,7 +426,6 @@
 \section{假设二与漂浮球缺的稳定性（命题八至九）}
 
 \begin{archpostulate}{FB1.Post2}{II, 336.14--16}[Arch06r / 82r2, ll.\,2--5]{假设二（水中上浮体沿过重心的铅垂线受推律）}
-\leanref{Archimedes.FB1.post2}
 假设：凡是在流体中被向上托举的物体，各自都沿着经过其重心所作的铅垂线（\grc{κατὰ τὰν κάθετον τὰν διὰ τοῦ κέντρου τοῦ βάρεος αὐτοῦ ἀγμέναν}）向上运动。
 \end{archpostulate}
 
@@ -471,15 +437,10 @@
   在假设二（学界也称“流体静力学公设二”）中，对于均质且浸没于流体中的较轻部分（其重心与同体积排开流体的质心即“浮心”重合），阿基米德公理化地规定其向上净浮力的作用线必沿过该部分重心的铅垂线（即连接地心与该部分重心的直线）向上；而对于露出液面部分，其重力沿过其重心的铅垂线（连接该部分重心与地心的直线）向下。两者构成一对方向相反的力偶，从而奠定了命题八、命题九及卷二全部浮体稳定性理论的力学基础。
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 目标：将 `FB1.Post2` 形式化为向上净浮力作用线公理 `upwardForceLine_through_cg_and_earthCenter`。
-\end{formalcomment}
-
 % ----------------------------------------------------------------------------
 % 命题 8 (FB1.8)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.8}{II, 336.17--340.20}[Arch06r--Arch06v / 82r2, ll.\,6--20;\; 87v2--82v2, ll.\,1--16]{命题八（底面高于液面的漂浮球缺必直立复正）}
-\leanref{Archimedes.FB1.prop8}
 
 \protasis
 如果有一个比流体轻、形状为球缺（\grc{σφαίρας τμάματος}）的立体量，投入流体中使其底面不接触流体，那么该图形必将端正静止，使其轴位于铅垂线上；而且，如果该图形受到外力按压（莫尔贝克及海伯格本作“牵引”——译者注）而倾斜至其底面触及流体，一旦释放，它也不会保持倾斜状态，而是必将恢复端正直立。
@@ -542,23 +503,19 @@
   在现代船舶静力学中，这等价于球形水线面浮体的稳心（Metacenter）恒与球心 \glet{Κ} 重合，而重心 \glet{Ξ} 恒严格低于稳心 \glet{Κ}（稳心高 $GM = d(\glet{Κ}, \glet{Ξ}) > 0$）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{球缺重心位置的隐含引用}：阿基米德在证明中直接指出“整个球缺的重心 \glet{Ξ} 位于轴 \glet{ΖΘ} 上”，且隐含使用了“\glet{Ξ} 位于球心 \glet{Κ} 与底部顶点 \glet{Ζ} 之间（因此必偏于 \glet{ΚΛ} 的 \glet{Ε} 侧）”的结论；在图 \ref{fig:fb1_8a} 及其证明中并未展开上述重心公式的推导（该公式很可能载于阿基米德已佚的《论立体平衡》，或由《论球与圆柱》的微元法推得）。
     \item \textbf{净浮力分解与地球曲率}：阿基米德将平衡态受力拆解为“露出部重量 $W_{\text{em}}$ 沿 \glet{ΣΛ} 向下”与“浸没部净浮升力沿 \glet{ΡΚ} 向上”。由\archref[命题五]{FB1.5} 与\archref[命题六]{FB1.6}，浸没部所受净向上力恰等于 $W_{\text{排开流体}} - W_{\text{sub}} = W_{\text{总}} - W_{\text{sub}} = W_{\text{em}}$；即便计入地球有限半径（地心 \glet{Λ} 并非无穷远），因 \glet{ΡΚ} 过球心 \glet{Κ} 而 \glet{ΣΛ} 过 \glet{Κ} 左侧，对球心 \glet{Κ} 的合力矩依然严格复正。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：先零 `sorry` 证得几何重心不等式 `spherical_cap_cg_below_center (h R : ℝ) (hh : 0 < h) (hh2 : h < 2 * R) : h * (4*R - h) / (4*(3*R - h)) < R`，再由 `FB1.Post2` 与 `PE1.8` 证得 `floating_spherical_segment_base_above_restores`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 9 (FB1.9)
 % ----------------------------------------------------------------------------
 \begin{archprop}{FB1.9}{II, 340.21--344.7}[Arch06v--Arch07r / 87r2, ll.\,17--27;\; 17r1--17r2, ll.\,1--6]{命题九（底面全浸入液面下的漂浮球缺也必直立复正）}
-\leanref{Archimedes.FB1.prop9}
 
 \protasis
 再者，如果该图形（球缺）比流体轻，投入流体中使其底面全部位于流体之内，那么该图形也将端正静止，使其轴位于铅垂线上。
@@ -616,7 +573,7 @@
   \end{enumerate}
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{文末缺少情形二、三的总结句}：如海伯格（II, p.\,345 脚注 1）所指出，命题九正文虽在开头说“首先设大于半球”（\grc{πάλιν γὰρ μεῖζον ἡμισφαιρίου ἔστω πρῶτον}），且卷末 Codex~C 与莫尔贝克 $\mathfrak{B}$ 都附有三幅图形（图 \ref{fig:fb1_9a} 与图 \ref{fig:fb1_9b}），但传世本在正文末尾脱落了类似命题八末句（“若为半球或小于半球，情形也完全相同”）的收束语。
     \item \textbf{“底面全浸”条件与大倾角边界}：命题九的证明严格要求倾斜时底面 \glet{ΕΗ} 仍全部位于流体之内，从而保证露出部分恰好是绕轴 \glet{ΚΛ} 旋转对称的纯球冠 \arc{ΒΝΓ}；若倾角过大导致底面边缘 \glet{Η} 露出液面，则露出部分不再以 \glet{ΚΛ} 为对称轴，须另作讨论。
@@ -624,7 +581,4 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：复用命题八的重心严格不等式 $r_T = R - d(\glet{Ζ}, \glet{Τ}) > 0$，由重心外分关系 `x_O = (W_tot / W_sub) * x_T < x_T < 0` 零 `sorry` 证得 `floating_spherical_segment_base_submerged_restores`。
-\end{formalcomment}
 \end{archprop}

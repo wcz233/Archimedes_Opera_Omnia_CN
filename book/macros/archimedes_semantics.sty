@@ -1,46 +1,14 @@
 % ============================================================================
 % archimedes_semantics.sty
 % Structured classical mathematical translation macros, canonical IDs,
-% Heiberg/Palimpsest locators, 6-part proof markers, annotation layers,
-% and dormant Phase 3 Lean 4 formalization hooks.
+% Heiberg/Palimpsest locators, proof markers and annotation layers.
 % ============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{macros/archimedes_semantics}[2026/12/14 Archimedes Structured Semantics & Lean Hooks]
+\ProvidesPackage{macros/archimedes_semantics}[2026/12/14 Archimedes Structured Semantics]
 
 \RequirePackage{xparse}
 \RequirePackage{xcolor}
 \RequirePackage[most]{tcolorbox}
-\RequirePackage{environ}
-
-% ============================================================================
-% 1. Phase 3 Lean 4 Formalization Switch (Dormant in Phases 1-2)
-% ============================================================================
-\newif\ifshowformal
-\showformalfalse % Set \showformaltrue in Phase 3 to reveal Lean anchors & comments
-
-\newcommand{\leanref}[1]{%
-  \ifshowformal
-    \textsuperscript{\texttt{\scriptsize\color{archSage}[Lean: #1]}}%
-  \fi
-}
-
-\NewEnviron{formalcomment}{%
-  \ifshowformal
-    \begin{tcolorbox}[
-      breakable, enhanced,
-      colback=archSageBg, colframe=archSage,
-      boxrule=0.4pt, leftrule=2.5pt, arc=1.5pt,
-      left=8pt, right=8pt, top=5pt, bottom=5pt,
-      title={\small\sffamily\bfseries 形式化核验注记（Lean 4）},
-      coltitle=archSage, colbacktitle=archSageBg,
-      attach boxed title to top left={yshift=-2mm, xshift=4mm},
-      boxed title style={colframe=archSage, boxrule=0.4pt, arc=1pt}
-    ]
-    \small\BODY
-    \end{tcolorbox}
-  \fi
-}
-
 % ============================================================================
 % 2. Polytonic Greek, Geometric Lettering & Ancient Greek Numerals
 % ============================================================================
@@ -268,7 +236,7 @@
   \end{tcolorbox}
 }
 
-% (B) Modern Mathematical Formulation Layer (Phase 3 Lean Spec)
+% (B) Mathematical commentary
 \NewDocumentEnvironment{modernnote}{o}{%
   \begin{tcolorbox}[
     breakable, enhanced,
@@ -287,8 +255,8 @@
   \end{tcolorbox}
 }
 
-% (C) Deferred Errata / Implicit Assumption Audit Hook for Phase 3 Lean
-\newcommand{\erratanote}[1]{%
+% (C) Textual variants and conditions implicit in the argument
+\newcommand{\textualnote}[1]{%
   \begin{tcolorbox}[
     breakable, enhanced,
     colback=archWarnBg,
@@ -298,7 +266,7 @@
     left=8pt, right=8pt, top=5pt, bottom=5pt,
     before skip=5pt, after skip=5pt,
     coltitle=archWarn,
-    title={{\small\sffamily\bfseries\color{archWarn}待核勘误与隐含前提钩子（留待第三阶段 Lean 核验）}},
+    title={{\small\sffamily\bfseries\color{archWarn}译注}},
     attach title to upper={\par\vspace{2pt}}
   ]
   \small #1

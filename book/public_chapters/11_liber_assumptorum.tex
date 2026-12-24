@@ -7,7 +7,7 @@
 %           乔瓦尼·阿方索·博雷利（1661）译刊为拉丁文。
 % 法理主底本：Heiberg Vol. II (1913), pp. 510-525（纯公有领域拉丁底本）
 % 版权红线：严禁且未曾使用 Charles Mugler (1970-1972) 现代希腊语回译本
-%           （tlg011_liber_assumptorum_grc.xml）及任何受版权保护之中译本。
+%           （tlg011_liber_assumptorum_grc.xml）。
 % 字母体例：严格遵循海伯格 1913 年拉丁底本所承阿拉伯字母序列（abjad）转写之
 %           拉丁大写顶点字母，全篇以直立罗马体 $\mathrm{A}$、$\mathrm{AB}$、
 %           $\angle\mathrm{ABC}$、$\overset{\frown}{\mathrm{AB}}$ 呈现。
@@ -27,7 +27,6 @@
 % 阿拉伯传本卷首序言与版本考略 (LA.Pref)
 % ----------------------------------------------------------------------------
 \begin{archpreface}{阿拉伯传本卷首序言与海伯格校勘考略\;\archid{LA.Pref}}{II, 510--511 校勘注}
-\leanref{Archimedes.LA.preface}
 {\itshape 传本原题（博雷利本）：《阿基米德引理集》，萨比特·伊本·古拉（Thebit ben Kora）译，穆赫塔斯博士阿布·哈桑·阿里·伊本·艾哈迈德·纳萨维（Doctor Almochtasso Abilhasan Hali ben Ahmad Nosuensis）释，共十六题（福斯特本作“十五题”，其实符合原数；博雷利误将欧托基乌斯古注中保存的一篇阿基米德残篇附在了末尾——海伯格注）。}
 
 \textbf{〔阿拉伯传本序言直译（博雷利本第 385 页，海伯格第二卷第 511 页校勘注所录）〕}
@@ -43,7 +42,6 @@
 % 命题 1 (LA.1)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.1}{II, 510.1--512.2}{命题一（两相切圆的平行直径端点与切点共线）}
-\leanref{Archimedes.LA.prop1}
 
 \protasis
 如果两个圆彼此相切——例如两个圆 $\mathrm{AEB}$、$\mathrm{CED}$ 相切于点 $\mathrm{E}$——并且它们的直径相互平行——例如两条直径 $\mathrm{AB}$、$\mathrm{CD}$——而且\edadd{以直线} $\mathrm{DE}$、$\mathrm{BD}$ 顺次连接两点 $\mathrm{B}$、$\mathrm{D}$ 与切点 $\mathrm{E}$，那么线段 $\mathrm{BE}$ 是一条直线。
@@ -71,7 +69,7 @@
   即便遵循原证的欧几里得初等构造，也无需假设 $\mathrm{AB} \perp \mathrm{EF}$：因 $\mathrm{DH} \parallel \mathrm{GF}$ 且 $\mathrm{GD} \parallel \mathrm{FH}$，四边形 $\mathrm{FGDH}$ 恒为平行四边形，因此 $\mathrm{FH} = \mathrm{GD} = \mathrm{GE}$、$\mathrm{DH} = \mathrm{GF} = \mathrm{FE} - \mathrm{GE} = \mathrm{FB} - \mathrm{FH} = \mathrm{HB}$，且同位角 $\angle\mathrm{EGD} = \angle\mathrm{DHB}$（无论其是否为直角）。从而等腰三角形 $\triangle\mathrm{EGD}$ 与 $\triangle\mathrm{DHB}$ 顶角相等、底角也相等，即得 $\angle\mathrm{GDE} = \angle\mathrm{HBD} = \angle\mathrm{DBF}$，加上公共角 $\angle\mathrm{GDB}$ 即证 $\angle\mathrm{GDB} + \angle\mathrm{GDE} = \pi$。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{特殊化假设（直角条件多余）}：拉丁底本在证明中声称“$\angle\mathrm{EGD}$ 与 $\angle\mathrm{EFB}$ 是直角”（Heiberg II, 510.16--511.1），这仅对应于平行直径 $\mathrm{AB}$、$\mathrm{CD}$ 垂直于连心线 $\mathrm{EF}$ 的特例；然而只要将“是直角”删去，仅凭等腰三角形顶角相等（$\angle\mathrm{EGD} = \angle\mathrm{DHB}$），原证明对任意倾角的平行直径都无障碍成立。
     \item \textbf{外切情形与帕普斯引证（Heiberg II, p.\,512 注 1）}：海伯格指出，帕普斯《数学汇编》IV.23（p.\,214.5）直接引用了本命题；纳萨维也正确指出，若两圆\textbf{外切}，同类结论同样成立（此时切点 $\mathrm{E}$ 位于平行直径反侧端点的连线上），帕普斯 VII.175（p.\,840）专证了外切情形，后文 \archref{LA.5} 与 \archref{LA.6} 同时用到了内切与外切两种情形。
@@ -79,16 +77,12 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在欧氏平面几何下证 `tangent_circles_parallel_diam_collinear`（统一涵盖内切与外切、垂直与斜交直径）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 2 (LA.2)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.2}{II, 512.3--512.22}{命题二（半圆两切线交点连线平分切点垂线）}
-\leanref{Archimedes.LA.prop2}
 
 \protasis
 设 $\mathrm{CBA}$ 是一个半圆（以 $\mathrm{AC}$ 为直径——译者注），直线 $\mathrm{DC}$、$\mathrm{DB}$ 与该半圆相切（分别切于 $\mathrm{C}$、$\mathrm{B}$——译者注），$\mathrm{BE}$ 垂直于 $\mathrm{AC}$，并连接 $\mathrm{AD}$（交 $\mathrm{BE}$ 于 $\mathrm{F}$——译者注）；那么 $\mathrm{BF}$ 等于 $\mathrm{FE}$。
@@ -123,23 +117,19 @@
   \end{enumerate}
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{传世本著名证明讹误（Heiberg II, p.\,512 注 2）}：海伯格严辞指出“这是显而易见的错误（\textit{Error apertissimus est}）”：既不必有 $\mathrm{BD} \perp \mathrm{DC}$，也不必有 $\mathrm{BD} \parallel \mathrm{AC}$，因而将 $\mathrm{DBEC}$ 误作矩形、将 $\mathrm{BD}$ 误作斜边上的高，原因在于阿拉伯抄本配图恰将切点 $\mathrm{B}$ 画在半圆最高点（$\theta = 90^\circ$，此时 $\mathrm{DBEC}$ 退化为正方形）而误导了传述者。福斯特（1659 年，p.\,18）最先指出了这一错误，托雷利（p.\,355）给出严格修正，而古代阿拉伯注疏家竟未察觉。（注：海伯格注 2 顺笔也写“\textit{neque esse BD $\parallel$ AC et DC $\parallel$ BE}”，实际上当 $\mathrm{DC}$ 切半圆于直径端点 $\mathrm{C}$ 时，$\mathrm{DC} \perp \mathrm{AC}$ 且 $\mathrm{BE} \perp \mathrm{AC}$，因此 $\mathrm{DC} \parallel \mathrm{BE}$ 恒成立；真正不成立的只是 $\mathrm{BD} \parallel \mathrm{AC}$ 与 $\mathrm{BD} \perp \mathrm{DC}$。）
     \item \textbf{佚书引证（Heiberg II, p.\,512 注 3）}：文中提及“我们在《论直角三角形》的命题中所证明的（\textit{in propositionibus, quas confecimus de rectangulis}）”，海伯格指出只有阿拉伯文献提及阿基米德著有该书（也见 \archref{LA.5}）。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：以纳萨维/托雷利无瑕路线形式化 `semicircle_tangent_bisects_altitude`，严格排除原证的“矩形”误设。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 3 (LA.3)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.3}{II, 513.1--513.17}{命题三（弓形等弧折弦定理：折弦与垂足截段相等）}
-\leanref{Archimedes.LA.prop3}
 
 \protasis
 设 $\mathrm{CA}$ 是一个弓形，$\mathrm{B}$ 是其圆弧上的任意一点；作 $\mathrm{BD}$ 垂直于 $\mathrm{AC}$，在 $\mathrm{AC}$ 上截线段 $\mathrm{DE}$ 等于 $\mathrm{DA}$，并取圆弧 $\overset{\frown}{\mathrm{BF}}$ 等于圆弧 $\overset{\frown}{\mathrm{BA}}$；那么连接 $\mathrm{CF}$ 后，线段 $\mathrm{CF}$ 必等于线段 $\mathrm{CE}$。
@@ -173,23 +163,19 @@
   \]
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{手稿图与一般弓形（Heiberg II, p.\,513 注 1）}：海伯格指出，阿拉伯抄本的附图将弓形 $\mathrm{ABFC}$ 画成了半圆，但本命题的证明对任意圆弧弓形都完全有效；同时指出这道命题与托勒密《天文学大成》（\grc{Σύνταξις}）I.10（p.\,39）的弦长半角递推紧密相连。
-    \item \textbf{构型序位隐含前提}：原证隐含假定点 $\mathrm{E}$ 落在线段 $\mathrm{DC}$ 内部（即弦 $\mathrm{AC}$ 大于 $2\,\mathrm{AD}$，也就是 $\mathrm{B}$ 更靠近 $\mathrm{A}$ 而使 $\overset{\frown}{\mathrm{BA}} < \overset{\frown}{\mathrm{BC}}$，从而 $\mathrm{F}$ 落在弧 $\overset{\frown}{\mathrm{BC}}$ 上且 $\mathrm{E}$ 位于 $\mathrm{D}$、$\mathrm{C}$ 之间）。在第三阶段 Lean~4 形式化中须显式加入弧序条件。
+    \item \textbf{构型序位隐含前提}：原证隐含假定点 $\mathrm{E}$ 落在线段 $\mathrm{DC}$ 内部（即弦 $\mathrm{AC}$ 大于 $2\,\mathrm{AD}$，也就是 $\mathrm{B}$ 更靠近 $\mathrm{A}$ 而使 $\overset{\frown}{\mathrm{BA}} < \overset{\frown}{\mathrm{BC}}$，从而 $\mathrm{F}$ 落在弧 $\overset{\frown}{\mathrm{BC}}$ 上且 $\mathrm{E}$ 位于 $\mathrm{D}$、$\mathrm{C}$ 之间）。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：形式化 `broken_chord_eq_segment`（显式刻画圆周序 $\mathrm{A} < \mathrm{B} < \mathrm{F} < \mathrm{C}$ 与 $\mathrm{E} \in [\mathrm{D}, \mathrm{C}]$）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 4 (LA.4) — 鞋匠刀形 (Arbelos)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.4}{II, 513.18--514.21}{命题四（鞋匠刀形面积等于以垂线为直径的圆）}
-\leanref{Archimedes.LA.prop4}
 
 \protasis
 设 $\mathrm{ABC}$ 是一个半圆，在其直径 $\mathrm{AC}$ 上再作两个半圆，一个以 $\mathrm{AD}$ 为直径，另一个以 $\mathrm{DC}$ 为直径，并作垂线 $\mathrm{DB}$（自 $\mathrm{D}$ 垂直于 $\mathrm{AC}$ 至大半圆于 $\mathrm{B}$——译者注）；那么由此生成的图形——阿基米德称之为“鞋匠刀形”（\textit{Arbelos}，即由大半圆的圆弧与两个小半圆的圆周所围成的平面图形）——等于以垂线 $\mathrm{DB}$ 为直径的圆。
@@ -222,23 +208,19 @@
   恰好等于以 $\mathrm{DB}$ 为直径的圆面积！同时，鞋匠刀形的周长等于大半圆周长 $\frac{\pi}{2}(d_1 + d_2)$ 与两小半圆弧长 $\frac{\pi}{2} d_1 + \frac{\pi}{2} d_2$ 之和，恒等于整个大圆的周长 $\pi d$。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{第三人称称呼与真伪考辨（Heiberg II, p.\,513 注 2）}：本命题（以及 \archref{LA.14}）两度以第三人称说“阿基米德称之为鞋匠刀形（\textit{quam uocat Archimedes Arbelon / uocauit Archimedes Arbelos}）”，清楚表明现存行文经过古代后学或阿拉伯编注者的转述整理，而非阿基米德亲笔措辞。但海伯格明确指出：“我毫不怀疑这些关于鞋匠刀形的命题（命题 4、5、6 与 1）确实出自阿基米德。”帕普斯《数学汇编》IV.19（p.\,208.9）也盛赞鞋匠刀形的各项性质为“古老的命题（\grc{ἀρχαία πρότασις}）”。
     \item \textbf{“鞋匠刀形”词源}：希腊词 \grc{ἄρβηλος}（拉丁音译 \textit{Arbelos}）本义为古希腊皮匠裁革所用的半月形弯刀（\textit{cultellus sutorius} / \textit{scalpellum sutorium}，见海伯格所引尼坎德《解毒篇》古注 \textit{schol.\ ad Nicandri Theriac.\ 423}），因图形轮廓酷似弯刀刀刃而得名。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在欧氏面积模型中证明 `arbelos_area_eq_circle_on_altitude`，仅需 `Euclid.II.4`、`Euclid.VI.13` 与 `circle_area_prop_diam_sq`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 5 (LA.5) — 阿基米德双圆 (Twin Circles)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.5}{II, 514.22--516.10}{命题五（阿基米德双圆：垂线两侧所作两内切圆相等）}
-\leanref{Archimedes.LA.prop5}
 
 \protasis
 如果有一个半圆 $\mathrm{AB}$，在其直径上任取一点 $\mathrm{C}$，并以直径上的两段 $\mathrm{AC}$、$\mathrm{CB}$ 为直径作两个半圆，再自点 $\mathrm{C}$ 作线段 $\mathrm{CD}$ 垂直于 $\mathrm{AB}$，然后在垂线 $\mathrm{CD}$ 的两侧各作一个圆，使每个圆既与该垂线相切，又与（其所在一侧的）两个半圆相切；那么，这两个圆彼此相等。
@@ -278,23 +260,19 @@
   由于右端关于 $r_1, r_2$ 完全对称，两侧双圆的半径严格相等，恰好等于两小半圆半径的调和平均数的一半！此外，若将圆 $\mathrm{EFG}$ 中心记作 $(x_1, y_1)$，还有 $y_1 = 2\sqrt{r_1 \rho}$、$y_2 = 2\sqrt{r_2 \rho}$，与帕普斯《数学汇编》IV（p.\,230）所载 $\mathrm{AB} : \mathrm{BC} = \mathrm{CE}^2 : \mathrm{HE}^2$ 互为表里。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{垂心引理与纳萨维反证法（Heiberg II, p.\,515 注 1）}：海伯格指出，文中再度引述仅见于阿拉伯文献的“阐释《论直角三角形》”（\textit{in expositione tractatus de triangulis rectangulis}，参见 \archref{LA.2}），怀疑是某位佚名注家对阿基米德佚书的评注。纳萨维（Almochtasso）在注释中先援引锐角三角形三高共点定理，再用反证法补证 $\mathrm{B}, \mathrm{I}, \mathrm{D}$ 共线：若 $\mathrm{BID}$ 非直线，另连直线 $\mathrm{BD}$ 交 $\mathrm{AI}$ 于 $m$，则 $\angle\mathrm{A}m\mathrm{D} = 90^\circ$，但 $\angle\mathrm{AID} = 90^\circ$（实指 $\angle\mathrm{AIB} = 90^\circ$，由垂线唯一性即得矛盾）。尼齐（Ernst Nizze, p.\,257）进一步指出该论证对任意三角形都成立。
     \item \textbf{阿布·萨赫勒·库希的推广（Heiberg II, p.\,516 注 3）}：正如卷首序言（\archref{LA.Pref}）与海伯格注 3 所载，10 世纪阿拉伯数学家库希（Abū Sahl al-Qūhī）在此处补入两道命题（博雷利本 pp.\,393--395），将鞋匠刀形推广至在直径 $\mathrm{AB}$ 上取两点 $\mathrm{C}, \mathrm{D}$ 作两小半圆、并以两小半圆的\textbf{根轴}代替公切垂线的情形，证明根轴两侧的两相切圆依然相等！
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：形式化 `archimedes_twin_circles_eq` 及显式半径公式 `twin_circle_radius_eq_half_harmonic`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 6 (LA.6) — 鞋匠刀形内切圆
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.6}{II, 516.11--517.24}{命题六（鞋匠刀形内切圆的直径比与连比例求法）}
-\leanref{Archimedes.LA.prop6}
 
 \protasis
 如果有一个半圆 $\mathrm{ABC}$，在其直径上取一点 $\mathrm{D}$，使 $\mathrm{AD}$ 是 $\mathrm{DC}$ 的一倍半（即 $\mathrm{AD}$ 对 $\mathrm{DC}$ 之比为 $3$ 对 $2$——译者注），分别以 $\mathrm{AD}$、$\mathrm{DC}$ 为直径作两个半圆，再在三个半圆之间作一个与它们都相切的圆 $\mathrm{EF}$，并作该圆平行于直径 $\mathrm{AC}$ 的直径 $\mathrm{EF}$；那么，试求直径 $\mathrm{AC}$ 对直径 $\mathrm{EF}$ 之比。
@@ -334,23 +312,19 @@
   当 $\lambda = \tfrac{3}{2}$ 时，$(1 + \tfrac{3}{2} + \tfrac{9}{4}) / \tfrac{3}{2} = \tfrac{19}{6}$；当 $\lambda = \tfrac{4}{3}$ 时为 $\tfrac{37}{12}$；当 $\lambda = \tfrac{5}{4}$ 时为 $\tfrac{61}{20}$。不仅如此，该内切圆即著名\textbf{帕普斯鞋匠刀形圆链（Pappus Chain）}的首圆 $C_1$（帕普斯《数学汇编》IV.26，p.\,224 以下），其圆心距基线 $\mathrm{AC}$ 的高度恰好等于其自身直径 $y_1 = \mathrm{EF}$（第 $n$ 个圆的圆心高度恒等于 $n d_n$）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{隐含命名点}：原文在辅助作图中径直提及交点 $\mathrm{B}, \mathrm{G}, \mathrm{H}, \mathrm{I}, \mathrm{L}, \mathrm{M}, \mathrm{N}$ 而未逐一在正文中交代其定义，须对照附图（Heiberg II, p.\,516）辨明：$\mathrm{B}, \mathrm{G}, \mathrm{H}$ 为三切点，$\mathrm{I} = \mathrm{AB} \cap \widehat{\mathrm{AD}}$，$\mathrm{L} = \mathrm{CB} \cap \widehat{\mathrm{DC}}$，$\mathrm{M} = \mathrm{DI} \cap \mathrm{AF}$，$\mathrm{N} = \mathrm{DL} \cap \mathrm{CE}$。译文已以括号译注一一明示。
     \item \textbf{与帕普斯 IV.26 的渊源（Heiberg II, p.\,516 注 4）}：帕普斯《数学汇编》IV.26（p.\,224 sq.）也在证明鞋匠刀形圆链“古老命题”的过程中用到相同的连比例 $\mathrm{AO} : \mathrm{OP} = \mathrm{OP} : \mathrm{PC}$。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：证明一般公式 `arbelos_inscribed_circle_diam_ratio` 并特化得出 $\lambda = 3/2 \implies \mathrm{AC}/\mathrm{EF} = 19/6$。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 7 (LA.7)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.7}{II, 517.25--518.6}{命题七（正方形外接圆等于其内切圆的两倍）}
-\leanref{Archimedes.LA.prop7}
 
 \protasis
 如果绕一个正方形作一外接圆，并在该正方形内作一内切圆，那么外接圆必是内切圆的两倍。
@@ -380,20 +354,16 @@
   \]
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   本命题虽极为简明，但在古希腊建筑、测量与《几何原本》应用文献中反复作为基础引理出现；传世本原图将正方形立置为菱形方位（对角线 $\mathrm{AB}$ 水平，另一对角线 $\mathrm{EG}$ 竖直），以便清晰展示 $\mathrm{CD} \parallel \mathrm{AE}$。
 }
 
-\begin{formalcomment}
-  Lean 4 目标：直接由毕达哥拉斯定理与圆面积平方标度证 `square_circumcircle_eq_two_incircle`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 8 (LA.8) — 三等分角插入作图引理
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.8}{II, 518.7--518.21}{命题八（弦延长取半径长的三倍弧定理：三等分角插入作图引理）}
-\leanref{Archimedes.LA.prop8}
 
 \protasis
 如果在圆内任意作一条弦 $\mathrm{AB}$ 并沿原直线方向延长，截取延长段 $\mathrm{BC}$ 等于圆的半径，再自点 $\mathrm{C}$ 连线至圆心 $\mathrm{D}$ 并延长交圆周于点 $\mathrm{E}$（设线段 $\mathrm{CD}$ 交圆周于点 $\mathrm{F}$——译者注），那么圆弧 $\overset{\frown}{\mathrm{AE}}$ 必是圆弧 $\overset{\frown}{\mathrm{BF}}$ 的三倍。
@@ -422,23 +392,19 @@
   \textbf{三等分任意角的逆向构造（插入作图，又称趋向作图，\grc{νεῦσις}）}：要将任意给定角（或圆弧 $\overset{\frown}{\mathrm{AE}}$）三等分，只需作过圆心 $\mathrm{D}$ 与点 $\mathrm{E}$ 的直径并向 $\mathrm{E}$ 的反侧延长，随后取带有两刻度（间距为半径 $R$）的直尺，使尺边恒过点 $\mathrm{A}$ 而滑动，直至尺上两刻度恰好分别落于圆周（点 $\mathrm{B}$）与直径延长线（点 $\mathrm{C}$）上（即 $\mathrm{BC} = R$）。此时圆心角 $\angle\mathrm{BDF} = \tfrac{1}{3}\angle\mathrm{ADE}$，精确完成三等分角！这一方法突破了纯无刻度直尺圆规（二次扩域）的限制，相当于借助有刻度直尺的插入作图求解三次方程。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{真阿基米德命题（Heiberg II, p.\,518 注 1）}：海伯格高度认同莫里茨·康托（Moritz Cantor, \textit{ZMP} XXIV p.\,169）的判断，确认本命题确实出自阿基米德本人之手（与阿基米德《论螺线》命题五至命题九频繁运用的插入作图技艺一脉相承）。海伯格同时注出博雷利给出了一个更简短的证明（不作平行弦 $\mathrm{EG}$，直接连接 $\mathrm{DA}$：$\angle\mathrm{DBA} = 2\alpha \implies \angle\mathrm{DAB} = 2\alpha \implies$ 外角 $\angle\mathrm{ADE} = \angle\mathrm{DAC} + \angle\mathrm{DCA} = 2\alpha + \alpha = 3\alpha$）。
     \item \textbf{隐含交点 $\mathrm{F}$}：命题陈述与结论均使用圆弧 $\overset{\frown}{\mathrm{BF}}$，但未在文字中显式声明点 $\mathrm{F}$ 为线段 $\mathrm{CD}$ 与圆周的交点；附图（Heiberg II, p.\,518）清晰标出了点 $\mathrm{F}$。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在圆周角/圆心角体系下形式化 `neusis_trisection_triple_arc`（含无平行弦的直接外角短证与原证平行弦路线）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 9 (LA.9)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.9}{II, 518.22--519.6}{命题九（圆内两垂直弦所截对弧之和彼此相等）}
-\leanref{Archimedes.LA.prop9}
 
 \protasis
 如果在圆内有两条弦 $\mathrm{AB}$、$\mathrm{CD}$ 彼此垂直相交（但交点不在圆心），那么两段对弧 $\overset{\frown}{\mathrm{AD}}$、$\overset{\frown}{\mathrm{CB}}$ 之和必等于另两段对弧 $\overset{\frown}{\mathrm{AC}}$、$\overset{\frown}{\mathrm{DB}}$ 之和。
@@ -472,23 +438,19 @@
   原证不借助圆周角求夹角公式，仅靠作平行直径 $\mathrm{EF} \parallel \mathrm{AB}$ 的对称性，四步即告完成，极为古朴简明。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{海伯格版插图字母残印}：在 Heiberg II, p.\,519 原版木刻插图中，直径 $\mathrm{EF}$ 与弦 $\mathrm{CD}$ 的交点字母 $\mathrm{G}$ 雕版残缺，误显如字母“$\mathrm{C}$”（与下端圆周点 $\mathrm{C}$ 重名）；本图据拉丁正文 \textit{secet CD bifariam in G} 精准复原为 $\mathrm{G}$，并保留原图所标交点 $\mathrm{H}$。
     \item \textbf{“不在圆心”条件}：若两垂直弦恰交于圆心，四段弧均为四分之一圆周，结论依然平凡成立；原文括注“但交点不在圆心（\textit{sed non in centro}）”是为了避免所作平行直径 $\mathrm{EF}$ 与原弦 $\mathrm{AB}$ 重合。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：证明 `perp_chords_opposite_arcs_eq_semicircle`（含交点在圆心的退化情形）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 10 (LA.10)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.10}{II, 519.7--520.11}{命题十（圆外两切线与平行割线所截垂线平分弦）}
-\leanref{Archimedes.LA.prop10}
 
 \protasis
 如果有一个圆 $\mathrm{ABC}$，直线 $\mathrm{DA}$ 与该圆相切，直线 $\mathrm{DB}$ 截该圆，直线 $\mathrm{DC}$ 也与该圆相切，并且过点 $\mathrm{C}$ 作弦 $\mathrm{CE}$ 平行于 $\mathrm{DB}$，连接 $\mathrm{EA}$ 交 $\mathrm{DB}$ 于点 $\mathrm{F}$，再自点 $\mathrm{F}$ 向 $\mathrm{CE}$ 作垂线 $\mathrm{FG}$；那么，垂线 $\mathrm{FG}$ 必在点 $\mathrm{G}$ 处二等分弦 $\mathrm{CE}$。
@@ -521,7 +483,7 @@
   \end{enumerate}
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{隐含交点 $\mathrm{H}$}：原文仅说“连接 $\mathrm{AC}$”，随后即引入三角形 $\triangle\mathrm{AHD}$，将 $\mathrm{AC}$ 与 $\mathrm{DB}$ 的交点 $\mathrm{H}$ 留待附图标示。
     \item \textbf{与帕普斯《阿波罗尼奥斯〈相切论〉引理》的对照}：希思（Heath 1897, p.\,312 注）指出，本命题的构型与帕普斯《数学汇编》卷七（pp.\,836--838）为阿波罗尼奥斯《论相切》卷一所设的引理高度近似，那里利用四点共圆 $\mathrm{A, F, C, D}$ 类结构构造平行弦。
@@ -529,16 +491,12 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：证明 `two_tangents_parallel_chord_bisected`，核心引理为 $\mathrm{FD}\cdot\mathrm{DH} = \mathrm{DC}^2$ 导出等腰三角形 $\triangle\mathrm{FCE}$。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 11 (LA.11)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.11}{II, 520.12--520.29}{命题十一（圆内两垂直弦四截段的平方和等于直径的平方）}
-\leanref{Archimedes.LA.prop11}
 
 \protasis
 如果在圆内有两条弦 $\mathrm{AB}$、$\mathrm{CD}$ 在异于圆心的点 $\mathrm{E}$ 处彼此垂直相交，那么分别以 $\mathrm{AE}$、$\mathrm{BE}$、$\mathrm{EC}$、$\mathrm{ED}$ 为边所作的四个正方形之和，必等于以圆的直径为边所作的正方形。
@@ -575,20 +533,16 @@
   两式相加即得 $4R^2$（同时可见四条边弦平方和 $\mathrm{AC}^2 + \mathrm{BD}^2 = \mathrm{AD}^2 + \mathrm{BC}^2 = 4R^2$，且若 $\mathrm{E}$ 推广至圆外，令两割线垂直交于圆外点 $\mathrm{E}$ 时，恒等式 $\mathrm{AE}^2 + \mathrm{BE}^2 + \mathrm{CE}^2 + \mathrm{DE}^2 = 4R^2$ 依然成立！）。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   与 \archref{LA.9} 类似，原文附加“交点不在圆心（\textit{quod non sit in centro}）”仅为避免交点 $\mathrm{E}$ 与圆心重合时直径 $\mathrm{AF}$ 与弦 $\mathrm{AB}$ 重合、$\triangle\mathrm{ADE}$ 退化；当 $\mathrm{E}$ 在圆心时四段都等于半径 $R$，$4R^2 = (2R)^2$ 显然成立。
 }
 
-\begin{formalcomment}
-  Lean 4 目标：直接证明通用形式 `perp_chords_sum_sq_eq_diam_sq`（覆盖圆内任意点 $\mathrm{E}$ 含圆心）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 12 (LA.12)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.12}{II, 520.30--522.9}{命题十二（半圆外两切线交点与交叉弦交点连线垂直于直径）}
-\leanref{Archimedes.LA.prop12}
 
 \protasis
 如果有一个以 $\mathrm{AB}$ 为直径的半圆，自半圆外一点 $\mathrm{C}$ 向该半圆作两条切线，分别切于两点 $\mathrm{D}$、$\mathrm{E}$，再连接 $\mathrm{EA}$、$\mathrm{DB}$ 使二者彼此相交于点 $\mathrm{F}$，然后连接 $\mathrm{CF}$ 并延长至直径 $\mathrm{AB}$ 上的点 $\mathrm{G}$；那么，直线 $\mathrm{CG}$ 必垂直于直径 $\mathrm{AB}$。
@@ -629,7 +583,7 @@
   \end{enumerate}
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{佚书《论四边形》（Heiberg II, p.\,521 注 1）}：文中提及“我们的《论四边形》一书（\textit{ex nostro tractatu de figuris quadrilateris}）”，海伯格注明“除此之外，无人片言提及阿基米德有此著作”。
     \item \textbf{纳萨维与博雷利对引理的补证（Heiberg II, p.\,521 注 2）}：海伯格注出，纳萨维对 $\mathrm{CF} = \mathrm{CD}$ 给出了反证法证明，博雷利则以辅助点 $\mathrm{H}$ 给出上述简洁直证（海伯格还将辅助虚线 $\mathrm{CH}$、$\mathrm{HE}$ 直接绘入 p.\,521 配图）。
@@ -637,16 +591,12 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：先证辅助圆心引理 `quadrilateral_angle_sum_eq_radius`（博雷利构造），再证主定理 `semicircle_tangents_cross_chord_perp_diam`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 13 (LA.13)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.13}{II, 522.10--522.26}{命题十三（直径两端向相交弦所作垂线截得等长外段）}
-\leanref{Archimedes.LA.prop13}
 
 \protasis
 如果在圆内有两条弦 $\mathrm{AB}$、$\mathrm{CD}$ 彼此相交，其中 $\mathrm{AB}$ 是圆的直径，而 $\mathrm{CD}$ 不是直径，并且自直径的两端点 $\mathrm{A}$、$\mathrm{B}$ 向弦 $\mathrm{CD}$ 作两条垂线 $\mathrm{AE}$、$\mathrm{BF}$；那么，这两条垂线必在弦 $\mathrm{CD}$ 上截下彼此相等的两段 $\mathrm{CF}$、$\mathrm{DE}$。
@@ -676,23 +626,19 @@
   显然，这一投影对称性根本不要求直径 $\mathrm{AB}$ 与弦 $\mathrm{CD}$ 在圆内相交，也不要求垂足 $\mathrm{E}, \mathrm{F}$ 落在弦 $\mathrm{CD}$ 内部：即便 $\mathrm{E}, \mathrm{F}$ 落在弦 $\mathrm{CD}$ 的两向延长线上（此时 $\mathrm{CF} = \mathrm{GF} - \mathrm{GC} = \mathrm{GE} - \mathrm{GD} = \mathrm{DE}$），结论依然无条件成立！
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{帕普斯互补情形（Heiberg II, p.\,522 注 1）}：海伯格引注帕普斯《数学汇编》VII.132（p.\,788，是为阿波罗尼奥斯《插入作图论》［又称《趋向论》，\grc{Νεύσεις}］卷二所作的第一条引理），帕普斯在那里专门证明了垂足落在弦 $\mathrm{CD}$ 延长线上的情形。
     \item \textbf{原图辅助字母 $\mathrm{L}$}：Heiberg II, p.\,522 附图在 $\mathrm{AB}$ 与 $\mathrm{CD}$ 的交点处标有字母 $\mathrm{L}$，虽未在正文中提及，本图仍依原图忠实保留。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：借正交投影保中点证通用版 `diam_endpoints_perp_chord_eq_segments`（不区分垂足在弦内或延长线上）。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 14 (LA.14) — 盐碟形 (Salinon)
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.14}{II, 522.27--524.2}{命题十四（盐碟形面积等于以其对称轴为直径的圆）}
-\leanref{Archimedes.LA.prop14}
 
 \protasis
 如果有一个半圆 $\mathrm{AB}$，从其直径 $\mathrm{AB}$ 上截去彼此相等的两段 $\mathrm{AC}$、$\mathrm{BD}$，再分别以线段 $\mathrm{AC}$、$\mathrm{CD}$、$\mathrm{DB}$ 为直径作半圆，设两个半圆 $\mathrm{AB}$、$\mathrm{CD}$ 的公共圆心为点 $\mathrm{E}$，作线段 $\mathrm{EF}$ 垂直于 $\mathrm{AB}$（交朝外的中间半圆 $\mathrm{CD}$ 于点 $\mathrm{F}$——译者注）并将其延长至大半圆 $\mathrm{AB}$ 上的点 $\mathrm{G}$；那么，以 $\mathrm{FG}$ 为直径的圆，必等于由大半圆（$\mathrm{AB}$）、位于大半圆内部的两个小半圆（$\mathrm{AC}$、$\mathrm{DB}$）以及位于大半圆外部的中间半圆（$\mathrm{CD}$）所共同围成的平面图形。而这一图形，正是阿基米德所称的“盐碟形”（\textit{Salinon}）。
@@ -729,7 +675,7 @@
   恰好等于以对称轴 $\mathrm{FG}$ 为直径的圆面积！当令 $r \to 0$ 时，中间外半圆收缩为一点，盐碟形即退化为两等小半圆的对称鞋匠刀形（\archref{LA.4} 特例），面积趋近 $\tfrac{\pi}{4} R^2$，与 $\mathrm{DB} = R$ 的命题四完全吻合！此外，与鞋匠刀形一样，盐碟形的周长也恒等于大圆全周长 $2\pi R$。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{真伪判定与“Salinon”词源四说（Heiberg II, p.\,523 注 1）}：海伯格指出，本命题虽再次以第三人称说“阿基米德称之为 Salinon（\textit{quam uocat Archimedes Salinon}）”，但“这道命题或许确实出自阿基米德本人”。关于阿拉伯语传抄中显然略有讹变的奇词 \textit{Salinon}，海伯格列举了学界四种语源考订：
     \begin{itemize}[leftmargin=1.5em]
@@ -742,16 +688,12 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：利用 `Euclid.II.10` 与圆面积平方标度证 `salinon_area_eq_circle_on_axis`。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题 15 (LA.15) — 正五边形弦与中外比定理
 % ----------------------------------------------------------------------------
 \begin{archprop}{LA.15}{II, 524.3--525.19}{命题十五（正五边形弦半弧延长线的半径等长与中外比定理）}
-\leanref{Archimedes.LA.prop15}
 
 \protasis
 如果有一个半圆 $\mathrm{AB}$，其中 $\mathrm{AC}$ 是（圆内接）正五边形的边（弦），圆弧 $\overset{\frown}{\mathrm{AD}}$ 是圆弧 $\overset{\frown}{\mathrm{AC}}$ 的一半，连接 $\mathrm{CD}$ 并延长使之落在（直径 $\mathrm{BA}$ 延长线上的）点 $\mathrm{E}$ 处，再连接 $\mathrm{DB}$ 交 $\mathrm{CA}$ 于点 $\mathrm{F}$，并自点 $\mathrm{F}$ 向 $\mathrm{AB}$ 作垂线 $\mathrm{FG}$；那么，线段 $\mathrm{EG}$ 必等于圆的半径。
@@ -809,7 +751,7 @@
   \end{enumerate}
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{与帕普斯正多面体比较引理的渊源（Heiberg II, p.\,524 注 1）}：海伯格指出，帕普斯《数学汇编》V.77（p.\,418）在比较五种柏拉图正多面体的引理中给出了近乎相同的构造与等腰链 $\mathrm{AD} = \mathrm{DG} = \mathrm{GH}$。
     \item \textbf{拉丁底本微瑕与现代 OCR 勘正}：Heiberg II, 525.14 末行印作 \textit{linea DH aequalis linea DE}（夺/主格误排，当从属与格 \textit{lineae DE}）；此外，部分网络 OCR 转录本在 Heiberg II, 524.11 与 524.14 两处将 \textit{angulus ABC} 误识作 \textit{AHC}、将 \textit{DBA} 误识作 \textit{DHA}，本译全部严格据海伯格 1913 年原版影印校正无误。
@@ -817,7 +759,4 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：在欧氏平面三角几何中形式化 `pentagon_chord_extension_eq_radius` 及其黄金分割推论 `pentagon_secant_golden_ratio`。
-\end{formalcomment}
 \end{archprop}

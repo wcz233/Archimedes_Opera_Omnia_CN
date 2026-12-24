@@ -25,7 +25,6 @@
 \section{希腊文重抄本序言（\grc{Προοίμιον}）}
 
 \begin{archpreface}{阿基米德《十四巧板》序言\;\archid{ST.Pref}}{II, 416.1--418.4}[Arch69r--Arch69v / 177r2, ll.\,6--12;\; 172v2, ll.\,13--27;\; 177v1, ll.\,1--13]
-\leanref{Archimedes.ST.preface}
 {\itshape 题署：阿基米德《十四巧板》（\grc{Ἀρχιμήδους Στομάχιον}）。}
 
 \textbf{〔第一段〕}所谓“十四巧板”（\grc{Στομάχιον}），就组成它的各图形的换位排列（\grc{μετάθεσις}）而言，蕴含着丰富多变的理论探究（\grc{θεωρία}）；因此，我认为有必要首先\edadd{考察整个图形的大小}（此处据 Codex~C 多光谱新读与拟补；海伯格旧本此处有 17 字母缺文——译者注），阐述它被剖分成哪些部分，并且说明其中每一部分各与哪一图形\edadd{相等且相似}（海伯格旧读作“相类”——译者注），此外还阐明了哪些角两两相取时\edadd{构成两直}角（海伯格拟补；多光谱新读见下文校勘记——译者注）——阐述这一切，是为了让人辨明由它们生成的各图形的拼合情形（\grc{ἐναρμόσεις}）：即这些拼成图形中形成的各边究竟严格位于同一直线上，还是虽有极微小的偏差却不易为肉眼察觉（\grc{μικρῶς λείπουσαι τᾷ θεωρίᾳ λανθάνουσιν}）。因为这类精微之处正是匠心技艺所在（\grc{φιλότεχνα}）；即便偏差极微，但只要肉眼无法察觉，由此拼成的图形就不应当因此被摒弃（\grc{ἔκβλητα}）。
@@ -75,7 +74,6 @@
 \section{希腊文重抄本几何残篇（命题一至命题二）}
 
 \begin{archprop}{ST.1}{II, 418.5--25}[Arch69v / 177v1, ll.\,13--19;\; 172r1, ll.\,20--34;\; 177v2, ll.\,1--8]{命题一（前置引理：正方形对角线与半边连线所分钝角与锐角的判定）}
-\leanref{Archimedes.ST.prop1}
 
 \ekthesis
 设 \glet{ΖΓ} 为一直角平行四边形（即正方形，见下文“假定该平行四边形为等边”——译者注），以点 \glet{Κ} 二等分 \glet{ΕΖ}，并从点 \glet{Γ}、\glet{Β} 分别连接 \glet{ΓΚ}、\glet{ΒΕ}（令二者交于点 \glet{Η}——译者注）。
@@ -129,23 +127,19 @@
   可见 \glet{ΒΧ} 与 \glet{ΓΗ} 几乎垂直，与直角仅差约 $4.76^\circ$！若仅凭肉眼观图（\grc{θεωρία}），极易误以为 $\anglegrc{ΓΧΒ}$ 是直角，从而误判拼合两片后的边严格共线。阿基米德不依赖任何数值近似，仅凭《几何原本》第一卷的纯综合比较（$\sqrt{2} > 1 \Rightarrow \glet{ΓΖ} > \glet{ΖΔ} \Rightarrow \glet{ΓΒ} > \glet{ΒΗ}$），就严格确定了这一微小的钝角与锐角之别，与 \archref{ST.Pref} 的方法论宣言前后呼应、严丝合缝。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{手稿笔误 \glet{ΓΗ} $\to$ \glet{ΓΖ}}：作图步中 Codex~C 误作“连接 \glet{ΓΗ}”，但 \glet{Η} 已在线段 \glet{ΓΚ} 上，证明下一步立即用到对角线 \glet{ΓΖ}（“\glet{ΓΖ} 大于 \glet{ΖΔ}”），因此海伯格校改为“连接 \glet{ΓΖ}”。
-    \item \textbf{结尾两行严重讹损}：Codex~C 177v2, ll.\,6--8 文字已不可复原，第三阶段形式化仅针对完整可证的几何命题本体（$\glet{ΓΒ} > \glet{ΒΗ}$、$\anglegrc{ΓΧΒ} > \frac{\pi}{2}$、$\anglegrc{ΒΧΗ} < \frac{\pi}{2}$、$\anglegrc{ΓΒΗ} = \frac{\pi}{4}$）。
+    \item \textbf{结尾两行严重讹损}：Codex~C 177v2, ll.\,6--8 文字已不可复原。残文中可以确定的几何结论有$\glet{ΓΒ} > \glet{ΒΗ}$、$\anglegrc{ΓΧΒ} > \frac{\pi}{2}$、$\anglegrc{ΒΧΗ} < \frac{\pi}{2}$、$\anglegrc{ΓΒΗ} = \frac{\pi}{4}$。
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：\texttt{Archimedes.ST.prop1} 在欧氏平面 $\mathbb{R}^2$ 上对正方形 $\glet{Γ}(0,0),\glet{Β}(a,0),\glet{Ζ}(a,a),\glet{Ε}(0,a)$（$a > 0$）证得 $|\glet{ΓΒ}| > |\glet{ΒΗ}|$、$\anglegrc{ΓΧΒ} > \frac{\pi}{2}$、$\anglegrc{ΒΧΗ} < \frac{\pi}{2}$ 以及 $\anglegrc{ΓΒΗ} = \frac{\pi}{4}$，零 \texttt{sorry}。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
 % 命题二（希腊文残篇正题：倍边矩形之剖分，ST.2）
 % ----------------------------------------------------------------------------
 \begin{archprop}{ST.2}{II, 418.26--420.13}[Arch69v / 177v2, ll.\,9--13;\; 172r2, ll.\,14--28]{命题二（残篇：倍边矩形的剖分与前置引理的应用）}
-\leanref{Archimedes.ST.prop2}
 
 \ekthesis
 设有一特定的倍边矩形（\grc{διπλασιόπλευρον ὀρθογώνιον}）\glet{ΑΒ}，其边 \glet{ΓΑ} 为边 \glet{ΓΒ} 的两倍……（下接约四行严重残损，仅存“对角线”“厚度”“部分”等残字——译者注）使各剖分线具有确定的次序，从而能够拼合成直线（\grc{δύνασθαι ἁρμόζειν ὡς εὐθείας τῶν τομῶν ἐχουσῶν τάξιν}）。
@@ -195,9 +189,6 @@
   这一精确同构一举解释了两大历史谜题：① 海伯格在第 421 页所质疑的“点 \glet{Χ} 与线段 \glet{ΧΖ}”，在仿射像下正是阿拉伯本的中点 $C$ 与线段 $CE$，毫无谬误；② 仿射变换保持\textbf{一切共线性、平行性与面积之比不变}（因此 14 块拼片的全部有理面积比在 $2:1$ 矩形与 $1:1$ 正方形中完全相同），却会改变角度度量——在 $1:1$ 正方形中 $\angle BMA \approx 123.69^\circ$（明显为钝角），而在 $2:1$ 倍边矩形中对应角 $\anglegrc{ΒΘΓ} \approx 94.76^\circ$（与直角仅差 $4.76^\circ$），这正是阿基米德在希腊残篇中必须专门前置 \archref{ST.1} 以严格证明该角确为钝角的根本数学原因！
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 目标：\texttt{Archimedes.ST.prop2} 在 $6 \times 12$ 倍边矩形上复用 \texttt{ST.prop1} 证得 $\anglegrc{ΒΘΓ} > \frac{\pi}{2}$ 与 $\anglegrc{ΒΘΗ} < \frac{\pi}{2}$，并形式化上述仿射等价映射 \texttt{affine\_equiv\_greek\_arabic} 保持所有 14 块拼片面积比不变。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------
@@ -206,7 +197,6 @@
 \section{阿拉伯文传本残篇（正方形十四剖分与有理面积比证明）}
 
 \begin{archprop}{ST.Arab}{II, 420.14--424.5}{阿拉伯文传本命题（将正方形剖分为十四个与之成有理比的图形）}
-\leanref{Archimedes.ST.arabic_dissection}
 
 \noindent{\small\color{archMuted}\textbf{底本与字母体例说明：}本节据海伯格《阿基米德全集》第二卷第 420--424 页所录瑞士东方学家海因里希·苏特（Heinrich Suter，1899 年）依柏林阿拉伯抄本（\textit{codd.\ Berolin.\ Mf.\ 258} 及 \textit{Mq.\ 559}；另存牛津博德利抄本 960 及伦敦印度事务部图书馆抄本）译出的德文全文直译（海伯格判定这一节应为原书最末一道命题）。阿拉伯抄本卷首冠以伊斯兰祈祷词：“奉至仁至慈的真主之名！〔哦，〕我的主啊，请赐予〔我〕成功，不要使此事对〔我〕艰难！”文中几何顶点字母沿用苏特及海伯格本对阿拉伯字母序列（\textit{abjad}）的拉丁转写（$A, B, G, D, E, Z, H, T, K, L, M, N, C, O, F, Q$），与图 \ref{fig:st_arabic} 逐一吻合。}
 
@@ -273,7 +263,7 @@
   {《十四巧板》$12 \times 12$ 整数格点坐标与十四块精确有理面积分布图：正方形总面积为 $144$ 个单位格，所有 16 个顶点都是整数格点，十四块面积分子均为 $3$ 的倍数（$3, 6, 9, 12, 21, 24$），浅色填充标示两对全等三角形（$\triangle ALZ \cong \triangle EGQ$、$\triangle ZLF \cong \triangle EFQ$）、二合一全等组（$\triangle BKH + \triangle KHT = \triangle BHT \cong \triangle GNC$）及唯一五边形 $LFEHT$。}
   {fig:st_areas}
 
-\begin{modernnote}[$12 \times 12$ 整数格点全坐标与十四块面积总表（Lean 4 精确规格）]
+\begin{modernnote}[$12 \times 12$ 整数格点全坐标与十四块面积总表]
   取 $B = (0,0)$ 为原点、正方形边长为 $12$（总面积 $12^2 = 144$），则阿拉伯传本中的全部 16 个构造顶点均严格落于整数格点 $\mathbb{Z}^2$ 上：
   \[
     \begin{aligned}
@@ -313,7 +303,7 @@
   特别值得注意的是：全正方形由两条主对角线细分出的四个面积各为 $36$（即 $\tfrac{1}{4}$）的直角三角形（$\triangle ABZ$、$\triangle BEZ$、$\triangle ZGE$、$\triangle ZGD$）彼此全等（直角边均为 $6$ 与 $12$），它们分别包含 $3, 4, 4, 3$ 块拼片；而五边形 $LFEHT$ 面积 $\tfrac{7}{48}$ 在阿拉伯文中刻意写作古埃及—希腊式单位分数复合表达“六分之一的一半加八分之一的一半”（$\tfrac{1}{12} + \tfrac{1}{16}$），正是古老希腊算术传统的鲜明印记。
 \end{modernnote}
 
-\erratanote{
+\textualnote{
   \begin{enumerate}[leftmargin=1.8em]
     \item \textbf{平行线推导的措辞瑕疵（Heiberg II, p.\,422 校勘记）}：阿拉伯本（据苏特译文）写作“如果设 $OC$ 朝向点 $B$，那么（\textit{so ist}）$NC \parallel BG$”。海伯格敏锐指出逻辑衔接有误：“那么”应作“并且（\textit{und es ist}）”，因为 $NC \parallel BG$ 并非由 $O, C, B$ 共线推出，而是由 $C$、$N$ 分别为 $ZG$、$GD$ 中点（$GC:CZ = GN:ND$），依据《几何原本》VI.2 得 $NC \parallel ZD$，再结合 $ZD \parallel BG$ 依《几何原本》I.30 直接证得。
     \item \textbf{原图辅助线 $CD$ 的画法辨析}：海伯格 II, p.\,421 下图将 $CD$ 绘成与剖分线等粗的实线，初看易误数成 15 块；但正文明确将 $DOCZ$ 记作完整的一块四边形（面积 $\tfrac{1}{6}$），仅在证明 $\triangle GNC = \tfrac{1}{4}\triangle DZG$ 时提到“如果延长 $EC$，它恰好落在点 $D$ 上”。因此，本书图 \ref{fig:st_arabic} 将 $CD$ 规范地绘作虚线，兼顾证明构造与 14 块真实切分。
@@ -321,9 +311,6 @@
   \end{enumerate}
 }
 
-\begin{formalcomment}
-  Lean 4 目标：\texttt{Archimedes.ST.arabic\_dissection} 在 $\mathbb{Q}^2$（$12 \times 12$ 网格）上形式化全部 14 个多边形的坐标、非重叠覆盖性（$\bigsqcup_{i=1}^{14} P_i = [0,12]^2$ 几乎处处成立）、每块精确有理面积（$\sum_{i=1}^{14} \operatorname{Area}(P_i) = 144$）、两对全等三角形（\texttt{ALZ ≅ EGQ}、\texttt{ZLF ≅ EFQ}）与二合一全等（\texttt{BKH ∪ KHT = BHT ≅ GNC}），零 \texttt{sorry}。
-\end{formalcomment}
 \end{archprop}
 
 % ----------------------------------------------------------------------------

@@ -20,37 +20,30 @@
 \section{公设（\grc{Αἰτήματα}）}
 
 \begin{archpostulate}{PE1.Post1}{II, 124.3--6}{公设一（等重等臂平衡与不等臂倾沉）}
-\leanref{Archimedes.PE1.post1}
 我们请求承认（\grc{αἰτούμεθα}）：相等的重量悬挂在相等的臂长（\grc{μάκεα}，原文直译“长度”——译者注）上时彼此平衡（\grc{ἰσορροπεῖν}）；而相等的重量悬挂在不等的臂长上时不能平衡，而是向悬挂在较长臂长上的那个重量一侧倾沉（\grc{ῥέπειν}）。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post2}{II, 124.7--9}{公设二（平衡增重倾沉律）}
-\leanref{Archimedes.PE1.post2}
 如果两个重量悬挂在某些臂长上彼此平衡，向其中一个重量增添某量，则它们不再平衡，而是向增添了重量的那个重量一侧倾沉。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post3}{II, 124.10--12}{公设三（平衡减重倾沉律）}
-\leanref{Archimedes.PE1.post3}
 同理，如果从其中一个重量减去某量，则它们不再平衡，而是向没有减去重量的那个重量一侧倾沉。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post4}{II, 124.13--15}{公设四（全等平面图形重心重合律）}
-\leanref{Archimedes.PE1.post4}
 当相等且相似（全等）的平面图形彼此叠合（\grc{ἐφαρμοζομένων ἐπ’ ἄλλαλα}）时，它们的重心也彼此叠合。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post5}{II, 124.16--20}{公设五（相似图形重心相似位置律）}
-\leanref{Archimedes.PE1.post5}
 对于不等而相似的图形，它们的重心必处于相似的位置（\grc{ὁμοίως κείμενα}）。我们称某些点相对于相似图形处于相似位置，是指从这些点引向各等角顶点的直线段与各对应边（\grc{ὁμόλογοι πλευραί}）所夹的角彼此相等。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post6}{II, 124.21--22}{公设六（等量代换平衡不变律）}
-\leanref{Archimedes.PE1.post6}
 如果某些量悬挂在某些臂长上彼此平衡，那么与它们相等的量悬挂在相同的臂长上时也必彼此平衡。
 \end{archpostulate}
 
 \begin{archpostulate}{PE1.Post7}{II, 126.1--3}{公设七（凸平面图形重心内置律）}
-\leanref{Archimedes.PE1.post7}
 任何周界向同一侧凹（\grc{ἐπὶ τὰ αὐτὰ κοίλα}，即现代所谓凸区域，参见《论球与圆柱》卷一定义二——译者注）的图形，其重心必位于该图形的内部。
 \end{archpostulate}
 
@@ -71,7 +64,6 @@
 
 % --- 命题一 (PE1.1) ---
 \begin{archprop}{PE1.1}{II, 126.5--10}{命题一（等臂平衡必等重）}
-\leanref{Archimedes.PE1.prop1}
 \eutociusref{Eut.PE1.1}{注卷一命题一与重心论}
 
 \protasis
@@ -86,18 +78,14 @@
 \begin{modernnote}[单调性的逆推与编号体例说明]
   \begin{itemize}[leftmargin=1.8em]
     \item \textbf{数学形式}：若 $w_1, w_2 > 0$ 在等臂长 $l_1 = l_2$ 处平衡，则 $w_1 = w_2$。证明直接以归谬法结合 \archref[公设一]{PE1.Post1} 与 \archref[公设三]{PE1.Post3} 完成。
-    \item \textbf{抄本编号说明}：托雷利（Torelli）及海伯格将本条与下一条编为命题一、命题二，而抄本 A、B 及欧托基乌斯古注都未对这两条编号，直接从下文命题三起编为“命题一（\grc{αʹ}）”；欧托基乌斯在“注卷一命题一”中也主要阐释七条公设与重心概念。
+    \item \textbf{抄本编号说明}：托雷利（Torelli）及海伯格将本条与下一条编为命题一、命题二，而抄本 A、B 及欧托基乌斯古注都未对这两条编号，直接从下文命题三起编为“命题一”；欧托基乌斯在“注卷一命题一”中也主要阐释七条公设与重心概念。
   \end{itemize}
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 形式化中，需在公理层明确“平衡关系 $\mathrm{Balances}(w_1, l_1, w_2, l_2)$”与“倾向关系 $\mathrm{InclinesLeft} / \mathrm{InclinesRight}$”互斥，从而由 $w_1 > w_2$ 构造 $w_1' = w_1 - (w_1 - w_2) = w_2$ 导出 $\mathrm{Balances}(w_2, l, w_2, l) \land \neg \mathrm{Balances}(w_2, l, w_2, l)$ 的矛盾。
-\end{formalcomment}
 \end{archprop}
 
 % --- 命题二 (PE1.2) ---
 \begin{archprop}{PE1.2}{II, 126.11--17}{命题二（等臂不等重向重者倾沉）}
-\leanref{Archimedes.PE1.prop2}
 
 \protasis
 从相等的臂长悬挂的不等重量不能平衡，而是向较大的重量一侧倾沉。
@@ -112,7 +100,6 @@
 
 % --- 命题三 (PE1.3) ---
 \begin{archprop}{PE1.3}{II, 126.18--128.10}{命题三（不等重必以不等臂平衡，重者臂短；及其逆命题）}
-\leanref{Archimedes.PE1.prop3}
 
 \protasis
 不等的重量必从不等的臂长悬挂才能彼此平衡，并且较大的重量悬挂于较短的臂长上。
@@ -146,7 +133,6 @@
 
 % --- 命题四 (PE1.4) ---
 \begin{archprop}{PE1.4}{II, 128.11--130.3}{命题四（两等重物的合成重心为两重心连线中点）}
-\leanref{Archimedes.PE1.prop4}
 \eutociusref{Eut.PE1.4}{注卷一命题四}
 
 \protasis
@@ -168,8 +154,8 @@
 \symperasma
 因此显然可知，点 \glet{Γ} 是由 \glet{Α}、\glet{Β} 两量合成的量的重心。
 
-\erratanote{
-  \textbf{隐含前提与古代羼文考辨（Heiberg II, 128.22--23）：}反证假定合成重心 \glet{Δ} 必落在线段 \glet{ΑΒ} 上，抄本正文载有旁注羼入语 \eddel{\grc{ὅτι γὰρ ἔστιν ἐπὶ τῆς ΑΒ, προδέδεικται}}（“因为它位于 \glet{ΑΒ} 上，这一点此前已经证明”）。海伯格判定这句话及同段另外两处解释语都是后世羼文，但该隐含引理（两量合成重心必在连接其重心的线段上）本身确实在本卷现存公设中未明文列出——古代学者有时将其归入阿基米德已佚的《论杠杆》（\grc{Περὶ ζυγῶν}），欧托基乌斯则在 \archref[古注]{Eut.PE1.4} 中援引“悬梁水平”的重心定义加以补充说明。第三阶段 Lean 4 形式化时须将“二体重心共线内分公理”列为显式前置假设。
+\textualnote{
+  \textbf{隐含前提与古代羼文考辨（Heiberg II, 128.22--23）：}反证假定合成重心 \glet{Δ} 必落在线段 \glet{ΑΒ} 上，抄本正文载有旁注羼入语 \eddel{\grc{ὅτι γὰρ ἔστιν ἐπὶ τῆς ΑΒ, προδέδεικται}}（“因为它位于 \glet{ΑΒ} 上，这一点此前已经证明”）。海伯格判定这句话及同段另外两处解释语都是后世羼文，但该隐含引理（两量合成重心必在连接其重心的线段上）本身确实在本卷现存公设中未明文列出——古代学者有时将其归入阿基米德已佚的《论杠杆》（\grc{Περὶ ζυγῶν}），欧托基乌斯则在 \archref[古注]{Eut.PE1.4} 中援引“悬梁水平”的重心定义加以补充说明。
 }
 
 \begin{modernnote}[二等质点质心中点律]
@@ -177,13 +163,12 @@
   \[
     G(\glet{Α} \cup \glet{Β}) = \frac{1}{2}(\glet{Α} + \glet{Β}) = \glet{Γ}.
   \]
-  注意阿基米德在本命题及以下各命题中常以同一希腊字母兼指图形（或量）及其重心点，上下文依句法与冠词严格辨析，中译文酌情显化“量 \glet{Α}”与“点 \glet{Α}”以避免歧义。
+  注意阿基米德在本命题及以下各命题中常以同一希腊字母兼指图形（或量）及其重心点，上下文依句法与冠词严格辨析，译文酌情显化“量 \glet{Α}”与“点 \glet{Α}”以避免歧义。
 \end{modernnote}
 \end{archprop}
 
 % --- 命题五 (PE1.5) ---
 \begin{archprop}{PE1.5}{II, 130.4--132.12}{命题五（三等距等重共线量的重心，附奇偶数对称列双推论）}
-\leanref{Archimedes.PE1.prop5}
 
 \protasis
 如果三个量的重心位于同一条直线上，这三个量具有相等的重量，且各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，就是与中间那个量的重心相重合的点。
@@ -204,13 +189,11 @@
 \symperasma
 所以显然可知，由全部三个量合成的量的重心，就是与中间那个量的重心相重合的点。
 
-\begin{archlemma}{PE1.5.Cor1}{II, 130.22--132.3}{推论一（\grc{Πόρισμα αʹ}：奇数个对称共线量的重心）}
-\leanref{Archimedes.PE1.prop5_cor1}
+\begin{archlemma}{PE1.5.Cor1}{II, 130.22--132.3}{推论一（奇数个对称共线量的重心）}
 由此显然可见：无论有多少个量，只要其数目为奇数（\grc{περισσῶν}），它们的重心都位于同一条直线上，凡是与中间那个量距离相等的量都具有相等的重量，并且相邻各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，就是与它们中间那个量的重心相重合的点。
 \end{archlemma}
 
-\begin{archlemma}{PE1.5.Cor2}{II, 132.4--12}{推论二（\grc{Πόρισμα βʹ}：偶数个对称共线量的重心）}
-\leanref{Archimedes.PE1.prop5_cor2}
+\begin{archlemma}{PE1.5.Cor2}{II, 132.4--12}{推论二（偶数个对称共线量的重心）}
 即使这些量的数目是偶数（\grc{ἄρτια}），只要它们的重心都位于同一条直线上，居于中间的两个量\edadd{以及与它们距离相等的各量}具有相等的重量，且相邻各重心之间的直线段彼此相等，那么由所有这些量合成的量的重心，必是连接这些量（特别是居间两量——译者注）重心的直线段的中点，如图所示。
 \end{archlemma}
 
@@ -225,7 +208,6 @@
 
 % --- 命题六 (PE1.6) ---
 \begin{archprop}{PE1.6}{II, 132.13--136.16}{命题六（杠杆平衡定律：可公度情形）}
-\leanref{Archimedes.PE1.prop6}
 
 \protasis
 可公度的量（\grc{σύμμετρα μεγέθεα}），当其悬挂臂长与各自重量成反比例（\grc{ἀντιπεπονθότως τὸν αὐτὸν λόγον ἐχόντων}）时，必彼此平衡。
@@ -257,8 +239,8 @@
 \symperasma
 又因为 \glet{ΛΕ} 等于 \glet{ΓΔ}，而 \glet{ΕΓ} 等于 \glet{ΔΚ}，所以整体 \glet{ΛΓ} 等于 \glet{ΓΚ}；从而由所有这些量合成的整体重心正是点 \glet{Γ}。因此，当量 \glet{Α} 置于点 \glet{Ε}、量 \glet{Β} 置于点 \glet{Δ} 时，它们必在点 \glet{Γ} 处彼此平衡。
 
-\erratanote{
-  \textbf{马赫（Ernst Mach）质疑与静力学公理化分析：}本命题核心一步是将置于点 \glet{Ε} 的集中重量 \glet{Α} 替换为等距分布于线段 \glet{ΛΗ}（中点为 \glet{Ε}）上的 $2p$ 个元块 \glet{Ζ}，并将置于点 \glet{Δ} 的 \glet{Β} 替换为分布于 \glet{ΗΚ}（中点为 \glet{Δ}）上的 $2q$ 个元块 \glet{Ζ}。马赫在《力学史评》中质疑这一步骤暗含了“重物可在不改变总重与重心的前提下作水平展开（即已隐含杠杆力矩效应）”。瓦伊拉蒂（Vailati）、斯坦（Stein）与戴克斯特豪斯（Dijksterhuis）则指出，阿基米德的逻辑实质是援引了一条\textbf{子系统重心替换原则}（\archref[公设六]{PE1.Post6} 的广义版本：凡是具有相同总重量与相同重心的两个平面物体，在任何复合系统的平衡判定中都可以彼此代换）。在第三阶段 Lean 4 形式化时，应将这一“结合律/子系统代换公理”显式列出。
+\textualnote{
+  \textbf{马赫（Ernst Mach）质疑与静力学公理化分析：}本命题核心一步是将置于点 \glet{Ε} 的集中重量 \glet{Α} 替换为等距分布于线段 \glet{ΛΗ}（中点为 \glet{Ε}）上的 $2p$ 个元块 \glet{Ζ}，并将置于点 \glet{Δ} 的 \glet{Β} 替换为分布于 \glet{ΗΚ}（中点为 \glet{Δ}）上的 $2q$ 个元块 \glet{Ζ}。马赫在《力学史评》中质疑这一步骤暗含了“重物可在不改变总重与重心的前提下作水平展开（即已隐含杠杆力矩效应）”。瓦伊拉蒂（Vailati）、斯坦（Stein）与戴克斯特豪斯（Dijksterhuis）则指出，阿基米德的逻辑实质是援引了一条\textbf{子系统重心替换原则}（\archref[公设六]{PE1.Post6} 的广义版本：凡是具有相同总重量与相同重心的两个平面物体，在任何复合系统的平衡判定中都可以彼此代换）。
 }
 
 \begin{modernnote}[可公度杠杆定律的对称化证明艺术]
@@ -269,14 +251,10 @@
   一举将非对称杠杆平衡化归为\textbf{均匀等重直杆的几何中点对称}！
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 形式化 \texttt{Archimedes.PE1.prop6} 时，需显式声明“子系统等重同心代换公理”（\texttt{PE1.Post6} 的复合推广），并对任意正整数 $p, q$ 构造 $2p$ 与 $2q$ 个均分元块，调用 \texttt{PE1.prop5\_cor2} 验证总质心为 $\glet{Γ}$。
-\end{formalcomment}
 \end{archprop}
 
 % --- 命题七 (PE1.7) ---
 \begin{archprop}{PE1.7}{II, 136.17--138.8}{命题七（杠杆平衡定律：不可公度情形）}
-\leanref{Archimedes.PE1.prop7}
 \eutociusref{Eut.PE1.7}{注卷一命题七}
 
 \protasis
@@ -303,7 +281,7 @@
 \branchlt{\glet{Γ} 过重而向 \glet{Δ} 侧倾沉}
 出于同样的理由，\glet{Γ} 也不可能大于使其与 \glet{ΑΒ} 平衡所需的重量。
 
-\erratanote{
+\textualnote{
   \textbf{传世文本的压缩省略（Heiberg II, 139 n.\,1）：}现存希腊文在 \heibergref{II, 138.5--7} 仅写“因为 \glet{Α} 对 \glet{Γ} 之比小于 \glet{ΔΕ} 对 \glet{ΕΖ} 之比，所以 \glet{Α}、\glet{Γ} 在臂长 \glet{ΔΕ}、\glet{ΕΖ} 上不能平衡（\grc{οὐκ ἰσορροπησοῦντι}）”，未明言关键矛盾链：（1）由 \archref[命题六]{PE1.6} 与 \archref[公设三]{PE1.Post3}，由于 $\glet{Α}:\glet{Γ} < \glet{ΔΕ}:\glet{ΕΖ}$，必存在与 \glet{Γ} 平衡的重量 $\glet{Α}^* > \glet{Α}$，因此 $(\glet{Α}, \glet{Ζ})$ 与 $(\glet{Γ}, \glet{Δ})$ 必向 \glet{Δ}（即 \glet{Γ}）侧倾沉；（2）但减去的量 \glet{Β} 严格小于使 \glet{ΑΒ} 恰与 \glet{Γ} 平衡的超额差量，因此余量 \glet{Α} 仍应超过平衡所需而向 \glet{Ζ} 侧倾沉——双向倾沉互斥，导出矛盾！此外，阿基米德在取“与 \glet{Γ} 可公度且位于某开区间内的余量 \glet{Α}”时，隐含使用了有理数在实数中的稠密性（阿基米德性质）；其具体构造见 \archref[欧托基乌斯古注]{Eut.PE1.7}。
 }
 
@@ -315,14 +293,10 @@
   在现代实分析视角下，这正是凭借单调性将 $\mathbb{Q}^+$ 上的等式唯一连续延拓至 $\mathbb{R}^+$ 的古典原型。
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 形式化 \texttt{Archimedes.PE1.prop7} 时，须补足传世希腊文省略的倾沉方向矛盾步，并调用实数有理稠密性引理（\texttt{exists\_rat\_btwn}）选取与 $\glet{Γ}$ 可公度且仍保持严格超重的余量 $\glet{Α}$。
-\end{formalcomment}
 \end{archprop}
 
 % --- 命题八 (PE1.8) ---
 \begin{archprop}{PE1.8}{II, 138.9--140.15}{命题八（减去部分后余量重心的外分杠杆律）}
-\leanref{Archimedes.PE1.prop8}
 
 \protasis
 如果从一个量中减去另一个不与整体同重心的量，那么余下量的重心如下确定：连接整体重心与被减去部分重心的直线段，向整体重心所在一侧延长，并在延长线上从整体重心起截取一段直线，使其对两重心之间的直线段之比，等于被减去部分的重量对余下部分重量之比，则所截取线段的端点即为余下量的重心。
@@ -343,7 +317,7 @@
 \symperasma
 因此，点 \glet{Γ} 不是由 \glet{ΑΔ}、\glet{ΔΗ} 合成的量——也就是量 \glet{ΑΒ}——的重心。但点 \glet{Γ} 确是它的重心，因为这是已知前提；由此可见，点 \glet{Θ} 不是量 \glet{ΔΗ} 的重心（因此点 \glet{Ζ} 必是量 \glet{ΔΗ} 的重心——译者注）。
 
-\erratanote{
+\textualnote{
   \textbf{海伯格校勘注记（Heiberg II, 141 n.\,1）：}（1）在 \heibergref{II, 140.10--11}“\grc{ὥστε οὐκ ἐσσεῖται}（从而点 \glet{Γ} 将不会……）”之前，海伯格怀疑传世文本存在一行脱文，拟补为 \grc{⟨τὸ δὲ Γ ἐπὶ τᾶς ΕΖ ἐστι τμαθείσας, ὥστε τὰ τμάματα ἀντιπεπονθέμεν τοῖς μεγέθεσιν⟩}（“而点 \glet{Γ} 位于直线段 \glet{ΕΖ} 上，且按两量反比截分 \glet{ΕΖ}”）；（2）篇末省略了显式结语“因此点 \glet{Ζ} 是 \glet{ΔΗ} 的重心”。此外，阿基米德在《论浮体》卷二命题二中也引用了本命题，并称其出自《力学原本》（\grc{Στοιχεῖα τῶν μηχανικῶν}）。
 }
 
@@ -363,7 +337,6 @@
 
 % --- 命题九 (PE1.9) ---
 \begin{archprop}{PE1.9}{II, 140.16--142.20}{命题九（平行四边形重心位于对边中点连线上）}
-\leanref{Archimedes.PE1.prop9}
 
 \protasis
 任何平行四边形的重心，都位于连接该平行四边形一对对边中点的直线段上。
@@ -395,7 +368,6 @@
 
 % --- 命题十 (PE1.10) ---
 \begin{archprop}{PE1.10}{II, 142.21--144.4}{命题十（平行四边形的重心为其对角线交点）}
-\leanref{Archimedes.PE1.prop10}
 
 \protasis
 任何平行四边形的重心，就是它的两条对角线（\grc{διάμετροι}）相交的点。
@@ -420,7 +392,6 @@
 
 % --- 命题十另证 (PE1.10alt) ---
 \begin{archprop}{PE1.10alt}{II, 144.5--146.2}{命题十另证（\grc{Ἄλλως}：对角线剖分全等三角形叠合法）}
-\leanref{Archimedes.PE1.prop10_alt}
 
 \noindent 同一命题也可以用另一种方法证明。
 
@@ -446,7 +417,6 @@
 
 % --- 命题十一 (PE1.11) ---
 \begin{archprop}{PE1.11}{II, 146.3--148.4}{命题十一（相似三角形中与重心处于相似位置的点必为重心）}
-\leanref{Archimedes.PE1.prop11}
 
 \protasis
 如果两个三角形彼此相似，且在它们内部各有一点相对于两个三角形处于相似位置，若其中一点是其所在三角形的重心，那么另一点也必是其所在三角形的重心。\eddel{我们称某些点相对于相似图形处于相似位置，是指从这些点引向各等角顶点的直线段与各对应边所夹的角彼此相等。}
@@ -469,8 +439,8 @@
 \symperasma
 由此可见，点 \glet{Ν} 不可能不是三角形 \glet{ΔΕΖ} 的重心；因此它必是该三角形的重心。
 
-\erratanote{
-  \textbf{完整情况枚举说明：}归谬步骤假定 $\glet{Η} \neq \glet{Ν}$ 时射线 $\overrightarrow{\glet{ΔΗ}}$ 与 $\overrightarrow{\glet{ΔΝ}}$ 必不重合，从而 $\anglegrc{ΕΔΝ} \neq \anglegrc{ΕΔΗ}$。严密而言，若点 \glet{Η} 恰好落在射线 $\overrightarrow{\glet{ΔΝ}}$ 上（此时 $\anglegrc{ΕΔΗ} = \anglegrc{ΕΔΝ}$），只需改视顶点 \glet{Ε} 或 \glet{Ζ}（因 \glet{Δ}、\glet{Ε}、\glet{Ζ} 不共线，异点 \glet{Η}、\glet{Ν} 必不能同时在两条不同顶点的射线上），即得 $\anglegrc{ΔΕΗ} \neq \anglegrc{ΔΕΝ}$ 的同样矛盾。Lean 4 形式化时须涵盖共射线退化情形。
+\textualnote{
+  \textbf{完整情况枚举说明：}归谬步骤假定 $\glet{Η} \neq \glet{Ν}$ 时射线 $\overrightarrow{\glet{ΔΗ}}$ 与 $\overrightarrow{\glet{ΔΝ}}$ 必不重合，从而 $\anglegrc{ΕΔΝ} \neq \anglegrc{ΕΔΗ}$。严密而言，若点 \glet{Η} 恰好落在射线 $\overrightarrow{\glet{ΔΝ}}$ 上（此时 $\anglegrc{ΕΔΗ} = \anglegrc{ΕΔΝ}$），只需改视顶点 \glet{Ε} 或 \glet{Ζ}（因 \glet{Δ}、\glet{Ε}、\glet{Ζ} 不共线，异点 \glet{Η}、\glet{Ν} 必不能同时在两条不同顶点的射线上），即得 $\anglegrc{ΔΕΗ} \neq \anglegrc{ΔΕΝ}$ 的同样矛盾。
 }
 
 \begin{modernnote}[公设五的逆推与相似定位唯一性]
@@ -480,7 +450,6 @@
 
 % --- 命题十二 (PE1.12) ---
 \begin{archprop}{PE1.12}{II, 148.5--150.18}{命题十二（相似三角形重心在中线上的传递性）}
-\leanref{Archimedes.PE1.prop12}
 
 \protasis
 如果两个三角形彼此相似，且其中一个三角形的重心位于从某角顶点引向底边中点的直线段（中线）上，那么另一个三角形的重心也必位于同样作出的对应中线上。
@@ -517,7 +486,6 @@
 
 % --- 命题十三 (PE1.13) ---
 \begin{archprop}{PE1.13}{II, 150.19--154.25}{命题十三（三角形的重心必位于中线上）}
-\leanref{Archimedes.PE1.prop13}
 \eutociusref{Eut.PE1.13}{注卷一命题十三}
 
 \protasis
@@ -566,7 +534,6 @@
 
 % --- 命题十三另证 (PE1.13alt) ---
 \begin{archprop}{PE1.13alt}{II, 154.26--158.6}{命题十三另证（\grc{Ἄλλως τὸ αὐτό}：自相似四剖分有限步直接证明）}
-\leanref{Archimedes.PE1.prop13_alt}
 \eutociusref{Eut.PE1.13alt}{注卷一命题十三另证}
 
 \ekthesis
@@ -607,7 +574,6 @@
 
 % --- 命题十四 (PE1.14) ---
 \begin{archprop}{PE1.14}{II, 158.7--21}{命题十四（三角形的重心为其三中线交点）}
-\leanref{Archimedes.PE1.prop14}
 
 \protasis
 任何三角形的重心，就是从该三角形各角顶点引向对边中点的直线段（中线）相交的点。
@@ -635,7 +601,6 @@
 
 % --- 命题十五 (PE1.15) ---
 \begin{archprop}{PE1.15}{II, 158.22--162.13}{命题十五（梯形的重心公式）}
-\leanref{Archimedes.PE1.prop15}
 \eutociusref{Eut.PE1.15}{注卷一命题十五}
 
 \protasis
@@ -681,7 +646,4 @@
   本命题收束全卷一的直线图形重心理论，并将直接成为卷二 \archref[命题二]{PE2.2}、\archref[命题三]{PE2.3} 用内接阶梯梯形逼近抛物线弓形重心的核心基石！卷一抄本 A 篇末题“\grc{Ἀρχιμήδους ἰσορροπικῶν αʹ}（《阿基米德平衡论》卷一终）”。
 \end{modernnote}
 
-\begin{formalcomment}
-  Lean 4 形式化 \texttt{Archimedes.PE1.prop15} 时，直接以两个子三角形 $\triangle\glet{ΑΒΔ}$、$\triangle\glet{ΔΒΓ}$ 的面积比 $\glet{ΑΔ}:\glet{ΒΓ}$ 与质心（由 \texttt{PE1.prop14}）套用杠杆内分律 \texttt{PE1.prop6}/\texttt{prop7}，即可严格证得 $\glet{ΠΕ}:\glet{ΠΖ} = (2\glet{ΒΓ}+\glet{ΑΔ}):(2\glet{ΑΔ}+\glet{ΒΓ})$。
-\end{formalcomment}
 \end{archprop}

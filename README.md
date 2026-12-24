@@ -1,14 +1,16 @@
 # 《阿基米德全集》（暨欧托基乌斯古注与羊皮纸重抄本新释）中文全译注本
 
+> **[翻译路线](ROADMAP.md)**　只据原著逐句直译为现代书面汉语，按原有数学概念转写现代符号。起草、定词和校对都不得查阅或沿用已有中译本及其衍生资料。下文记载现有成书与文件结构。
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > **Archimedis Opera Omnia** — Archimedes of Syracuse（约前 287–前 212 年），人类公有 / CC BY 3.0 开放许可全本
 
 ## 项目说明
 
-本项目按国际学界通用的海伯格第二版（J. L. Heiberg, 1910–1915）标准全集序，完成阿基米德传世全部 13 部著作、欧托基乌斯（Eutocius）3 部完整古注与阿基米德羊皮纸重抄本（Codex C）多光谱新释的古希腊语原典直译、自主 TikZ 矢量几何原图重建与现代数学旁注。
+本项目按国际学界通用的海伯格第二版（J. L. Heiberg, 1910–1915）标准全集序，完成阿基米德传世全部 13 部著作、欧托基乌斯（Eutocius）3 部完整古注与阿基米德羊皮纸重抄本（Codex C）多光谱新释的原典直译与 TikZ 几何原图重建。
 
-- **成书 PDF**：[`Archimedes_Opera_Omnia_PublicDomain.pdf`](./Archimedes_Opera_Omnia_PublicDomain.pdf)（共 **626 页**，XeLaTeX 零报错、零未定义引用编译）
+- **成书 PDF**：[`Archimedes_Opera_Omnia_PublicDomain.pdf`](./Archimedes_Opera_Omnia_PublicDomain.pdf)（共 **618 页**，XeLaTeX 零报错、零未定义引用编译）
 - **收录全十三编**：
   - 卷首（版权说明、凡例、古代传记证言与抄本谱系）
   - 第一编《论球与圆柱》（卷一、卷二）、第二编《圆的度量》、第三编《论劈锥曲面与球体》、第四编《论螺线》
@@ -18,7 +20,7 @@
 
 ## 法理底本与 CC BY 3.0 开放许可署名
 
-1. **公有领域原典**：主据 J. L. Heiberg 编 *Archimedis Opera Omnia cum commentariis Eutocii*（第二版，3 卷，Teubner，1910–1915）希腊语原文与拉丁对译直译，参校 1544 年巴塞尔首印本与 T. L. Heath (1897 / 1912) 公有领域英译。
+1. **公有领域原典**：主据 J. L. Heiberg 编 *Archimedis Opera Omnia cum commentariis Eutocii*（第二版，3 卷，Teubner，1910–1915）希腊语原文，校以 1544 年巴塞尔首印本。仅有其他语种传本的篇段注明实际所据文本。外文译注用于版本定位。
 2. **阿基米德羊皮纸重抄本（Codex C）CC BY 3.0 Unported 规范署名**：
    本书涉及羊皮纸重抄本（《论浮体》《机械定理方法》《十四巧板》等）之多光谱古希腊语释读，均引自 *The Archimedes Palimpsest Digital Edition*（许可协议：**CC BY 3.0 Unported**），谨此规范致谢：
    - **The Owner of the Archimedes Palimpsest**

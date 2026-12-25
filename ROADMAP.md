@@ -38,7 +38,7 @@
 
 各篇在 `book/public_chapters/`，插图在 `book/figures/`。沿用 `\archid`、`\heibergref` 和 `\palimpsestref` 记录题号、卷页和叶码。重抄本异读用 `\palimpsestnote` 标示。保留正文和古注间的题号对应。私用笔记不进入公开稿。排版细节见 [book/README.md](book/README.md)。
 
-[本地底本目录](sources/README.md) · [排版入口](book/main_public_domain.tex)
+重排现有译稿可直接使用[排版入口](book/main_public_domain.tex)。校译用的底本目录 `sources/README.md` 由编者在本地保存，未收入公开仓库。
 
 ## 卷篇与底本索引
 
